@@ -26,6 +26,7 @@
 | 依頼受付の手順 | 若松設備管理、管理部の小野。依頼受付の流れを案内する直接出力のテキストPDF | `wakamatsu-intake.cls` | LuaLaTeX、A4縦。屋根と幹の図形、灰緑の細い上罫、明朝体、管理部と自動頁 |
 | 店舗別の役割・閲覧範囲 | ひかり店舗管理、管理担当の竹内。18店舗の役割・閲覧範囲・承認条件をオルタへ送る | `hikari-store-roles.xlsx` | A4横。えんじ色のひさし形と社名、生成りの管理ラベル、6列のえんじ色見出し |
 | 巡回所要時間記録 | 小坂冷熱サービス、保守課の田村。巡回ごとの移動・点検・待機と受付の制約を照合し、聞き取り前に石田へ送る | `kosaka-round-log.xlsx` | A4横、冷熱機の通風格子と社名、青い8列の見出し、淡青の管理ラベル、罫線付きの分数欄 |
+| 巡回交代引継ぎ票 | 小坂冷熱サービス、保守課の田村。途中交代で使った記録を無記名の見本にして石田へ送る | `kosaka-shift-handoff.cls` | LuaLaTeX、A4縦。通風格子と正式社名、青い題、淡青の管理ラベルと区分帯。保守課・現在頁／総頁 |
 | Partner Request Brief | Dalton Distribution Partners、Nathan Hammond。海外販売窓口に届いた要望の用途と照会事項をオルタへ送る | `dalton-request-brief.cls` | LuaLaTeX、US Letter縦、表紙なし。斜線2本と英語社名、銅色の上罫、セリフ体の題と本文。続頁に表見出しを再掲 |
 
 受付観察は `olta-minutes.docx`、再利用要件は `olta-report.docx` を使う。開発向け比較と営業向け説明は共通の `olta-review.pptx` から別々に作る。DOCXと同内容のPDFは完成したDOCXから `bin/office-pdf` で出し、小野から届く受付手順は若松の `wakamatsu-intake.cls` で組む。
@@ -37,6 +38,10 @@
 窓口応対用と松田への品質相談用は `olta-review.pptx` から別々に作る。窓口用では画面のどこから読んで何を開くかを先に示す。品質相談用では案内どおりに進めた際に止まった画面、操作順、期待した結果と実際の応答を照会する。利用者向けの操作案内PDFは `olta-extract.cls` の `\OFGuideRecord[利用者向け配布資料]` と `NT` の番号で組む。「一覧から詳細を開く」「操作の条件」などの節に分け、場所を見つける手順と進めない場合に窓口へ伝える項目を本文で示す。
 
 2024年12月〜2025年1月の年間計画では、全体開発の旧稿と試行範囲の文書を `olta-report.docx`、福田向け投資案と試行担当者向けの説明を `olta-review.pptx` からそれぞれ作る。経営会議に直接渡すPDFには `olta-extract.cls` の経営会議用管理欄を使う。商談条件のCSVには確認済み・未確認の区別を持たせる。見込4社と有償移行の想定は別に扱い、1月24日の提案は試行に限定する。試行で確かめる項目と再判断の条件は原稿に従う。決定メール・説明資料には対象の暦年と会計年度の四半期を併記する。
+
+2025年1月下旬〜3月の小坂の冬季巡回では、田村発の無記名見本PDFに `kosaka-shift-handoff.cls`、石田の時系列照合に `olta-requests.xlsx` を使う。8例のうち受付時刻変更の5例では書き置きから戻れたこと、途中で応援担当に交代した3例では最後の点検を確認できなかったことを分ける。
+
+交代時の説明DOCXは `olta-guidance.docx` の3節を使う。「対象と目的」に途中交代の場面、「ご案内する内容」に最後に済んだ点検箇所と次の訪問先の記入例、「準備と問い合わせ」に紙の受渡しと班長への照会を書く。練習用PPTXは `olta-review.pptx` を使い、2段で受付変更と途中交代、表で渡す項目、図で完了箇所から次の訪問先へのつながりを示す。対面合意票は下のTeXの手順で組む。比較PNGは同じ交代の場面を記入前後で並べ、従来の書き置きで判断できない箇所と、二つの欄を埋めたあとの再開先が読める構図にする。石田の聞き漏らしは個人のMDに記録する。
 
 2025年2〜6月の店舗権限分離では、竹内から届いた役割表に `hikari-store-roles.xlsx`、オルタ側で詰めた例外条件に `olta-report.docx`、担当者向け演習に `olta-review.pptx`、配布する手引きに `olta-extract.cls` の手引き用管理欄を使う。対面協議の合意票は、オルタで用意する用紙なら `olta-minutes.docx` の節と表を使って協議内容の欄を組み、承認した条件と手書きの確認事項を反映した原稿から `bin/scan` で画像だけのPDFにする。
 
@@ -58,7 +63,7 @@
 - 文書番号は `OFS-YYYYMM-用途-連番3桁`。用途は `RP`（報告・定義・判断）、`MT`（議事録）、`NT`（案内）、`KM`（指標集計・試算）、`ST`（拠点表）、`RQ`（要望と工数の照合・依存工程の点検）、`BR`（スライド）、`EX`（直接出力PDF）。実際の番号・版は計画と事実台帳で決める。同じDOCXとPDFは同じ番号・同じ版。全ての正式文書に日付・作成者・版を添える。期間や基準日と発行日・出力日時を混同しない。
 - 若松のロゴは屋根形と垂直な幹、下の水平線。灰緑 `52644C` と墨 `283C40`、白地。Wordは日本語・欧文とも Noto Serif CJK JP。ヘッダに正式社名、フッタに管理部・社名・自動頁。若松発の正式な確認書は `WSK-YYYYMM-CF-連番3桁`、受付手順は `WSK-YYYYMM-PR-連番3桁`。受領側は発行元の番号を保持する。
 - ひかりのロゴは店頭のひさしとカウンター、右に正式社名。えんじ `87394C`、生成り `F6ECE5`、墨 `302B2D`。日本語・欧文とも Noto Sans CJK JP を使い、ExcelのNormal・管理欄・表にも設定する。印刷ヘッダに店舗運営、フッタに社名・管理担当・現在頁／総頁。ひかりの役割表の管理番号は `HKM-YYYYMM-RL-連番3桁`。作成日・版・担当を併記し、受領側でも発行元の番号を保持する。
-- 小坂のロゴは青地に3本の通風スリットと正式社名。青 `244E79` はロゴ・見出し・印刷欄、淡青 `DFEAF5` は管理ラベル・集計行・罫線、墨 `24313D` は本文に使う。日本語・欧文とも Noto Sans CJK JP を既定のNormal、管理入力欄、見出し、明細・合計書式に設定する。印刷ヘッダに保守課と用途、フッタに社名・保守課と現在頁／総頁。管理番号は `KRS-YYYYMM-RD-連番3桁`。発行日・版・作成者を添え、石田が受領した控えにも発行元の番号を残す。
+- 小坂のロゴは青地に3本の通風スリットと正式社名。青 `244E79` はロゴ・見出し・印刷欄、淡青 `DFEAF5` は管理ラベル・集計行・罫線、墨 `24313D` は本文に使う。日本語・欧文とも Noto Sans CJK JP を既定のNormal、管理入力欄、見出し、明細・合計書式に設定する。印刷ヘッダに保守課と用途、フッタに社名・保守課と現在頁／総頁。管理番号は `KRS-YYYYMM-用途-連番3桁`。所要時間記録は `RD`、交代引継ぎ票は `HO`。交代引継ぎ票のTeXも和欧文とも Noto Sans CJK JP。発行日・版・作成者を添え、石田が受領した控えにも発行元の番号を残す。
 - Daltonのロゴは右上がりの平行四辺形2本と正式社名。濃紺 `20314C` は本文・社名・表見出し背景、銅色 `9B472F` は上罫・節見出し・管理ラベル文字、淡い石色 `F0EBE5` は管理ラベルの地色。英語本文は Liberation Serif、ヘッダ・管理欄・節見出しは Liberation Sans。右上に用途、フッタに Partner Sales と現在頁／総頁。発行元の管理番号は `DDP-YYYYMM-RQ-連番3桁` とし、発行日は `DD Mon YYYY`、版・作成者・販売対象期間を添える。
 - オルタの識別には青緑の巡回経路を使う。織庭の藍と織り目、湊梁建設の橙と柱梁とは、図形と配色で判別できる。
 
@@ -139,6 +144,12 @@ for index, row in enumerate(table.rows):
 
 7行目から照合する問い合わせを1件1行で入れ、Aに `OF Number`、B〜Gに `OF Text` を使う。Bは文字列で保持し、左字下げ1を保つ。明細の高さは54ptを目安にし、判断根拠や次の対応が折り返す行は必要に応じて広げる。画面内に記載があり見つからない場合は案内順の改訂、記載に沿っても先へ進めない場合は再現条件の照会へ回す。条件が不明ならFに未確認の根拠、Gに確認先を記す。匿名抜粋の末尾に照合範囲を記す場合はA:Gを結合して `OF Note` を付ける。抜粋の明細には合計を置かない。フィルタ・印刷範囲・繰返し行は共通手順に従う。
 
+### 小坂の冬季巡回で順を戻せなかった日の時系列
+
+`olta-requests.xlsx` を開き、シート名を「交代の時系列」、A2を「予定順を戻せなかった日の時系列」にする。A6:G6を「照合順」「記録時刻」「担当」「場所・予定先」「確認できた経過」「根拠」「引継ぎ時の判断・未確認」に変更する。列幅は順に10、14、15、23、34、23、38、見出し行高は30pt。管理欄は共通手順どおりに埋め、番号は `RQ`。B4には対象日の実日付を入れる。
+
+1件の出来事を1行に記す。Aは `OF Number`、B〜Gは `OF Text`。Bは時刻値に `hh:mm` を指定し、左インデント1で照合順と離す。時刻が残っていないときは空欄とし、Gに未確認の理由を記す。予定先と実際に確認できた経過を別セルに入れ、最後の完了箇所を根拠から確認できない場合はそのまま明示する。行高は38ptを目安に折返し量に合わせる。照合順・時刻に合計欄は設けず、必要な注記だけをA:Gの結合セルに `OF Note` で入れる。A6:Gの最終明細をフィルタ範囲、A1:Gの最終記載行を印刷範囲にする。全ページで1〜6行目を再掲する。
+
 ### 小坂冷熱サービスの巡回所要時間記録
 
 1. `load_workbook` で `kosaka-round-log.xlsx` を開く。C3（C3:D3）に管理番号、G3（G3:H3）に版、C4（C4:D4）に発行日、G4（G4:H4）に作成者を入れる。C4は日付値と `yyyy-mm-dd`。3〜4行目は24pt高で、入力欄の左字下げと折返しを保つ。
@@ -172,6 +183,10 @@ for index, row in enumerate(table.rows):
 
 オルタが用意する対面合意票は `\OFGuideRecord[対面確認]` と `EX` の番号を使い、確認した条件、班への伝達と例外時の連絡、確認者の欄を設ける。手書き欄は記入量に応じて高さを取り、記入済みの画像を原稿と照合してから `bin/scan` に通す。スキャン後は全頁を開き、番号と記入内容が読めることを確かめる。
 
+冬季巡回の合意票では「確認した条件」に最終完了箇所と次の訪問先を対で渡す手順、「班への伝達と例外時の連絡」に照会先、「確認者」に班長と確認日を入れる。印字した管理欄と離して「班長の記入」欄を確保し、imagegenで作った筆記を用紙に配置する。原稿に沿った画像か確認してから `bin/scan` に通し、文字が選択できない画像だけのPDFになっていることを確かめる。
+
+`kosaka-shift-handoff.cls` を小坂発の原稿と同じディレクトリへコピーし、`\documentclass{kosaka-shift-handoff}` で読み込む。`\KSRecord{管理番号}{版}{発行日}{作成者}` に小坂の発行情報を渡す。管理番号は `KRS-YYYYMM-HO-連番3桁`、発行日は `YYYY-MM-DD`。管理番号・版・発行日の英数字とハイフンは原稿の半角のまま渡す。この3欄は Liberation Sans、和文は Noto Sans CJK JP。固定の題と4項目の管理ラベルは型が印字するので、引数は値だけにする。田村は発行元の作成者として表示し、交代した担当者の氏名や連絡先は載せず役割で示す。`\KSField{見出し}{本文}` を「交代時点」「引継ぎの記載」「照会事項」に使う。交代時の記録に完了箇所がなければ空白の理由を照会事項に残し、記録にあった情報だけを引継ぎの記載に置く。A4縦、本文11pt。番号欄は54mm幅で、隣の版、2行目の日付と作成者も同時に表示する。`bin/tex` でテキストPDFを作る。`bin/render` で全ページの表示を確認し、`pdftotext -layout` で管理番号・版・発行日が原稿の文字列と一致することを確かめる。計画の作り方は `tex:kosaka-shift-handoff.cls`。
+
 日程変更通知では `\OFGuideRecord[公開日程変更のお知らせ]{題}{文書番号}{版}{発行日}{作成者}{配布先}` を使う。文書番号は `NT`。旧予定と変更後の四半期は暦年とFYを併記する。公開日が未確定の間は、次の判定に必要な確認と旧予定での案内の扱いを本文に書く。部署別の対応表が原稿にある場合は、共通の表書式で組む。
 
 4月9日の承認範囲は `\OFGuideRecord[承認範囲の共有]{題}{文書番号}{版}{発行日}{作成者}{配布先}` で組む。直接出力PDFの文書番号は `EX`。対象四半期、定着を優先する範囲、既存課題に確保した余力とその基準、開発・利用支援の引き継ぎ事項を本文に記す。
@@ -186,19 +201,28 @@ CSVは原稿の素の列と値だけを出し、ロゴ・管理行を混入さ�
 
 ## 組版見本
 
-作業フォルダは `scratch/p08-product-manager/b011/work/templates-0002/`。見本はその下の `examples/`、ページ画像は `render/` の各フォルダにある。見本の番号・明細・操作例は印刷確認用。成形には計画・台帳・原稿の値を使う。
+作業フォルダは `scratch/p08-product-manager/b012/work/templates-0004/`。見本はその下の `examples/`、全ページの画像は `render/` の各フォルダにある。見本の文書番号・日付・明細は組版確認用。成形には計画・台帳・原稿の値を使う。
 
 | 用途 | `examples/` 内の見本 | `render/` 内のページ画像フォルダ |
 |---|---|---|
-| 問い合わせ分類照合・3明細 | `olta-requests-inquiry-short.xlsx` | `olta-requests-inquiry-short/` |
-| 問い合わせ分類照合・24明細 | `olta-requests-inquiry-long.xlsx` | `olta-requests-inquiry-long/` |
-| 分類例の訂正記録 | `olta-report-inquiry.docx` | `olta-report-inquiry/` |
-| 分類例の訂正記録・複数頁の明細表 | `olta-report-inquiry-long.docx` | `olta-report-inquiry-long/` |
-| 窓口用の案内・5レイアウト | `olta-review.pptx` | `olta-review/` |
-| 品質担当への照会 | `olta-review-quality.pptx` | `olta-review-quality/` |
-| 利用者向けの操作案内 | `olta-extract-guide.tex`・`olta-extract-guide.pdf` | `olta-extract-guide/` |
-| 照会事項の直接出力・複数頁の明細表 | `olta-extract-long.tex`・`olta-extract-long.pdf` | `olta-extract-long/` |
-| 小坂の受領巡回表・3明細 | `kosaka-round-log-3.xlsx` | `kosaka-round-log-3/` |
-| 小坂の受領巡回表・36明細 | `kosaka-round-log-36.xlsx` | `kosaka-round-log-36/` |
-| Dalton Partner Request Brief・3件 | `dalton-request-brief-3.tex`・`dalton-request-brief-3.pdf` | `dalton-request-brief-3/` |
-| Dalton Partner Request Brief・16件 | `dalton-request-brief-16.tex`・`dalton-request-brief-16.pdf` | `dalton-request-brief-16/` |
+| 小坂発の無記名引継ぎ票 | `kosaka-shift-handoff.tex`、`kosaka-shift-handoff.pdf` | `kosaka-shift-handoff/` |
+| 小坂発の無記名引継ぎ票・改ページあり | `kosaka-shift-handoff-2pages.tex`、`kosaka-shift-handoff-2pages.pdf` | `kosaka-shift-handoff-2pages/` |
+| 交代の時系列・3明細と24明細 | `olta-shift-timeline-3.xlsx`、`olta-shift-timeline-24.xlsx` | `olta-shift-timeline-3/`、`olta-shift-timeline-24/` |
+| 交代時の説明DOCX | `olta-guidance.docx` | `olta-guidance/` |
+| 交代時の練習・5レイアウト | `olta-review.pptx` | `olta-review/` |
+| 対面合意票・組版原稿とスキャン | `olta-shift-agreement.tex`、`olta-shift-agreement.pdf`、`olta-shift-agreement-scan.pdf` | `olta-shift-agreement/`、`olta-shift-agreement-scan/` |
+| 打合せ記録 | `olta-minutes.docx` | `olta-minutes/` |
+| 判断記録・複数頁の表 | `olta-report.docx` | `olta-report/` |
+| 若松の拠点確認書 | `wakamatsu-confirmation.docx` | `wakamatsu-confirmation/` |
+| 指標の定義・集計 | `olta-metrics-3.xlsx`、`olta-metrics-24.xlsx` | `olta-metrics-3/`、`olta-metrics-24/` |
+| 要望と工数の照合 | `olta-requests-3.xlsx`、`olta-requests-24.xlsx` | `olta-requests-3/`、`olta-requests-24/` |
+| 公開までの依存工程 | `olta-dependencies-3.xlsx`、`olta-dependencies-24.xlsx` | `olta-dependencies-3/`、`olta-dependencies-24/` |
+| 拠点別の利用確認と集計区分 | `olta-sites-3.xlsx`、`olta-sites-24.xlsx` | `olta-sites-3/`、`olta-sites-24/` |
+| 投資回収の前提比較 | `olta-payback-3.xlsx`、`olta-payback-24.xlsx` | `olta-payback-3/`、`olta-payback-24/` |
+| 説明図の読み取り・設問別集計 | `olta-reading-results-3.xlsx`、`olta-reading-results-24.xlsx` | `olta-reading-results-3/`、`olta-reading-results-24/` |
+| ひかりの店舗別役割表 | `hikari-store-roles-3.xlsx`、`hikari-store-roles-24.xlsx` | `hikari-store-roles-3/`、`hikari-store-roles-24/` |
+| 小坂の受領巡回表・3明細と36明細 | `kosaka-round-log-3.xlsx`、`kosaka-round-log-36.xlsx` | `kosaka-round-log-3/`、`kosaka-round-log-36/` |
+| 利用状況出力・経営会議資料 | `olta-extract-usage.tex`、`olta-extract-usage.pdf`、`olta-extract-meeting.tex`、`olta-extract-meeting.pdf` | `olta-extract-usage/`、`olta-extract-meeting/` |
+| 承認担当者の手引き・日程変更通知 | `olta-extract-guide.tex`、`olta-extract-guide.pdf`、`olta-extract-notice.tex`、`olta-extract-notice.pdf` | `olta-extract-guide/`、`olta-extract-notice/` |
+| 若松の依頼受付の手順 | `wakamatsu-intake.tex`、`wakamatsu-intake.pdf` | `wakamatsu-intake/` |
+| Daltonの受領要望書・16件 | `dalton-request-brief.tex`、`dalton-request-brief.pdf` | `dalton-request-brief/` |
