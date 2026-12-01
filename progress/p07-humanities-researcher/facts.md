@@ -249,3 +249,19 @@
 - 閲覧予約① 2024-08-02 10:14 BST、Judith Morris → Isabelle Chevalier、件名「Consultation des registres」。添付なし。
 - 閲覧予約② 2024-08-05 09:26 BST（10:26 CEST）、Isabelle Chevalier → Judith Morris、件名「Re: Consultation des registres」。①の閲覧・撮影照会を引用し、7日の枠を確定。添付なし。
 - 調査案送付 2024-08-22 09:36 BST、Judith Morris → Isabelle Chevalier、件名「Proposition de consultation」。新規メールで同版の DOCX と PDF を実添付。最初に照会するのは04の控え番号と08に対応する発送控えの所在。
+
+## Saint-Aubin-sur-Rive の当番控えと鍵の預け先
+
+- 2024-11-07・08の10:00 CETに Judith Morris が Camille Laurent の窓口で箱13・14を順に閲覧。8日11:30 CET に CR/13/B 127・129・131・133 と CR/14/B 218–221 の各表1面、計8葉の閲覧用紙複写を受領。7月・9月の紙束、翌年1月の地名用紙束、10月の再複写とは別。
+- CR/13/B 127r 2–3行（1867-03-05） « dans la salle haute »。前庭から階段を上り、踊り場左の扉を開けて19時に読者を入れる指示。
+- CR/13/B 129r 3–4行（1867-03-12） « dans la salle basse »。雨天の新聞閲覧は中庭から敷居を渡り、右の扉を使う指示。127rと129rの位置関係・方位・寸法は不明。
+- CR/13/B 131r 2–3行（1867-03-19） « dans l’antichambre » は遅れて来た読者の待機。133r 4–5行（1867-03-26） « à la sortie de la salle de lecture » は最後の読者が出た時の消灯で、出口の位置も消灯時刻も不明。
+- CR/14/B 218r 3–4行（1869-02-04） 書記→閉室当番。閉室後、鍵入り封筒を « chez le relieur » に預けるよう指示。翌5日の219r 2–3行（次当番→書記）は同所での封筒の受取を認める。
+- CR/14/B 220r 3–4行（1869-02-11） 書記→閉室当番。鍵を « au bureau du concierge » に置く指示。翌12日の221r 2–3行（管理人→書記）は閉室当番から受け取り事務室の引出しに入れたことを認め、次当番の受取には触れない。
+- 11月14日10:00–11:05 GMT、York で Judith と Julie Perrin が6表現を確認。127r・129rだけを別々の局所見取図にし、131r・133rは文章で扱う。鍵の2往復は預け先と受領の範囲を本文・注で示し、開室・会合の根拠には使わない。
+- 章稿 *Rooms and opening hours* LHT-20241115-CHP-001 は11月15日の v0.1、18日11:18 GMT の Roger Hewitt の2コメント付き v0.2、21日の Judith の v0.3。後二版で検討したのは二つの図の独立と221rの受領の限界。6例の所在注別紙は別文書 LHT-20241119-PAP-001 v1.0。
+- 11月25日14:20–14:50 GMT、York で Judith と Roger が v0.3 を確認。二つの図と受領段階の留保を維持し、次は日付入りの当番の実施記録を探す。
+- 閲覧照会① 2024-11-04 10:22 GMT、Judith → Camille、件名「Consultation des cartons 13 et 14」。添付なし。
+- 閲覧照会② 2024-11-05 13:34 GMT（14:34 CET）、Camille → Judith、件名「Re: Consultation des cartons 13 et 14」。①の葉指定を引用し予約枠と窓口渡しを回答。添付なし。
+- 読み合わせ依頼 2024-11-12 09:32 GMT、Judith → Julie、件名「Room wording for Thursday」。箱14の218–219・220–221の両スキャンPDFを添付。
+- 章稿送付 2024-11-21 15:56 GMT、Judith → Roger、件名「Chapter 3 rooms and keys」。章稿 v0.3 の DOCX と所在注別紙のテキストPDFを添付。
