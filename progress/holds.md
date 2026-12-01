@@ -7,3 +7,4 @@
 | p09-ux-researcher | b014 | 監査 hold: progress/p09-ux-researcher/b014.audit.md | 2026-12-01T21:54:38.048317+00:00 |
 | p10-management-consultant | b012 | 監査 hold: progress/p10-management-consultant/b012.audit.md | 2026-12-01T22:04:43.544900+00:00 |
 | p11-account-executive | b015 | 監査 hold: progress/p11-account-executive/b015.audit.md | 2026-12-01T22:07:47.816805+00:00 |
+| p07-humanities-researcher | b012 | 監査 hold: progress/p07-humanities-researcher/b012.audit.md | 2026-12-01T22:12:45.809424+00:00 |
