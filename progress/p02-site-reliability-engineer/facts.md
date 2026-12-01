@@ -278,3 +278,22 @@
 - Claire replies to Stephen via Support by 12:00 GMT on 2 December, with a progress reply for any open checks or a short close if no qualifying reports arrive. The observation close on 22 November precedes that follow-up. Preparation and scheduled departures remain as before.
 - “Westbury waits before crew cutoff”, 4 November GMT: (1) 09:12 Stephen → Daniel, Cc Claire, with Westbury crew cutoff notice.pdf; (2) 10:05 Daniel → Stephen, Cc Claire, “Re: Westbury waits before crew cutoff”, quoting (1), without attachments.
 - “Westbury evening desk follow-up”, 21 November 09:46 GMT: standalone from Claire → Stephen, Cc Daniel, with Westbury evening booking response.pdf and Westbury cutoff bands - November.csv attached.
+
+## Faregate previous-route rehearsals, 23–24 January 2025
+
+- Both runs use the Faregate exercise environment only. Matthew Pickering operates the route, Daniel Jennings handles the exercise checkout and Carys Morgan keeps the UTC clock. The rehearsal action is due 24 January under BRT-MT-20250114-001.
+- 23 January UTC: Carys cues at 10:10 and records Matthew's previous-route readback at 10:12; Daniel sees a successful exercise checkout at 10:15. The route took 2 minutes from cue. There is no checkout watch record for the 3 minutes after route return, with success observed at the end of that interval.
+- At 13:15 UTC on 23 January Matthew, Daniel and Carys agree Daniel will be at the checkout watch before the next cue. Carys keeps separate route and checkout entries and holds the cue if Daniel has not called ready.
+- 24 January UTC: Carys records Daniel ready at 10:08, gives the cue at 10:10, hears Matthew confirm the previous route at 10:12 and Daniel confirm exercise checkout success at 10:13. Daniel is on watch throughout; Matthew's CSV transcribes the four events from Carys's Repeat clock sheet.txt.
+- “Faregate rehearsal slot this Thursday” thread, 20 January GMT: (1) 09:21 Matthew → Daniel and Carys; (2) 10:07 Daniel → Matthew, Cc Carys, with “Re: Faregate rehearsal slot this Thursday” quoting (1). Neither message has attachments.
+- “Faregate rehearsal evidence for Friday”, standalone 24 January 11:17 GMT, Matthew → Anjali Shah, Cc Daniel and Carys, attaching Faregate repeat timings.csv. Matthew passes the watch check to Daniel, due 31 January.
+- Daniel's operator briefing BRT-RB-20250128-001 compares the dated route/success pairs and shows the ready call before the second cue. It prepares the 31 January readback.
+
+## Faregate post-change watch handover and January closure, 29–31 January 2025
+
+- 31 January exercise, UTC: Daniel takes the watch at 09:58; Matthew gives the simulated change-end marker at 10:00. Carys supplies the intentionally failed checkout at 10:01; Daniel sees the failed completion at 10:02 and confirms a separate successful exercise checkout at 10:04.
+- At 10:06 UTC Carys reads back both results and confirms the failed completion was visible to the watch before the successful checkout. Daniel accepts coordination of the watch; Matthew continues to own the route evidence.
+- At 14:00 UTC Anjali, Daniel, Matthew and Carys review the exercise records. Anjali closes both actions from BRT-MT-20250114-001 and requires separate UTC timestamps for previous-route return and observed checkout success for future rehearsal closeout. No production change is authorised.
+- BRT-CD-20250131-001 is Anjali's unissued 29 January v0.1 and issued 31 January v1.0. The Word decision and exported PDF carry the same issued version, sections and evidence table.
+- “Two clocks for the Faregate signoff”, standalone 30 January 10:36 GMT, Matthew → Anjali and Daniel, with no attachment. Matthew asks to separate the 24 January clocks and log the 31 January failed-completion check separately.
+- “Faregate January actions closed”, standalone 31 January 15:08 GMT, Anjali → Daniel and Matthew, Cc Carys, attaching Faregate exercise closeout.pdf and the separate Faregate watch handover evidence.csv.

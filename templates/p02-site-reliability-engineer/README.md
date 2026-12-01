@@ -19,7 +19,7 @@
 | Westbury desk briefing draft | BRT Customer Support。Claire が帰宅時間帯の窓口説明、次に報告してほしい時間帯と回答期限を Stephen と読み合わせる草稿 | `brt-westbury-desk-brief.docx` | A4 縦、表紙なし。BRT の段形マーク、青の題と節見出し、橙の罫線。各ページのフッタに Customer Support とページ番号 |
 | Ticket office switch contact card | BRT Customer Support。Claire が Fairfield と読み合わせた切替文面、連絡順、受領確認を窓口配布用に確定するときに使用 | `brt-ticket-office-contact-card.docx` | A4 縦、独立表紙なし。青い見出しと橙罫。Customer Support とページ番号をフッタに表示 |
 | Ticket archive interval comparison | BRT Reliability Engineering。Daniel と Sanjay が試験用の保管間隔ごとに UTC の観測枠、開始数、前回の書込みとの重複、追跡結果を照合 | `brt-archive-interval-comparison.xlsx` | A4 横。青地白字の繰返し見出し、橙の罫線。分・件数は右寄せ、直後の観測枠と根拠欄は左インデント付き |
-| Recovery point comparison | BRT Reliability Engineering。Daniel と Sanjay が基準時刻、復旧点、時点の差と目標を照合 | `brt-recovery-point-comparison.xlsx` | A4 横。青地白字の繰返し見出し、橙の罫線、二つの UTC 日時列と右寄せの分・目標列 |
+| Ticket archive recovery point comparison | BRT Reliability Engineering。Daniel と Sanjay が基準時刻、復旧点、時点の差と目標を照合 | `brt-recovery-point-comparison.xlsx` | A4 横。青地白字の繰返し見出し、橙の罫線、二つの UTC 日時列と右寄せの分・目標列 |
 | Refund and booking reconciliation | BRT Reliability Engineering。Daniel が返金予定日別に返金の提出状況と予約の突合結果を照合する内部用集計。予約明細は載せない | `brt-refund-reconciliation.xlsx` | A4 横。共通の段形マークと青・橙、青地白字の繰返し見出し、右寄せの件数 |
 | Travel claim reconciliation | Daniel が Finance の Richard に申請行単位の証憑・取下げと訂正前後の金額を示す | `brt-travel-reconciliation.xlsx` | A4 横。BRT 共通の社名・青い繰返し見出し・橙の罫。GBP は右寄せ、小数 2 桁 |
 | Reliability briefing | BRT Reliability Engineering。Daniel が運用上の判断と根拠を共有し、Emma と Passenger Identity の初回・再演習の結果を比較する。引継ぎ研修や乗車券保管間隔の試験候補選定にも使う | `brt-reliability-briefing.pptx` | 16:9 白地。全レイアウト共通で上部に社名と段形のマーク、上下に橙の細い罫線 |
@@ -75,6 +75,8 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 
 7. Westbury の窓口説明案では `brt-westbury-desk-brief.docx` に `CU` の番号・発行日・作成者を入れる。What the desk can say に確認結果と現行の準備開始時刻、When to report a wait に報告対象の時間帯と窓口で確認する内容、Reply and follow-up に Claire と Stephen の確認事項、回答期限と連絡先を入れる。草稿時点で未合意の話は相談事項として書く。
 
+8. Faregate の切戻し演習の完了条件 PDF は `brt-change-decision.docx` から書き出し、管理欄に `CD` の番号と発行日、発行者を入れる。Decision に完了の判断、Basis and restrictions に初回観察で抜けた 3 分と再演習で決済監視担当を先に配置したこと、Review conditions に旧経路に戻した時刻と決済成功を確認した時刻の両方を UTC で示す条件を入れる。証跡の担当者と Anjali の確認結果は原稿に従う。
+
 ## Excel
 
 ### Monthly availability bounds
@@ -121,7 +123,7 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 3. 最終明細の次から候補別の集計行を作る。A:C を結合し A に `BRT Total Text`、D・E に `BRT Total Count`、F に `BRT Total Text`。結合後の B・C にも A と同じ上罫線を付ける。例えば 7〜8 行目が明細の場合、10 分案の D は `=SUMIF(B7:B8,10,D7:D8)`、E は `=IF(COUNTIFS(B7:B8,10,E7:E8,"")>0,"",SUMIF(B7:B8,10,E7:E8))`。B・D の値は全明細で確認してから集計し、E の空欄を 0 として表示しない。F に比較対象または負荷試験への扱いを入れる。
 4. 集計直後に A:F を結合した `BRT Note` の行を作り、重複の判定、欠けている観測値の扱い、運行側に示す復旧点の扱いを記す。高さは集計 25 pt、注記 30 pt を目安に調整する。印刷は A4 横、横 1 ページ・縦自動、1〜6 行を繰り返し、範囲を注記までとする。集計と注記が明細から離れる場合は行高か改ページ位置を調整する。`bin/recalc` で集計値を保存し、`bin/render` で全ページを見る。
 
-### Recovery point comparison
+### Ticket archive recovery point comparison
 
 1. `Recovery points` シートを開く。B3 に完全な番号（例 `BRT-RP-20260511-001`）、E3 に作成者、B4 に Excel の日付、E4 に対象と点検日を入れる。B3:C3、E3:F3、B4:C4、E4:F4 は結合済み。管理欄は折返し付きで、行高は 26 pt。対象が長い場合は 4 行目を広げる。
 2. 7 行目から実際の確認ごとに行を追加する。A は `BRT Count` の行番号。B・C は原稿で確認した基準時刻と復旧点を UTC にそろえ、日付付きの Excel 日時を `BRT UTC Time` で表示する。D は復旧点の古さ（分）、E は目標（分）で、どちらも `BRT Count`。分までの証拠を照合する場合、D7 は `=ROUND((B7-C7)*1440,0)`。復旧点が基準時刻以前であることを照合してから、F に `BRT Text` で判定を書く。D が E 以下なら目標内。明細は高さ 25 pt を目安にし、右寄せの数値と次の左寄せ列にインデント 1 を保つ。
@@ -149,6 +151,8 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 | Two columns | idx 0 に題、idx 1 と 2 に左・右の本文（20 pt） |
 | Table | idx 0 に題、idx 1 に表。openpyxl で作った表を貼る場合も、実データ行だけを入れる。python-pptx では `placeholders[1].insert_table(行数, 列数)` |
 | Figure | idx 0 に題、idx 1 に図（枠 11.90 × 3.825 インチ）、idx 2 に図注（14 pt）。挿入時に図の文字や凡例が裁ち落とされないよう元画像の縦横比を枠に合わせる |
+
+Faregate の担当者向け説明では、左右の欄で Matthew の経路復帰と Daniel の決済監視の担当を示す。時刻の表では、経路復帰と決済成功確認を別々の UTC の記録として扱う。図では初回の観測が抜けた区間と、再演習で担当者を配置した時点を示す。
 
 表の先頭行は青地 `#233E8B` に白の太字、明細は白地に濃い青灰。表の文字は 17 pt、左右のセル余白は約 0.19 インチを目安とする。右寄せの数値の次に左寄せの文字を置くときも、この余白を保つ。載せきれない表は後続のスライドに分け、同じ列名を表示する。間隔候補の選定では、観測条件、両候補の扱い、重複数とその母数、開始と完了の二段図、運行側に示す復旧点の扱いを入れる。
 

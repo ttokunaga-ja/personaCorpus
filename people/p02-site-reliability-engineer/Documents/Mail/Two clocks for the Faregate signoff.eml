@@ -1,0 +1,28 @@
+From: Matthew Pickering <matthew@brt-booking.example>
+To: Anjali Shah <anjali@brt-booking.example>,
+ Daniel Jennings <daniel@brt-booking.example>
+Date: Thu, 30 Jan 2025 10:36:00 +0000
+Subject: Two clocks for the Faregate signoff
+Message-ID: <8d2f7395-61c0-43cb-9ab1-bc86d31a4e52@brt-booking.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Anjali and Daniel,
+
+A comment on the closeout draft before tomorrow's readback: =E2=80=9Ccheckout=
+ checked after rollback=E2=80=9D compresses two observations into one. Could =
+we give the 24 January previous-route readback its own UTC entry at 10:12 and=
+ Daniel's checkout success a separate entry at 10:13? Carys heard and recorde=
+d the two calls separately.
+
+For the 31 January watch check, please also give the failed-completion observ=
+ation its own entry and have Carys read back what Daniel actually saw. The la=
+ter successful checkout is a separate result; it shouldn't stand in for the f=
+ailed outcome.
+
+I'll bring the route evidence to the review. Both actions are still subject t=
+o your readback, Anjali.
+
+Thanks,
+Matthew
