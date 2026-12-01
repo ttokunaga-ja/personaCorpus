@@ -5506,3 +5506,4 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-01	p06-life-science-researcher	b014	draft-review	0	D10	Documents/上清測定再現性試験/Plans/September repeat findings.docx	原稿7行目の derived_from が空欄で、計画32行目の「先に要るもの」に指定されたR00の Desktop/September findings - review copy.docx との派生関係が先頭設定から失われている。前回は同欄がR00を指していた。
 2026-12-01	p06-life-science-researcher	b014	check	0	source	Documents/Lab-share/2024-09-26_September repeat review.pptx	missing source values: 240910, 240912
 2026-12-01	p06-life-science-researcher	b014	build-review	0	V1	Pictures/Cultures/2024-09-12_Repeat rack receipt.jpg	右下のAfternoon receiptは四辺が見える独立した小片で、12:52 EDTの直後が紙の下端になっている。指定のLAB-016では同じ紙面がその直下のRack cardとReceipt photoの欄に続くため、氏名・括弧内のBO／LB・時刻・EDTは揃ったが、撮影した用紙と保存版の同一性の不適合が残る。
+2026-12-01	p12-support-success-lead	b014	draft-review	0	D4	Documents/キュー/2024/12/26日_国内照会と折返し照合.xlsx	F8:F11はCorleyの受領連絡後に国内調査担当を決めると記すが、台帳と12/26の会議原稿では同日14:00〜14:25に4件の担当が決まり、受領履歴ではCorleyの発信は翌12/27であり、表末尾の当日午後の読み合わせとも順序が食い違う。
