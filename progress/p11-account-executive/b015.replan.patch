@@ -1,0 +1,49 @@
+diff --git a/progress/p11-account-executive/facts.md b/progress/p11-account-executive/facts.md
+index 0c5c04b9b4632f41209f3c3d75315192f112cd73..6fa58b4f4357b4610528eda7b814f911962f3e78 100644
+--- a/progress/p11-account-executive/facts.md
++++ b/progress/p11-account-executive/facts.md
+@@ -348,7 +348,7 @@
+ ## 監査時の取出し先を聞く説明練習
+ 
+ - 練習の比較スライド HBC-SALES-20250320-COA-01 は3月20日 v0.1（顧客保管までの図）、3月26日 v0.2（顧客側の監査取出し担当を追加）。営業向け質問は履歴と対象拠点、必要年数、サービス内が必須か、監査時に誰がどこから取るかの4問。
+-- 3月27日と4月8日の各10:00にTylerが説明し、Michelleが購買担当役、Allisonが同席。3月27日は4項目中2項目を確認。取出し先とサービス内必須時の扱いを持ち越す。
++- 3月27日09:00〜09:30と4月8日10:00にTylerが説明し、Michelleが購買担当役、Allisonが同席。3月27日は4項目中2項目を確認。取出し先とサービス内必須時の扱いを持ち越す。
+ - 4月8日は4項目すべてを確認。ケースAは顧客側保管の担当と保存先を聞き、ケースBは7年のサービス内保管と監査時の同サービスからの取出しを別々の例外として答える。配布文言はAllisonの承認条件を反映してから使う。
+ - 3月25日15:12 Michelle → Tyler、Cc Allison「Thursday export explanation practice」（独立、`Audit questions for account calls.docx` を実添付）。3月28日09:38 Michelle → Tyler「Tyler - Friday role-play follow-up」（独立、添付なし）で4月8日の再練習を指定。
+ 
+diff --git a/progress/p11-account-executive/b015.md b/progress/p11-account-executive/b015.md
+index c8a24c3cc83f01b94a6f21c4a5b21df52d8072e3..d201683584140fc1e4ee6590cfda4655cfd04faa 100644
+--- a/progress/p11-account-executive/b015.md
++++ b/progress/p11-account-executive/b015.md
+@@ -15,7 +15,7 @@
+ | Documents/Mail/Internal/Thursday export explanation practice.eml | 2025-03-25 15:12 | text | 破棄：メール原稿17行の3月27日10:00 MDTにMichelleが購買担当役を務める設定が、同時刻にMichelleがLawrence・Divyaと行ったHollis初回名簿照合（2025-03-27_Roster review notes.docx原稿13行、facts.md 215行）と重複し、練習確認票原稿13〜14行も同時刻の参加を記録している。MichelleがTylerにCc Allisonで「Thursday export explanation practice」を送り、3月27日10:00に購買担当役のMichelleへ、まず質問してから説明するよう頼む。4問を載せた営業用DOCXを実添付し、監査時に相手の担当者がどこを見に行くかまで言えるかを確認点にする。 | | Documents/Team-notes/Audit questions for account calls.docx |
+ | OneDrive - Halstead/Sales-materials/Export and retention comparison.pptx | 2025-03-26 15:09 | halstead-workshop.pptx | MichelleがTylerとAllisonの練習用に HBC-SALES-20250320-COA-01 v0.2 を保存する。比較表に管理場所・期間を決める側・監査時の取出し先を並べ、現行の出力と顧客管理の保存を別行にし、7年のサービス内保持とそこからの監査取出しを未対応の要件として示す。図には管理者のCSV出力を境界として描き、顧客の保管先から顧客が指定した担当が取り出す流れを足す。各枚に題を置き、話者ノートには顧客が取出し先を答えるまで確認完了にしない例を入れる。 | Documents/Team-notes/Audit questions for account calls.docx | Desktop/Archive comparison - speaker draft.pptx |
+ | Documents/Team-notes/2025-03-27_Export practice check.pdf | 2025-03-27 11:07 | scan:office:halstead-workshop-record.docx | 破棄：原稿13–14行ではMichelleが2025年3月27日10:00 MDTのTylerの説明練習に購買担当役兼観察者として参加しているが、facts.md 215行と2025-03-27_Roster review notes.docx.md 13行でも同日同時刻にHollisの初回名簿照合に出席しており、前回指摘した出席の重複が残っている。Michelleが3月27日10:00にTylerの説明を観察し、Allisonも同席した最初の練習の紙票 HBC-SALES-20250327-COA-01 v1.0 を取り込む。印刷原紙には、誰が出力するか・どこに保管するか・監査でどこから誰が取るか・サービス内必須時の扱いの4欄を設ける。Michelleの手書きは、管理者のCSV出力と顧客保管の2欄を確認、残り2欄は「which folder / whose access?」「ask whether same service is required」と再確認に回す記録とする。原紙は中間Word文書として扱う。 | OneDrive - Halstead/Sales-materials/Export and retention comparison.pptx | |
+-| Documents/Team-notes/Tyler - audit follow-up notes.txt | 2025-03-27 15:54 | text | Tylerが練習後に自分用の言い直しをメモにする。自分が「the admin can get it back」と答えたため顧客の共有先を指したつもりでも製品管理画面と聞こえた、と振り返る。次回は顧客にまず取出し役と保存先を言ってもらい、決まっていなければ「誰が決めるか」を尋ねると書く。 | Documents/Team-notes/2025-03-27_Export practice check.pdf | |
++| Documents/Team-notes/Tyler - audit follow-up notes.txt | 2025-03-27 15:54 | text | Tylerが練習後に自分用の言い直しをメモにする。3月27日09:00〜09:30 MDTの説明直後に聞き取れた2項目と次回に残した2項目を、自分が受けた質問と答えで区別する。10:00からのMichelleのHollis名簿照合とは別の時間である。自分が「the admin can get it back」と答えたため顧客の共有先を指したつもりでも製品管理画面と聞こえた、と振り返る。次回は顧客にまず取出し役と保存先を言ってもらい、決まっていなければ「誰が決めるか」を尋ねると書く。 | Documents/Team-notes/2025-03-27_Export practice check.pdf | |
+ | Documents/Mail/Internal/Tyler - Friday role-play follow-up.eml | 2025-03-28 09:38 | text | MichelleがTylerに「Tyler - Friday role-play follow-up」で、昨日は4項目中2項目を確認、監査時の取出し先とサービス内必須時の扱いを4月8日10:00にやり直すと伝える。説明を短くするより、相手が「どこから」を自分の言葉で言い返せるところまで聞くよう課題を出す。添付なし。 | Documents/Team-notes/2025-03-27_Export practice check.pdf | |
+ | Documents/Team-notes/2025-04-02_Audit role-play cards.pptx | 2025-04-02 13:22 | halstead-workshop.pptx | AllisonがMichelle向けに HBC-SALES-20250402-COA-01 v1.0 で再練習の進行用カードを作る。ケースAは顧客の記録担当が顧客管理の保管先から保存済みCSVを取り出す運用、ケースBは7年分を同じサービスから取ることが必須の購買条件とし、最初はその違いをTylerに見せず、質問されたら役柄として答える内容を話者ノートに入れる。最後の表には、ケースAの確認待ちを解消する答えと、ケースBで現行機能の例外を認める答えを対比して置く。 | Documents/Team-notes/Audit questions for account calls.docx, Documents/Team-notes/2025-03-27_Export practice check.pdf | |
+ | Desktop/Archive handout - one-page trial.txt | 2025-04-03 16:11 | text | Michelleが配布用の一枚紙を作る前に、見出しを「Archive choices」に絞る案を自分用に試す。紙上では読みやすくても、二つの保管方式をHalsteadがどちらも提供するように見えるため外し、「Exporting activity history」とし、顧客側の扱いを独立した節にする案を残す。 | | |
+diff --git a/progress/p11-account-executive/roadmap.md b/progress/p11-account-executive/roadmap.md
+index 03b4ae5d920287ba69a91bf1295d5ece716f1460..59a364449ace623cdbe0919489e4961cd4e2a572 100644
+--- a/progress/p11-account-executive/roadmap.md
++++ b/progress/p11-account-executive/roadmap.md
+@@ -18,7 +18,7 @@
+ | b016 | 2025年4〜6月、Aldridgeの契約審査と技術回答の引継ぎ | 34 | Ahmedから調達審査用に技術回答と契約対案の窓口を分けるよう依頼を受ける。JonathanとMarisolが参照資料を仕分け、未合意条項を別途返す手順を決める。 | 先方の提出欄の控え、照会振分け表、審査順のPPTX、先方へ返す参照索引PDF、受付確認。 | §11.2の合意、必須6項目の解消、10月の予算凍結の先取り。 |  |
+ | b017 | 2025年9〜11月、Suttonの既存席内での担当交代 | 33 | Rezaから既存220席の担当交代を相談される。Divyaが旧担当の終了を確認してから後任を割り当てる手順を試し、二重計上された候補を戻す。 | 交代依頼票、匿名の新旧照合CSV、確認順の図、管理者説明と完了控え。 | 追加80席の開通や単価の新設。 |  |
+ | b018 | 2025年7〜9月、Hollisの本番運用での部署間連絡の見直し | 34 | LawrenceとDarrenが宛先の登録間違いを受け、管理者が承認した業務連絡先だけを残す。交代勤務で同じ宛先表を参照できるかを再点検する。 | 宛先区分の修正表、部署別の確認戻り、練習用画面、訪問説明PPTX、運用引継ぎPDF。 | 患者情報、医療判断、3月の試行成績の再録。 |  |
+-| b019 | 2026年3〜4月、HPTの予備商談を受けた初回面談の改善 | 34 | BradleyとMichelleが接続要件を面談前に聞き取る順番を試し、Tylerが標準説明で答えられる質問とDivyaへ渡す条件を区別できるか評価する。 | 面談練習PPTX、回答への赤入れ、事前質問票、演習結果の集計表、引継ぎ用PDF。 | HPTの商談再開、接続試験、新規顧客の追加。 |  |
++| b019 | 2026年3〜4月、HPTの予備商談を受けた初回面談の改善 | 34 | BradleyとMichelleが接続要件を面談前に聞き取る順番を試し、Tylerが標準説明で答えられる質問とDivyaへ渡す条件を区別できるか評価する。 | 面談練習PPTX、回答への赤入れ、事前質問票、演習結果の集計表、引継ぎ用PDF。。初回面談で聞き漏らした要件を検討する際の前年の練習記録として、3月25日の質問集実添付の招集控えと3月27日09:00〜09:30 MDTの初回観察票を既存の質問集・Tylerの当日メモ・28日の返信と照合して収録する。b015の不成立の計画パスと重ならない自然な保存名を用いる。 | HPTの商談再開、接続試験、新規顧客の追加。 |  |
+ | b020 | 2026年6月22日〜7月、WaverleyのOffice担当者への操作練習 | 34 | Darrenに渡った練習希望5席をTracyと勤務枠別に調整。欠席者用に別枠を確保し、出席と実際の業務利用を分けてTracyへ返す。 | 練習用の操作説明HTML、出欠CSV、交代枠表、当日説明PPTX、Tracy向け結果PDF。 | 直近30日の89席に出席者を足すこと、更新の再制作。 |  |
+ | b021 | 2026年8〜9月、JDHの追加40席の名簿審査と夜間練習 | 33 | Janetの部門別希望をDivyaが照合し、夜間承認者が未記入の組は差し戻す。練習で指摘を受けた宛先は現場確認まで切替対象から外す。 | 申請と差戻しの集計、練習前後の業務図、現場用の説明、指摘の紙控えと承認待ち表。 | 8月1日の自動割当、契約額変更、年60時間の精算。 |  |
+ | b022 | 2026年8〜9月、JDHの支援初月締めと照会対応 | 34 | Darrenの初月明細とJanetの予約控えを突合。取消枠を除き、実施した支援だけを用途別に示して、翌月使える共通残高を返す。 | 予約控え、実施明細CSV、0.25時間単位の残高表、差異説明PPTX、購買向け確定明細PDF。 | 用途ごとの独立上限、移行作業や旧延長分の控除。 |  |
+diff --git a/progress/p11-account-executive/b015.request.md b/progress/p11-account-executive/b015.request.md
+index 895ae684adc3490728f40c8b017a60aa946b52be..aed3654845baa86c702cd52359d9c2e756f7effa 100644
+--- a/progress/p11-account-executive/b015.request.md
++++ b/progress/p11-account-executive/b015.request.md
+@@ -5,3 +5,5 @@
+ - 重点：AllisonとMichelleが製品説明の『出力』と『サービス内保管』を点検。Tylerの説明練習で監査時の取出し先を確認し、対外説明の誤りを修正する。
+ - 含めたいもの：既存説明への赤入れ、比較説明PPTX、修正後の配布用PDF、営業向け質問例、説明を試した際の確認票。
+ - 避けるもの：Redfieldへの再提案、製品開発や提供日の約束。
++
++初回の開催は3月27日09:00〜09:30 MDT。初回の2項目と持越し2項目はTylerの当日記録、翌日メール、4月8日の再確認票でたどる。旧計画で破棄した招集控えと初回観察票はb019の補完対象とし、この回の成否に含めない。
