@@ -246,3 +246,20 @@
 - 照会 ACN-INV-20240813-REQ-001 のスレッド “First repair contacts at Parkview” は①2024-08-13 09:32 EDT Leslie → Theresa（2024-08-13 - First contact inquiry.pdf を添付、8月16日までに返事を依頼）、②2024-08-15 10:48 EDT Theresa → Leslie（Re:、①を引用、添付なし）。管理側への初回連絡控えは協会から一括提供できず、住人の了解を得て探す。
 - 企画 ACN-INV-20240815-PIT-001 v1.0 は Word と共有 PDF の同版。別添の照合表は Veronica の ACN-INV-20240812-LOG-001 v1.0。新規件名 “Parkview pitch for Friday” は2024-08-15 15:28 EDT Leslie → Richard Espinoza、Cc Veronica、企画 PDF と照合 XLSX を添付。
 - 2024-08-16 14:00–14:24 EDT、Leslie・Richard・Veronica が企画を検討。Richard は協会に届いた22件の範囲で追加取材を認め、掲載判断は保留。Leslie は管理への初回連絡と住人の票を別に追い、Veronica は14件と8件の区別を維持する。
+
+## 10月の取材外出と Public Works からの相乗り
+
+- Wayne Fletcher の10月21日付の案内は10月31日までの取材移動を11月4日正午に締め切る。自車は編集部を起点に USD 0.67/mi、支払済み駐車は同じ申請の別欄。Wayne のメールは既出の wayne@allegheny-civic.example。
+- Leslie Crawford の予定表と実績。2024-10-22 Records Office は自車34＋34 mi、10-25 Public Works は予定36＋36 mi・実績は往路自車36 miと復路相乗り、10-30 Mapleton Falls Library は自車33＋33 mi。3件とも取材用務、編集部発着。
+- 10月25日の窓口用務後、Leslie は私用で車を近くの整備店に預け、15:50 EDTに Public Works 正面で Keith Sandoval の車に乗って16:39 EDTに編集部へ戻った。整備店への移動と車の引き取りは申請外。
+- 件名 “Friday ride back to the newsroom” は①2024-10-24 16:06 EDT Leslie → Keith、②2024-10-25 10:08 EDT Keith → Leslie（Re:、①引用）。往復とも添付なし。
+- Mapleton Falls Borough Parking の支払済み票は10月22日09:36 EDT Records Office Lot・4271・USD 8.00と10月25日10:54 EDT Public Works Visitor Lot・4386・USD 6.00。30日の図書室は無料の来館者枠。Leslie の駐車立替総額は USD 14.00。
+
+## 取材旅費10月分の差し戻しと締め
+
+- 同じ申請 ACN-STAFF-20241031-TRV-001 の v0.1 は10月31日 Leslie の提出版、v0.2 は11月1日 Wayne の返却コメント入り、v1.0 は11月4日 Leslie の訂正版。10月25日の変更票は別文書 ACN-STAFF-20241104-CHG-001。
+- 誤記のままの申請は 206 mi × USD 0.67 = USD 138.02、駐車込み USD 152.02。復路36 mi（USD 24.12）を除外した承認値は 170 mi・USD 113.90 と駐車 USD 14.00、計 USD 127.90。
+- 件名 “October travel claim for review” は①2024-10-31 14:35 EDT Leslie → Wayne、②2024-11-01 10:36 EDT Wayne → Leslie（Re:、①引用）。①は申請v0.1のDOCX・駐車票PDF、②はコメント入りv0.2のDOCXを実添付。
+- 2024-11-04 09:20–09:37 EST、Leslie と Wayne が予定表、乗車メモ、手帳と駐車票を照合。25日の復路だけを除外し、駐車2票の認定を維持。再提出の目安は同日11:30。
+- 新規件名 “Revised October travel claim” は2024-11-04 11:19 EST Leslie → Wayne。申請v1.0 DOCX・距離と実費のXLSX・旅程変更票PDF・手帳スキャンPDFを実添付。駐車票は10月31日提出分を使う。
+- Wayne は11月7日に10月分を USD 127.90 で締め、支払処理待ちとした。同日15:56 ESTに Wayne → Leslie の新規件名 “October travel is closed” で精算明細 ACN-STAFF-20241107-SET-001 のPDFを実添付。

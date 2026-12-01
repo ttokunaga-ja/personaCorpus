@@ -18,6 +18,10 @@ Allegheny Civic News Cooperative の調査報道デスク、Mapleton Falls Borou
 | Public Works field records | Mapleton Falls Borough、Eleanor Briggs が管理する受領簿・入構票・交通整理準備票の紙控え | `mapleton-falls-records.cls` | Public Works の庁舎章と青帯。受領簿は受付明細の横罫、入構票と準備票は欄名と記入値の組 |
 | Supplemental work schedule | Keller Municipal Paving Inc、Raymond Salazar が提供する自社の工事・数量明細 | `keller-work-schedule.cls` | Letter 縦。路面と破線のマークを左上に置き、黄土色の上罫と砂色の明細見出し。番号と数量は右寄せ |
 | Repair record | Parkview Court Tenants Association、Theresa Coleman。住所を含まない修繕記録の紙控え | `parkview-repair-record.cls` | Letter 縦。家形と名称、深緑の題、薄緑の管理欄。控えの参照番号は等幅、明細は日付・記録種別・修繕内容を横罫で整理 |
+| Staff travel claim | Allegheny Civic News Cooperative、Leslie から Wayne への旅費申請と Wayne の返却 | `acn-staff-claim.docx` | Letter 縦。社内マストヘッド、申請番号と版、走行・駐車・申請額の三節 |
+| Reporting mileage and expenses | 同組織、Leslie が Wayne に出す日別の走行・実費の検算 | `acn-staff-mileage.xlsx` | Letter 横。Summary に旅程と金額の9列、上段に番号・作成者・日付・換算率 |
+| Staff travel records | 同組織、Wayne の提出案内と精算明細、Leslie の旅程変更票 | `acn-staff-travel.cls` | Letter 縦。社内マストヘッド、Staff and grants のフッタ、用途ラベル、内訳を組める横罫の表 |
+| Parking kiosk slip | Mapleton Falls Borough Parking が公共駐車場の精算機で発行する支払済み票 | `mapleton-parking-slip.cls` | 薄い紙色の細幅レシート。等幅文字で駐車場、発行時刻、票番、領収額を配置する。並べた紙を一面としてスキャン |
 
 保存した公示 HTML は Mapleton Falls Borough の掲載物として、庁舎章の円と青・濃灰のサンセリフ体を使う。公示の表題、掲載日、発注参照番号、掲示された区画を保存時点の文面で残す。メールは EML のヘッダと本文を使い、差出人・宛先・日付・件名と返信関係を保つ。請求 PDF は Leslie が書く一通の請求につき一つ。手書きの区画メモは原稿に沿って手帳の画像を作り `bin/scan` で組む。掲示写真は現場の掲示物と読める区画表記を画像にする。これらの形式はそれぞれ元資料の外観を使う。
 
@@ -45,6 +49,19 @@ Theresa が提供する協会控えは `parkview-repair-record.cls` で組んで
 ## 住宅修繕の初回取材（2024年7〜8月）
 
 受付簿と住人用作業票の紙控えも `parkview-repair-record.cls` で組んでからスキャンする。協会配布案内の電子 PDF は同じ型の協会名・配色と管理欄を使い、右上の用途を “Resident notice”、左下を “Parkview Court Tenants Association” に替える。本文は案内の見出しと段落で組む。
+
+
+## 取材旅費
+
+事務の Word、Excel、TeX 帳票は編集部のマストヘッドと配色を共用し、フッタを Staff and grants にする。事務の管理番号は `ACN-STAFF-YYYYMMDD-用途-連番3桁`。用途は案内 `NOT`、申請 `TRV`、変更票 `CHG`、照合表 `LOG`、精算明細 `SET`。最初の申請番号は返却・訂正後も維持する。計画と台帳に記載された番号を入れ、他文書への参照は本文に置く。
+
+- Word は既存の Word の書体と `Desk Evidence` を使う。題の下の Document no.、Version、Date、Prepared by に実値を入れ、Reporting mileage と Out-of-pocket parking に原稿の表、Amount requested に集計と必要な参照を書く。返却版の Wayne の指摘は対象セルに Word コメントとして付ける。
+- Excel の Summary は `C3`（`C3:D3` 結合）に番号と版を1行で入れる（例 `ACN-STAFF-20241104-LOG-001 v1.0`）。C列の幅26、D列の幅16、3行目の高さ28 ptを保つ。`F3` は作成者、`C4` は Excel の日付値、`F4` は1マイルあたりの USD。
+- 7行目から実明細を追加する。A は Excel の日付値（`Desk Date`、表示例 `Oct 25, 2024`）、B は用務先（`Desk Text`）、C〜F は予定・自車往路・自車復路・申請の各 mi（`Desk Number`、整数）、G〜I は走行・駐車・合計の各 USD（`Desk USD`、小数2桁）。型の列既定に同じ書式を設定済み。openpyxl で明細を作る場合は各セルにも対応する名前付きスタイルを指定する。明細は縦中央揃え、距離と金額は右寄せ。B 列の左インデント1を保ち、折り返す用務先に合わせて明細の行高を調整する（40 ptを目安）。7行目の式は F が `=D7+E7`、G が `=ROUND(F7*$F$4,2)`、I が `=G7+H7`。実際に支払った駐車額は H に入れる。
+- 最終明細の直後に小計行を1行作り、行高を25 ptにする。A:B を結合し、A に期間が分かるラベル（例 `October subtotal`）を入れて `Desk Total` を適用する。C〜I はそれぞれ同じ列の実明細だけを `SUM` で集計する。C〜F は `Desk Total Number`、走行 USD の G・駐車 USD の H・合計 USD の I は `Desk Total USD`。各小計セルに淡い紙色の地とえんじの上罫が入り、距離は整数、金額は小数2桁で右に揃う。明細が3行なら G〜I の式は `=SUM(G7:G9)`、`=SUM(H7:H9)`、`=SUM(I7:I9)`。
+- 注記は小計の次の行で A:I を結合し、`Desk Note` と本文に収まる行高（30 ptを目安）を指定する。フィルターは A6:I の最終明細まで、印刷範囲は A1:I の最終使用行まで。Letter 横、幅1ページ・高さ自動、印刷タイトル1〜6行を維持する。`bin/recalc` で検算して `bin/stamp` を適用する。各ページで管理番号と版が1行に収まり、列見出しと金額欄が読めることを確かめる。
+- 事務の TeX は `\StaffTravel{用途ラベル}{題}{番号}{日付}{作成者}{宛先}` の後に本文を組む。内訳は `StaffTravelItems` 環境に3列の見出しを渡し、1列目に日・用務・区間など、2・3列目に左右で比較する数値または単位と金額を置く。走行と駐車を別表にする場合は各表に単位を明示する。案内は本文のみにできる。
+- 駐車票は `\ParkingSlip{駐車場}{発行日}{発行時刻}{票番}{USD額}` を用い、2枚を離して同じ Letter 面に組み、`bin/scan` に通す。手帳は型なしの実物控えとして、判読できる手書きの見開き画像を `bin/scan` に通す。
 
 ## 書体・組織・管理番号
 
