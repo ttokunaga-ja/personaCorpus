@@ -1040,6 +1040,87 @@ fn redraft_resumes_after_build_failure_without_new_generation() {
     assert_eq!(f.state()["status"], "done");
 }
 #[test]
+fn resumed_redraft_keeps_its_saved_scope() {
+    let f = Fixture::new();
+    f.run("draft-parent-fail", true);
+    f.cli(&["run", "p01", "b001", "--redraft"], "fail", false);
+    assert_eq!(f.state()["redraft_paths"], json!([FIRST]));
+
+    let mut state = f.state();
+    state["draft_failures"][SECOND] = json!("別の原稿の不合格");
+    state["redraft_previous_draft_failures"][SECOND] = json!("別の原稿の不合格");
+    state["redraft_paths"] = json!([FIRST, SECOND]);
+    state["completed"]["redraft1/build-complete"] = json!({});
+    state["completed"]["redraft1/build-r0-g0"] = Value::Null;
+    state["completed"]["redraft1/dates-r0"] = json!({});
+    state["completed"]["redraft1/build-check-r0"] = json!({});
+    state["completed"]["redraft1/build-review-r0-g0"] = json!({});
+    state["completed"]["redraft0/build-complete"] = json!({SECOND: "別世代の結果"});
+    state["build_groups"]["redraft1/build-r0-g0"] = json!([FIRST, SECOND]);
+    state["build_runs"]["redraft1/build-r0-g0"] = json!({"completed": 3, "output": {}});
+    state["attempted"]
+        .as_array_mut()
+        .unwrap()
+        .push(json!("redraft1/build-r0-g0"));
+    let original_build = state["completed"]["build-complete"].clone();
+    f.save(&state);
+    write(&f.artifact(FIRST), "古い成果物");
+    write(
+        &f.plan(),
+        read(&f.plan()).replace(
+            &format!("| {SECOND} | 2026-03-06 | text | 案件"),
+            &format!("| {SECOND} | 2026-03-06 | text | 破棄：別の原稿の不合格。案件"),
+        ),
+    );
+    let reviewed = f.calls()["build-review"].as_u64().unwrap();
+    let unrelated = fs::read(f.artifact(SECOND)).unwrap();
+
+    f.run("ok-final-fail", false);
+    let state = f.state();
+    assert_eq!(state["redraft_paths"], json!([FIRST]));
+    assert_eq!(
+        state["build_groups"]["redraft1/build-r0-g0"],
+        json!([FIRST])
+    );
+    assert_eq!(state["completed"]["build-complete"], original_build);
+    assert_eq!(
+        state["completed"]["redraft0/build-complete"],
+        json!({SECOND: "別世代の結果"})
+    );
+    assert_eq!(fs::read(f.artifact(SECOND)).unwrap(), unrelated);
+    assert!(read(&f.plan()).contains("破棄：別の原稿の不合格。"));
+    let backup = f
+        .scratch()
+        .join(format!("redraft1/previous-build/people/{P}/{FIRST}"));
+    assert_eq!(read(&backup), "古い成果物");
+    let replacement = read(&f.artifact(FIRST));
+    assert_ne!(replacement, "古い成果物");
+    assert_eq!(f.calls()["build-review"], reviewed + 1);
+    assert_eq!(
+        filetime::FileTime::from_last_modification_time(&fs::metadata(f.artifact(FIRST)).unwrap())
+            .unix_seconds(),
+        1772766000
+    );
+
+    let calls = f.calls();
+    f.run("ok", true);
+    assert_eq!(f.calls(), calls);
+    assert_eq!(read(&f.artifact(FIRST)), replacement);
+    assert_eq!(read(&backup), "古い成果物");
+    assert_eq!(f.state()["redraft_active"], false);
+}
+
+#[test]
+fn ordinary_resume_keeps_completed_build() {
+    let f = Fixture::new();
+    f.run("ok-final-fail", false);
+    assert_eq!(f.state()["completed"]["build-complete"], json!({}));
+    let calls = f.calls();
+    f.run("ok", true);
+    assert_eq!(f.calls(), calls);
+}
+
+#[test]
 fn redraft_excludes_coordinator_and_unknown_drops() {
     let f = Fixture::new();
     f.run("draft-reject-always", true);

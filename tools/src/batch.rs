@@ -3199,6 +3199,26 @@ impl Batch {
 
     fn redraft_candidates(&self) -> Result<(Vec<Value>, Vec<String>)> {
         let s = self.state();
+        let rows = plan_rows(&self.plan)?;
+        if s["redraft_active"] == true {
+            // These snapshots excluded the initial scope before the generation began.
+            let paths: HashSet<_> = array(&s["redraft_paths"])
+                .into_iter()
+                .filter(|v| {
+                    let p = text(v);
+                    s["redraft_previous_draft_failures"].get(p).is_none()
+                        && s["redraft_previous_failures"].get(p).is_none()
+                })
+                .collect();
+            let selected: Vec<_> = rows
+                .into_iter()
+                .filter(|row| paths.contains(&row["パス"]))
+                .collect();
+            if selected.is_empty() || selected.len() != paths.len() {
+                bail!("中断した原稿やり直しの対象を計画から復元できない");
+            }
+            return Ok((selected, vec![]));
+        }
         let mut events = array(&s["events"]);
         let ledger = self.root.join("progress/findings.tsv");
         if ledger.exists() {
@@ -3222,12 +3242,8 @@ impl Batch {
         }
         let mut selected = vec![];
         let mut unknown = vec![];
-        for row in plan_rows(&self.plan)? {
+        for row in rows {
             let p = text(&row["パス"]);
-            if s["redraft_active"] == true && array(&s["redraft_paths"]).iter().any(|v| v == p) {
-                selected.push(row);
-                continue;
-            }
             let body = text(&row["内容"]);
             if !body.starts_with("破棄：") {
                 continue;
@@ -3285,7 +3301,9 @@ impl Batch {
         let paths: HashSet<String> = pending.iter().map(|r| text(&r["パス"]).into()).collect();
         let generation = self.update(|s| {
             let active = s["redraft_active"] == true;
+            let generation = s["redraft_generation"].as_u64().unwrap_or(0) + u64::from(!active);
             if !active {
+                s["redraft_reset_build"] = json!(false);
                 s["redraft_replanned"] = json!(replan.is_some());
                 if let Some(digest) = replan {
                     let mut consumed = array(&s["replan_digests"]);
@@ -3304,6 +3322,23 @@ impl Batch {
                         .filter(|(p, _)| !paths.contains(p))
                         .collect::<Map<_, _>>()
                 );
+            } else if array(&s["redraft_paths"]).len() != paths.len() {
+                // The legacy resume expanded the scope, which can shift every build group.
+                let prefix = format!("redraft{generation}/");
+                let keep = |key: &str| {
+                    !key.strip_prefix(&prefix).is_some_and(|leaf| {
+                        leaf.starts_with("build-") || leaf.starts_with("dates-")
+                    })
+                };
+                for key in ["completed", "build_groups", "build_runs"] {
+                    if let Some(entries) = s[key].as_object_mut() {
+                        entries.retain(|k, _| keep(k));
+                    }
+                }
+                if let Some(attempted) = s["attempted"].as_array_mut() {
+                    attempted.retain(|k| keep(text(k)));
+                }
+                s["redraft_reset_build"] = json!(true);
             }
             let mut sorted: Vec<_> = paths.iter().cloned().collect();
             sorted.sort();
@@ -3314,7 +3349,6 @@ impl Batch {
                 .collect();
             rebuild.extend(paths.clone());
             s["rebuild_paths"] = json!(rebuild);
-            let generation = s["redraft_generation"].as_u64().unwrap_or(0) + u64::from(!active);
             s["redraft_generation"] = json!(generation);
             s["redraft_active"] = json!(true);
             generation
@@ -3359,9 +3393,14 @@ impl Batch {
             s["stage"] = json!("redraft");
         })?;
         let all = plan_rows(&self.plan)?;
-        let draft_failures = batch.step("draft-complete", pending.len(), || {
-            batch.draft_phase(&pending, &all)
-        })?;
+        let draft_failures = json!(
+            map(&batch.step("draft-complete", pending.len(), || {
+                batch.draft_phase(&pending, &all)
+            })?)
+            .into_iter()
+            .filter(|(p, _)| paths.contains(p))
+            .collect::<Map<_, _>>()
+        );
         let mut draft = map(&self.state()["redraft_previous_draft_failures"]);
         draft.extend(map(&draft_failures));
         self.set("draft_failures", json!(draft))?;
@@ -3371,6 +3410,25 @@ impl Batch {
             .filter(|r| draft_failures.get(text(&r["パス"])).is_none())
             .cloned()
             .collect();
+        if self.state()["redraft_reset_build"] == true {
+            batch.step("build-reset-backup", targets.len(), || {
+                for row in &targets {
+                    let original = safe_file(&self.folder, text(&row["パス"]))?;
+                    let backup = safe_file(
+                        &self.scratch,
+                        &format!(
+                            "redraft{generation}/previous-build/{}",
+                            rel(&self.root, &original)
+                        ),
+                    )?;
+                    if original.is_file() && !backup.try_exists()? {
+                        fs::create_dir_all(backup.parent().unwrap())?;
+                        fs::rename(original, backup)?;
+                    }
+                }
+                Ok(Value::Null)
+            })?;
+        }
         let build_failures = batch.step("build-complete", targets.len(), || {
             batch.build_phase(&targets, &all)
         })?;
