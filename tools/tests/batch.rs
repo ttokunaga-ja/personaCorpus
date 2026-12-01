@@ -782,6 +782,26 @@ fn pending_rebuild_preserves_original_source_and_supports_accept_redo() {
     }
 }
 #[test]
+fn interrupted_rebuild_recovers_selected_paths_after_plan_was_restored() {
+    let f = Fixture::new();
+    f.run("reject-always", true);
+    let mut state = f.state();
+    state["status"] = json!("running");
+    state["stage"] = json!("rebuild1/build-r0-g0");
+    state["rebuild_generation"] = json!(1);
+    state["rebuild_paths"] = json!([FIRST]);
+    f.save(&state);
+    let plan = read(&f.plan());
+    let plan = plan.replace("成形待ち：数値不整合。", "");
+    assert!(!plan.contains("成形待ち："));
+    write(&f.plan(), plan.as_bytes());
+    f.run("ok", true);
+    assert_eq!(f.state()["status"], "done");
+    assert_eq!(f.state()["rebuild_generation"], 1);
+    assert_eq!(f.state()["rebuild_paths"], json!([FIRST]));
+    assert!(f.artifact(FIRST).is_file());
+}
+#[test]
 fn accepted_redo_does_not_reaccept_already_committed_paths() {
     let f = Fixture::new();
     f.run("reject-always", true);

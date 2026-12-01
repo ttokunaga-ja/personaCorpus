@@ -3399,13 +3399,32 @@ impl Batch {
         })?;
         Ok(())
     }
+    fn interrupted_rebuild(state: &Value) -> bool {
+        let generation = state["rebuild_generation"].as_u64().unwrap_or(0);
+        let stage = text(&state["stage"]);
+        generation > 0
+            && ["running", "failed"].contains(&text(&state["status"]))
+            && (stage == "rebuild" || stage.starts_with(&format!("rebuild{generation}/")))
+    }
     fn rebuild_pending(&self) -> Result<()> {
         let all = plan_rows(&self.plan)?;
+        let state = self.state();
+        let saved = array(&state["rebuild_paths"]);
+        let interrupted = Self::interrupted_rebuild(&state);
         let pending: Vec<_> = all
             .iter()
-            .filter(|r| text(&r["内容"]).starts_with("成形待ち："))
+            .filter(|r| {
+                if interrupted {
+                    saved.contains(&r["パス"])
+                } else {
+                    text(&r["内容"]).starts_with("成形待ち：")
+                }
+            })
             .cloned()
             .collect();
+        if interrupted && (pending.is_empty() || pending.len() != saved.len()) {
+            bail!("中断した再成形の対象を計画から復元できない");
+        }
         if pending.is_empty() {
             return Ok(());
         }
@@ -3479,6 +3498,9 @@ impl Batch {
         let state = self.state();
         self.args.redraft |=
             state["redraft_requested_from"].is_string() || state["redraft_active"] == true;
+        if !self.args.redraft && !self.args.review_again && !self.args.draft_review_again {
+            self.args.rebuild |= Self::interrupted_rebuild(&state);
+        }
         let result = self.run_attempt();
         if let Err(error) = &result
             && self.state()["redraft_requested_from"].is_string()
