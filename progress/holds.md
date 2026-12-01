@@ -6,3 +6,4 @@
 | p04-ml-research-engineer | b013 | 監査 hold: progress/p04-ml-research-engineer/b013.audit.md | 2026-12-01T20:05:13.647462+00:00 |
 | p13-corporate-privacy-counsel | b015 | 監査 hold: progress/p13-corporate-privacy-counsel/b015.audit.md | 2026-12-01T20:05:19.021822+00:00 |
 | p01-software-engineer | b014 | 監査 hold: progress/p01-software-engineer/b014.audit.md | 2026-12-01T20:09:23.389604+00:00 |
+| p11-account-executive | b014 | 監査 hold: progress/p11-account-executive/b014.audit.md | 2026-12-01T20:12:26.261188+00:00 |
