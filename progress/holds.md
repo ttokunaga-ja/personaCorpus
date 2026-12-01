@@ -7,3 +7,6 @@
 | p10-management-consultant | b012 | 監査 hold: progress/p10-management-consultant/b012.audit.md | 2026-12-01T22:04:43.544900+00:00 |
 | p11-account-executive | b015 | 監査 hold: progress/p11-account-executive/b015.audit.md | 2026-12-01T22:07:47.816805+00:00 |
 | p07-humanities-researcher | b012 | 監査 hold: progress/p07-humanities-researcher/b012.audit.md | 2026-12-01T22:12:45.809424+00:00 |
+| p06-life-science-researcher | b014 | 監査 hold: progress/p06-life-science-researcher/b014.audit.md | 2026-12-01T22:33:52.512587+00:00 |
+| p13-corporate-privacy-counsel | b015 | 監査 hold: progress/p13-corporate-privacy-counsel/b015.audit.md | 2026-12-01T22:34:00.607420+00:00 |
+| p19-educator-instructional-designer | b012 | 監査 hold: progress/p19-educator-instructional-designer/b012.audit.md | 2026-12-01T22:34:08.093121+00:00 |
