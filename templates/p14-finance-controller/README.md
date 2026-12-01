@@ -15,6 +15,7 @@
 | 締めチェックリスト | Cedar Works経理、柳瀬・千田。工程、担当、期限、実績、確認者 | `cedar-close-checklist.xlsx` | 共通のA4横書式。工程／担当／期限／実完了／確認者／状況。架空の未完了工程を初期配置しない |
 | 財務報告・審議資料 | Cedar Works経理、千田から大庭へ。CFO締め報告と予測説明、予算審議草案と取締役会資料、リース会計の対応案 | `cedar-close-report.pptx` | 16:9（13⅓ × 7.5インチ、内部のサイズ種別も `screen16x9`）。白地、左上の木材ロゴ、深緑の題、下部の部門表記。マスター1種と実レイアウト5種（表紙、見出しと本文、2段、表、図）。型にはスライドなし |
 | 部門説明・承認予算配布 | Cedar Works経理財務部、日下部・千田。部門向け説明と承認後の配布 | `cedar-budget.cls` | A4縦、Noto Sans CJK JP。木材ロゴ、深緑の題と表見出し、灰緑の本文、黄土の注記記号。部門名とページ番号をフッタに載せる |
+| 経理採用の配布資料 | Cedar Works経理財務部、柳瀬・千田。社内募集要項、面接官向けの実務経験要約、当日配布の実務設問 | `cedar-recruitment.cls` | 部門説明のA4縦の書式とロゴを継承し、右上の用途は「経理財務部｜採用」。題の下に文書番号・発行日・作成者・版 |
 | 経費申請Q&A・配布補足 | Cedar Works経理財務部、柳瀬・堀口。申請者向けの独立した配布PDF | `cedar-expense-guide.cls` | A4縦、Noto Sans CJK JP。木材ロゴと「経理財務部｜経費精算」、深緑の見出し、墨緑の本文、黄土の注記記号。横罫線表とページ番号 |
 | 年度予算指示 | Cedar Works Holdings Group Finance、Dana Whitlockから日本の経理財務部へ。年度予算の前提と提出指示 | `holdings-budget.cls` | A4縦、Liberation Sans／Noto Sans CJK JP。紺と青、菱形と横棒のロゴ、青い太めの上罫、紺の英語本文、FINANCE • INTERNALとページ番号 |
 | 残高証明書 | みなと中央銀行横浜支店、小田切。月次照合用の証明原紙 | `minato-balance.cls` | A4縦、Noto Serif CJK JPとLiberation Serif。えんじ色の円と山形のロゴ、細い罫線、広い余白、右下の発行者。Cedarの緑は使わない |
@@ -58,6 +59,7 @@
 型をLuaLaTeXから見つけられるよう、`TEXINPUTS="$PWD/templates/p14-finance-controller:"`を環境に渡して `bin/tex scratch/.../document.tex scratch/.../document.pdf` を実行する。ソースと出力はそのbatchのscratchへ置く。
 
 - 銀行：`\documentclass{minato-balance}`、`\CertificateHeading{番号}{発行日}{宛先}{基準日}`、`BalanceTable`環境内に実際の預金種類・下4桁・金額の行、`\BankSignature{担当者}`。表の最後の行には改行記号を重ねない。
+- 経理採用：`\documentclass{cedar-recruitment}`。題と管理欄は共通の `\BudgetHeading{題}{文書番号}{発行日}{作成者}{版}`、節・注記・表は `\BudgetSection`、`\BudgetNote`、`BudgetTable` を使う。閲覧対象は原稿に従い本文に記載する。面接票の印字原紙は `cedar-evidence.cls`、手書き追記は原稿に合わせてimagegenで作り、印字と合わせた紙面を `bin/scan` に通す。
 - Ledgerline：`\documentclass{ledgerline-report}`、`\ReportHeading{題}{帳票番号}{基準日}{出力日時}`、`\ReportNote{注記}`、`\begin{LedgerTable}{列指定}`。先頭行に見出しを入れ、`\endhead`で継続ページに繰り返す。数値列はr、文章はpを使い、本文幅174mmの内側に収める。表には実在する明細だけを入れる。
 
 ## 棚卸票と仕入先請求書
@@ -161,6 +163,8 @@
 | 精算ポータル・旧精算照会からのCSV | `text` | 移行済と旧承認済の申請を装飾せず表データとして保存する。列・64行の新旧対応・金額・取得時刻はfacts.mdに従う |
 | LedgerlineからのCSV | `text` | facts.mdで指定した列と行を直接出力し、帳票番号は列の値にする。説明の前置きや会社書式の装飾を付けない |
 | Outlookの保存メール（EML） | `text` | 送受信ヘッダ、本文、引用、必要な実添付を保持する。Officeの型を経由しない |
+| 社内掲示の保存（HTML） | `text` | 当時のパンくず・掲載欄・案内先をページの部品で再現する |
+| 千田の手元メモの写真（JPG） | `photo` | 紙面の筆記と撮影時の机上の様子を原稿に従ってimagegenで作る |
 | Ledgerline・精算ポータル画面の保存（PNG） | `screenshot` | 検索欄・結果表・状態を含む業務画面として構成し、報告書の用紙にはしない |
 
 ## 年度監査の追加書式（2025年12月期）
