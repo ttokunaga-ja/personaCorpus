@@ -16,6 +16,7 @@
 | Weekend duty leave overlap | BRT Reliability Engineering。Daniel と Andrew が夏季週末の予定の一次担当、相互代行候補、承諾済みの当番を照合 | `brt-weekend-leave-overlap.xlsx` | A4 横。青地白字の繰返し見出しと橙罫。代行可否と承諾・条件を別欄に置く |
 | Weekend duty and handover | BRT Reliability Engineering。Daniel が確定した当番枠、連絡順と交代時の読合せを部内配布 | `brt-weekend-duty-sheet.cls` | A4 縦、表紙なし。青地白字の繰返し見出し、橙罫、部門名と頁番号。開始と終了はそれぞれ日付・現地時刻・時間帯を表示 |
 | Ticket archive recovery guidance | BRT Customer Support。Claire が点検で確認した復旧点と、運行側がどの時点までの乗車券記録を確認できるかを説明する修正案。確定稿は同じ Word 文書から PDF に書き出せる | `brt-ticket-recovery-guidance.docx` | A4 縦、表紙なし。青い見出しと橙の罫線。各ページのフッタに Customer Support とページ番号 |
+| Westbury desk briefing draft | BRT Customer Support。Claire が帰宅時間帯の窓口説明、次に報告してほしい時間帯と回答期限を Stephen と読み合わせる草稿 | `brt-westbury-desk-brief.docx` | A4 縦、表紙なし。BRT の段形マーク、青の題と節見出し、橙の罫線。各ページのフッタに Customer Support とページ番号 |
 | Ticket office switch contact card | BRT Customer Support。Claire が Fairfield と読み合わせた切替文面、連絡順、受領確認を窓口配布用に確定するときに使用 | `brt-ticket-office-contact-card.docx` | A4 縦、独立表紙なし。青い見出しと橙罫。Customer Support とページ番号をフッタに表示 |
 | Ticket archive interval comparison | BRT Reliability Engineering。Daniel と Sanjay が試験用の保管間隔ごとに UTC の観測枠、開始数、前回の書込みとの重複、追跡結果を照合 | `brt-archive-interval-comparison.xlsx` | A4 横。青地白字の繰返し見出し、橙の罫線。分・件数は右寄せ、直後の観測枠と根拠欄は左インデント付き |
 | Recovery point comparison | BRT Reliability Engineering。Daniel と Sanjay が基準時刻、復旧点、時点の差と目標を照合 | `brt-recovery-point-comparison.xlsx` | A4 横。青地白字の繰返し見出し、橙の罫線、二つの UTC 日時列と右寄せの分・目標列 |
@@ -32,6 +33,7 @@
 | 型の名前 | 組織・作成者と用途 | ファイル名 | 見た目 |
 |---|---|---|---|
 | Service observation | Westbury Coach Cooperative。Stephen が発券・配車窓口の観察事項を BRT に正式な文書で返す場合 | `westbury-service-observation.docx` | A4 縦、独立表紙なし。中央に円と橋のマーク、緑の明朝体の社名・見出し、鈍い金色の罫線 |
+| Crew cutoff notice | Westbury Coach Cooperative Operations Desk。Stephen が乗務締切の時間基準と締切前後の窓口の扱いを通知する直接組版 PDF | `westbury-crew-cutoff.cls` | A4 縦、表紙なし。円と橋のマーク、緑の社名と題を中央に配置し、金色の罫線を引く。フッタに Operations Desk とページ番号 |
 | Demand forecast and capacity assessment | Palmer Capacity Services。Louise が予測値、共通基準、繁忙帯、見積もりの前提を報告する直接組版 PDF | `palmer-capacity-forecast.cls` | A4 縦、独立表紙なし。右上に重ねた菱形と社名。紫のセリフ体の表題、薄紫の管理欄、ページ下部に部門名と頁 |
 | Storage recovery witness observations | RJS Data Storage Ltd、Patrick。BRT の乗車券保管復旧点検に立ち会い、時計の読み合わせ、復旧点の照合、または間隔の比較観測と追跡事項を記す直接組版 PDF | `rjs-storage-witness.cls` | A4 縦、表紙なし。左上に積層マークと社名、右上に Storage Assurance、青緑の短い太罫と薄緑灰の管理欄。頁番号は下中央 |
 | Staffed desk switch receipt record | Fairfield Ticket Services Ltd。Hannah が演習時に各有人窓口が受け取った時刻と例外を記録し、BRT に返す直接組版 PDF | `fairfield-desk-receipt.cls` | A4 縦、表紙なし。左上に社名、右上に切取線つきの切符マーク。臙脂の題と薄い桜灰の管理欄・繰返し表見出し |
@@ -39,11 +41,13 @@
 
 Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Claire が Westbury に送る PDF には BRT の型を用いる。配布物の形式と必要性はファイル計画に従う。Desktop の調査図やメモ、監視集計 CSV、メールには、それぞれの自然な形式を使う。当番の聞取り MD、判断に迷った事例の TXT、交代確認 EML、連絡順の板書写真 JPG も、各形式のまま残す。
 
+2024 年 11 月の Westbury の予約準備確認では、Stephen 発の乗務締切案内は `westbury-crew-cutoff.cls`、Claire の窓口説明案は `brt-westbury-desk-brief.docx`、Customer-updates の回答 PDF は `brt-customer-update.cls` を使う。質問案は MD、匿名の時間帯集計は CSV、日別の分布は PNG、Support 案内の保存は HTML の形式を保つ。集計表と図では、便の乗務締切までの残り時間で区切り、営業日 10 日すべてで準備が間に合ったことと、締切前 5 分に確認遅延が集中した 2 日を別々に示す。
+
 ## 共通の書式
 
 - BRT は、高さの異なる青い矩形三つと最後の橙の短線に、社名 `BRT Booking Systems Ltd` を添える。交通事業者向けの予約基盤を運用する 135 人の会社の社内書式として、白地に青 `#233E8B`、橙 `#DB703A`、本文の濃い青灰 `#242D3B` を使う。Office の和文・欧文は Noto Sans CJK JP。TeX は和文 Noto Sans CJK JP、欧文 Liberation Sans。PDF の英数字は ASCII のまま検索・コピーできる。織庭の藍と織り目や、オルタの青緑の巡回矢印とはマークと罫線で区別する。
 - Palmer は塗りと輪郭の菱形を重ねたマークを右上に置く。紫 `#532C55`、薄紫 `#E9DFEB`、本文の墨紫 `#302A34`。本文・見出しは Liberation Serif と Noto Serif CJK JP。社名・管理欄・表の見出し・フッタは Liberation Sans と Noto Sans CJK JP。
-- Westbury は円枠の中に橋のアーチと橋桁を描き、社名を中央に置く。緑 `#3B5239`、鈍い金色 `#987440`、本文の濃い灰緑 `#34382F`。和文・欧文は Noto Serif CJK JP。
+- Westbury は円枠の中に橋のアーチと橋桁を描き、社名を中央に置く。緑 `#3B5239`、鈍い金色 `#987440`、本文の濃い灰緑 `#34382F`。Word の和文・欧文は Noto Serif CJK JP。TeX は和文 Noto Serif CJK JP、欧文 Liberation Serif。
 - RJS は保管層を表す三段の青緑の図形マークを社名の左に置く。青緑 `#12665E`、管理欄と表見出しの薄緑灰 `#E5EFED`、本文の濃い灰緑 `#253331`。欧文は Liberation Sans、和文は Noto Sans CJK JP。
 - Fairfield は切取線と左右の切欠きのある切符マークを右上に置く。主色は臙脂 `#762E39`、管理欄と表見出しは薄い桜灰 `#F4EAE5`、本文は墨茶 `#362E2C`。欧文は Liberation Sans、和文は Noto Sans CJK JP。
 - BRT の番号は `BRT-種別-YYYYMMDD-連番3桁`。種別は `IR`（事後報告）、`MT`（打合せ）、`CD`（変更判断）、`EB`（エラーバジェット）、`CP`（容量比較）、`RB`（説明資料）、`CU`（顧客説明）、`NH`（夜間引継ぎ）、`OX`（当番交代）、`TR`（再受講記録）、`EX`（復旧演習報告）、`RP`（復旧点比較）、`TC`（窓口の切替連絡票）。Westbury は `WCC-SO-YYYYMMDD-連番3桁`、Palmer の予測・再確認は `PCS-DF-YYYYMMDD-連番3桁`、RJS の立会い所見は `RJS-WS-YYYYMMDD-連番3桁`、Fairfield の受付記録は `FTS-DR-YYYYMMDD-連番3桁`。いずれも日付部分は文書の発行日、連番は組織・種別・発行日ごとに `001` から取る。業務上の障害番号 `INC-260713` を本文で引用する場合は、文書の管理番号と別に記す。
@@ -52,6 +56,7 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 - 休日当番の休暇照合表は `OL`、確定した配布表は `OW`。いずれも BRT 共通の番号書式を使う。
 - 乗車券保管間隔の比較表は `IC`。候補選定の説明資料は `RB`、RJS の間隔観測の所見は同社の `WS` を使う。
 - 返金照合表の種別は `RF`。日付と連番の扱いは他の BRT 文書と共通。
+- Westbury の乗務締切案内は `WCC-CN-YYYYMMDD-連番3桁`。BRT の窓口説明案と回答は `CU` を使い、同日発行の別文書には別の連番を取る。窓口や乗務の時刻は英国現地時刻で記し、この 11 月の範囲では GMT。技術集計の時刻は UTC と明記する。
 - Office のファイル内部の作成者と日時は、配布物の成形後に進行役が `bin/stamp` で原稿の作成者と計画の日時にそろえる。Excel は保存時に更新日時が書き換わるため、この処理は保存と再計算の後に行う。
 
 - 出張経費では `EC` が原申請・訂正共通の参照番号、`ER` が照合表、`ES` が月末精算控え。発行日の日付と連番は共通書式に従う。評価面談の合意記録には打合せ記録の `MT` を使い、配布 PDF にも同じ番号を残す。
@@ -67,6 +72,8 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 5. 乗車券保管復旧の顧客説明は `brt-ticket-recovery-guidance.docx` を開き、管理欄に `CU` の番号と発行日、作成者を入れる。3 節に確認した復旧点、説明できる記録の範囲、照会の扱いを入れる。確定稿から配布用 PDF を出力する場合は `bin/office-pdf` を使う。検証で参照した時刻と点の差は復旧点の古さとして扱い、復旧に要した作業時間と区別する。
 
 6. 確定した窓口連絡票は `brt-ticket-office-contact-card.docx` を開き、管理欄に `TC` の番号・発行日・作成者を入れる。Switch message に窓口へ伝える文面、Contact order に連絡役と合意済みの順番、Receipt and escalation に受領記録の担当と未着時の扱いを入れる。窓口で読む票として、短い文と番号付きの順序を使う。手書き修正の記録をスキャン PDF にする場合も、修正前の連絡票には BRT 共通の書式を使う。
+
+7. Westbury の窓口説明案では `brt-westbury-desk-brief.docx` に `CU` の番号・発行日・作成者を入れる。What the desk can say に確認結果と現行の準備開始時刻、When to report a wait に報告対象の時間帯と窓口で確認する内容、Reply and follow-up に Claire と Stephen の確認事項、回答期限と連絡先を入れる。草稿時点で未合意の話は相談事項として書く。
 
 ## Excel
 
@@ -131,7 +138,7 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 
 ## PowerPoint
 
-`brt-reliability-briefing.pptx` を開き、共通マスターから目的のレイアウトでスライドを追加する。既定の題は青、本文は青灰。見本の図のように説明文は図と別に置ける。全 5 レイアウトの右下にある `Document reference`（idx 9）に、完全な番号（例 `BRT-RB-20260714-001`）を入力する。見本は表紙の管理欄と全スライドの右下に同じ番号を使う。python-pptx では `slide.placeholders[9].text = reference` で入力し、サイズ・書式は型から引き継ぐ。
+`brt-reliability-briefing.pptx` を開き、共通マスターから目的のレイアウトでスライドを追加する。既定の題は青、本文は青灰。図の説明文は図注の欄に置ける。全 5 レイアウトの右下にある `Document reference`（idx 9）に、完全な番号（例 `BRT-RB-20260714-001`）を入力する。表紙の管理欄と全スライドの右下に同じ番号を使う。python-pptx では `slide.placeholders[9].text = reference` で入力し、サイズ・書式は型から引き継ぐ。
 
 番号欄の**左上**は、スライド左上から右へ 10.38、下へ 7.00 インチ。幅 2.30、高さ 0.32 インチで、ボックスの右端は x=12.68（スライド右端から約 0.65 インチ内側）。左右の内側余白は各 0.08 インチで、有効幅は 2.14 インチ。Noto Sans CJK JP 10 pt、青灰 `#242D3B`、右寄せ・上下中央、1 行固定で、番号末尾はスライド右端から約 0.73 インチ内側にそろう。
 
@@ -143,7 +150,7 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 | Table | idx 0 に題、idx 1 に表。openpyxl で作った表を貼る場合も、実データ行だけを入れる。python-pptx では `placeholders[1].insert_table(行数, 列数)` |
 | Figure | idx 0 に題、idx 1 に図（枠 11.90 × 3.825 インチ）、idx 2 に図注（14 pt）。挿入時に図の文字や凡例が裁ち落とされないよう元画像の縦横比を枠に合わせる |
 
-表の先頭行は青地 `#233E8B` に白の太字、明細は白地に濃い青灰。見本の表は 17 pt、左右のセル余白は約 0.19 インチ。右寄せの数値の次に左寄せの文字を置くときも、この余白を保つ。載せきれない表は後続のスライドに分け、同じ列名を表示する。間隔候補の選定では、観測条件、両候補の扱い、重複数とその母数、開始と完了の二段図、運行側に示す復旧点の扱いを入れる。
+表の先頭行は青地 `#233E8B` に白の太字、明細は白地に濃い青灰。表の文字は 17 pt、左右のセル余白は約 0.19 インチを目安とする。右寄せの数値の次に左寄せの文字を置くときも、この余白を保つ。載せきれない表は後続のスライドに分け、同じ列名を表示する。間隔候補の選定では、観測条件、両候補の扱い、重複数とその母数、開始と完了の二段図、運行側に示す復旧点の扱いを入れる。
 
 ### Travel claim reconciliation
 
@@ -157,6 +164,12 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 - 時間帯や確認項目に表が必要なら `BRTEvents` 環境に実際の `番号 & 項目 & 説明 \\` を入れる。先頭列は右寄せで、文字列との間には 5 mm の間隔がある。青地白字の見出しは改ページ後も繰り返す。顧客向けの日付や件数はコピーして照合する。
 - 表全体にかかる注記は、最終明細を `\\*` で終え、表の中の次行に `\BRTEventNote{注記}` を入れる。最終明細と注記を同じページに載せる。本文中の注記には `\BRTNote` を使う。
 - リポジトリ直下で `TEXINPUTS="$PWD/templates/p02-site-reliability-engineer:"` を環境変数に設定し、`bin/tex 入力.tex 出力.pdf`、続けて `bin/render 出力.pdf 画像ディレクトリ` を実行する。末尾のコロンで TeX の標準検索先を維持する。
+
+### Westbury の乗務締切案内と BRT の回答
+
+- Westbury 発行の案内は `\documentclass{westbury-crew-cutoff}` を指定し、冒頭で `\WCCCrewNotice{題}{完全な文書番号}{発行日}{発行者}` を呼ぶ。値だけを渡すと Reference、Issued、Issued by のラベルが付く。`\WCCSection` で Scope and time basis、Crew cutoff instructions、Questions from the desk を作り、適用範囲、締切を参照する手順と窓口の扱い、連絡先を入れる。
+- 表を使うときは `WCCCrewWindows` に `番号 & 対象時間帯 & 窓口の扱い \\` を実際の明細分だけ入れる。番号を右寄せし、その右に 6 mm の間隔を取る。緑地白字の見出しは次のページでも繰り返す。表全体にかかる注記は最終明細を `\\*` で閉じ、直後の表内に `\WCCCrewNote{注記}` を置く。
+- BRT の回答 PDF は `\BRTUpdate` の管理欄に `CU` の番号、発行日、Claire の氏名を値として渡す。`\BRTSection` で What we checked、What the desk can expect、Reporting window and reply を作る。確認範囲、結果と準備開始時刻の扱い、窓口から連絡してほしい時間帯と回答期限を入れる。合意済みの期限と回答経路は原稿に従う。確認項目が複数ある場合は上記の `BRTEvents` の手順を使う。
 
 ### Palmer の予測・容量確認
 
@@ -210,14 +223,9 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 - `\documentclass{brt-travel-close}` を指定し、冒頭に `\BRTTravelClose{題}{控え番号}{発行日}{発行者}{申請者}{申請番号}` を入れる。`\BRTSection` で照合と支給状況を分ける。
 - `BRTTravelAmounts` に行または段階、扱い、GBP 金額を入れる。申請、取下げ、承認の差額が分かるようにし、支給状況は原稿にある時点の状態を書く。
 
-## 成形見本
+## 成形後の確認
 
-9 月の観測結果を使った書式確認用。発行日・文書番号・観測枠の時刻・個別明細は見本用で、配布物の成形ではファイル計画と原稿の値を使う。
+見本は実行ごとの作業フォルダに保存する。受入後に作業フォルダが削除されるため、ここには成形手順を記す。
 
-| 型 | 入力済み見本 | ページ画像 |
-|---|---|---|
-| 間隔比較・候補別 2 明細 | [XLSX](../../scratch/p02-site-reliability-engineer/b012/work/templates-0002/samples/brt-archive-interval-comparison.xlsx) | [全ページ](../../scratch/p02-site-reliability-engineer/b012/work/templates-0002/render/brt-archive-interval-comparison/) |
-| 間隔比較・開始枠別 60 明細 | [XLSX](../../scratch/p02-site-reliability-engineer/b012/work/templates-0002/samples/brt-archive-interval-comparison-long.xlsx) | [全ページ](../../scratch/p02-site-reliability-engineer/b012/work/templates-0002/render/brt-archive-interval-comparison-long/) |
-| RJS 所見・3 明細 | [PDF](../../scratch/p02-site-reliability-engineer/b012/work/templates-0002/samples/rjs-storage-witness.pdf)・[TeX 原稿](../../scratch/p02-site-reliability-engineer/b012/work/templates-0002/samples/rjs-storage-witness.tex) | [全ページ](../../scratch/p02-site-reliability-engineer/b012/work/templates-0002/render/rjs-storage-witness/) |
-| RJS 所見・36 明細 | [PDF](../../scratch/p02-site-reliability-engineer/b012/work/templates-0002/samples/rjs-storage-witness-long.pdf)・[TeX 原稿](../../scratch/p02-site-reliability-engineer/b012/work/templates-0002/samples/rjs-storage-witness-long.tex) | [全ページ](../../scratch/p02-site-reliability-engineer/b012/work/templates-0002/render/rjs-storage-witness-long/) |
-| 候補選定・5 レイアウト | [PPTX](../../scratch/p02-site-reliability-engineer/b012/work/templates-0002/samples/brt-reliability-briefing.pptx)・[二段図](../../scratch/p02-site-reliability-engineer/b012/work/templates-0002/samples/archive-start-and-completion.png) | [全ページ](../../scratch/p02-site-reliability-engineer/b012/work/templates-0002/render/brt-reliability-briefing/) |
+- 乗務締切案内では `WCC-CN-20241104-001`、`04 Nov 2024`、`Stephen Cartledge` のように管理欄をすべて埋める。数行の表と改ページする表で、番号と隣の列の間隔、ページごとの列見出し、最終明細に続く注記、全ページのフッタを確かめる。
+- BRT の回答と窓口説明案も完全な番号・発行日・作成者を入れる。各節の本文がそろっていることと、番号の末尾まで表示されることを確認する。回答 PDF に表がある場合は、明細が少ない場合と複数ページに及ぶ場合を上記の表の手順で成形し、全ページを確かめる。
