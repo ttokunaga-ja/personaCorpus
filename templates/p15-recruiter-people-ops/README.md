@@ -113,11 +113,23 @@ b001は2026-08-10〜09-30の研修設計リード採用3枠を扱う。8観点�
 - 当日係が手元に持つ案内は `mirai-recruiting-note.cls` で直接PDFにする。用途コードは `REC`。プリアンブルに `\renewcommand{\MWDocumentUse}{受入手順}` を置き、担当が替わったときに誰が出迎え場所を伝え、誰が復唱するかを短い節で示す。3月28日に決めた手順の適用時点は原稿に従う。
 - 時点別の匿名記録はCSV。受入担当向けの案内HTMLと集合場所の画面PNGは原稿から作り、同じ場所の呼び方を使う。3日・17日開始の各4人の記録では、事前確認の未準備3件の解消と、当日の担当交代に伴う案内遅れ1件を区別する。
 
+### 2025年4月の研修運営1枠の再査定（b014）
+
+| 名前 | 組織・利用者と用途 | 実際のファイル名 | 見た目と入力 |
+|---|---|---|---|
+| 研修運営の応援要望 | 運営課の山本から人事の佐藤へ、応援が必要な4週の要望 | `mirai-approval.docx` | 本のロゴを保持し、ヘッダの用途を「応援要望」に替える。本文を「要望の概要」「必要な時間帯」「対象週と条件」「回答をお願いしたいこと」に分ける。山本を作成者にし、用途コードは `APR` |
+| 研修運営の当番案・調整後の当番表 | 山本・佐藤。交代が成立しなかった初案と、準備日を変更した後の割付 | `mirai-evaluation.xlsx` | 桑実色の見出しを「番号／対象週・対応／応援日／所要（分）／担当／調整事項」に替える。列幅は19・38・28・14・25・21。A・D列は `MW Number`、C列は `MW Date`、B・E・F列は `MW Text`。未成立の行には調整事項を記し、未確定の担当は空欄にする。改版時は `MAP` の番号を引き継ぐ |
+| 研修運営1枠の費用比較 | 佐藤と中村。通年1枠の再募集案と既存当番の組替え案を照合 | `mirai-expenses.xlsx` | A4横。「費目／算定の前提／再募集（円）／当番調整（円）／差額（円）／確認事項」。C〜E列を右寄せ、F列を左インデント2とする。計上期間と増分費用の範囲をそろえ、合計は比較可能な明細だけを集計する。用途コードは `EXP` |
+| 研修運営1枠の判断資料 | 佐藤から渡辺へ。午前の応援要望、費用、当番調整の可否を提示 | `mirai-recruiting.pptx` | 本のロゴと桑実色の左帯。表紙に `BRF` の管理情報、2段で両案の前提、表で4週の対応、図で当番交代の3週と準備日を変える1週を示す。協議前の資料では決定前と分かるように記す |
+| 運営課へ返す応援日程 | 佐藤から山本へ。渡辺の判断後に応援時間と準備日変更を通知 | `mirai-recruiting-note.cls` | 桑実色の題と繰返し見出しの表。`\MWDocumentUse` を「研修運営の日程」に替え、`\MWHeading` で `REC` の番号・版・作成日・作成者を入れる。宛先、4週の応援時間、準備日を変える週の連絡を原稿に沿って組む |
+
+繁忙時間の書出しはCSVで保存する。週・日付・時間帯・業務の列を原稿に合わせ、集計表のロゴや管理欄は付けない。再査定で照合するのは今回の4週と当年度の費用。実際の日付、費目、比較額、文書番号は計画・事実台帳・原稿に従う。
+
 ## 共通の意匠と管理
 
 - 178人の研修会社として、小さな「開いた本」の図形と社名を使う。本の左ページは桑実色 `963A65`、右ページは灰緑 `7B8270`。本文は墨 `34383C`、白地、合計の淡色は桑実色の濃淡 `F5EDF1`。Word・Excelの図形は埋込みPNG、PowerPointはネイティブ図形、TeXはTikZ。外部画像リンクはない。
 - Officeの日本語・欧文はともに **Noto Sans CJK JP**。WordのNormal、見出し、表、テーマ、Excelの既定フォント・入力欄・名前付き書式、PowerPointのテーマとプレースホルダに実設定する。TeXの日本語も同フォント、欧文は環境にある **Liberation Sans**。本文色はTeXでも文書開始時に適用する。
-- 自社文書番号は `MW-HR-YYYYMM-用途-連番3桁`。用途は `APR`（承認）、`INT`（面接・再点検・追加質問）、`NOT`（案内）、`EVA`（評価・尺度比較）、`EXP`（経費・照合）、`BRF`（報告・討議スライド、会議要旨）、`REC`（確認事項・受入手順・演習確認票）、`REV`（初週の振り返り）、`MAP`（業務・準備の対応表）。同文書の改版・Office由来PDFは同番号で版を区別する。実値は計画と事実台帳で決める。番号を持たない私的メモ・保存メールには付けない。
+- 自社文書番号は `MW-HR-YYYYMM-用途-連番3桁`。用途は `APR`（部門要望・申請・承認）、`INT`（面接・再点検・追加質問）、`NOT`（案内）、`EVA`（評価・尺度比較）、`EXP`（経費・照合）、`BRF`（報告・討議スライド、会議要旨）、`REC`（確認事項・受入手順・演習確認票）、`REV`（初週の振り返り）、`MAP`（業務・準備の対応表・当番表）。同文書の改版・Office由来PDFは同番号で版を区別する。実値は計画と事実台帳で決める。番号を持たない私的メモ・保存メールには付けない。
 - 青山キャリア支援の番号は `AY-CS-YYYYMM-NOT-連番3桁`（連絡）、`AY-CS-YYYYMM-BRF-連番3桁`（配布資料）。Wordは日本語・欧文とも **Noto Serif CJK JP**。TeXは日本語 **Noto Serif CJK JP**、欧文 **Liberation Serif**。青灰色 `486477` と墨 `34383C`、白地。山形2本と社名。配布資料の表見出しは青灰色の淡色 `EAF0F3`。相手の発信文書に自社番号を追加しない。
 - 明星採用広告の校正番号は `MA-AD-YYYYMM-PF-連番3桁`。年月は初校の発行月で、同じ原稿の再校は版と発行日を変える。四光星・上罫・小見出しは濃い橙 `A84816`、題・本文は濃紺 `273449`、管理帯・表見出しは淡橙 `F8EFE7`。日本語は **Noto Sans CJK JP**、欧文は **Liberation Sans**。明星の番号と佐々木の発行担当表記を用いる。
 - 岡部人材評価の演習資料番号は `OK-TA-YYYYMM-EX-連番3桁`。年月は初版の発行月。改版は同番号で版・発行日を更新する。チェック印・罫線・節見出しにオリーブ色 `53632A`、本文・題に墨 `272F25`、管理欄と表見出しに淡いオリーブ色 `EDF0E4` を使う。日本語は **Noto Sans CJK JP**、欧文は **Liberation Sans**。ヘッダは正式社名と用途、フッタは社名・評価研修と頁。講師は山口裕樹。番号の実値は計画と原稿で定める。
@@ -143,7 +155,7 @@ b001は2026-08-10〜09-30の研修設計リード採用3枠を扱う。8観点�
 3. 観点の数と名称は案件・時点ごとの原稿に従う。職務場面の対応表は観点を行に置く。候補者別の評価表を作る場合は、候補者ごとのシートまたは文書に分け、シート名と題に対象者を入れる。管理欄の後へ原稿の評価日・評価者を追加するなど、作成日と評価日を区別する。事実と解釈を分け、評価尺度は原稿に従う。保留を0点へ変えず、点数の合計を型の都合で追加しない。
 4. 経費表は金額（円）と人数（人）を別表／シートに分け、題や列見出しに単位を明記する。3〜5列の差額は原稿の式（例：`=D7-C7`）。合計が意味を持つ場合だけ最後の明細の次へラベルと実範囲を指す`SUM`等を入れ、実セルへ `MW Total` を付ける。淡色背景、太字、上細線・下二重線・右の縦罫。ラベルの横位置は左寄せ・左インデント2に変更する。人数の内訳と応募者数を重複加算しない。未知額を0に置き換えない。
 5. 注記が原稿にある場合だけ末尾へ `MW Note` の行を追加し、必要な幅を結合する。列幅合計は評価表145、経費表145文字幅。明細行高は40pt、合計は25ptを目安とする。長文は行高を増やし、表を分ける。`auto_filter.ref`は6行目から最終明細、`print_area`はA1:F実最終行とし合計・注記まで含める。列を増減した場合は結合・印刷範囲も揃える。
-6. A4横、幅1ページ・高さ自動、左右0.3inch・上0.35・下0.45、1〜6行繰返し、C7で固定。表が長い場合は自然改ページを確認し、必要に応じて `ws.row_breaks.append(Break(id=14))` のように行の後に改ページを入れる。位置は実内容の折返しに合わせ、最終頁には合計と注記の高さも確保する。部数の継続表見本では明細16行を36ptとし、14行目の後で8明細ずつに分けている。印刷ヘッダの余白は0.15inch、フッタ余白は0.2inch。会社・人事と `&P / &N` のフッタを維持する。`bin/recalc`で式を計算し、`bin/render`で全ページを確認する。
+6. A4横、幅1ページ・高さ自動、左右0.3inch・上0.35・下0.45、1〜6行繰返し、C7で固定。表が長い場合は自然改ページを確認し、必要に応じて `ws.row_breaks.append(Break(id=14))` のように行の後に改ページを入れる。位置は実内容の折返しに合わせ、最終頁には合計と注記の高さも確保する。費用比較の継続表見本では明細16行を36ptとし、14行目の後で8明細ずつに分けている。印刷ヘッダの余白は0.15inch、フッタ余白は0.2inch。会社・人事と `&P / &N` のフッタを維持する。`bin/recalc`で式を計算し、`bin/render`で全ページを確認する。
 
 ## PowerPoint
 
@@ -197,26 +209,26 @@ Miltonの研修提案書は同じ `TEXINPUTS` で `\documentclass{milton-trainin
 
 ## 今回の見本と確認先
 
-作業フォルダは `scratch/p15-recruiter-people-ops/b013/work/templates-0002/`。表のパスはこのフォルダを基準とする。見本の内容・管理情報と継続表の反復明細は書式確認用。実際の文書番号・日付・内容は計画・事実台帳・原稿に従う。
+作業フォルダは `scratch/p15-recruiter-people-ops/b014/work/templates-0002/`。表のパスはこのフォルダを基準とする。見本の内容・管理情報と継続表の反復明細は書式確認用。実際の文書番号・日付・内容は計画・事実台帳・原稿に従う。
 
 | 型／確認内容 | 見本 | 全ページの画像 |
 |---|---|---|
-| 研修設計の募集枠と承認条件（短い表） | `examples/mirai-approval.docx` | `render/mirai-approval/` |
-| 研修設計の募集枠と承認条件（継続表） | `examples/mirai-approval-long.docx` | `render/mirai-approval-long/` |
-| 3月入社の出迎えの経過と初月面談 | `examples/mirai-onboarding-review.docx` | `render/mirai-onboarding-review/` |
-| 教材の改訂経験を聞く面接記録 | `examples/mirai-interview.docx` | `render/mirai-interview/` |
+| 山本からの応援要望（短い表） | `examples/mirai-approval.docx` | `render/mirai-approval/` |
+| 山本からの応援要望（継続表） | `examples/mirai-approval-long.docx` | `render/mirai-approval-long/` |
+| 面接担当の読み合わせ | `examples/mirai-interview.docx` | `render/mirai-interview/` |
 | 候補者への追加確認の案内 | `examples/mirai-notice.docx` | `render/mirai-notice/` |
-| 初朝の記録と担当交代の照合（3行） | `examples/mirai-evaluation.xlsx` | `render/mirai-evaluation/` |
-| 初朝の記録と担当交代の照合（継続表） | `examples/mirai-evaluation-long.xlsx` | `render/mirai-evaluation-long/` |
-| 部数の照合（3行と合計） | `examples/mirai-expenses.xlsx` | `render/mirai-expenses/` |
-| 部数の照合（継続表と合計） | `examples/mirai-expenses-long.xlsx` | `render/mirai-expenses-long/` |
-| 入社初朝の受入確認（全5レイアウト） | `examples/mirai-recruiting.pptx` | `render/mirai-recruiting/` |
-| 出迎え担当の交代時の案内（短い表） | `examples/mirai-recruiting-note.tex`、`examples/mirai-recruiting-note.pdf` | `render/mirai-recruiting-note/` |
-| 出迎え担当の交代時の案内（継続表） | `examples/mirai-recruiting-note-long.tex`、`examples/mirai-recruiting-note-long.pdf` | `render/mirai-recruiting-note-long/` |
+| 準備日変更後の応援当番表（4週） | `examples/mirai-evaluation.xlsx` | `render/mirai-evaluation/` |
+| 交代が成立しなかった当番案（4週） | `examples/mirai-evaluation-draft.xlsx` | `render/mirai-evaluation-draft/` |
+| 応援当番表（継続表） | `examples/mirai-evaluation-long.xlsx` | `render/mirai-evaluation-long/` |
+| 研修運営の年度内費用比較（4明細と合計） | `examples/mirai-expenses.xlsx` | `render/mirai-expenses/` |
+| 費用比較（継続表と合計） | `examples/mirai-expenses-long.xlsx` | `render/mirai-expenses-long/` |
+| 研修運営の応援枠の再査定（全5レイアウト） | `examples/mirai-recruiting.pptx` | `render/mirai-recruiting/` |
+| 運営課へ返す応援日程（短い表） | `examples/mirai-recruiting-note.tex`、`examples/mirai-recruiting-note.pdf` | `render/mirai-recruiting-note/` |
+| 運営課へ返す応援日程（継続表） | `examples/mirai-recruiting-note-long.tex`、`examples/mirai-recruiting-note-long.pdf` | `render/mirai-recruiting-note-long/` |
 | 青山の採用支援の連絡 | `examples/aoyama-recruiting-note.docx` | `render/aoyama-recruiting-note/` |
 | 青山の配布資料（短い表） | `examples/aoyama-channel-handout.tex`、`examples/aoyama-channel-handout.pdf` | `render/aoyama-channel-handout/` |
 | 青山の配布資料（40行・2ページ） | `examples/aoyama-channel-handout-long.tex`、`examples/aoyama-channel-handout-long.pdf` | `render/aoyama-channel-handout-long/` |
-| 青山の配布資料（44行・最終明細と注記が続頁へ移る場合） | `examples/aoyama-channel-handout-overflow.tex`、`examples/aoyama-channel-handout-overflow.pdf` | `render/aoyama-channel-handout-overflow/` |
+| 青山の配布資料（44行・最終明細と注記を同じ続頁に配置） | `examples/aoyama-channel-handout-overflow.tex`、`examples/aoyama-channel-handout-overflow.pdf` | `render/aoyama-channel-handout-overflow/` |
 | 明星の掲載原稿（短い表） | `examples/myojo-ad-proof.tex`、`examples/myojo-ad-proof.pdf` | `render/myojo-ad-proof/` |
 | 明星の掲載原稿（継続表） | `examples/myojo-ad-proof-long.tex`、`examples/myojo-ad-proof-long.pdf` | `render/myojo-ad-proof-long/` |
 | 岡部の演習資料（短い表） | `examples/okabe-interviewer-exercise.tex`、`examples/okabe-interviewer-exercise.pdf` | `render/okabe-interviewer-exercise/` |
