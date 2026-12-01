@@ -1,6 +1,6 @@
 # 経営コンサルタントの文書の型
 
-Whitfield Components Ltd 日本事業の支払診断・実行案・試行、Marston Carton Packaging Ltd の2工場の原価診断、Pioneer Trade Distribution Inc の購買診断・削減実績の報告・月次点検の引継ぎに使う。本文は英語、Holt の日付は `07 Oct 2024` の形式。Nicholas の PC の時刻は Europe/London。受領した記録の時刻とタイムゾーンは原資料に従う。Office の型は開いて別名保存する。
+Whitfield Components Ltd 日本事業の支払診断・実行案・試行、Marston Carton Packaging Ltd の2工場の原価診断、Pioneer Trade Distribution Inc の購買診断・削減実績の報告・月次点検の引継ぎ、Meadowbank Care Cooperative の購買調査と契約に使う。本文は英語、Holt の日付は `07 Oct 2024` の形式。Nicholas の PC の時刻は Europe/London。受領した記録の時刻とタイムゾーンは原資料に従う。Office の型は開いて別名保存する。
 
 | 型 | 組織と用途 | ファイル | 見た目 |
 |---|---|---|---|
@@ -24,12 +24,15 @@ Whitfield Components Ltd 日本事業の支払診断・実行案・試行、Mars
 | First-off bench card | Marston Carton Packaging Ltd。Caroline Wood が Trafford T2・Warrington W1 の作業台に置く交代用の早見表 | `marston-bench-card.cls` | A5縦2頁（両面・長辺とじ）。Marston の折り箱ロゴと琥珀の上罫、番号・版・発効日のフッタ |
 | Buying exception guidance | Pioneer Trade Distribution Inc。調達部長の Meera Kulkarni が、申請に必要な証拠、回付先、判断の記録方法を示す現行要領 | `pioneer-exception-guidance.cls` | Letter縦。表紙なし。合流する経路のロゴ、青緑の縦帯と節見出し、白地の管理欄、淡い青緑の手順表 |
 | Trading terms on file | Pioneer Trade Distribution Inc。Meera が Buying で保管する仕入先別の数量条件と単価の記録 | `pioneer-trading-terms.cls` | Letter縦。表紙なし。Pioneer の合流経路ロゴと青緑の縦帯、右上に `BUYING / COMMERCIAL TERMS`。淡青緑の5列の条件表 |
+| Purchasing request guidance | Meadowbank Care Cooperative。Colin Houghton が施設の事務担当者に回付と控えの残し方を示し、Nicholas に渡す | `meadowbank-purchasing.cls` | A4縦。橋のロゴ、苔緑の上罫と区分、生成りの管理欄。3列の回付表 |
+| Purchasing request worked example | Meadowbank Care Cooperative。Colin が受付・回付・承認欄の記入例を説明する | `meadowbank-purchasing.cls` | A4縦。共通レターヘッド、記入値と確認方法を並べた3列の表 |
+| Purchasing review agreement | Meadowbank Care Cooperative が発行し、Colin と Holt 側の承認者が署名する契約原紙 | `meadowbank-purchasing.cls` | A4縦。共通レターヘッド、番号付き条項、左右に両社の署名欄。署名入り原紙をスキャン |
 
 ## Holt & Reeves 共通
 
 ロゴは上下辺が水平な平行四辺形を2枚使い、左下に紫灰、右上に茶赤を置いて社名を添える。濃い紫灰 `302435` を本文・表見出し背景、茶赤 `964B37` を罫線・注記・修正指示、薄い茶灰 `F4ECE8` を管理欄・合計欄に使う。表見出しの文字は白。英字は Liberation Sans、日本語が入る箇所は Noto Sans CJK JP。Excel はセルごとにフォントが決まるため、日本語を含むセルには書式適用後に書体名だけを Noto Sans CJK JP に替える。
 
-文書番号は `HRA-<案件>-<種別>-<西暦4桁>-<連番3桁>`。案件符号は Whitfield が `WHI-DIAG`、Marston が `MAR-COST`、Pioneer が `PIO-BUY`。種別は Evidence note が `EV`、Meeting record が `MIN`、Review memorandum が `REV`、Process timings が `TIM`、Diagnosis briefing が `BRF`。Cost diagnosis は歩留まり比較が `YLD`、設備回収が `CAP`。Whitfield finance schedules は旧試算が `EST`、訂正内訳が `REC`、初期費用の発生時期が `CST`。Pioneer buying schedules は仕入先選定が `SEL`、例外理由の再分類が `EXC`。Client note は `NTE`。例は `HRA-PIO-BUY-SEL-2025-001`、`HRA-PIO-BUY-EXC-2025-001`、`HRA-PIO-BUY-BRF-2025-001`。改訂で番号を引き継ぐ場合は版を別記する。制作時の番号・作成者・日付は計画と事実の台帳に合わせる。
+文書番号は `HRA-<案件>-<種別>-<西暦4桁>-<連番3桁>`。案件符号は Whitfield が `WHI-DIAG`、Marston が `MAR-COST`、Pioneer が `PIO-BUY`、Meadowbank が `MEA-BUY`。種別は Evidence note が `EV`、Meeting record が `MIN`、Review memorandum が `REV`、Process timings が `TIM`、Diagnosis briefing が `BRF`。Cost diagnosis は歩留まり比較が `YLD`、設備回収が `CAP`。Whitfield finance schedules は旧試算が `EST`、訂正内訳が `REC`、初期費用の発生時期が `CST`。Pioneer buying schedules は仕入先選定が `SEL`、例外理由の再分類が `EXC`。Client note は `NTE`。例は `HRA-PIO-BUY-SEL-2025-001`、`HRA-PIO-BUY-EXC-2025-001`、`HRA-PIO-BUY-BRF-2025-001`。改訂で番号を引き継ぐ場合は版を別記する。制作時の番号・作成者・日付は計画と事実の台帳に合わせる。
 
 ### Whitfield の支払試行と拡大判断
 
@@ -339,7 +342,17 @@ def finish_phase_sheet(sheet, last_row):
 
 `\documentclass{whitfield-engagement}` とし、プリアンブルで `\wcecontrol{文書番号と版}{発行日}{発行者}{右上の区分}{宛先}` を設定する。本文は `\wcetitle{表題}`、節は `\wcsection{節見出し}`。区分は依頼書が `ENGAGEMENT REQUEST`、合意書が `ENGAGEMENT AGREEMENT`。番号は依頼書 `WCL-JP-FIN-REQ-<年>-<3桁>`、合意書 `WCL-JP-FIN-AGR-<年>-<3桁>`。日付は `20 Jul 2026` の形式で、着手日・期間は条項に記す。合意書では条項番号を本文の見出しに含める。
 
-合意書には `\wcesignatures{顧客署名者と役職}{署名日}{顧客署名の像}{Holt 署名者と役職}{署名日}{Holt 署名の像}` を使う。署名の像は名前の活字表示とは別に置き、紙面と一緒に取り込む。手書き部分は成形段階で `prompts/build.md` の手書きの手順に従う。TeX のクラス2つが見つかるよう `TEXINPUTS` に型のディレクトリを追加し、依頼書は `bin/tex`、合意書は `bin/tex` で作った署名済み原紙を `bin/scan` に通す。
+合意書の本文末尾に `\wcesignatures` を置く。各社について氏名と役職、署名日、画像を挿入する TeX コマンドの順に渡す。`whitfield-engagement.cls` が `graphicx` を読み込むので、プリアンブルは上記のままでよい。画像は実行専用の作業フォルダに置き、入力 TeX と同じフォルダならファイル名、別のフォルダなら絶対パスを `\includegraphics` に渡す。署名前の原紙では第3・第6引数に `{}` を渡す。手書き部分は `prompts/build.md` の手順に従う。
+
+```latex
+\wcesignatures
+  {Kenneth Townsend, CFO}{20 Jul 2026}
+  {\includegraphics[width=\linewidth,height=8mm,keepaspectratio]{kenneth-signature.png}}
+  {Elizabeth Hargreaves, Partner}{20 Jul 2026}
+  {\includegraphics[width=\linewidth,height=8mm,keepaspectratio]{elizabeth-signature.png}}
+```
+
+`TEXINPUTS` に型のディレクトリを末尾コロン付きで指定し、両方のクラスが見つかるようにする。依頼書と署名済み原紙は `bin/tex <入力.tex> <出力.pdf>` で組む。合意書は `bin/scan <原紙.pdf> <署名済み.pdf> --quality 85` で画像のみの PDF にし、`bin/render` で両社の署名、活字の氏名と署名日、管理欄を全ページ確認する。
 
 ## Marston 発行の作業標準 PDF
 
@@ -419,3 +432,50 @@ Nicholas が 2026 年 9 月 18 日に Meera に渡す報告では、削減実績
 顧客の日程表は `tex:denton-close-calendar.cls` を使う。LuaLaTeX の入力に `\documentclass{denton-close-calendar}`、プリアンブルに `\dentoncontrol{日程表番号と版}{発行日}{発行者}` を指定する。日付は `22 Jan 2026` の形とし、番号と版は計画・台帳に従う。本文では `\dentontitle{表題}` と `\dentonsection{節見出し}` を使う。日程は `dentonschedule` に4つの列見出しを渡し、`\dentonentry{営業日}{日付}{工程と担当}{締切または証拠}` を実データ分追加する。日程の予定と確認済みの実績は節と列見出しで区別する。型のディレクトリを `TEXINPUTS` に追加し、末尾を `:` として `bin/tex` で組む。
 
 Holt の案件符号は `DEN-CLOSE`。定例の資料には Holt 共通の Word・PowerPoint の型、顧客向け点検手順には `holt-client-note.cls` を使う。日付・証憑の受領・照合・締め承認を突き合わせる Excel と Teresa の社内経費照合は、各担当者が明細にフィルタをかける `Working sheet`（型なし）を使う。営業日、時刻、GBP の列は目的に合わせて書式を分ける。
+
+## Meadowbank の購買調査と契約（b012）
+
+| 発行元・文書 | 使う型 | 成形と保管 |
+|---|---|---|
+| Meadowbank / Colin の購買要領・記入見本 | `tex:meadowbank-purchasing.cls` | それぞれ英語のテキスト PDF として組み、Downloads に保存。部署の現在の手順と調査用に渡せる項目を本文で区別する |
+| Holt の調査案・選択肢・見積説明 | `holt-diagnosis.pptx` | Proposals に版ごとに保存。表紙で説明先・日付・作成者・文書番号を明示。回付図は Process Figure、案の比較は Two Columns、見積りの根拠は Evidence Table を使う |
+| Holt の訪問・分析の人日配分 | `holt-whitfield-finance.xlsx` | Holt 共通の Cost timing シートを書き換え、Proposals に保存。列構成と印刷の手順は下記 |
+| Holt / Joanne のデータ提供条件の赤字 | `holt-review-memo.docx` | `Holt Kicker` は `DATA PROVISION / CONTRACT REVIEW`。元の条件と提案する変更が判別できる形で、変更者・日付・照会先を残す。Holt の契約レビューとして Clients/Meadowbank に保存 |
+| Meadowbank の署名済み契約書 | `scan:tex:meadowbank-purchasing.cls` | Meadowbank 発行の原紙で両社の署名・署名日を記し、全ページを画像のみの PDF にして Clients/Meadowbank に保存 |
+| 合意の連絡 | EML | 実際の差出人・宛先・件名・返信の関連を持たせ、時刻は Europe/London のオフセット付きで記す |
+
+### Holt の管理番号と配分表
+
+案件符号は `MEA-BUY`。種別は説明資料が `BRF`、人日配分が `PLN`、契約レビューが `REV`。管理欄の記入例は `HRA-MEA-BUY-PLN-2025-001 v1.0`、`16 May 2025`、`Connor Atkinson`。最終の契約条件は 19 May 2025 に合意した3施設・10週・GBP 68,000。提案稿は各版の時点の案を示す。文書番号・版・日付・作成者と明細は計画・原稿・台帳に合わせる。
+
+`holt-whitfield-finance.xlsx` を別名で開き、`Cost timing` を `Visit and analysis` に改名して使う。保存時に他の2シートを除く。シートを改名した場合も下記の印刷範囲を設定する。A2 に表題、A4 に番号と版、D4 に日付型の値、F4 に作成者。列幅 A:H の目安は 12 / 32 / 22 / 22 / 15 / 15 / 15 / 40。行6を次の見出しで上書きし、7行目から原稿にある明細だけを入れる。下表のスタイル名に `Holt ` を付けて適用する。
+
+| 列 | 見出し | 明細のスタイル |
+|---|---|---|
+| A | Ref. | `Index` |
+| B | Activity | `Text` |
+| C | Site / coverage | `Text` |
+| D | Role | `Text` |
+| E | Visit (days) | `Hours` |
+| F | Analysis (days) | `Hours` |
+| G | Total (days) | `Hours` |
+| H | Basis / dependency | `Text` |
+
+A・E:G の見出しは `Holt Number Header`、他は `Holt Text Header`。G の行計は例えば `=SUM(E7:F7)`。明細行高は30 ptを起点に折返しに応じて広げる。数値は右寄せ、次の文字列の列は左インデント1。集計が必要な場合は次行の A:D を結合して `Holt Total Label`、E:G に明細列の SUM と `Holt Total Hours`、H に集計範囲と `Holt Total Label`。行高は25 pt以上。注記はさらに次行の A:H を結合し `Holt Note`、27 pt以上。人日の合計と固定報酬は別の値として示す。
+
+印刷は A4横、横1ページ・縦自動。行6を続頁に繰り返し、範囲を `A1:H<最終行>` に更新する。印刷フッタ左に番号・日付・作成者を ` | ` でつなぎ、Liberation Sans 9 pt・紫灰 `302435`。右のページ番号は型を継承する。明細の右に続く説明、全文書番号と隣接欄、続頁見出し、集計と注記を印刷で確認する。
+
+### Meadowbank 発行の TeX 文書
+
+発行元の橋の図形と社名を左、`CENTRAL OFFICE` を右に置く。本文は青墨 `263844`、橋・罫線・節見出し・表の見出し背景は苔緑 `4C6244`、管理欄と表の横罫は生成り `EFEDE1`。欧文は Liberation Sans、日本語は Noto Sans CJK JP。表紙なしの A4縦。フッタに文書番号・版・日付・ページ番号が入る。
+
+番号は `MBC-OPS-PUR-<種別>-<西暦4桁>-<連番3桁>`。要領は `GD`、記入見本は `EX`、契約は `AGR`。同じ文書の改訂は番号を維持して版を更新する。見本は `MBC-OPS-PUR-GD-2025-001` と `MBC-OPS-PUR-EX-2025-001` が版 `1`、`14 Apr 2025`、`Colin Houghton`。契約見本は `MBC-OPS-PUR-AGR-2025-001`、版 `1`、`19 May 2025`、`Colin Houghton`。実際の値は計画・原稿・台帳に従う。
+
+LuaLaTeX の入力に `\documentclass{meadowbank-purchasing}` を指定し、プリアンブルで `\mbccontrol{番号}{版}{日付}{発行者}` を設定する。本文冒頭は `\mbctitle{区分}{表題}`。区分は `PURCHASING GUIDANCE`、`WORKED REQUEST EXAMPLE`、`ENGAGEMENT AGREEMENT`。管理欄に渡す引数には値だけを入れ、版には数字を渡す。フッタでは型が `Issue 1` のように表示する。節見出しは `\mbcsection{見出し}`。
+
+- **購買要領**は適用範囲、受付から承認まで、記録と引渡しの節で構成する。回付を表にする場合は `\begin{mbcregister}{Step}{Request or check}{Action and record}` を使う。
+- **記入見本**は例の状況、記入済み欄、調査に渡す情報の節で構成する。記入値は `\begin{mbcregister}{Line}{Field and value}{What to check}` に並べ、購買の依頼参照、受付・承認の原時刻、原記録に戻る方法を記す。診療の判断を要する項目は区分と回付だけ示し、診療内容や個人を特定する記録を表示しない。
+- 表には `\mbcentry{番号}{項目}{説明}` を実データ分だけ置き、`\end{mbcregister}` で閉じる。先頭列は右寄せで、次の文字列との間に両セル各7 ptの余白がある。続頁には列見出しが入る。
+- **契約書**は当事者と発効、対象と期間、成果物と責務、データ提供と除外、固定報酬、範囲変更の条項に本文を置く。章番号は `\mbcsection{1. Parties and effective date}` のように見出しに含める。末尾の `\mbcsignatures{Colin の氏名と役職}{署名日}{署名画像}{Holt 側署名者の氏名と役職}{署名日}{署名画像}` は両社を横に並べる。署名画像は実行専用の作業フォルダに置き、画像名か絶対パスを渡す。空の原紙を作る場合は画像引数を空にする。手書き欄の成形は `prompts/build.md` の手順に従う。
+
+型のディレクトリを末尾コロン付きで `TEXINPUTS` に加えて `bin/tex <入力.tex> <出力.pdf>` で組む。要領と記入見本はテキスト層を保持する。契約書は筆跡を載せた原紙を `bin/scan <原紙.pdf> <署名済み.pdf> --quality 85` に通す。すべての出力を `bin/render` で全ページ点検する。

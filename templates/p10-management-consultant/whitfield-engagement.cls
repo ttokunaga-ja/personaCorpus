@@ -1,6 +1,7 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{whitfield-engagement}[2026/04/13 Whitfield Japan engagement papers]
 \LoadClass{whitfield-payment-procedure}
+\RequirePackage{graphicx}
 
 \newcommand{\wcecontrol}[5]{%
   \wccontrol{#1}{#2}{#3}%

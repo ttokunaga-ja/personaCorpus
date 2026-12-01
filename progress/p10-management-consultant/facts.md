@@ -315,3 +315,29 @@
 - 2月24日09:21 GMT、Kenneth → Nicholas・Siobhan（Cc Connor）「Identity of the close reviewer」、名寄せの回答を別件名の新規メールで送る。添付なし。
 - 3月17日11:21 GMT、Nicholas → Kenneth（Cc Siobhan）「March approval slot map」。HRA-WHI-DIAG-BRF-2025-010 v1.0 の投影資料から書き出した PDF を実添付し、Japan Finance 側の照合を頼む。
 - 3月26日11:34 GMT、Nicholas → Kenneth（Cc Siobhan・Connor）「March decision and next window」、比較 PDF と別添集計 XLSX を実添付。3月27日09:16 GMT、Kenneth → Nicholas（同Cc）が「Re: March decision and next window」で先信を引用し、現行継続と再照会を確認。返信に新規添付なし。
+
+## Meadowbank の混在票と購買時刻の確認
+
+- Colin Houghton が4月14日に購買要領 MBC-OPS-PUR-GD-2025-001 と記入見本 MBC-OPS-PUR-EX-2025-001（ともに Issue 1）を渡した。4月15日10:30の確認は Colin・Nicholas・Neha。
+- 記入見本 MB-214 は既存 Site 02 の4月10日の例。ペーパータオル6箱の購買行は受付控えの09:12から承認台帳の11:46まで2時間34分（BST）。同票の別行は臨床側への回付区分だけを示す。
+- 現行の購買経路は施設で受付、施設事務で行を区分、購買承認者が決裁、その後発注へ引渡し。臨床側への回付は施設内で別経路に進み、購買時間の測定は受付から購買承認まで。
+- 施設側から渡すのは Site code、Purchasing line ref、Received at、Purchase approved at の4列。施設コードと購買行参照を照合キーにし、原時刻は受付控え・承認台帳に戻って Colin が確認する。票全文・自由記述・臨床情報は渡さない。
+- 承認日時の空欄は承認待ちとして扱い、承認済みなのに原時刻が欠ける場合、日付のみ、時刻逆転は要照会。いずれも仮の時刻を補わず、両端を確認できるまで時間を計算しない。
+
+## Meadowbank の範囲審査と固定報酬の合意
+
+- 4月28日11:30に Nicholas・Elizabeth・Joanne が審査。Elizabeth は全施設展開を差し戻して3施設の証拠収集を先行させ、Joanne は混在票全文の受領案を戻した。
+- 選択肢 HRA-MEA-BUY-BRF-2025-003 は4月25日 Nicholas の v0.1、28日 Elizabeth の v0.2 赤字、5月1日 Nicholas の v0.3。データ条件 HRA-MEA-BUY-REV-2025-001 は4月29日 Nicholas の v0.1、30日 Joanne の v0.2 赤字。
+- 5月12日10:30に Colin・Nicholas・Neha が3施設・10週を見積りの前提にした。既存の施設コードは Site 01、Site 02、Site 03。各施設4枠の面談を予定し、契約時点で実施実績はない。
+- 人日配分 HRA-MEA-BUY-PLN-2025-001 は Connor の5月9日 v0.3 と5月16日 v1.0。訪問は各施設5人日で15人日、机上は明細検証12、比較と照会18、報告・引継ぎ15で45人日、総計60人日。
+- Colin 向けの見積説明 HRA-MEA-BUY-BRF-2025-006 v1.0 は5月16日の PPTX と同内容の回覧 PDF。GBP 68,000 の内訳は訪問・経路確認18,000、検証・分析42,000、報告・引継ぎ8,000。配分 XLSX は別添。
+- 5月19日に Colin（Meadowbank 事務長）と Elizabeth（Holt パートナー）が MBC-OPS-PUR-AGR-2025-001 Issue 1 に署名。既存3施設・5月20日〜7月28日の10週・固定報酬 GBP 68,000。臨床業務と全施設展開を除き、範囲変更は両社の書面承認。
+- 納入物は現行経路図、承認時間の分析と推奨策、月次点検の引継ぎ。Meadowbank が4列を抽出し、Colin が照会を担当。Holt は指定案件チームにアクセスを限定し、Meadowbank の最終成果物受領後30暦日以内に作業用抜粋を削除する。
+
+## Meadowbank の購買資料・契約の送付
+
+- 全通 BST（+01:00）。Colin は colin@meadowbank-care.example、Nicholas は nicholas@holt-reeves.example、Elizabeth と Joanne は elizabeth@holt-reeves.example と joanne@holt-reeves.example。
+- 4月14日13:08 Colin→Nicholas「Purchasing request papers」。購買要領 PDF と記入見本 PDF を添付。
+- 5月2日11:19 Nicholas→Colin「Timing fields for the review」（項目辞書 XLSX 添付）→5月6日09:21 Colin→Nicholas「Re: Timing fields for the review」（元メールを引用、今回の添付なし）。
+- 5月16日11:12 Nicholas→Colin「Papers for Monday’s agreement」。見積説明 PDF と人日配分 XLSX を添付。
+- 5月19日12:18 Colin→Nicholas、Cc Elizabeth・Joanne「Purchasing review agreement」。署名済み契約スキャン PDF を添付。
