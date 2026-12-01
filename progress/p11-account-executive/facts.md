@@ -24,6 +24,23 @@
 - Calebは09-19までにField Operationsの対象期間の明細を提出する担当。Divyaが受領後に割当履歴と日付範囲を突合する。翌春の更新判断でも9月の全社80%は未判定として扱う。
 - スレッド「September adoption check」：①09-11 15:08 Janet → Michelle、Divya。②09-12 14:22 Michelle → Janet、Cc Divya「Re: September adoption check」。②で①の未着の説明を引用。両通とも添付なし。
 
+## Field Operationsの再抽出と週境界
+
+- 2024-10-10 10:30、Caleb Dunn（`caleb@jdh-route.example`）・Divya・Michelleが電話で確認。10月25日までにCalebが再抽出と照合状況を返し、Divyaが範囲と割当履歴を確認する。9月16〜22日（週38）の朝会集計は別期間のシフト別イベント件数で、照合から全行除外。
+- 再抽出は2024-08-13 00:00以上、09-12 00:00未満のDenver現地時刻（MDT、UTC−06:00）。画面指定は08/13/2024〜09/11/2024の両端日を含む。CSVのUTC時刻をDenverへ換算し、業務利用のあった契約席を窓全体で1回だけ数える。
+- Calebの夜間当番表は22:00〜翌06:00を開始日でラベル付け。照合CSVの週はDenver現地の月曜00:00始まり。09-08 23:58 MDT（09-09 05:58Z）と09-09 00:03 MDT（06:03Z）は同じ09-08夜勤だが週開始日は09-02／09-09。09-12 00:00 MDT（06:00Z）は09-11夜勤でも期間外。
+- 「JDH September field activity detail」：①10-02 10:21 Michelle → Caleb（Cc Divya）、添付なし。②10-04 09:18 Caleb → Michelle（Cc Divya）「Re: JDH September field activity detail」、①の日付範囲を引用し、`field_activity_week_38.csv` を添付。
+- 「JDH field activity re-export」：①10-10 14:08 Michelle → Caleb（Cc Divya）、添付なし。②10-25 09:22 Caleb → Michelle（Cc Divya）「Re: JDH field activity re-export」、①の日付と照合条件を引用し、抽出画面PNG、対象窓の活動CSV、席別の記録充足CSVを添付。
+
+## Field Operationsの欠測照合と3部門の購買報告
+
+- Field Operationsの140枠は、割当と当番記録を照合できた104枠、割当キーは照合できたが夜間記録の裏付けが足りない24枠、当時の割当キーが未確定の12枠の排他的な区分。未照合36枠も、照合済み104枠も稼働席数を表さない。104枠だけの率の案は11月4日のDivyaの赤字で取り下げ。
+- 11-08 09:30〜09:55の部門会はMichelle、Divya、Janet、Caleb、Morgan Hale、Renee Benton、Nora Webb。Calebは24枠の夜間当番の裏付け、Janetは12枠の割当キーを11-22までに探す。11-22時点でどちらの欠測も解消せず、追加証拠の照合はDivyaが担当。
+- 部門会の投影版と手元PDFは HBC-JDH-20241107-WRK-01 v1.0。11-07 16:02 Michelle → Caleb、Janet、Morgan、Renee、Nora（Cc Divya）「Friday field records discussion」でPDFを添付。11-22 13:36 Caleb → Janet、Michelle（Cc Divya）「Older night desk records」は独立メール、添付なし。
+- Janetに返す比較は2024-03-23〜04-21と08-13〜09-11の各30日間。Dispatch 126→129／150、Customer Care 64→66／80、Billing 22→26／50、小計212→221／280（+9席）。Field Operationsは比較表から除き、9月の全社80%は未判定のまま。
+- 送付物は説明メモ HBC-JDH-20241127-ADP-01 v1.0（DOCXとPDFは同版）と、本文から参照する別添集計 HBC-JDH-20241126-ADP-01 v1.0（XLSX）。①11-27 11:36 Michelle → Janet（Cc Divya）「JDH September department comparison」でPDF・XLSXを添付。
+- ②12-03 09:28 Janet → Michelle（Cc Divya）「Re: JDH September department comparison」。①の三部門での引用条件を引き、購買でも三部門に限り、翌春の更新資料でも全社判定を保留する。添付なし。
+
 ## 5月開始の年間更新と支援引継ぎ
 
 - 2025-04-18合意。2025-05-01〜2026-04-30の1年間、上限480席、運用支援を含め年額USD 232,000。従来の420席で未利用の枠は各部門で再割当を精査し、新しい業務向けの60席は36席と24席の2組に分け、名簿・責任者・練習枠が揃った組から割り当てる。
