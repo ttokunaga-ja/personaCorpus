@@ -1,0 +1,6 @@
+日本語候補	英語候補	単位	5月に含める基準	石井さんとの読み合わせ
+品目	Item	—	対象3品のSKUに対応	品番は別欄 Stock code
+倉庫入荷	Warehouse receipts	個	倉庫入荷確定日が5月1〜31日	換算後個数を使う。箱数を表示しない
+直営店販売	Store sales	個	店頭POS販売日が5月1〜31日	直営24店。通販を除く
+店頭返品受付	Store returns accepted in May	個	店頭POS受付日が5月1〜31日	正の個数を別欄に置く。短い候補 Store returns で受付月の意味が伝わるか要確認
+差引	Net store sales	個	5月販売から5月受付の返品を減算	KD110は68−3＝65個。前月に売って5月に戻った分も返品に含む
