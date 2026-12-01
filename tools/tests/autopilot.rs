@@ -202,6 +202,7 @@ impl Fixture {
         c.arg("autopilot")
             .args(a)
             .current_dir(&self.r)
+            .env_remove("CORPUS_JOB")
             .env("CORPUS_BASE", &self.r)
             .envs(self.env.iter().cloned())
             .stdout(Stdio::piped())

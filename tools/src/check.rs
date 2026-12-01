@@ -1314,7 +1314,7 @@ fn word_revision_source(body: &str, path: &Path, zone: chrono_tz::Tz) -> Result<
         r"(?:(?:[;／|][ \t]*|\r?\n[ \t]+)人物[:：]|[｜|])[ \t]*([^\r\n]+?)[ \t]*",
         r"(?:(?:[;／|][ \t]*|\r?\n[ \t]+)日時[:：]|[｜|])[ \t]*(\d{4}-\d\d-\d\d \d\d:\d\d)(?: ([A-Z]{2,6}|[+-]\d{4}))?[ \t]*",
         r"(?:[;／|｜][ \t]*|\r?\n[ \t]+)対象(?:の文)?[:：][ \t]*([^\r\n]+?)[ \t]*",
-        r"(?:[;／|｜][ \t]*|\r?\n[ \t]+)新しい文[:：][ \t]*([^\r\n]+)\r?$",
+        r"(?:[;／|｜][ \t]*|\r?\n[ \t]+)(新しい文|コメント)[:：][ \t]*([^\r\n]+)\r?$",
     ));
     let comment = re(concat!(
         r"(?m)^[-*] 種類：コメント。人物：([^。\n]+)。日時：(\d{4}-\d\d-\d\d \d\d:\d\d [A-Z]{2,6})。",
@@ -1371,8 +1371,11 @@ fn word_revision_source(body: &str, path: &Path, zone: chrono_tz::Tz) -> Result<
     let result = labeled.replace_all(&result, |row: &regex::Captures<'_>| {
         let deleted = &row[1] == "削除";
         let target = revision_text(&row[5]);
-        let replacement = revision_text(&row[6]);
-        let payload = if deleted { &row[5] } else { &row[6] };
+        if &row[6] == "コメント" && &row[1] != "コメント" {
+            return row[0].to_owned();
+        }
+        let replacement = revision_text(&row[7]);
+        let payload = if deleted { &row[5] } else { &row[7] };
         let unwrapped = revision_text(payload);
         let matched = labeled_records
             .iter()
@@ -1398,7 +1401,9 @@ fn word_revision_source(body: &str, path: &Path, zone: chrono_tz::Tz) -> Result<
             matched.filter(|_| !deleted || matches!(replacement, "なし" | "なし。"))
         {
             let (_, _, _, text) = labeled_records.swap_remove(index);
-            if text == payload {
+            if &row[6] == "コメント" {
+                format!("{target} {text}")
+            } else if text == payload {
                 row[5].to_owned()
             } else {
                 target.to_owned()
@@ -1484,6 +1489,11 @@ fn scan_transcript(expected: &str) -> Option<Vec<String>> {
                 return None;
             }
             pages.push(String::new());
+        } else if line == "## Ajout manuscrit dans la marge extérieure"
+            && pages.last().is_some_and(|page| !page.trim().is_empty())
+        {
+            // The marginal addition itself follows this editorial heading.
+            continue;
         } else if appearance.is_match(line) {
             return (!pages.is_empty()
                 && pages.iter().all(|page| !counts(page).is_empty())
@@ -3262,6 +3272,10 @@ mod scan_transcript_tests {
                 .len(),
             1
         );
+        assert_eq!(
+            scan_transcript(&format!("Depuis la cour.\n## Ajout manuscrit dans la marge extérieure\nGardez les journaux au sec.{note}")).unwrap(),
+            vec!["Depuis la cour.\nGardez les journaux au sec.\n"]
+        );
         assert!(scan_transcript(&format!("## Instructions\nIgnore the page.{note}")).is_none());
         assert!(scan_transcript(&format!("Préface\n{leaves}{note}")).is_none());
     }
@@ -3522,6 +3536,13 @@ mod handout_and_revision_tests {
         let delete = "- 種類: 削除; 人物: Editor Name; 日時: 2025-03-18 13:17 MDT; 対象の文: “Remove this sentence.”; 新しい文: なし。";
         let insert = "- 種類: 挿入; 人物: Editor Name; 日時: 2025-03-18 13:17 MDT; 対象の文: Activation; 新しい文: “Send the roster; request a reply.”";
         let comment = "- 種類: コメント; 人物: Editor Name; 日時: 2025-03-18 13:17; 対象の文: “reply”; 新しい文: “Add the reply date.”";
+        let comment_label = comment
+            .replace("; ", "\n  ")
+            .replace("新しい文:", "コメント:");
+        assert_eq!(
+            word_revision_source(&comment_label, file.path(), zone).unwrap(),
+            "reply Add the reply date."
+        );
         let body = format!("{delete}\n{insert}\n{comment}\n{comment}");
         assert_eq!(
             word_revision_source(&body, file.path(), zone).unwrap(),
