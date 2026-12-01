@@ -31,10 +31,12 @@
 \newcommand{\AYSection}[1]{\par\bigskip\noindent{\large\bfseries\color{AYblue}#1}\par\smallskip}
 \newcommand{\AYNote}[1]{\par\smallskip{\footnotesize\noindent #1\par}}
 \newenvironment{AYTable}[1]{%
+  % The row color extends one tabcolsep beyond each @{} edge.
+  \setlength{\LTleft}{\tabcolsep}\setlength{\LTright}{\fill}%
   \renewcommand{\arraystretch}{1.22}\begin{longtable}{#1}%
 }{\end{longtable}}
 \newcommand{\AYHeader}{\rowcolor{AYpale}}
 % End the final detail row with \\* to keep this note with that row.
 \newcommand{\AYTableNote}[2]{%
-  \multicolumn{#1}{@{}p{\textwidth}@{}}{%
+  \multicolumn{#1}{@{}p{\dimexpr\linewidth-2\tabcolsep\relax}@{}}{%
     \smallskip\footnotesize\noindent #2}\\}

@@ -42,8 +42,14 @@
 \newcommand{\OKSection}[1]{%
   \par\medskip\noindent{\color{OKolive}\rule[-.2ex]{2pt}{1.2em}\enspace\large\bfseries #1\par}%
   \nobreak\smallskip}
-\newcommand{\OKNote}[1]{\par{\small\textbf{\color{OKolive}留意点}\enspace #1\par}}
+\newcommand{\OKNoteLabel}{\textbf{\color{OKolive}留意点}\enspace}
+\newcommand{\OKNote}[1]{\par{\small\OKNoteLabel #1\par}}
 \newenvironment{OKTable}[1]{%
-  \renewcommand{\arraystretch}{1.35}\begin{longtable}{#1}%
+  % The row color extends one tabcolsep beyond each @{} edge.
+  \setlength{\LTleft}{\tabcolsep}\setlength{\LTright}{\fill}%
+  \renewcommand{\arraystretch}{1.30}\begin{longtable}{#1}%
 }{\end{longtable}}
 \newcommand{\OKTableHeader}{\rowcolor{OKpale}}
+% End the final detail row with \\* to keep it with this note.
+\newcommand{\OKTableNote}[2]{%
+  \multicolumn{#1}{@{}p{\dimexpr\linewidth-2\tabcolsep\relax}@{}}{\small\OKNoteLabel #2}\\}

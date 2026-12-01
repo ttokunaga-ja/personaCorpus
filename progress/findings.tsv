@@ -5879,3 +5879,5 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-01	p15-recruiter-people-ops	b015	build-review	0	V2	Documents/採用/法人研修窓口採用/2025-06-30_窓口の継続面接記録.docx	1ページ目の題直下の文書番号・版と作成日・作成者が本文と同じNormal書式になっている。型が管理欄に指定する9 ptのMW Metadata書式が適用されていない。
 2026-12-01	p15-recruiter-people-ops	b015	build-review	0	V2	Documents/採用/法人研修窓口採用/2025-07-02_条件検討の確認事項.xlsx	2ページ目「候補者別条件」は文書番号・版・作成日・作成者が印刷され、提示額と着任日も原稿どおり空欄だが、型の会社名・人事とページ番号（2 / 2）のフッタがシートに設定されておらず印刷されない。
 2026-12-01	p15-recruiter-people-ops	b015	build-review	1	V2	Documents/採用/法人研修窓口採用/2025-07-02_条件検討の確認事項.xlsx	2ページ目に会社名・人事と2 / 2が表示され、提示額と着任日は原稿どおり空欄だが、確認事項・候補者別条件の両シートの右フッタは固定文字列1 / 2・2 / 2で、型の自動ページ番号 &P / &N が維持されていない。
+2026-12-01	p07-humanities-researcher	b012	build-review	0	V1	Pictures/Reading-diagrams/Lesekalender - edition lines.jpg	下段072rでは deuxième édition が (Lesekalender 1868), と同じ行に続くが、現行の受取控えでは版記が次行の紙の左端に独立しており、監査で指摘された旧版の切り抜きが残っている。
+2026-12-01	p07-humanities-researcher	b012	build-review	0	V1	Documents/Letters/11 December - Reading the order slips.eml	実添付 Lesekalender - edition lines.jpg は復号後119,796バイトで指定保存版172,341バイトと不一致で、添付の072r下段では deuxième édition が書名と同じ行に残るが、保存版と現行072rでは紙の左端近くの独立行にある。
