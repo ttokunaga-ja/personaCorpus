@@ -1,0 +1,32 @@
+From: =?utf-8?b?5rih6L66IOWFuOe+jg==?= <norimi.watanabe@asahi-business-systems.example>
+To: =?utf-8?b?55Sw5LitIOe+jueUsQ==?= <miyu.tanaka@asahi-business-systems.example>, =?utf-8?b?6Yi05pyoIOijleS9sw==?= <yuka.suzuki@asahi-business-systems.example>
+Date: Tue, 08 Oct 2024 09:26:00 +0900
+Subject: =?utf-8?b?5Y+W5Ye644GX5LqI6KGM44GuNuS7tg==?=
+Message-ID: <ec6e9bb7-7986-4b45-b881-30c1d72064d2@asahi-business-systems.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============2602975416963893952=="
+
+--===============2602975416963893952==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+田中さん、鈴木さん
+
+渡辺です。10日の取出し予行に使う6件を、昨日、保存完了時刻をずらして二次保管しました。部署、番号、発行日と保存完了日時を並べた索引を添付します。
+
+保存前の元データは鈴木さんに先に渡しています。10日に取り出したものとは別々に控え、元の番号や本文と照らせるようにしてください。索引の時刻は保存完了の時刻です。
+
+今回の作業は用意した6件だけでお願いします。通常の閲覧画面や本番データは使いません。
+
+よろしくお願いします。
+渡辺
+
+--===============2602975416963893952==
+Content-Type: text/csv
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename*=utf-8''1007_%E4%BA%8C%E6%AC%A1%E4%BF%9D%E7%AE%A1%E3%81%AE%E7%B4%A2%E5%BC%95%E5%87%BA%E5%8A%9B.csv
+MIME-Version: 1.0
+
+6YOo572yLOW4s+elqOeVquWPtyzluLPnpajlkI0s55m66KGM5pelLOS/neWtmOWujOS6huaXpeaZggrmpa3li5noqrIsS0ItNDA3Myzlh7rojbfmjqfjgYgsMjAyNC0xMC0wNywyMDI0LTEwLTA3IDE0OjUxCuWWtualremDqCxLQi00MDYxLOWjsuS4iuaYjue0sCwyMDI0LTEwLTA3LDIwMjQtMTAtMDcgMTQ6MjIK57WM55CG6YOoLEtCLTQwMzcs57eg44KB6ZuG6KiILDIwMjQtMTAtMDQsMjAyNC0xMC0wNyAxMzo0MArmpa3li5noqrIsS0ItNDA0NCzlh7rojbfmjqfjgYgsMjAyNC0xMC0wNCwyMDI0LTEwLTA3IDExOjE5Cue1jOeQhumDqCxLQi00MDMyLOe3oOOCgembhuioiCwyMDI0LTEwLTA0LDIwMjQtMTAtMDcgMTA6NDcK5Za25qWt6YOoLEtCLTQwMTgs5aOy5LiK5piO57SwLDIwMjQtMTAtMDMsMjAyNC0xMC0wNyAwOToxOAo=
+
+--===============2602975416963893952==--
