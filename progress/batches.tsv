@@ -252,7 +252,7 @@ p16-clinical-researcher	b014	2026-11-26	30	4	5	0	0	accepted	6676.74
 p11-account-executive	b014	2026-11-26	30	6	2	0	0	accepted	6953.19
 p01-software-engineer	b013	2026-11-26	32	3	1	0	0	accepted	5213.03
 p17-construction-project-manager	b013	2026-12-01	31	7	5	7	0	done	21079.09
-p18-manufacturing-quality-engineer	b015	2026-12-01	29	9	9	1	0	done	21051.71
+p18-manufacturing-quality-engineer	b015	2026-12-01	29	9	9	0	0	done	22040.17
 p03-security-grc-analyst	b013	2026-12-01	37	12	3	0	0	accepted	9862.83
 p04-ml-research-engineer	b013	2026-12-01	27	4	3	0	0	accepted	13012.39
 p01-software-engineer	b014	2026-12-01	28	1	6	0	0	accepted	12916.31
@@ -269,6 +269,8 @@ p20-investigative-journalist	b012	2026-12-01	32	3	4	2	0	done	9460.21
 p11-account-executive	b015	2026-12-01	29	5	2	2	0	done	6159.44
 p03-security-grc-analyst	b014	2026-12-01	27	6	5	2	0	done	7749.96
 p02-site-reliability-engineer	b014	2026-12-01	29	3	1	1	0	accepted	5947.12
-p04-ml-research-engineer	b014	2026-12-01	26	7	1	7	0	done	6606.65
-p12-support-success-lead	b015	2026-12-01	34	9	5	14	0	done	8494.41
-p14-finance-controller	b018	2026-12-01	36	5	8	4	0	done	11170.20
+p04-ml-research-engineer	b014	2026-12-01	26	7	1	6	0	done	8431.27
+p12-support-success-lead	b015	2026-12-01	34	9	5	14	0	done	10418.04
+p14-finance-controller	b018	2026-12-01	36	5	8	4	0	done	12488.88
+p01-software-engineer	b015	2026-12-01	34	6	3	1	0	done	6946.80
+p16-clinical-researcher	b016	2026-12-01	26	6	7	0	0	accepted	13288.39
