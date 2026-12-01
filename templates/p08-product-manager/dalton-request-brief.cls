@@ -42,17 +42,22 @@
   \medskip}
 \newcommand{\DDPSection}[1]{\par\medskip{\large\sffamily\bfseries\color{DDPcopper}#1\par}\nobreak}
 \newcommand{\DDPHead}[1]{\textcolor{white}{\sffamily\bfseries #1}}
+\newcommand{\DDPSalesRecord}[6]{%
+  \fancyhead[R]{\footnotesize\sffamily\bfseries\color{DDPcopper}SALES TALKING POINTS}%
+  \DDPRecord{#1}{#2}{#3}{#4}{#5}{#6}}
 
-% The request title starts well beyond the right-aligned index.
-\newenvironment{DDPRequests}{%
+% Keep the topic clear of the right-aligned index.
+\newcommand{\DDPTable}[2]{%
   \renewcommand{\arraystretch}{1.18}%
   \begin{longtable}{>{\raggedleft\arraybackslash}p{12mm}
                      @{\hspace{6mm}}>{\raggedright\arraybackslash}p{42mm}
                      >{\raggedright\arraybackslash}p{102mm}}
-    \rowcolor{DDPnavy}\DDPHead{No.} & \DDPHead{Request} & \DDPHead{Use and question} \\
+    \rowcolor{DDPnavy}\DDPHead{No.} & \DDPHead{#1} & \DDPHead{#2} \\
     \endfirsthead
-    \rowcolor{DDPnavy}\DDPHead{No.} & \DDPHead{Request} & \DDPHead{Use and question} \\
+    \rowcolor{DDPnavy}\DDPHead{No.} & \DDPHead{#1} & \DDPHead{#2} \\
     \endhead
     \bottomrule
     \endlastfoot
-}{\end{longtable}}
+}
+\newenvironment{DDPRequests}{\DDPTable{Request}{Use and question}}{\end{longtable}}
+\newenvironment{DDPTalkingPoints}{\DDPTable{Topic}{Sales wording}}{\end{longtable}}

@@ -38,3 +38,16 @@
     発行日：#5\quad 配布先：#7\par}\medskip}
 \newcommand{\OFSection}[1]{\par\medskip{\large\bfseries\color{OFteal}#1}\par}
 \newcommand{\OFHead}[1]{\textcolor{white}{\bfseries #1}}
+
+\newcommand{\OFSalesRecord}[6]{%
+  \fancyhead[R]{\small\bfseries\color{OFteal}Sales briefing}%
+  \fancyfoot[L]{\scriptsize\color{OFink}Product Planning | オルタ現場システムズ}%
+  {\LARGE\bfseries\color{OFteal}#1\par}
+  {\small
+   Reference: #2\quad Revision: #3\quad Issued: #4\par
+   Prepared by: #5\quad Sales window: #6\par}\medskip}
+
+\newcommand{\OFSalesCue}[2]{%
+  \par\smallskip\noindent
+  {\bfseries\color{OFteal}\strut #1}\par\nobreak
+  {\fontsize{12}{16}\selectfont #2\par}}

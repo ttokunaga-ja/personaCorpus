@@ -399,3 +399,23 @@
 - 事例スレッド1通目は02-19 09:22 田村→石田「冬季巡回の8例と交代引継ぎ票」。無記名見本PDF KRS-202502-HO-001 v1.0を実添付し、他7例は読み合わせに持参した。
 - 事例スレッド2通目は02-21 09:11 石田→田村「Re: 冬季巡回の8例と交代引継ぎ票」。1通目を引用・参照し、北棟の受付控えの意味と応援から班長への照会時刻を尋ねる。添付なし。
 - 配付は03-14 13:43 石田→田村「小坂の途中交代手順／暦年2025年Q1・FY2024 Q4」。説明PDF OFS-202503-NT-002、班用紙PDF OFS-202503-NT-001、練習PPTX OFS-202503-BR-003 を各v1.0で実添付。
+
+## Daltonの4〜6月向け販売説明と4月16日の読み合わせ
+
+- 対象はオルタ巡回チェック（英文では Patrol Check）の暦年2025年Q2／FY2025 Q1、英語表記は Calendar Q2 2025 / FY2025 Q1。Nathan Hammondの原版は DDP-202504-SP-001 v1.0（4月8日09:10 JST、24項目）。
+- 2025-04-16 10:00〜10:45 JST、石田とNathanが文面を通話で順に確認。日常業務まで引き受けると読めた04・10・18の3項目を修正し、残る21項目は同文・同順で維持する。
+- 藤原が国内商談で案内する導入支援では、導入担当が設定項目と確認の順を案内し、設定値の決定・入力は顧客管理者が行う。日々の現地点検と結果記入は顧客の現場担当が行う。
+- Daltonの販売窓口は製品操作に関する問い合わせをオルタの利用支援へ取り次ぐ。訪問日程や点検結果は顧客側の責任者へ戻し、販売窓口は現地の予定や完了の判断を請け負わない。
+- 04 初期設定（Initial setup）旧文 “We set up Patrol Check for your sites.” → 新文 “Our onboarding team can explain the setup steps. Your site administrator chooses and applies the settings.”
+- 10 点検の実施（On-site inspections）旧文 “We carry out routine inspections at your sites.” → 新文 “Your site staff carry out routine inspections and record the results.”
+- 18 問い合わせ対応（Questions during use）旧文 “We handle your day-to-day operating questions.” → 新文 “Dalton forwards questions about using Patrol Check to Olta product support. Ask your site lead about visit schedules or inspection results.”
+- 石田の言い直し記録は OFS-202504-RP-003。4月16日15:08石田たたきv0.1 → 17日10:16藤原コメント入りv0.2（初稿の作成者・作成日時を保持） → 18日10:27石田確定v1.0。初稿の18 “We can help with your questions.” では照会先と回答者が分かれず、確定文に採らない。
+- 4月21日10:30〜10:55 JSTの通し練習は石田・Nathan。18の後に訪問予定を調べると返したため、通話では訪問日程の質問が続いた時点で顧客側責任者へ戻す一文を用意する。
+
+## Daltonの周知と旧版の差し替え
+
+- 配付する販売説明は石田 OFS-202504-NT-001 v1.0、4月22日10:02英文DOCX・10:21 PDF。両方に04・10・18の3列表を含み、送ったPDFがオルタの共有控え。通話用は石田 OFS-202504-EX-001 v1.0、同日09:38の別PDF。
+- Nathanの更新版は DDP-202504-SP-001 v1.1（4月23日09:05 JST）。4月23日の返信時点でDaltonの商談用フォルダはv1.1、Nathanの手元には通話用PDFを置き、v1.0は履歴保管へ移した。石田のDownloadsの受領旧版も履歴として残る。
+- 4月8日09:24 JST、Nathan→石田、新規「Patrol Check talking points for review」。旧版v1.0の英文PDFを実添付。
+- 送付1通目、4月22日10:46 JST、石田→Nathan、新規「Patrol Check wording for April to June」。OFS-202504-NT-001 v1.0の配付PDFとOFS-202504-EX-001 v1.0の通話用PDFを実添付し、4月24日までの確認を依頼。
+- 同2通目、4月23日09:19 JST、Nathan→石田「Re: Patrol Check wording for April to June」。1通目の本文を引用し返信ヘッダでつなぐ。今回の添付は DDP-202504-SP-001 v1.1 の更新PDFのみ。

@@ -10,13 +10,13 @@
 | 打合せ記録 | オルタ、石田。小野との受付観察、社内の見積り確認と決定 | `olta-minutes.docx` | 共通便箋。日時と参加者・確認事実・決定・担当と期限の4節 |
 | 管理者へのご案内 | オルタ、石田・中川。若松の管理者説明会への案内・準備連絡 | `olta-guidance.docx` | 共通便箋、3節。発信元がオルタのため自社ロゴを使う |
 | 指標の定義・集計 | オルタ、三浦・石田。期間・分母・分子と採用率の照合 | `olta-metrics.xlsx` | A4横、青緑白抜き見出し。7列、分母・分子・比率・目標を分離 |
-| 要望と工数・問い合わせ分類の照合 | オルタ、石田・太田・西村。要望の工数と採否、海外販売で伝える範囲、問い合わせの分類根拠と引継ぎ先を照合 | `olta-requests.xlsx` | A4横、青緑白抜き見出し。先頭に照合順と要望番号または匿名照合番号 |
+| 要望と工数・問い合わせ分類・英文販売説明の照合 | オルタ、石田・太田・西村。要望の工数と採否、問い合わせの根拠と引継ぎ先、英語の原文と修正文を照合 | `olta-requests.xlsx` | A4横、青緑白抜き見出し。先頭に照合順。英文販売説明では対照する英文2列を同幅に取る |
 | 公開までの依存工程 | オルタ、石田・太田・松田。工程の前後関係と再判定に必要な証跡を担当別に照合 | `olta-dependencies.xlsx` | A4横、青緑白抜き見出し。工程順・先行工程・確認予定日を分け、右側に公開条件と対応を置く |
 | 拠点別の利用確認 | オルタ、石田・中川。12拠点の利用と教育を区別して整理 | `olta-sites.xlsx` | A4横、共通書式。7列、教育状況と利用状況を別列にする |
 | 投資回収の前提比較 | オルタ、中野・石田。有償社数、月次寄与、初期費用を条件別に置き、回収月数と未確認事項を比較 | `olta-payback.xlsx` | A4横、共通書式。7列、金額と回収月数を右揃え、右隣の未確認事項は字下げ |
 | 説明図の読み取り・設問別集計 | オルタ、岡本・石田。匿名回答を設問ごとに集計し、人数と判断根拠を照合 | `olta-reading-results.xlsx` | A4横、青緑白抜き見出し。7列、判定人数と割合のあとに読み取り課題・判定基準 |
-| 企画・公開範囲の説明 | オルタ、石田・原田。開発案の比較、営業への説明、公開後報告、投資案、承認担当者向けの演習、利用者への読み取り課題と社内の結果説明 | `olta-review.pptx` | 16:9、白地、上左の巡回経路ロゴと社名、青緑の題、下罫線。1マスター・5レイアウト、スライド0枚 |
-| 利用状況の出力・経営会議資料・手引き・日程変更通知 | オルタ、石田。利用記録、経営会議への提出資料、承認担当者の手引き、巡回チェック利用者への配布資料、公開日程変更通知を直接PDFにする | `olta-extract.cls` | LuaLaTeX、A4縦、共通ロゴ、用途別の右ヘッダ、青緑見出しと表ヘッダ、繰返しヘッダ・自動頁 |
+| 企画・公開範囲の説明 | オルタ、石田・原田。開発案の比較、営業への説明、公開後報告、投資案、承認担当者向けの演習、利用者への読み取り課題と社内の結果説明 | `olta-review.pptx` | 16:9、白地、上左の巡回経路ロゴと社名、青緑の題、下罫線。1マスター・5レイアウト、スライド0枚。商談の練習では話者名の色帯を使う |
+| 利用状況の出力・経営会議資料・手引き・日程変更通知・商談用読み上げ | オルタ、石田。利用記録、提出・配布資料、海外商談で使う読み上げ文を直接PDFにする | `olta-extract.cls` | LuaLaTeX、A4縦、共通ロゴ、用途別の右ヘッダ、青緑の見出しと表ヘッダ、自動頁。読み上げ文は12ptで組む |
 
 ### 社外の型
 
@@ -28,6 +28,7 @@
 | 巡回所要時間記録 | 小坂冷熱サービス、保守課の田村。巡回ごとの移動・点検・待機と受付の制約を照合し、聞き取り前に石田へ送る | `kosaka-round-log.xlsx` | A4横、冷熱機の通風格子と社名、青い8列の見出し、淡青の管理ラベル、罫線付きの分数欄 |
 | 巡回交代引継ぎ票 | 小坂冷熱サービス、保守課の田村。途中交代で使った記録を無記名の見本にして石田へ送る | `kosaka-shift-handoff.cls` | LuaLaTeX、A4縦。通風格子と正式社名、青い題、淡青の管理ラベルと区分帯。保守課・現在頁／総頁 |
 | Partner Request Brief | Dalton Distribution Partners、Nathan Hammond。海外販売窓口に届いた要望の用途と照会事項をオルタへ送る | `dalton-request-brief.cls` | LuaLaTeX、US Letter縦、表紙なし。斜線2本と英語社名、銅色の上罫、セリフ体の題と本文。続頁に表見出しを再掲 |
+| Sales Talking Points | Dalton Distribution Partners、Nathan Hammond。商談で使う英文をオルタに送り、文面を読み合わせる | `dalton-request-brief.cls` | Daltonの共通レターヘッドと管理欄、話題と英文の3列表。右上に SALES TALKING POINTS、続頁に表見出し |
 
 受付観察は `olta-minutes.docx`、再利用要件は `olta-report.docx` を使う。開発向け比較と営業向け説明は共通の `olta-review.pptx` から別々に作る。DOCXと同内容のPDFは完成したDOCXから `bin/office-pdf` で出し、小野から届く受付手順は若松の `wakamatsu-intake.cls` で組む。
 
@@ -55,6 +56,8 @@
 
 2026年9月の海外販売提案は、Nathan発の英文要望PDFに `dalton-request-brief.cls`、石田の要望照合に `olta-requests.xlsx`、福田への和文判断案に `olta-report.docx` を使う。判断案の節は対象と前提、採否の根拠、販売説明の範囲、保留と再確認条件に調整する。販売窓口向けの英文説明と福田向けの和文説明は `olta-review.pptx` からそれぞれ作る。16件中の採用4件は、用途、選んだ根拠、英語で案内する条件が突き合わせられるようにする。保留中の要望は再確認条件まで記録し、拠点ボードの一斉展開の確約は案内から外す。判断案・説明資料・決定EMLでは暦年2026年Q4／FY2026 Q3（英語では Calendar Q4 2026 / FY2026 Q3）を併記する。
 
+2025年4月の販売説明の見直しでは、Nathanから届いた英文PDFをDaltonの販売説明用に組み、石田の原文・修正文の照合には `olta-requests.xlsx` を使う。言い直しの検討は `olta-report.docx` の4節を「読み合わせの対象」「商談での言い直し」「藤原の国内説明との照合」「配付文面の差し替え」に変更する。旧文と新文を引用し、設定の支援、点検の実施、問い合わせの取次ぎで誰が何をするかを記す。読み合わせの記録は `olta-minutes.docx`、話者別の説明は `olta-review.pptx`、商談で読み上げる英文PDFは `olta-extract.cls` を使う。共有控えには実際に渡した版を保存する。Nathanの確認はEMLの返信として、送受信者・日付・引用文を保持する。販売説明の対象期間は暦年2025年Q2／FY2025 Q1（Calendar Q2 2025 / FY2025 Q1）。
+
 ## 組織の識別と管理項目
 
 - 自社ロゴは、下を回って右へ上がる青緑の巡回経路と、右上の黄土の矢印、その右の社名。青緑 `006D77`、黄土 `D69E36`、本文の墨 `283C40` の3色。Officeのテーマにも同じ配色を登録している。淡青緑 `EAF3F3` は主色の背景用濃淡。Word・Excelは図形部分を内部に埋め込み、社名は編集可能な文字。PowerPointのマスターとTeXは図形で持つ。外部画像依存はない。
@@ -63,8 +66,8 @@
 - 文書番号は `OFS-YYYYMM-用途-連番3桁`。用途は `RP`（報告・定義・判断）、`MT`（議事録）、`NT`（案内）、`KM`（指標集計・試算）、`ST`（拠点表）、`RQ`（要望と工数の照合・依存工程の点検）、`BR`（スライド）、`EX`（直接出力PDF）。実際の番号・版は計画と事実台帳で決める。同じDOCXとPDFは同じ番号・同じ版。全ての正式文書に日付・作成者・版を添える。期間や基準日と発行日・出力日時を混同しない。
 - 若松のロゴは屋根形と垂直な幹、下の水平線。灰緑 `52644C` と墨 `283C40`、白地。Wordは日本語・欧文とも Noto Serif CJK JP。ヘッダに正式社名、フッタに管理部・社名・自動頁。若松発の正式な確認書は `WSK-YYYYMM-CF-連番3桁`、受付手順は `WSK-YYYYMM-PR-連番3桁`。受領側は発行元の番号を保持する。
 - ひかりのロゴは店頭のひさしとカウンター、右に正式社名。えんじ `87394C`、生成り `F6ECE5`、墨 `302B2D`。日本語・欧文とも Noto Sans CJK JP を使い、ExcelのNormal・管理欄・表にも設定する。印刷ヘッダに店舗運営、フッタに社名・管理担当・現在頁／総頁。ひかりの役割表の管理番号は `HKM-YYYYMM-RL-連番3桁`。作成日・版・担当を併記し、受領側でも発行元の番号を保持する。
-- 小坂のロゴは青地に3本の通風スリットと正式社名。青 `244E79` はロゴ・見出し・印刷欄、淡青 `DFEAF5` は管理ラベル・集計行・罫線、墨 `24313D` は本文に使う。日本語・欧文とも Noto Sans CJK JP を既定のNormal、管理入力欄、見出し、明細・合計書式に設定する。印刷ヘッダに保守課と用途、フッタに社名・保守課と現在頁／総頁。管理番号は `KRS-YYYYMM-用途-連番3桁`。所要時間記録は `RD`、交代引継ぎ票は `HO`。交代引継ぎ票のTeXも和欧文とも Noto Sans CJK JP。発行日・版・作成者を添え、石田が受領した控えにも発行元の番号を残す。
-- Daltonのロゴは右上がりの平行四辺形2本と正式社名。濃紺 `20314C` は本文・社名・表見出し背景、銅色 `9B472F` は上罫・節見出し・管理ラベル文字、淡い石色 `F0EBE5` は管理ラベルの地色。英語本文は Liberation Serif、ヘッダ・管理欄・節見出しは Liberation Sans。右上に用途、フッタに Partner Sales と現在頁／総頁。発行元の管理番号は `DDP-YYYYMM-RQ-連番3桁` とし、発行日は `DD Mon YYYY`、版・作成者・販売対象期間を添える。
+- 小坂のロゴは青地に3本の通風スリットと正式社名。青 `244E79` はロゴ・見出し・印刷欄、淡青 `DFEAF5` は管理ラベル・集計行・罫線、墨 `24313D` は本文に使う。Excelは日本語・欧文とも Noto Sans CJK JP を既定のNormal、管理入力欄、見出し、明細・合計書式に設定する。印刷ヘッダに保守課と用途、フッタに社名・保守課と現在頁／総頁。管理番号は `KRS-YYYYMM-用途-連番3桁`。所要時間記録は `RD`、交代引継ぎ票は `HO`。交代引継ぎ票のTeXでは管理番号・版・発行日の値に Liberation Sans、その他の和文・欧文に Noto Sans CJK JP を使う。発行日・版・作成者を添え、石田が受領した控えにも発行元の番号を残す。
+- Daltonのロゴは右上がりの平行四辺形2本と正式社名。濃紺 `20314C` は本文・社名・表見出し背景、銅色 `9B472F` は上罫・節見出し・管理ラベル文字、淡い石色 `F0EBE5` は管理ラベルの地色。英語本文は Liberation Serif、ヘッダ・管理欄・節見出しは Liberation Sans。右上に用途、フッタに Partner Sales と現在頁／総頁。発行元の管理番号は `DDP-YYYYMM-用途-連番3桁`。要望書は `RQ`、販売説明は `SP`。発行日は `DD Mon YYYY` とし、版・作成者・販売対象期間を添える。
 - オルタの識別には青緑の巡回経路を使う。織庭の藍と織り目、湊梁建設の橙と柱梁とは、図形と配色で判別できる。
 
 ## Wordで中身を入れる
@@ -98,7 +101,7 @@ for index, row in enumerate(table.rows):
 4. 注記は存在するときだけ実内容の末尾へ追加し、必要ならA:Gを結合する。長さに応じて行高を設定する。明細が少なくても空行で紙面を埋めない。
 5. `auto_filter.ref` はA6から最終明細のG列まで。合計・注記を含めない。`print_area` はA1から実内容の最終行G列まで。A4横、幅1ページ・高さ自動、1〜6行目の印刷繰返し、C7固定、左右0.3inch・上下0.4inch。全ページをレンダリングし、読める文字サイズ・番号・列見出し・行の折返しを確認する。数式は `bin/recalc` で計算して確認する。
 
-回収比較の列はAから順に試算条件、有償想定社数、月次寄与（円／社）、初期費用（円）、回収月数、未確認の条件、出典・扱い。A・F・Gは `OF Text`、Bは `OF Number`、C・Dは `OF Yen`（円単位・桁区切り）、Eは `OF Months`（小数1桁）。月次寄与と初期費用の範囲は原稿に従う。単純回収月数を使う場合、E7に `=IF(OR(COUNT(B7:D7)<>3,B7<=0,C7<=0),"",D7/(B7*C7))` を入れ、実際の明細行に合わせて参照を変える。未確認の入力セルは値を空にし、回収月数が空になる理由と確認先はF・Gへ記す。仮定の異なるケースは集計せず、必要な注記を末尾へ入れる。
+回収比較の列はAから順に試算条件、有償想定社数、月次寄与（円／社）、初期費用（円）、回収月数、未確認の条件、出典・扱い。A・F・Gは `OF Text`、Bは `OF Number`、C・Dは `OF Yen`（円単位・桁区切り）、Eは `OF Months`（小数1桁）。金額と回収月数は右インデント1に加えて数値書式の末尾に `_0` を持つ。LibreOfficeの印刷でも右罫線から数字1字分を空けるため、数値書式ごと名前付きスタイルを適用する。月次寄与と初期費用の範囲は原稿に従う。単純回収月数を使う場合、E7に `=IF(OR(COUNT(B7:D7)<>3,B7<=0,C7<=0),"",D7/(B7*C7))` を入れ、実際の明細行に合わせて参照を変える。未確認の入力セルは値を空にし、回収月数が空になる理由と確認先はF・Gへ記す。仮定の異なるケースは集計せず、必要な注記を末尾へ入れる。
 
 ### 拠点ボードの月次判定
 
@@ -138,6 +141,10 @@ for index, row in enumerate(table.rows):
 
 `olta-requests.xlsx` のA2に表題と対象四半期を入れ、管理番号の用途は `RQ` とする。A6:G6を照合順、要望番号、利用場面・要望、採否、採否の根拠、販売説明の範囲（英語）、保留・再確認条件に変更する。列幅は順に10、16、25、10、28、31、28、見出し行高は30pt。Aは `OF Number`、B〜Gは `OF Text`。要望番号は発行元の番号を文字列で保持し、要望1件につき1行を作る。明細行高は56ptを目安にして、英語の説明と日本語の根拠が読める高さに調整する。集計を示す場合は末尾に対象と採否の内訳を `OF Note` で記す。フィルタ・印刷範囲と管理欄は共通手順に従う。
 
+### 英文販売説明の原文・修正文の対照
+
+`olta-requests.xlsx` のA2に表題と対象四半期、B4:D4に読み合わせ日を入れる。管理番号は `RQ`。A6:G6は「照合順」「項目」「原文（英語）」「修正文（英語）」「作業の主体」「扱い」「国内説明との照合」。列幅は順に10、18、38、38、19、13、19、見出し行高は30pt。各項目を1行にし、Aは `OF Number`、B〜Gは `OF Text`。現行文を維持する項目はDにその文を入れ、Fに扱いを明示する。差し替える項目はCの原文を保持し、Dに修正文、Eに実際に作業する担当、Gに藤原の国内説明と突き合わせた点を入れる。行高は56ptを基準に、英語の折返しに合わせて広げる。3項目の抜粋でも元の照合順を保つ。全24項目版も明細の合計は設けず、フィルタと印刷範囲を実際の末尾まで延ばす。
+
 ### 問い合わせ分類が割れた例の照合
 
 `olta-requests.xlsx` のA2を「巡回チェックの問い合わせ分類照合」にし、A6:G6を「照合順」「匿名照合番号」「相談時の画面・操作」「読み合わせ前の分類」「見直し後の扱い」「判断根拠」「次の対応」に変更する。列幅は順に10、17、27、18、22、26、31、見出し行高は30pt。共通手順で `RQ` の番号・版・基準日・作成者を入れる。
@@ -164,6 +171,8 @@ for index, row in enumerate(table.rows):
 表・図はplaceholderの座標（左0.85、上2.12、幅11.6、高さ4.4inch）に実要素を作り、空のplaceholderを削除する。表の見出しは青緑白字、本文は淡青緑・墨、数値は右寄せ。数値の右隣の文字セルには左マージンを付け、少なくとも文字1字分の間隔を取る。図の経路・矢印は青緑、黄土は着眼点に限る。注記12pt以上。成形時に右下（左12.15、上7.08、幅0.5、高さ0.22inch）へ実ページ番号を10pt・青緑で追加する。全てのレイアウトが共通マスターを継承する。開発向けは工数と依存工程を比較表で示し、営業向けは公開対象と案内時の条件を先に示す。発表者ノートは原稿に従う。
 
 月次説明では、表紙副題の対象期間に報告対象の月を入れる。表のレイアウトで候補・報告対象・権限確認待ちの拠点数を示し、2段または図のレイアウトで次回の扱いを示す。
+
+海外商談の言い直しは2段の本文領域を使う。発話順を縦に見せる場合は左右の本文placeholderを外し、左0.85inchから話者名の帯とその下の発話を置く。帯は幅4inch・高さ0.46inchを目安にし、話者名は16pt太字、発話は20pt・墨。どちらも左揃えにし、発話欄は枠内で折り返す。石田は青緑 `006D77` 地に白、Nathanは黄土 `D69E36` 地に墨、藤原の国内説明を示す場合は淡青緑 `EAF3F3` 地に墨。帯に話者名を明記し、各発話の間に余白を取る。複数の確認場面はスライドを分け、読み上げ順と補足条件は発表者ノートに置く。
 
 ## TeXで直接PDFを作る
 
@@ -195,34 +204,42 @@ for index, row in enumerate(table.rows):
 
 `dalton-request-brief.cls` を原稿と同じディレクトリへコピーし、`\documentclass{dalton-request-brief}` で読み込む。`\DDPRecord{題}{管理番号}{版}{発行日}{作成者}{販売対象期間}` に発行元の実値を入れ、節には `\DDPSection{見出し}` を使う。Letter縦、左右22mm・上35mm・下24mm。本文11pt、題25pt。要望表は `DDPRequests` 環境内に `番号 & 要望名 & 用途・照会事項 \\[4pt]` の形で原稿の行を入れる。番号を右寄せにし、要望名との間隔を確保する。列見出しと続頁の再掲は型に含まれる。受領資料の照会事項は発行時点に合わせる。オルタで検討した採否や提供条件は石田の照合表と判断案へ記録する。`bin/tex` の出力は `bin/render` で全ページを見て、管理ラベルと対応値が同じ行にそろい、番号全文が読めること、明細の折返し、次頁の見出しを確認する。`pdftotext -layout` でも管理ラベルと対応値が同じ行に並び、本文を抽出できることを確かめる。
 
+Dalton発の販売説明は同じクラスで `\DDPSalesRecord{題}{管理番号}{版}{発行日}{作成者}{販売対象期間}` を使う。番号は `DDP-YYYYMM-SP-連番3桁`。必須の節は `Using this briefing` と `Talking points`。後者に `DDPTalkingPoints` 環境を置き、`番号 & 話題 & 英文 \\[4pt]` の形で受領時点の言い回しを入れる。続頁の `No. / Topic / Sales wording` は型が印字する。オルタ側の訳・修正文は対照表に置く。
+
+オルタ発の商談用読み上げPDFは `olta-extract.cls` で `\OFSalesRecord{題}{文書番号}{版}{発行日}{作成者}{販売対象期間}` を使う。文書番号は `EX`、発行日は `YYYY-MM-DD`。管理欄の英語ラベルは型から出るので、引数には値だけを渡す。`\OFSection` で設定の支援、顧客が行う点検、製品問い合わせの取次ぎの3節を作る。`\OFSalesCue{話す場面}{読み上げ文}` で小見出しと12ptの英文を置く。会社ロゴと右ヘッダ、フッタ、頁番号は型が印字する。配る販売説明がDOCX等と同じ内容の場合は、元のOffice文書からPDFに出す。
+
 ## 型を使わない記録
 
 CSVは原稿の素の列と値だけを出し、ロゴ・管理行を混入させない。EMLは送受信ヘッダと本文・引用・実添付。公開範囲の決定メールには対象四半期を記す。石田の翌朝の書き直しメモはMarkdownやTXTで、会社の便箋にしない。画面スクリーンショットはアプリの表示として作り、Officeの紙面へ貼り替えない。製品名、期間、画面に表示する集計値は計画と台帳に従う。写真・手書き画像を制作する段階ではimagegen skillを読む。
 
 ## 組版見本
 
-作業フォルダは `scratch/p08-product-manager/b012/work/templates-0004/`。見本はその下の `examples/`、全ページの画像は `render/` の各フォルダにある。見本の文書番号・日付・明細は組版確認用。成形には計画・台帳・原稿の値を使う。
+見本は `scratch/p08-product-manager/b013/work/templates-0002/examples/`、全ページの画像は `scratch/p08-product-manager/b013/work/templates-0002/render/` に置いた。表のファイル名・フォルダ名はそれぞれこの場所からの相対パス。見本の文書番号・版・日付・文面は組版確認用。成形には計画・台帳・原稿の値を使う。
 
 | 用途 | `examples/` 内の見本 | `render/` 内のページ画像フォルダ |
 |---|---|---|
+| Daltonの受領販売説明・3項目 | `dalton-sales-3.tex`、`dalton-sales-3.pdf` | `dalton-sales-3/` |
+| Daltonの受領販売説明・24項目 | `dalton-sales-24.tex`、`dalton-sales-24.pdf` | `dalton-sales-24/` |
+| 英文販売説明の原文・修正文・3明細と24明細 | `olta-sales-compare-3.xlsx`、`olta-sales-compare-24.xlsx` | `olta-sales-compare-3/`、`olta-sales-compare-24/` |
+| 発話者別の説明スライド・5レイアウト | `olta-sales-briefing.pptx` | `olta-sales-briefing/` |
+| 商談で読み上げる英文 | `olta-sales-readout.tex`、`olta-sales-readout.pdf` | `olta-sales-readout/` |
+| 言い直しの記録 | `olta-sales-rewording.docx` | `olta-sales-rewording/` |
+| 投資回収の前提比較・3明細と24明細 | `olta-payback.xlsx`、`olta-payback-long.xlsx` | `olta-payback/`、`olta-payback-long/` |
 | 小坂発の無記名引継ぎ票 | `kosaka-shift-handoff.tex`、`kosaka-shift-handoff.pdf` | `kosaka-shift-handoff/` |
-| 小坂発の無記名引継ぎ票・改ページあり | `kosaka-shift-handoff-2pages.tex`、`kosaka-shift-handoff-2pages.pdf` | `kosaka-shift-handoff-2pages/` |
-| 交代の時系列・3明細と24明細 | `olta-shift-timeline-3.xlsx`、`olta-shift-timeline-24.xlsx` | `olta-shift-timeline-3/`、`olta-shift-timeline-24/` |
-| 交代時の説明DOCX | `olta-guidance.docx` | `olta-guidance/` |
-| 交代時の練習・5レイアウト | `olta-review.pptx` | `olta-review/` |
-| 対面合意票・組版原稿とスキャン | `olta-shift-agreement.tex`、`olta-shift-agreement.pdf`、`olta-shift-agreement-scan.pdf` | `olta-shift-agreement/`、`olta-shift-agreement-scan/` |
+| 小坂の巡回所要時間・3明細と36明細 | `kosaka-round-log.xlsx`、`kosaka-round-log-long.xlsx` | `kosaka-round-log/`、`kosaka-round-log-long/` |
+| ひかりの役割表・3明細と24明細 | `hikari-store-roles.xlsx`、`hikari-store-roles-long.xlsx` | `hikari-store-roles/`、`hikari-store-roles-long/` |
 | 打合せ記録 | `olta-minutes.docx` | `olta-minutes/` |
 | 判断記録・複数頁の表 | `olta-report.docx` | `olta-report/` |
+| 交代時の説明 | `olta-guidance.docx` | `olta-guidance/` |
 | 若松の拠点確認書 | `wakamatsu-confirmation.docx` | `wakamatsu-confirmation/` |
-| 指標の定義・集計 | `olta-metrics-3.xlsx`、`olta-metrics-24.xlsx` | `olta-metrics-3/`、`olta-metrics-24/` |
-| 要望と工数の照合 | `olta-requests-3.xlsx`、`olta-requests-24.xlsx` | `olta-requests-3/`、`olta-requests-24/` |
-| 公開までの依存工程 | `olta-dependencies-3.xlsx`、`olta-dependencies-24.xlsx` | `olta-dependencies-3/`、`olta-dependencies-24/` |
-| 拠点別の利用確認と集計区分 | `olta-sites-3.xlsx`、`olta-sites-24.xlsx` | `olta-sites-3/`、`olta-sites-24/` |
-| 投資回収の前提比較 | `olta-payback-3.xlsx`、`olta-payback-24.xlsx` | `olta-payback-3/`、`olta-payback-24/` |
-| 説明図の読み取り・設問別集計 | `olta-reading-results-3.xlsx`、`olta-reading-results-24.xlsx` | `olta-reading-results-3/`、`olta-reading-results-24/` |
-| ひかりの店舗別役割表 | `hikari-store-roles-3.xlsx`、`hikari-store-roles-24.xlsx` | `hikari-store-roles-3/`、`hikari-store-roles-24/` |
-| 小坂の受領巡回表・3明細と36明細 | `kosaka-round-log-3.xlsx`、`kosaka-round-log-36.xlsx` | `kosaka-round-log-3/`、`kosaka-round-log-36/` |
-| 利用状況出力・経営会議資料 | `olta-extract-usage.tex`、`olta-extract-usage.pdf`、`olta-extract-meeting.tex`、`olta-extract-meeting.pdf` | `olta-extract-usage/`、`olta-extract-meeting/` |
-| 承認担当者の手引き・日程変更通知 | `olta-extract-guide.tex`、`olta-extract-guide.pdf`、`olta-extract-notice.tex`、`olta-extract-notice.pdf` | `olta-extract-guide/`、`olta-extract-notice/` |
+| 指標の定義・集計 | `olta-metrics.xlsx`、`olta-metrics-long.xlsx` | `olta-metrics/`、`olta-metrics-long/` |
+| 要望と工数の照合 | `olta-requests.xlsx`、`olta-requests-long.xlsx` | `olta-requests/`、`olta-requests-long/` |
+| 公開までの依存工程 | `olta-dependencies.xlsx`、`olta-dependencies-long.xlsx` | `olta-dependencies/`、`olta-dependencies-long/` |
+| 拠点別の利用確認と月次内訳 | `olta-sites.xlsx`、`olta-sites-long.xlsx`、`olta-sites-monthly.xlsx` | `olta-sites/`、`olta-sites-long/`、`olta-sites-monthly/` |
+| 説明図の読み取り・設問別集計 | `olta-reading-results.xlsx`、`olta-reading-results-long.xlsx` | `olta-reading-results/`、`olta-reading-results-long/` |
+| 利用状況の出力 | `olta-extract-usage.tex`、`olta-extract-usage.pdf` | `olta-extract-usage/` |
+| 経営会議資料 | `olta-extract-meeting.tex`、`olta-extract-meeting.pdf` | `olta-extract-meeting/` |
+| 承認担当者の手引き | `olta-extract-guide.tex`、`olta-extract-guide.pdf` | `olta-extract-guide/` |
+| 公開日程変更通知 | `olta-extract-notice.tex`、`olta-extract-notice.pdf` | `olta-extract-notice/` |
 | 若松の依頼受付の手順 | `wakamatsu-intake.tex`、`wakamatsu-intake.pdf` | `wakamatsu-intake/` |
-| Daltonの受領要望書・16件 | `dalton-request-brief.tex`、`dalton-request-brief.pdf` | `dalton-request-brief/` |
+| Daltonの受領要望書 | `dalton-request-brief.tex`、`dalton-request-brief.pdf` | `dalton-request-brief/` |
