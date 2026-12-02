@@ -314,3 +314,22 @@
 - 6月24日14:00 PDTに Vanessa、Michael Serrano、Fatima、Joshua、Emily Chen が研究会。Michael は初信のみの抽出を見送り、案件ごとに受信順の本文を残して読む内部研究用見本に限定した。モデルの順位付け・採点・既存区画への追加は行わない。
 - Joshua が出所と順序の照合表を保管し、Fatima は未確定の根拠を保留のまま残す。Vanessa が6月26日に扱いの説明書を発行し、27日に研究班へ回す。4月の固定評価935文書と7月の長文点検記録は別に扱う。
 - 独立した回覧 “June intake sequence notes and counts” は Vanessa → Michael・Fatima・Joshua・Emily、6月27日10:22 PDT。Handling intake follow-ups.pdf と June intake case lengths.csv の2本を添付。
+
+## 9月のChloeの点検記録練習（2025年）
+
+- 8月11日の指導記録 `MDR-LDI-20250811-RM-01-R01` は、長文開発区画の既知の誤分類40件で Chloe の根拠説明が30件一致し、単独判定を1か月延期した記録。9月は処置と根拠を別々に照合する。
+- 9月4日に Vanessa Nguyen と Joshua Ramirez が8月7日固定の長文開発480件から32件を確保。前月40件と記録系列の重なりはなく、固定評価は使わない。Vanessa の配布冊子 `MDR-LDI-20250908-RM-01-R01` では Q01〜Q32 とし、参照処置と根拠は別に管理。
+- 9月11日9:15〜11:15 PDTに Vanessa と Chloe Pearson が全32件の初回読解を照合前に記入、13:00〜13:35に読み合わせ。署名時点の有効な処置を8分類で、根拠を有効な原文の文言と所在で判定し、結果には読み合わせ前の記入を使う。
+- 初回の内訳は、両方一致27件、処置のみ一致1件（Q14）、根拠のみ一致1件（Q25）、両方不一致3件（Q07・Q19・Q28）。最後の3件は後段の取消しを見落とした。これは2人の練習の一致で、モデルの採点には使わない。
+- Q07 は冒頭の “Remove from service pending review.” を Chloe が初回に選んだ。後段の “Withdraw the removal order. Repeat inspection before the next shift.” が署名時に有効で、再読で Chloe は Repeat inspection に訂正。別紙の鉛筆記入に両方残る。
+- Q08 は中段の “Monitor the seal at the next service.” が有効で、末尾は定型署名のみ。Chloe は初回から文言・所在と Monitor at next service が一致し、再読で署名のみと書き添えた。この記録は Q07 と同じ別紙に載る。
+- Q19 は旧 Repair required が後段で取り消され、署名時は台帳の機器番号だけを直す Record correction。Q28 は旧 Repeat inspection が取り消され Engineering review に変更。両件で Chloe の初回の処置・根拠は旧指示を指していた。
+- Q14 は Routine closeout で一致したが、Chloe は “Close the inspection as routine.” を有効な指示欄でなく旧指示の引用欄から採った。Q25 は “Repeat inspection before restart.” の所在と引用は一致したが、Chloe は Monitor at next service と分類した。
+- 連絡1通目 “Thursday inspection practice” は9月9日10:21 PDT、Vanessa → Chloe、`Inspection reading practice.pdf` を添付。2通目 “Re: Thursday inspection practice” は同日13:08、Chloe → Vanessa、1通目を引用、新規添付なし。アドレスは `vanessa@mercer-document.example` と `chloe@mercer-document.example`。
+
+## 9月のChloeの指導面談と根拠の引渡し（2025年）
+
+- 9月16日13:00 PDTに Vanessa と Chloe が再指導と面談。Q19 の取消しと Q08 の定型署名を対にして読んだ。Vanessa の面談初稿 `MDR-LDI-20250916-LR-01-R01` は “independent reading” と書き、9月17日の Michael Serrano のコメント入り控えも同じ番号・発行日を保持する。
+- 9月18日14:00 PDTに Vanessa と Michael が担当範囲を決めた。9月18日発行の確定版は `MDR-LDI-20250916-LR-01-R02`。Chloe は根拠句・所在・競合句・疑問点を単独で集め、署名時の処置と分類は Vanessa と Chloe が共同で確定する。単独作業から回す時点では処置確定欄を空ける。
+- 独立した連絡 “Monday evidence handoff” は9月19日11:03 PDTに Vanessa → Chloe。 `Evidence handoff desk card.pdf` を添付し、22日の14:00 PDTまでに根拠をそろえるよう依頼する。
+- 9月22日に練習外の開発記録6件（H01〜H06）で引渡しを開始し、14:00 PDTに Vanessa と Chloe が共同確認。4件は届いた所在で足り、H04（取消しの機器の特定）と H06（追記が指す欄）だけ別の箇所を開いた。6件とも二人で処置を確定し、練習32件の集計や単独担当の範囲は変えない。
