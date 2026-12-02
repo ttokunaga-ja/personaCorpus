@@ -419,6 +419,10 @@
 - 4月8日は4項目すべてを確認。ケースAは顧客側保管の担当と保存先を聞き、ケースBは7年のサービス内保管と監査時の同サービスからの取出しを別々の例外として答える。配布文言はAllisonの承認条件を反映してから使う。
 - 3月25日15:12 Michelle → Tyler、Cc Allison「Thursday export explanation practice」（独立、`Audit questions for account calls.docx` を実添付）。3月28日09:38 Michelle → Tyler「Tyler - Friday role-play follow-up」（独立、添付なし）で4月8日の再練習を指定。
 
+- 3月27日の初回で確認した2項目は管理者のCSV出力と顧客側保管。監査時の取出し先・権限と同一サービス必須時の扱いは持越し。「the admin can get it back」は、顧客保管先を指したTylerの説明をMichelleが製品画面と受け取った箇所。
+- 3月25日の招集控えは `Documents/Mail/Internal/Michelle - Thursday export practice.eml`、3月27日の初回観察票は `Documents/Team-notes/2025-03-27_Export observation.pdf`。質問集・当日メモ・3月28日の連絡と同じ初回を指す。
+- 3月25日の実添付は同日14:19の質問集 HBC-SALES-20250325-COA-01 v1.0。初回練習は09:30で終わり、同日10:00のHollis名簿照合とは別枠。
+
 ## 活動履歴の配布資料とHollisへの説明訂正
 
 - 一枚紙 HBC-SALES-20250409-BRF-01 は4月9日 v0.1（取出し役を「your administrator」と記載）、4月10日 v1.0（顧客が保管先へのアクセスを許可した担当者に明確化）。Wordと配布PDFは同番号・同版で、工程・担当・確認先の3列表を共有する。
@@ -434,6 +438,23 @@
 - 2人分の比較は旧案／採用案の順に航空USD 3,200／2,200、宿泊2,400／1,800、地上移動1,000／700、食事等600／500、予備1,200／1,200。計8,400／6,400、差2,000。USD 6,400は手配前の上限で実費ではない。
 - 2025-07-24のスレッド「July travel - both visits on Wednesday」①09:06 MDT Michelle → Donald（`July 30 visit plan.pdf` と `Two trips or one.xlsx` を実添付）。②10:13 MDT Donald → Michelle（Re:、依頼部分を引用、添付なし）。Donaldは同日2社・上限USD 6,400に同意し、同日化が崩れたら再相談を指示。
 - 行程のDOCXと配布PDFは HBC-TRV-20250724-TRV-01 v1.0。7月24日の保存画面は承認済み・発券待ち。旧案の仮枠は同日解除。2026年9月のUSD 410の照合とは別件。
+
+## HPTの接続条件を受けた初回面談の聞き取り
+
+- 2026年3月5日11:00〜11:20 MSTの棚卸しはMichelleとBradley。2月10日のメールに出ていたHPTの必須条件を、面談前の目的決めに使う手順を検討する。前年の練習からは曖昧な用語を相手に言い直してもらう方法を引く。
+- 3月12日と4月2日の各09:30〜10:00 MDTにTylerが営業、Bradleyが相手役、Michelleが観察。初回は標準説明から入り、再演習は業務目的の一言、必須性と接続区間、IT確認者、面談目的の順。
+- 採点単位は同じ6種類の場面。標準説明は拠点連絡と中央管理の2件。Divyaへ渡す具体的な必須条件は専用非公開区間、接続元サイト制限、顧客指定の経由点の3件。意味未確定の「private」1件は営業がIT側へ追加照会する。
+- 判断と根拠が揃えば合格。3月12日は専用非公開区間を標準扱い、意味未確定の「private」をDivya行きとして4/6。4月2日は2件とも訂正して6/6、内訳は標準2・Divya行き3・営業照会1。
+- 3月18日に確認者から先に聞く順で3場面を読み合わせると2場面で話が止まった。3月19日の案では確認者を接続条件の後に聞き、氏名未定なら確認する役割と返答予定を残す。
+- Divyaへの記録は必須性、接続元と接続先、相手側確認者の3点。専用非公開接続は範囲外と明言した上で条件を渡し、曖昧な用語は営業照会のままにする。HPTに追加連絡・接続試験は行わず、2月の予備商談の判断を維持。
+- 回答練習稿 HBC-SALES-20260313-COA-01 は3月13日のTyler稿 v0.1 とMichelle赤入れ v0.2。専用非公開区間の標準扱いと、未確認の「private」の即時引継ぎを修正対象とする。
+- 質問票 HBC-SALES-20260309-COA-01 は3月9日 v0.1、3月23日 v1.0。v1.0 のWordと印刷用PDFは4組の質問・記入欄と3経路の表を共有する。4月10日09:55にBradleyが確認した配布経路は共有Word、印刷用PDF、Tylerの手元控えの3か所、すべて現行版。
+- 引継ぎ HBC-SALES-20260407-COA-01 v1.0 のWordとPDFは文面・3経路表を共有する。演習結果は別のXLSX HBC-SALES-20260403-COA-01 v1.0 に保存する。
+- 独立メール順（MDT）①3月10日15:26 Michelle → Tyler、Cc Bradley「First-call practice on March 12」（添付なし）。②3月16日10:42 Divya → Michelle・Bradley「What I need from intake」（添付なし）。
+- 続きの独立メール順（MDT）③3月30日10:06 Michelle → Tyler・Bradley「April 2 first-call recheck」（質問票DOCXを実添付）。④4月7日15:38 Michelle → Bradley・Tyler・Divya「First-call handoff and exercise results」（引継ぎPDFと集計XLSXを別々に実添付）。
+- 3月18日に止まったのは顧客指定の経由点と意味未確定の「private」。中央管理の場面では担当がその場で答えられた。
+- 事前質問票 v1.0 の4組は業務目的、必須性、接続元と接続先、IT確認者と返答予定。4月2日の記入例は未確定の「private」で、接続区間と次回日程は空欄、営業の追加照会を選ぶ。
+- 4月7日の引継ぎで伝えた質問票の差替え期限は4月10日。確認前に旧版だったのはTylerの手元控えのみで、配布から外す。検討稿 v0.1 はTeam-notesに保管する。
 
 ## 2026年5月の月次予測と根拠欄の指導
 
