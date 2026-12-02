@@ -17,7 +17,7 @@
 \NewDocumentEnvironment{CountTable}{mmm}{%
   \renewcommand{\arraystretch}{2.1}%
   \begin{longtable}{|p{27mm}|p{49mm}|>{\raggedleft\arraybackslash}p{20mm}|p{12mm}|p{32mm}|}
-  \hline 品番 & 品名・仕掛工程 & 実数 & 単位 & 備考\\\hline\endhead
+  \hline 品番 & 品名と工程 & 実数 & 単位 & 備考\\\hline\endhead
 }{%
   % Longtable's \hline allows a break between its two copies of the rule.
   \\*\noalign{%

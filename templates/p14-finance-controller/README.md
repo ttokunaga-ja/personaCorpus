@@ -132,9 +132,16 @@
 - 想定問答は `cedar-review.docx`、会議記録は `cedar-minutes.docx`。質問・根拠・回答、または議事・判断・担当・期限を原稿どおりに組む。大庭との修正過程はOutlookのEMLに残す。千田の手書き質問メモは原稿の筆記をimagegen skillで作り、`bin/scan` で画像のみのPDFにする。個人メモには会社の報告書の書式を当てない。
 - 四半期実績と承認予算の差異および通期更新予測を別表示にする。Aoba Stay 3棟の通期予測売上の増分は210百万円で、Q2の本件売上増分は0。Q3 162百万円・Q4 48百万円は検収予定に基づく見込み。6月の先行投入・仕掛と現金支払をそれぞれ示す。予測は `CW-FIN-202606-FCAST-01` 版1.0を参照する。事実台帳で比較保留とされた北斗18mm合板の予定数量と関連する予算原価・利益等は、保留が解消するまで比較に使わない。会議日、四半期の確定値、差異要因、質問と判断は計画・事実台帳に従う。
 
-### 実地棚卸票の配置確認
+## b018で使う型
 
-見本のTeXとPDFは `scratch/p14-finance-controller/b013/work/templates-0008/examples/`、画像は `scratch/p14-finance-controller/b013/work/templates-0008/render/` に置いた。見本名は `cedar-count-sheet-N.tex` と `cedar-count-sheet-N.pdf`、画像は `cedar-count-sheet-N/cedar-count-sheet-N-P.png`（Nは明細数、Pはページ番号）。明細は配置確認用。
+- 品番別受払、製品原価、得意先別売掛、修正後試算表は `cedar-reconciliation.xlsx`。数量（台）と金額（円）の列を分ける。4月30日の引渡し12台、製品元帳の払出8台と不足4台、5月9日の原価振替960,000円を対応づける。得意先別売掛では請求済みの12台を照合し、原価振替の金額を売掛金に加えない。5行目の見出し、明細と合計の書式、印刷範囲は「Excelの行を作る方法」に従う。
+- CFO向け粗利説明は `cedar-close-report.pptx`。原価修正の前後と粗利への影響を示し、出庫・元帳・請求の照合結果から追加請求が不要な理由を記す。表紙の文書番号・版・日時・作成者は計画と原稿から入れる。
+- Ledgerlineの原価明細PDFは `ledgerline-report.cls`。基準日と出力日時を分け、品番・数量・単価・原価額を原稿どおりに入れる。紙の検収控えはCedar Worksの保管用記録として `cedar-evidence.cls` で組み、引渡日・得意先・品番・検収数量と原稿にある確認欄を載せてから `bin/scan` で変換する。
+- 出荷・在庫・仕訳のCSVと荷札・出庫控えの照合写真は「型なしの記録」に従う。
+
+## 実地棚卸票の配置確認
+
+見本のTeXとPDFは `scratch/p14-finance-controller/b018/work/templates-0002/examples/`、画像は `scratch/p14-finance-controller/b018/work/templates-0002/render/` に置いた。見本名は `cedar-count-sheet-N.tex` と `cedar-count-sheet-N.pdf`、画像は `cedar-count-sheet-N/cedar-count-sheet-N-P.png`（Nは明細数、Pはページ番号）。明細は配置確認用。
 
 | 明細数 | ページ数 | 注記 |
 |---:|---:|---|
@@ -145,7 +152,7 @@
 | 39 | 3 | 2行に折返し |
 | 54 | 3 | 1行 |
 
-`bin/tex` で成形し、`bin/render` の全14ページで管理番号全文、実数と単位の間隔、継続ページの見出しとページ番号を確認した。どの見本も最終明細、末尾罫線、署名欄、指定した注記が同じページに収まった。
+`bin/tex` で成形し、`bin/render` の全14ページで第2列の見出し「品名と工程」、実数と単位の間隔、ページ番号を確認した。各見本の先頭ページに管理番号全文が入り、最終明細、末尾罫線、署名欄、指定した注記が同じページに収まった。
 
 ## b008で使う型
 
