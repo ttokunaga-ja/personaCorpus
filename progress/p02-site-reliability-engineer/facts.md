@@ -297,3 +297,23 @@
 - BRT-CD-20250131-001 is Anjali's unissued 29 January v0.1 and issued 31 January v1.0. The Word decision and exported PDF carry the same issued version, sections and evidence table.
 - “Two clocks for the Faregate signoff”, standalone 30 January 10:36 GMT, Matthew → Anjali and Daniel, with no attachment. Matthew asks to separate the 24 January clocks and log the 31 January failed-completion check separately.
 - “Faregate January actions closed”, standalone 31 January 15:08 GMT, Anjali → Daniel and Matthew, Cc Carys, attaching Faregate exercise closeout.pdf and the separate Faregate watch handover evidence.csv.
+
+## Fairfield day-to-late desk handover tabletop, March 2025
+
+- Hannah's shift extract FTS-SE-20250305-001 covers 12 March 15:45–16:15 GMT. At 16:00 GMT Riverside changes from Sam Ellis to Leah Morris, and Coach Yard from Ruth Bennett to Tom Walker. Jo Foster covers North Hall throughout.
+- On 12 March at 15:48–16:11 GMT, Hannah is the sole sender and handles readbacks, Claire briefs the desk roles and Daniel observes. The staff named on the extract play their own positions. The tabletop uses one exercise notice per case, with live service continuing.
+- Claire's BRT-RC-20250310-001 runs from her v0.1 draft at 09:12 GMT, through Hannah's red-comment v0.2 at 10:38, to Claire's issued v1.0 at 13:24. The issue separates desk arrival from the owner and who heard the readback, while retaining the spoken, paper and continuing-cover cases.
+- “Fairfield cover for 12 March”, GMT thread: (1) 5 March 10:26 Hannah → Claire and Daniel, with Fairfield March shift extract.pdf. (2) 10 March 13:48 Claire → Hannah, Cc Daniel, “Re: Fairfield cover for 12 March”, quoting (1) and attaching Fairfield handover role cards.docx.
+- Riverside on 12 March, UTC: Sam receives at 15:53, Leah identifies herself to Hannah at 15:59 after the spoken pass, and Sam leaves at 16:00.
+- Coach Yard on 12 March, UTC: Ruth receives at 15:55, initials the pad “RB” at 15:58 and leaves at 16:00. Hannah's 16:03 query finds no named relief readback. FTS-DR-20250312-001 is Hannah's marked paper from this case, with the readback name and time left blank.
+- North Hall on 12 March, UTC: Jo receives at 16:06 and acknowledges at 16:07, continuing in the same seat. Coach Yard is the only case without the correct ownership outcome.
+- “Coach Yard receipt from Wednesday”, standalone, 13 March 09:06 GMT, Hannah → Claire and Daniel, with Coach Yard receipt sheet.pdf.
+- Daniel calls Tom at 10:05 GMT and Ruth at 10:20 GMT on 14 March. Tom understood the initials as acknowledgement on his behalf, while Ruth used them to log her own receipt. The 16:03 query remains a check, with no readback time established.
+
+## Fairfield relief readback decision and Coach Yard replay, March 2025
+
+- At 11:00 UTC on 18 March Daniel, Hannah and Claire agree that the incoming clerk names themself and confirms holding the notice to Hannah. Hannah records the name and time and confirms to the outgoing clerk before that clerk leaves. For continuing cover, use the ordinary desk acknowledgement.
+- BRT-MT-20250318-001 is Daniel's issued decision and identical PDF. Claire owns the Support wording, Hannah runs a Coach Yard-only replay on 20 March, and Daniel observes and closes the replay action.
+- “Fairfield relief readback decision”, standalone, 18 March 13:12 GMT, Daniel → Claire and Hannah with Fairfield March relief review.pdf. Claire holds the Support note until the replay evidence is compared.
+- Coach Yard replay on 20 March, UTC, FTS-DR-20250320-001: Ruth receives at 15:56 and stays past the 16:00 roster boundary. Tom names himself and confirms he holds the notice at 16:01, Hannah confirms that minute and Ruth leaves at 16:02.
+- Daniel closes the single replay action on 20 March. Claire posts the Fairfield relief wording for Support on 21 March, keeping continuing cover on the ordinary acknowledgement. Hannah retains the original 12 March record with blank named-readback fields.

@@ -6089,3 +6089,38 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-02	p02-site-reliability-engineer	b015	build-review	1	V2	Documents/Ticket-office-continuity/2025-03-12/Fairfield role cards - Hannah.docx	Case／Receipt表の見出し繰り返しと全行の分割禁止は修正済みで、Hannahの挿入・削除と2件のコメントも原稿どおりだが、2ページの見出しセルが型の組織色#233E8Bを直接指定#173F60で上書きしている。
 2026-12-02	p02-site-reliability-engineer	b015	build-review	1	V2	Documents/Ticket-office-continuity/2025-03-12/Fairfield pre-shift briefing.pptx	表紙に管理番号、4枚目に青#233E8Bの見出しと白地の明細、5枚目に両交代席下の境界線が入ったが、表紙の管理欄2行目が演習日時の副題になり、型の指定する発行日と作成者が4行目と3行目に分かれている。
 2026-12-02	p11-account-executive	b016	coordinator	0	other	Documents/Accounts/Aldridge/RFP/2025-06-30_Procurement handoff note.pdf	統括の抜き取りで不合格
+2026-12-02	p19-educator-instructional-designer	b013	check	0	source	My files/授業前の準備/Overlay sightline - rehearsal.pptx	body token overlap 0.578 < 0.7
+2026-12-02	p19-educator-instructional-designer	b013	check	2	source	My files/授業前の準備/Overlay sightline - rehearsal.pptx	body token overlap 0.584 < 0.7
+2026-12-02	p17-construction-project-manager	b014	check	0	source	Documents/海田西配送棟増築/施工記録/1204_Y2土間_打設割り_ZP-051 Rev0.pdf	body token overlap 0.650 < 0.8
+2026-12-02	p17-construction-project-manager	b014	check	0	source	Documents/海田西配送棟増築/施工記録/1220_Y2土間_墨出しの確認範囲.pdf	body token overlap 0.712 < 0.8
+2026-12-02	p17-construction-project-manager	b014	check	1	source	Documents/海田西配送棟増築/施工記録/1204_Y2土間_打設割り_ZP-051 Rev0.pdf	body token overlap 0.650 < 0.8
+2026-12-02	p17-construction-project-manager	b014	check	1	source	Documents/海田西配送棟増築/施工記録/1220_Y2土間_墨出しの確認範囲.pdf	body token overlap 0.720 < 0.8
+2026-12-02	p17-construction-project-manager	b014	check	2	source	Documents/海田西配送棟増築/施工記録/1220_Y2土間_墨出しの確認範囲.pdf	body token overlap 0.708 < 0.8
+2026-12-02	p13-corporate-privacy-counsel	b016	templates-review	0	other	README.md	一覧の16型は実在し明細と合計の追加手順も確認したが、「見本と検証」のb015参照先 examples/・render/・render-results.json の3件が存在しない。
+2026-12-02	p13-corporate-privacy-counsel	b016	draft-review	0	D10	Documents/相談控え/2025/6月2日_藤本さんと代行案件の再開.docx	表題直下のCON-001の管理行に、Wordの型の一覧が指定する確認者欄の記載がなく、藤本が確認したのが相談での進め方か文書自体かを成形時に確定できない。
+2026-12-02	p13-corporate-privacy-counsel	b016	draft-review	0	D10	Documents/Matters/文書保全期限見直し/保全/6月3日_増田さんの代行引受票.pdf	CHK-001の「項目／記録」表に、型の一覧が指定する所管担当欄がなく、末尾の「確認結果は根拠を開いた後に記録する」からも増田の照合結果を誰へ引き継ぐかが分からない。
+2026-12-02	p13-corporate-privacy-counsel	b016	draft-review	0	D10	Documents/Matters/文書保全期限見直し/保全/6月5日_村田さんの代行引受票.pdf	CHK-002の「項目／記録」表に、型の一覧が指定する所管担当欄がなく、末尾の「照合後に結果を別途記録する」からも村田がBK-17に対応する受領根拠を誰へ引き継ぐかが分からない。
+2026-12-02	p13-corporate-privacy-counsel	b016	draft-review	0	D10	Documents/Matters/文書保全期限見直し/保全/6月6日_営業の条件差替え照合.docx	表題直下のCON-002の管理行に、Wordの型の一覧が指定する確認者欄の記載がなく、本文にある藤本の証跡確認と宛先の高田から、この照合控え自体の確認者は確定できない。
+2026-12-02	p13-corporate-privacy-counsel	b016	draft-review	0	D10	Documents/Matters/文書保全期限見直し/保全/6月10日_旧環境の権限引渡し照合.docx	表題直下のCON-003の管理行に、Wordの型の一覧が指定する確認者欄の記載がなく、本文にある藤本の証跡確認と宛先の高田から、この照合控え自体の確認者は確定できない。
+2026-12-02	p13-corporate-privacy-counsel	b016	draft-review	0	D10	Documents/Matters/文書保全期限見直し/保全/6月27日_月末配布後の控え整理.docx	表題直下の10〜11行は当該文書の番号・版・日付・作成者・宛先までで、toto-instruction.docx の管理行に必要な当該文書の確認者欄の値または記入状態が原稿中にない。
+2026-12-02	p13-corporate-privacy-counsel	b016	draft-review	0	D10	Documents/相談控え/2025/6月16日_村田さんと旧購買窓口の聞取り.docx	表題直下の管理行に作成者と宛先はあるが、Wordの成形で必須の当該聞取り記録の確認者・確認状況が原稿にないため、宛先や同席者から補う必要がある。
+2026-12-02	p13-corporate-privacy-counsel	b016	draft-review	0	D10	Documents/Matters/文書保全期限見直し/保全/6月18日_購買の受領控えの探索先.xlsx	管理欄にCMP-001の番号・版・作成者・宛先はあるが、型のF4:H4に入れる比較表自体の確認者または未確認の明記がなく、明細F列の確認相手や宛先の藤本では代用できない。
+2026-12-02	p13-corporate-privacy-counsel	b016	draft-review	0	D3	Documents/Matters/文書保全期限見直し/保全/6月23日_購買受付の保存箱の確認控え.pdf	「対象と確認範囲」が「当時の当番表を手掛かりに選んだ営業日分」にとどまり、対象日・期間や索引上の位置がなく、藤本が定例受渡しと差戻しの各束でどの範囲を再確認すればよいか特定できない。
+2026-12-02	p13-corporate-privacy-counsel	b016	draft-review	0	D10	Documents/相談控え/2025/6月26日_確認期限の締めと購買の継続.docx	表題直下の管理行に作成者と宛先はあるが、Wordの成形で必須の当該相談記録の確認者・確認状況が原稿にないため、本文の証跡確認者や同席者から補う必要がある。
+2026-12-02	p13-corporate-privacy-counsel	b016	draft-review	1	D4	Documents/Matters/文書保全期限見直し/保全/6月3日_増田さんの代行引受票.pdf	「項目／記録」表の所管担当欄は藤本美佳だが、4月の台帳ではNo.23の所管担当は不明で、4月24日手順と6月台帳では藤本は取まとめ・証跡照合を担っており、所管担当としての割当は記録されていない。
+2026-12-02	p13-corporate-privacy-counsel	b016	draft-review	1	D4	Documents/Matters/文書保全期限見直し/保全/6月5日_村田さんの代行引受票.pdf	「項目／記録」表の所管担当欄は藤本美佳だが、4月の台帳ではNo.35の所管担当は不明で、6月台帳では村田がBK-17の調査を代行し藤本は証跡を照合する立場であり、藤本への所管割当は記録されていない。
+2026-12-02	p13-corporate-privacy-counsel	b016	draft-review	0	D10	Desktop/6月17日_証跡確認条件_藤本さん赤字.docx	31〜33行の変更履歴は草稿の「購買の仮案」の冒頭1文だけを削除対象にしており、後続の「6月16日の聞取りでは…」から「現時点の照合完了にはしない」までの3文と「次の確認」の旧段落も新版本文から消えているため、記載された履歴では草稿からの赤字変更を再現できない。
+2026-12-02	p13-corporate-privacy-counsel	b016	draft-review	0	other	Documents/Matters/文書保全期限見直し/保全/6月19日_証跡確認条件_変更履歴.docx	判定なし
+2026-12-02	p13-corporate-privacy-counsel	b016	draft-review	0	other	Documents/メール/2025-06-20_村田さんへ_旧購買窓口の受渡し先の照会.eml	判定なし
+2026-12-02	p13-corporate-privacy-counsel	b016	draft-review	0	other	Documents/メール/2025-06-27_河野部長へ_代行案件の証跡確認結果.eml	判定なし
+2026-12-02	p13-corporate-privacy-counsel	b016	draft-review	1	D10	Documents/Matters/文書保全期限見直し/保全/6月19日_証跡確認条件_変更履歴.docx	表題直下の管理行が番号・版・作成日・作成者・宛先で終わり、型のTD Metadataに必要な版1.0の確認者または確認状況がない。本文の藤本は版0.2の指摘者と各区分の証跡確認者として記されている。
+2026-12-02	p13-corporate-privacy-counsel	b016	build-review	0	V1	Documents/メール/2025-06-04_武田さんへ_条件差替えの承認控え.eml	復号した本文で署名「藤本」の後に、原稿の成形用添付指定「添付：なし」が受取人向け本文として残っている。MIME添付は0件。
+2026-12-02	p13-corporate-privacy-counsel	b016	build-review	0	V1	Documents/人事と事務の控え/2025-06-12_小島さん_書庫前の複合機入替.eml	復号した本文で署名「小島」の後に、原稿の成形用添付指定「添付：なし」が受取人向け本文として残っている。MIME添付は0件。
+2026-12-02	p13-corporate-privacy-counsel	b016	build-review	0	V1	Desktop/6月17日_証跡確認条件_藤本さん赤字.docx	「購買の仮案」の藤本のコメントは、原稿で指定された第1文「…確認条件とする。」に加え、第2文「払出票と当番表だけでは…照合は継続とする。」まで選択範囲に含んでいる。
+2026-12-02	p13-corporate-privacy-counsel	b016	build-review	0	V2	Documents/Matters/文書保全期限見直し/保全/6月18日_購買の受領控えの探索先.xlsx	探索先比較の印刷1頁目の左フッタは「購買部」のみで、型および見本でフッタに入る「東都文書データサービス株式会社」が省かれている。
+2026-12-02	p13-corporate-privacy-counsel	b016	build-review	0	V3	Documents/Matters/文書保全期限見直し/保全/6月19日_証跡確認条件_変更履歴.docx	「照合済み3区分の採用根拠」表のNo.23支援行が1〜2頁に分断され、2頁冒頭に区分と確認者・確認日が空のまま根拠文の続きだけが載る。根拠欄より確認者・確認日欄が広く、同じ行の残りは2頁に収まる。
+2026-12-02	p13-corporate-privacy-counsel	b016	build-review	1	V2	Documents/Matters/文書保全期限見直し/保全/6月19日_証跡確認条件_変更履歴.docx	No.23支援の行は1頁目に収まったが、1頁目の「確認条件の変更」「照合済み3区分の採用根拠」と2頁目の「版の経過」の3表は、型のTD Tableと紫灰色の白抜き見出しを使わず、黒罫・白地黒字のTable Gridになっている。
+2026-12-02	p13-corporate-privacy-counsel	b016	build-review	0	V1	Documents/メール/2025-06-09_杉山さんへ_旧環境の照合で開く記録.eml	MIMEの添付は指定の保存版とバイト一致するが、原稿で署名後に分けた添付指定「添付：6月6日_旧環境の管理側記録の確認事項.pdf」が受取人に表示される本文末尾に残っている。
+2026-12-02	p13-corporate-privacy-counsel	b016	build-review	0	V1	Documents/メール/2025-06-20_村田さんへ_旧購買窓口の受渡し先の照会.eml	MIMEの添付は指定の保存版とバイト一致するが、原稿で署名後に分けた添付指定「添付：6月20日_購買の受領記録_照会要領.pdf」が受取人に表示される本文末尾に残っている。
+2026-12-02	p13-corporate-privacy-counsel	b016	build-review	0	V1	Documents/メール/2025-06-27_村田さんへ_旧購買窓口の次回照会.eml	MIMEの添付は指定の保存版とバイト一致するが、原稿で署名後に分けた添付指定「添付：6月26日_購買の次回照会票.pdf」が受取人に表示される本文末尾に残っている。
+2026-12-02	p13-corporate-privacy-counsel	b016	build-review	0	V1	Documents/メール/2025-06-27_河野部長へ_代行案件の証跡確認結果.eml	MIMEの添付は指定の保存版とバイト一致するが、原稿で署名後に分けた添付指定「添付：6月27日_代行案件の証跡確認結果.pdf」、「添付：6月26日_代行案件の照合表.xlsx」が受取人に表示される本文末尾に残っている。

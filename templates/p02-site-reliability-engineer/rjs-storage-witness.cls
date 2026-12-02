@@ -3,6 +3,8 @@
 \LoadClass[10pt,a4paper]{article}
 \RequirePackage[left=22mm,right=24mm,top=18mm,bottom=18mm,headheight=28pt,headsep=12pt,footskip=24pt,includeheadfoot]{geometry}
 \RequirePackage{luatexja-fontspec}
+% Use the Latin font and spacing for English curly single quotes.
+\ltjdefcharrange{1}{"2018-"2019}
 \RequirePackage[table]{xcolor}
 \RequirePackage{array,longtable,booktabs,fancyhdr,tikz}
 \RequirePackage[hidelinks]{hyperref}
@@ -51,13 +53,14 @@
   \color{RJSTeal}\bfseries Witness observation\\}
 \newenvironment{RJSObservations}{%
   \small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.4}%
+  \arrayrulecolor{RJSTeal}%
   \begin{longtable}{>{\raggedleft\arraybackslash}p{11mm}
     >{\raggedright\arraybackslash}p{47mm}>{\raggedright\arraybackslash}p{92mm}}
     \RJSObservationHead\endfirsthead
     \RJSObservationHead\endhead
-    \arrayrulecolor{RJSTeal}\bottomrule\endfoot
 }{%
-  \noalign{\nobreak\vskip0pt\penalty0}%
+  % Keep the closing rule in the table body, attached to its last row.
+  \noalign{\nobreak}\bottomrule
   \end{longtable}}
 \newcommand{\RJSObservationNote}[1]{%
   \multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr150mm+4\tabcolsep\relax}}{\itshape #1}\\}

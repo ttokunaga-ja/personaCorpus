@@ -3,6 +3,8 @@
 \LoadClass[11pt,a4paper]{article}
 \RequirePackage[margin=23mm,headheight=25pt,headsep=17pt,footskip=28pt,includeheadfoot]{geometry}
 \RequirePackage{luatexja-fontspec}
+% Use the Latin font and spacing for English curly single quotes.
+\ltjdefcharrange{1}{"2018-"2019}
 \RequirePackage[table]{xcolor}
 \RequirePackage{array,longtable,booktabs,fancyhdr,tikz}
 \RequirePackage[hidelinks]{hyperref}

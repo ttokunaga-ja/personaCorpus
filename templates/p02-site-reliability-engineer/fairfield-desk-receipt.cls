@@ -3,6 +3,8 @@
 \LoadClass[11pt,a4paper]{article}
 \RequirePackage[margin=22mm,headheight=26pt,headsep=15pt,footskip=25pt,includeheadfoot]{geometry}
 \RequirePackage{luatexja-fontspec}
+% Use the Latin font and spacing for English curly single quotes.
+\ltjdefcharrange{1}{"2018-"2019}
 \RequirePackage[table]{xcolor}
 \RequirePackage{array,longtable,booktabs,fancyhdr,tikz}
 \RequirePackage[hidelinks]{hyperref}
@@ -34,7 +36,7 @@
 \renewcommand{\footrulewidth}{.45pt}
 \renewcommand{\footrule}{\color{FairfieldWine}\hrule width\headwidth height.45pt}
 
-\newcommand{\FairfieldReceipt}[5]{%
+\newcommand{\FairfieldDocument}[7]{%
   \hypersetup{pdftitle={#1},pdfauthor={#4}}%
   {\raggedright\hyphenpenalty=10000\relax
    \color{FairfieldWine}\bfseries\fontsize{23}{28}\selectfont #1\par}%
@@ -44,8 +46,12 @@
     \noindent\colorbox{FairfieldPaper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
       \raggedright\small
       \textbf{Record}\enspace #2\hspace{10mm}\textbf{Issued}\enspace #3\par
-      \textbf{Recorded by}\enspace #4\hspace{10mm}\textbf{Exercise}\enspace #5}}\par
+      \textbf{#6}\enspace #4\hspace{10mm}\textbf{#7}\enspace #5}}\par
   \endgroup}
+\newcommand{\FairfieldReceipt}[5]{%
+  \FairfieldDocument{#1}{#2}{#3}{#4}{#5}{Recorded by}{Exercise}}
+\newcommand{\FairfieldShiftExtract}[5]{%
+  \FairfieldDocument{#1}{#2}{#3}{#4}{#5}{Prepared by}{Duty period}}
 \newcommand{\FairfieldSection}[1]{\section*{\color{FairfieldWine}\large #1}}
 \newcommand{\FairfieldNote}[1]{{\small\itshape #1\par}}
 \newcommand{\FairfieldReceiptHeading}{%
@@ -53,14 +59,32 @@
   \bfseries No. & \bfseries Staffed desk & \bfseries Receipt (UTC) & \bfseries Record or exception\\}
 \newenvironment{FairfieldReceipts}{%
   \small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.42}%
+  \arrayrulecolor{FairfieldWine}%
   \begin{longtable}{>{\raggedleft\arraybackslash}p{9mm}@{\hspace{6mm}}%
     >{\raggedright\arraybackslash}p{37mm}>{\raggedright\arraybackslash}p{27mm}%
     >{\raggedright\arraybackslash}p{72mm}}
     \FairfieldReceiptHeading\endfirsthead
     \FairfieldReceiptHeading\endhead
-    \arrayrulecolor{FairfieldWine}\bottomrule\endfoot
 }{%
-  \noalign{\nobreak\vskip0pt\penalty0}%
+  \noalign{\nobreak}\bottomrule
   \end{longtable}}
 \newcommand{\FairfieldReceiptNote}[1]{%
   \multicolumn{4}{>{\raggedright\arraybackslash}p{\dimexpr151mm+4\tabcolsep\relax}}{\itshape #1}\\}
+
+\newcommand{\FairfieldShiftHeading}{%
+  \rowcolor{FairfieldPaper}%
+  \bfseries No. & \bfseries Staffed desk & \bfseries Change (local) &
+  \bfseries Day duty & \bfseries Late duty\\}
+\newenvironment{FairfieldShiftRows}{%
+  \small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.42}%
+  \arrayrulecolor{FairfieldWine}%
+  \begin{longtable}{>{\raggedleft\arraybackslash}p{9mm}@{\hspace{6mm}}%
+    >{\raggedright\arraybackslash}p{32mm}>{\raggedright\arraybackslash}p{29mm}%
+    >{\raggedright\arraybackslash}p{29mm}>{\raggedright\arraybackslash}p{31mm}}
+    \FairfieldShiftHeading\endfirsthead
+    \FairfieldShiftHeading\endhead
+}{%
+  \noalign{\nobreak}\bottomrule
+  \end{longtable}}
+\newcommand{\FairfieldShiftNote}[1]{%
+  \multicolumn{5}{>{\raggedright\arraybackslash}p{\dimexpr136mm+6\tabcolsep\relax}}{\itshape #1}\\}

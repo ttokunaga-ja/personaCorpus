@@ -18,6 +18,7 @@
 | Ticket archive recovery guidance | BRT Customer Support。Claire が点検で確認した復旧点と、運行側がどの時点までの乗車券記録を確認できるかを説明する修正案。確定稿は同じ Word 文書から PDF に書き出せる | `brt-ticket-recovery-guidance.docx` | A4 縦、表紙なし。青い見出しと橙の罫線。各ページのフッタに Customer Support とページ番号 |
 | Westbury desk briefing draft | BRT Customer Support。Claire が帰宅時間帯の窓口説明、次に報告してほしい時間帯と回答期限を Stephen と読み合わせる草稿 | `brt-westbury-desk-brief.docx` | A4 縦、表紙なし。BRT の段形マーク、青の題と節見出し、橙の罫線。各ページのフッタに Customer Support とページ番号 |
 | Ticket office switch contact card | BRT Customer Support。Claire が Fairfield と読み合わせた切替文面、連絡順、受領確認を窓口配布用に確定するときに使用 | `brt-ticket-office-contact-card.docx` | A4 縦、独立表紙なし。青い見出しと橙罫。Customer Support とページ番号をフッタに表示 |
+| Desk handover exercise role card | BRT Customer Support。Claire が Fairfield の昼番・遅番・発信役・観察役に、受領済み連絡の引渡しを試すための指示を渡す | `brt-desk-handover-role-card.docx` | A4 縦、表紙なし。BRT の段形マーク、青い題と節見出し、橙罫、Customer Support とページ番号 |
 | Ticket archive interval comparison | BRT Reliability Engineering。Daniel と Sanjay が試験用の保管間隔ごとに UTC の観測枠、開始数、前回の書込みとの重複、追跡結果を照合 | `brt-archive-interval-comparison.xlsx` | A4 横。青地白字の繰返し見出し、橙の罫線。分・件数は右寄せ、直後の観測枠と根拠欄は左インデント付き |
 | Ticket archive recovery point comparison | BRT Reliability Engineering。Daniel と Sanjay が基準時刻、復旧点、時点の差と目標を照合 | `brt-recovery-point-comparison.xlsx` | A4 横。青地白字の繰返し見出し、橙の罫線、二つの UTC 日時列と右寄せの分・目標列 |
 | Refund and booking reconciliation | BRT Reliability Engineering。Daniel が返金予定日別に返金の提出状況と予約の突合結果を照合する内部用集計。予約明細は載せない | `brt-refund-reconciliation.xlsx` | A4 横。共通の段形マークと青・橙、青地白字の繰返し見出し、右寄せの件数 |
@@ -37,6 +38,7 @@
 | Demand forecast and capacity assessment | Palmer Capacity Services。Louise が予測値、共通基準、繁忙帯、見積もりの前提を報告する直接組版 PDF | `palmer-capacity-forecast.cls` | A4 縦、独立表紙なし。右上に重ねた菱形と社名。紫のセリフ体の表題、薄紫の管理欄、ページ下部に部門名と頁 |
 | Storage recovery witness observations | RJS Data Storage Ltd、Patrick。BRT の乗車券保管復旧点検に立ち会い、時計の読み合わせ、復旧点の照合、または間隔の比較観測と追跡事項を記す直接組版 PDF | `rjs-storage-witness.cls` | A4 縦、表紙なし。左上に積層マークと社名、右上に Storage Assurance、青緑の短い太罫と薄緑灰の管理欄。頁番号は下中央 |
 | Staffed desk switch receipt record | Fairfield Ticket Services Ltd。Hannah が演習時に各有人窓口が受け取った時刻と例外を記録し、BRT に返す直接組版 PDF | `fairfield-desk-receipt.cls` | A4 縦、表紙なし。左上に社名、右上に切取線つきの切符マーク。臙脂の題と薄い桜灰の管理欄・繰返し表見出し |
+| Staffed desk shift extract | Fairfield Ticket Services Ltd。Hannah が確認対象の窓口と昼番・遅番の交代枠を抜粋する直接組版 PDF | `fairfield-desk-receipt.cls` の `\FairfieldShiftExtract` | 受付記録と同じ Fairfield の A4 縦書式。管理欄に対象期間、明細に現地の交代時刻と交代前後の担当 |
 | Guest folio and merchant card receipt | Henmere House。チェックアウトで宿泊明細と別発行のカード支払控えを渡す | `henmere-house-folio.cls` | 明細は緑のセリフ体の屋号を持つ A4 縦。控えは小型の黒字等幅レイアウト |
 
 Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Claire が Westbury に送る PDF には BRT の型を用いる。配布物の形式と必要性はファイル計画に従う。Desktop の調査図やメモ、監視集計 CSV、メールには、それぞれの自然な形式を使う。当番の聞取り MD、判断に迷った事例の TXT、交代確認 EML、連絡順の板書写真 JPG も、各形式のまま残す。
@@ -57,6 +59,7 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 - 乗車券保管間隔の比較表は `IC`。候補選定の説明資料は `RB`、RJS の間隔観測の所見は同社の `WS` を使う。
 - 返金照合表の種別は `RF`。日付と連番の扱いは他の BRT 文書と共通。
 - Westbury の乗務締切案内は `WCC-CN-YYYYMMDD-連番3桁`。BRT の窓口説明案と回答は `CU` を使い、同日発行の別文書には別の連番を取る。窓口や乗務の時刻は英国現地時刻で記し、この 11 月の範囲では GMT。技術集計の時刻は UTC と明記する。
+- Fairfield の勤務交代抜粋は `FTS-SE-YYYYMMDD-連番3桁`、BRT の役割カードは `BRT-RC-YYYYMMDD-連番3桁`。勤務前の説明は `RB`、Fairfield の受領票は `DR` を使う。3 月の勤務時刻は英国現地の GMT。受領票の欄に記録する時刻は UTC と表示する。
 - Office のファイル内部の作成者と日時は、配布物の成形後に進行役が `bin/stamp` で原稿の作成者と計画の日時にそろえる。Excel は保存時に更新日時が書き換わるため、この処理は保存と再計算の後に行う。
 
 - 出張経費では `EC` が原申請・訂正共通の参照番号、`ER` が照合表、`ES` が月末精算控え。発行日の日付と連番は共通書式に従う。評価面談の合意記録には打合せ記録の `MT` を使い、配布 PDF にも同じ番号を残す。
@@ -76,6 +79,8 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 7. Westbury の窓口説明案では `brt-westbury-desk-brief.docx` に `CU` の番号・発行日・作成者を入れる。What the desk can say に確認結果と現行の準備開始時刻、When to report a wait に報告対象の時間帯と窓口で確認する内容、Reply and follow-up に Claire と Stephen の確認事項、回答期限と連絡先を入れる。草稿時点で未合意の話は相談事項として書く。
 
 8. Faregate の切戻し演習の完了条件 PDF は `brt-change-decision.docx` から書き出し、管理欄に `CD` の番号と発行日、発行者を入れる。Decision に完了の判断、Basis and restrictions に初回観察で抜けた 3 分と再演習で決済監視担当を先に配置したこと、Review conditions に旧経路に戻した時刻と決済成功を確認した時刻の両方を UTC で示す条件を入れる。証跡の担当者と Anjali の確認結果は原稿に従う。
+
+9. Fairfield の机上確認の役割カードは `brt-desk-handover-role-card.docx` を開き、`Record metadata` で完全な `RC` 番号、発行日、作成者を入れる。Starting position に演習開始時点で誰が連絡を持ち、何が既に届いているか、Role instructions に発信役・昼番・遅番・観察役が行うこと、Close and debrief に終了条件と聞き取る項目を入れる。配布時点で分かっている内容は原稿に従う。表を使う場合は共通の Word 手順で明細を組む。
 
 ## Excel
 
@@ -154,6 +159,8 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 
 Faregate の担当者向け説明では、左右の欄で Matthew の経路復帰と Daniel の決済監視の担当を示す。時刻の表では、経路復帰と決済成功確認を別々の UTC の記録として扱う。図では初回の観測が抜けた区間と、再演習で担当者を配置した時点を示す。
 
+Fairfield の勤務前説明では、表紙に対象と管理欄、本文に演習中の判断、左右欄に昼番・遅番の担当、表に対象の引渡しケース、図に発信役と窓口席の関係を入れられる。勤務が続く窓口では従来の受領手順を示す。演習の指示と聞取り後の取決めは、説明の発行時点に合わせる。
+
 表の先頭行は青地 `#233E8B` に白の太字、明細は白地に濃い青灰。表の文字は 17 pt、左右のセル余白は約 0.19 インチを目安とする。右寄せの数値の次に左寄せの文字を置くときも、この余白を保つ。載せきれない表は後続のスライドに分け、同じ列名を表示する。間隔候補の選定では、観測条件、両候補の扱い、重複数とその母数、開始と完了の二段図、運行側に示す復旧点の扱いを入れる。
 
 ### Travel claim reconciliation
@@ -163,6 +170,8 @@ Faregate の担当者向け説明では、左右の欄で Matthew の経路復�
 3. 明細直後に合計行を置き、C:E は各列の SUM と `BRT Total Money`、A:B と F は `BRT Total Text` を使う。折返しに合わせて行高を確保し、注記を挿入する場合は A:F を結合して `BRT Note` を使う。印刷範囲を最終使用行まで設定し、再計算後に確認する。
 
 ## TeX
+
+- BRT・Fairfield・Palmer・RJS・Westbury の TeX 型は、英語の曲線形単引用符（U+2018、U+2019）を欧文フォントで組む。原稿の `recipient’s` などはそのまま入力し、PDF で語中に空白が入らず検索・コピーできることを確認する。
 
 - 原稿用の `.tex` で `\documentclass{brt-customer-update}` を指定する。本文の先頭で `\BRTUpdate{題}{完全な文書番号}{発行日}{作成者}` を呼ぶ。青い表題は 25 pt、左揃えで、左右 23 mm の余白の内側で語間から折り返す。小見出しは `\BRTSection{見出し}`、注記は `\BRTNote{注記}`。
 - 時間帯や確認項目に表が必要なら `BRTEvents` 環境に実際の `番号 & 項目 & 説明 \\` を入れる。先頭列は右寄せで、文字列との間には 5 mm の間隔がある。青地白字の見出しは改ページ後も繰り返す。顧客向けの日付や件数はコピーして照合する。
@@ -207,7 +216,7 @@ Faregate の担当者向け説明では、左右の欄で Matthew の経路復�
 ### RJS の立会い所見
 
 - `\documentclass{rjs-storage-witness}` を指定し、`\RJSWitnessReport{題}{完全な文書番号}{発行日}{立会い担当者}{提出先}` で管理欄を入れる。表題は 24 pt の左揃えで、管理欄と同じ幅（左余白 22 mm、右余白 24 mm）で折り返す。見出しは `\RJSSection{見出し}`、本文注記は `\RJSNote{注記}`。
-- `RJSObservations` には `番号 & 照合した根拠 & 立会い所見 \\` を入れる。番号は右寄せで、隣の左寄せ欄との間に 10 pt の余白がある。所見の列見出しは改ページ後も出る。表の注記は最終明細を `\\*` で閉じ、表の中の次の行に `\RJSObservationNote{注記}` を入れる。`TEXINPUTS` を上記と同じように指定し、`bin/tex` と `bin/render` を使う。
+- `RJSObservations` には `番号 & 照合した根拠 & 立会い所見 \\` を入れる。番号は右寄せで、隣の左寄せ欄との間に 10 pt の余白がある。所見の列見出しは改ページ後も出る。表の注記は最終明細を `\\*` で閉じ、表の中の次の行に `\RJSObservationNote{注記}` を入れる。下罫線は型が表の最後に引く。最終明細、注記、下罫線が同じページに収まることを確認する。`TEXINPUTS` を上記と同じように指定し、`bin/tex` と `bin/render` を使う。
 
 - 間隔の比較所見では `Observation conditions`、`Observed overlaps`、`Follow-up` に、各候補の観測枠、重複の判定と追跡結果、次の試験と運行側に示す復旧点の扱いを書く。表には新しい書込みの開始と前回の書込みの完了を区別して記す。
 
@@ -216,6 +225,12 @@ Faregate の担当者向け説明では、左右の欄で Matthew の経路復�
 - `\documentclass{fairfield-desk-receipt}` を指定し、冒頭で `\FairfieldReceipt{題}{完全な文書番号}{発行日}{記録者}{演習名}` を呼ぶ。表題は 23 pt、左揃えで折り返す。節は `\FairfieldSection{見出し}`、本文の注記は `\FairfieldNote{注記}`。
 - `FairfieldReceipts` に `連絡順 & 窓口名 & 受領時刻（UTC） & 受領記録または例外 \\` を入れる。番号列は右寄せ、窓口名との間隔は 6 mm。明細は確認した窓口分だけ作り、見出しは改ページ後も繰り返す。時刻は発信・着信・受領のうち記録が実際に表すものを照合し、判明していない受領時刻は未確認と示す。
 - 表全体の注記を付ける場合は最終明細を `\\*` で閉じ、次行に `\FairfieldReceiptNote{注記}` を入れる。最終明細と注記は同じページに載る。初回の 7 分の遅れと再演習の最終窓口までの所要 2 分は別の指標として記す。組版と確認は上記の `TEXINPUTS`・`bin/tex`・`bin/render` を使う。
+- 交代の机上確認では、`\FairfieldSection` で `Receipt at the desk` と `Handover readback` を作る。最初の節に窓口への到着時刻と到着時の担当、次の節に発信役へ復唱した時刻と受領者を別々に記す。書込みを受ける票は原稿にある記入項目だけを印字し、その項目に十分な余白を取って原紙を組む。手書きの内容は原稿に従って imagegen で原紙に加え、`bin/scan` に通す。印字部分と書込みの両方が読めることを画像で照合する。
+
+### Fairfield の勤務交代抜粋
+
+- 同じ `fairfield-desk-receipt` クラスを開き、`\FairfieldShiftExtract{題}{完全な文書番号}{発行日}{作成者}{対象期間}` で管理欄を組む。ラベルは型が印字するので値だけを渡す。`\FairfieldSection` で `Scope and local time` と `Day to late cover` を作る。本文には抜粋の対象と、交代時刻の意味、担当が続く場合の扱いを記す。
+- `FairfieldShiftRows` に `番号 & 窓口 & 交代日時（GMT） & 昼番 & 遅番 \\` を入れる。番号は右寄せ、次列との間隔は 6 mm。担当が続く行を含める場合は、その旨を交代欄に書く。表全体の注記は最後の明細を `\\*` で閉じ、直後に `\FairfieldShiftNote{注記}` を置く。注記と下罫線が最終明細と同じページに載ることを確認する。
 
 ### Henmere House の宿泊明細とカード領収書
 
