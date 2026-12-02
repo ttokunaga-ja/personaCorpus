@@ -268,21 +268,39 @@ Fairview案件の法務共有用の合意条件要旨と、3月18日の紙の点
 - **Word・PowerPoint**　朱入れの4節に訂正の目的、8月末と9月の根拠、差し替える報告文、村田への引継ぎを入れる。削る文言に `TD Redline` と取り消し線を当てる。聞取りの4節に日時と同席者、開いた記録、OW-11・OW-07の照合結果、次の照会を入れる。月末説明はBRF番号を表紙に入れ、配送側控えと受領記録の照合、受領・所在照会・廃棄証明の扱い、購買の受付と継続照会を示す。
 - **購買の受付返信**　村田から久保への返信はJSTのEMLに保存し、`In-Reply-To` と `References` に受領したメールの `Message-ID` を使う。訂正報告の受付と、7番について求める次の記録を本文に残す。
 
+## 2025年11月の購買委託審査の週次確認
+
+10月末の22件（承認済み14・回答待ち6・承認待ち2）を起点とする。11月に届いた回答3件は、範囲一致の2件を承認待ちへ移し、範囲違いの1件は差戻し後も回答待ちに含める。河野が決裁するのは前月から承認待ちの2件。11月末は承認済み16・回答待ち4・承認待ち2となる。
+
+| 名前 | 組織・利用者と用途 | 実際のファイル名 | 見た目 |
+|---|---|---|---|
+| 回答受付簿 | 東都の村田・平野。先方回答の到着、照合結果、決裁控えと次の照会を記録 | `toto-hold-register.xlsx` | A4横・8列。購買の社名欄とフッタ、受付日と照合日を別列に表示 |
+| 週次の異動内訳 | 東都の村田・高田。週ごとの状態別件数を照合し、取締役会の前月差に引き継ぐ | `toto-decision-comparison.xlsx` | A4横・8列。前・後・差の件数列と報告の注記 |
+| 前月差の説明・質問用補足 | 東都の高田から河野へ。回答到着・範囲の照合・決裁による件数の動きを説明 | `toto-legal-brief.pptx`、`toto-consultation.docx` | 投影は左帯と銅罫、補足は表紙なしのA4縦で問いごとに紫灰色の見出し |
+| 回答抜粋・決裁回覧の原紙・台帳記入例 | 東都の高田。範囲違いを示す回答箇所を記録、河野の決裁を回覧、平野へ記入方法を配布 | `toto-review-sheet.cls` | A4縦、文書照合ロゴ、銅の上罫、法務部・案件名・頁数のフッタ |
+| 部内説明ページの保存控え | 東都法務部。回答受付から決裁記録までの手順を周知 | 原稿から保存HTMLとして成形 | 白地に紫灰色の題と銅の罫線、発行部署・掲載日、手順別の節 |
+
+- **受付簿**　A6:H6は「No.／審査依頼／受付日／照合日／依頼範囲／回答・決裁の根拠／基準時点の状態／引継ぎ・照会」、列幅は順に `11, 17, 16, 16, 22, 28, 17, 26`。Aは `TD Number`、C・Dは `TD Date`、Hは `TD Note`、ほかは `TD Text`。B1と印刷フッタ左を購買にする。受付日には当月の回答到着日、照合日にはその行で扱う回答または決裁の確認日を入れる。どちらを照合したかは根拠欄で示し、当月に該当する到着・照合がない日付欄は空欄にする。差戻しは受付日・照合日と理由を残し、状態は「回答待ち」。一時点につき1依頼1行で残件を集計する場合は、直後のB・D・F列に「対象明細」「回答待ち」「承認待ち」、C・E・G列にA列の `COUNT` とG列の各 `COUNTIF` を置き、集計行に `TD Total` を当てる。複数時点を縦に並べた控えの全明細を数える場合は「確認明細」とする。
+- **週次の異動内訳**　A6:H6は「No.／比較時点／照合資料／異動の条件／前（件）／後（件）／差（件）／報告・引継ぎ」、列幅は `11, 16, 22, 28, 14, 13, 12, 28`。A・E〜Gは `TD Number`、Hは `TD Note`。Gは各行で `=F7-E7` のように差を取り、Hには照合で一致した回答、差戻し、決裁のうち異動の理由を書き分ける。週の期末件数を縦に合算せず、前月差は10月末と11月末を直接比較する。両ブックとも「Excelの成形」に従い、見出し34pt、明細42ptを起点に印刷する。週次内訳の続頁見本は、文が収まる行高36ptで組む。
+- **Word・PowerPoint**　WordはCON番号で、承認済みの増分、到着3件と回答待ちの純減2件の関係、承認待ち件数の内訳の入替え、月末の照会と次の決裁確認を四つの問いに分ける。PPTXはBRF番号・版・日付・作成者を表紙に入れる。表で3状態の月末値を比較し、2段で先方回答の照合と河野の決裁を対照する。図では受付から照合、決裁記録へ進む順を示す。
+- **PDF・スキャンPDF**　東都の用紙に `\ReviewMatter{文書処理委託審査}` を指定する。回答抜粋は東都が作る照合控えとしてREV番号を使い、「依頼で確認した範囲」「受領回答の抜粋」「差戻しの理由と再照会」を置く。引用元と依頼番号は原稿に従う。取引先自身が発行する別文書が計画にある場合は発行元の既存の型を使う。決裁回覧はCHK番号で回覧先、009・016の資料と決裁日、河野の判断、平野への引継ぎを置き、原紙PDFを `bin/scan` に通す。記入例はINS番号と平野宛てで、受付日と照合日、範囲違いの処理、決裁の転記条件を節にする。`\ReviewHeading` の管理欄には値を渡す。
+- **保存HTML**　発行部署・掲載日・題・本文と原稿の参照先を静的HTMLで保存する。到着の記録、依頼範囲の照合、決裁控えの確認、月末の引継ぎを読み取れるようにする。
+
 ## 見本と検証
 
-見本の番号・日付・明細は印刷確認用。成果物の値は計画と原稿に従う。[b017の見本](../../scratch/p13-corporate-privacy-counsel/b017/work/templates-0002/examples/)・[全頁画像](../../scratch/p13-corporate-privacy-counsel/b017/work/templates-0002/render/)・[頁数とExcelの検算結果](../../scratch/p13-corporate-privacy-counsel/b017/work/templates-0002/render-results.json)
+見本の番号・日付・明細は印刷確認用。成果物の値は計画と原稿に従う。今回の作業フォルダに置いた[見本](../../scratch/p13-corporate-privacy-counsel/b018/work/templates-0002/examples/)・[全頁画像](../../scratch/p13-corporate-privacy-counsel/b018/work/templates-0002/render/)・[頁数とExcelの検算結果](../../scratch/p13-corporate-privacy-counsel/b018/work/templates-0002/render-results.json)を参照。
 
 | 確認した型・用途 | 見本ファイル |
 |---|---|
-| 東都のWord。聞取り、受付の引継ぎ、朱入れと明細の続頁 | `toto-consultation.docx`、`toto-instruction.docx`、`toto-review.docx`、`toto-review-continued.docx` |
+| 東都のWord。想定問答、記入手順、審査判断資料の少量・続頁 | `toto-consultation.docx`、`toto-instruction.docx`、`toto-review-short.docx`、`toto-review.docx` |
+| 購買の受付簿と週次の異動内訳。少量・続頁 | `toto-hold-register.xlsx`、`toto-hold-register-continued.xlsx`、`toto-decision-comparison.xlsx`、`toto-decision-comparison-continued.xlsx` |
+| 前月差説明の5レイアウト | `toto-legal-brief.pptx` |
+| 東都の回答抜粋・記入例・決裁回覧原紙とスキャン・確認票の続頁 | `response-excerpt.pdf`、`register-entry-guide.pdf`、`decision-circulation.pdf`、`decision-circulation-scan.pdf`、`toto-review-sheet-continued.pdf` |
+| 棚卸し論点表。少量・続頁 | `toto-retention-issues.pdf`、`toto-retention-issues-continued.pdf` |
+| 部内説明ページ | `purchasing-explainer.html` |
 | 宮坂・野田の回答、Fairviewの証明明細（少量・続頁） | `miyasaka-noda-advice.docx`、`fairview-transfer-record.docx`、`fairview-transfer-record-continued.docx` |
-| 返却経路の突合（3行、12箱、23行の印刷確認）、比較表（4行・23行） | `toto-hold-register-short.xlsx`、`toto-hold-register.xlsx`、`toto-hold-register-continued.xlsx`、`toto-decision-comparison.xlsx`、`toto-decision-comparison-continued.xlsx` |
-| PowerPointの5レイアウトで組んだ月末説明 | `toto-legal-brief.pptx` |
-| 大和田の訂正報告と配送照会結果 | `owada-return-record-correction.pdf`、`owada-return-record-inquiry.pdf` |
-| 配送票の控え・東都の受領照合票。原紙とスキャン | `owada-return-record-copy.pdf`、`owada-return-record-copy-scan.pdf`、`toto-review-sheet-receipt.pdf`、`toto-review-sheet-receipt-scan.pdf` |
-| 東都の確認票の続頁、棚卸し論点表（少量・続頁） | `toto-review-sheet.pdf`、`toto-retention-issues-short.pdf`、`toto-retention-issues.pdf` |
-| 大和田の返却明細（3行、12箱、続頁）、高瀬の所見（少量・続頁） | `owada-return-record-short.pdf`、`owada-return-record.pdf`、`owada-return-record-continued.pdf`、`takase-notice-review-short.pdf`、`takase-notice-review.pdf` |
-| 向陽の依頼書、はるかの契約論点書、Winslowの英文通知・工程説明・作業明細（少量・続頁） | `koyo-promotion-request.pdf`、`haruka-contract-issues.pdf`、`winslow-subprocessor-notice.pdf`、`winslow-work-scope-flow.pdf`、`winslow-work-scope-short.pdf`、`winslow-work-scope.pdf` |
+| 大和田の返却明細、高瀬の所見。少量・続頁 | `owada-return-record.pdf`、`owada-return-record-continued.pdf`、`takase-notice-review.pdf`、`takase-notice-review-continued.pdf` |
+| 向陽の依頼書、はるかの契約論点書、Winslowの英文通知・工程説明・作業明細（少量・続頁） | `koyo-promotion-request.pdf`、`haruka-contract-issues.pdf`、`winslow-subprocessor-notice.pdf`、`winslow-work-scope-flow.pdf`、`winslow-work-scope.pdf`、`winslow-work-scope-continued.pdf` |
 
 OfficeとPDFの完成ファイルは、`bin/stamp --author "<原稿の作成者>" --date "<原稿の日付>" --timezone Asia/Tokyo <ファイル>` で内部属性を合わせる。更新者や初版日が異なるときは `--modified-by` と `--created` を指定する。
 
