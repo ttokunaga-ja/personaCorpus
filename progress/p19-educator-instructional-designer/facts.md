@@ -323,3 +323,27 @@
 - 「Printing the appointment notices」① 2025-02-10 11:18 EST Heather → Arjun、HO-004とHO-005のPDFを添付、2月12日正午までに各1枚。② 02-12 11:43 EST Arjun → Heather、「Re: Printing the appointment notices」で①を引用、片面原寸でRoom 2入口側の配布机に置いたと報告。②に新規添付なし。
 - 「What the pencil lines show」2025-02-19 10:32 EST Heather → Yusuf、単独。点検明細の ELM-CRW-2025-MAP-004 v1.0（February mark-up tally.xlsx）を添付。
 - 「Source check cards for 20 March」2025-03-17 10:36 EDT Heather → Arjun、単独。ELM-CRW-2025-HO-007 v1.0 の Appointment source check.pdf を添付し、3月19日正午までに14部を別の束で用意するよう依頼。
+
+## Ashford の教室実施と出席
+
+- Heather Callahan と Kathleen Roy は4月3・10・17・24日、5月1・8・15・22日の各木曜10:00–11:00 EDTに第1〜8回を実施。登録は各回18人。Arjun の5月22日集計で出席は17・16・17・16・17・15・16・17人、欠席は1・2・1・2・1・3・2・1人（延べ131・13）。
+- 5月22日の出席集計は教室の出欠。第6回の紙教材発送と補講で確かめた読み直しは出席に足さない。出席照合表は ELM-EDB-2025-MAP-002 v1.0。
+
+## 貸出の二つの金曜と持ち物を選んだ行
+
+- 4月24日、第4回では HO-004 v1.0 の Return by（Friday 16 May, 12 noon）と Next collection（Friday 23 May, 10:00）を動作別に板書。初記入16枚のうち5枚で曜日しかないか、別の行の時刻を記入した。返却欄の “Friday / 10:00” を16日正午に自力訂正した1枚を、5月1日の冒頭で振り返る比較例にした。
+- 5月1日、第5回では HO-005 v1.0 の1頁目を使った。17人中4人は印を付ける係の品物を最初は鉛筆だけと答えた。Everyone の行から両係の手袋、Marking team の行からその係の鉛筆を確認した。Moving team に追加の品物はない。
+- 第5回の問いの草案とKathleenの書き込みは同じ ELM-EDB-2025-IR-003 の v0.1（4月29日）と v0.2（4月30日）。5月1日に机上で使った講師カードは ELM-EDB-2025-HO-007 v1.0。
+
+## 追加連絡の主語と欠席者の補講
+
+- 5月8日の教室では HO-005 v1.0 の追加連絡を先に投影してから1頁目へ戻った。第6回投影 ELM-EDB-2025-SLD-006 は当日 v0.1、5月20日の二頁を同時に出す版が v1.0。
+- 第6回欠席のうち照会した1人にKathleenが5月9日に HO-005 v1.0（両面2枚）を発送。5月12日朝、本人から二枚目だけではどの係として読めばよいか分からないと電話があった。封入の欠落はなかった。
+- 「Question from the sixth session packet」① 2025-05-12 10:08 EDT Kathleen（kathleen@elmwood-learning.example）→ Heather、添付なし。② 05-14 10:04 EDT Heather → Kathleen、「Re: Question from the sixth session packet」で①を引用し、補講用 ELM-EDB-2025-HO-008 v1.0 の `Session 6 - reading beside the note.pdf` を添付。
+- 5月15日11:10–11:20 EDT、Room 2でHeather・Kathleenと本人1人が補講。HO-005の別々の冊子を開いて左に1頁目、右に2頁目を置き、補講用 HO-008 v1.0 はその横で使った。
+- 追加連絡の主語 “The marking team” を丸で囲み、West door に変わるのは印を付ける係だけと確認。本人は移動係を West door から East entrance に自分で直し、持参物は1頁目の一覧へ戻った。5月15日11:12の机上写真は Kathleen が撮影。
+
+## 最終回の初見の案内
+
+- 5月22日は HO-006 v1.0 の2頁目を初見で6分独読してからペア照合。6月7日の掲示づくり、pencil and ruler、Room 2 outside the lift、Reply by は6月4日12:00。返答は練習で送らない。
+- 17枚の初記入は3項目がそろった14枚、Room 2 で止めた2枚、返答期限に6月7日を記した1枚。場所の2枚のうち1枚は本人が “outside the lift” を追記した無記名作業例として保存。
