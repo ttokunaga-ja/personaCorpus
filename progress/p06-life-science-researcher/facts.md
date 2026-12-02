@@ -275,3 +275,22 @@
 - On Aug 30, Lauren fills the observation sheet BCE-CE-2024-LAB-014-R00 with Patricia and Benjamin. P01, P02 and P03 have planned/actual desk times 09:30/09:32, 10:00/10:06 and 10:30/10:30. Melissa's check BCE-CE-2024-TBL-015-R00 has +2, +6 and 0 min and three unique matches. These times are for the paperwork rehearsal.
 - Robert approves the plan and record layout at 13:10 on Aug 30. Melissa saves BCE-CE-2024-PLN-006-R00 and exports that approved version without changes. The study date remains open.
 - Aug 30 at 14:04 Melissa → Patricia and Lauren, Cc Robert and Benjamin, “Exchange plan and rehearsal check”, starts a distribution thread with the actual PLN-006-R00 PDF and separate TBL-015-R00 XLSX attached.
+
+## September repeatability — authorization and handoffs
+
+- Philadelphia EDT (UTC−04:00). On Sep 3, 10:00–10:20, Robert Nguyen, Melissa Watkins, Lauren Brooks and Anthony Mendoza review the August reservation. Robert authorizes the repeat effective at issue of BCE-CE-2024-DEC-002-R00 at 11:05. Lauren confirms and updates both diary holds by 11:24.
+- CE-Reader-2: Sep 9 culture → Sep 10 09:00–10:30, T1–T3; Sep 11 culture → Sep 12 13:00–14:30, L1–L3. Both sets reuse 01–04 Reference, 05–08 Buffered and 09–12 Supplemented, for four samples per condition on each measurement date.
+- Sep 10: Benjamin Ortiz hands the Sep 9 rack to Lauren at 08:53 (photo 08:54). Full IDs RPT-240910-01 through RPT-240910-12 map to positions 01–12. Lauren saves the original CSV at 10:34; scan BCE-CE-2024-LAB-015-R00 records the signed handoff and the flag at position 07.
+- Sep 12: Benjamin hands the Sep 11 rack to Lauren at 12:52 (photo 12:53). Full IDs RPT-240912-01 through RPT-240912-12 map to positions 01–12. Lauren saves the original CSV at 14:36; scan BCE-CE-2024-LAB-016-R00 records the signed handoff and the within-limit reading at position 06.
+- Sep 3 11:42, Melissa → Lauren and Anthony, Cc Robert, “September repeat is authorized”: after Lauren's diary check, attaches the actual DEC-002-R00 PDF.
+- Repeat files thread: (1) Sep 10 11:26, Lauren → Melissa, “Tuesday repeat files”, attaches the Sep 10 raw CSV and LAB-015-R00 scan. (2) Sep 12 15:18, Lauren → Melissa, “Re: Tuesday repeat files”, quotes the Thursday export line and attaches the Sep 12 raw CSV and LAB-016-R00 scan.
+
+## September repeatability — source check and findings review
+
+- Use original within-sample CV, with CV ≤15% within criterion. Sep 10 RPT-240910-07 (Buffered, 7.18 ng/mL, 16%) is the only exceedance, 1/12; Sep 12 RPT-240912-06 (Buffered, 7.25 ng/mL, 15%) is within, 0/12 exceed. No value or flag is changed by pooling dates; all 24 July records and their four flags remain as recorded.
+- Melissa's BCE-CE-2024-TBL-016-R00 is the Sep 16 two-sheet workbook. Each original September CSV has one header on line 1 followed by 12 rows in rack order. Track the source CSV and physical line number, so the two noted points are on lines 8 and 7 of their respective files.
+- Source check thread: (1) Sep 17 09:08, Melissa → Anthony, Cc Lauren, “September source check”, attaches the actual TBL-016-R00 XLSX and requests the check by Sep 19 15:00. (2) Sep 19 14:04, Anthony → Melissa, Cc Lauren, “Re: September source check”, quotes the deadline and attaches the actual confirmation PDF.
+- Anthony issues BCE-CE-2024-QCF-001-R00 at Sep 19 13:46. The check finds 24/24 one-to-one matches and zero discrepancies in the new worksheets, CSVs and workbook, including the single exceedance and the exact boundary reading. The confirmation covers these records and counts only.
+- Melissa's BCE-CE-2024-REV-005-R00 is the Sep 17 review copy. Anthony marks the causal wording on Sep 18; R01 on Sep 23 keeps the two-day evidence and reports the observed distribution with cause undetermined. The Sep 24 PDF preserves the R01 content and number.
+- Sep 24 10:36, Melissa → Robert, Cc Lauren and Anthony, “Pre-read for the repeat review”: attaches the actual R01 PDF and the separate TBL-016-R00 XLSX for Sep 26.
+- Sep 26, 10:00–10:25: Robert, Melissa, Lauren and Anthony review the September findings. Robert records that the only exceedance was on Sep 10, without attributing cause, and keeps July separate. On Sep 27 Lauren verifies both paper sheets in the September binder and Melissa files the ten-entry index.

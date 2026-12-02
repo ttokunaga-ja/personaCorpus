@@ -9,14 +9,7 @@ Bennett Cell Evaluation Inc の Cell Evaluation Laboratory が、非臨床の測
 | Study plan | Bennett、Melissa Watkins が計画を起こし、Robert Nguyen が承認する。計画草案と承認版の PDF に使用 | `bennett-study-plan.docx` | US Letter 縦。表紙なし。共通ヘッダと4節で、設計・基準・承認の場所が固定 |
 | Findings review | Bennett、Melissa が集計結果、培養日別・保存時間群別の解釈、次の提案を説明する | `bennett-findings.docx` | US Letter 縦。表紙なし。初見と群別確認を別の見出しに置き、根拠表の見出しを次ページにも出せる |
 | Laboratory review minutes | Bennett、Melissa が Robert・Lauren らとの検討で照合した記録、判断、担当を残す | `bennett-lab-minutes.docx` | US Letter 縦。表紙なし。会議・参照記録・判断・対応の4節と横罫の対応表 |
-| Culture-date comparison | Bennett、Melissa が培養日×条件で測定群を比較する | `bennett-culture-day.xlsx` | US Letter 横。淡藤の管理欄とアイリス色の列見出し。左上に社章があり、続きのページにも管理欄と見出しを印刷 |
-| Equipment review | Bennett、Melissa と Anthony が装置ごとの校正履歴、稼働時間、点検予定を整理する | `bennett-equipment-review.xlsx` | US Letter 横。Bennett の社章、淡藤の文書管理欄、アイリス色の7列見出し。日付・校正記録番号・単位を横並びで確認できる |
-| Interlaboratory comparison | Bennett、Melissa が Bennett と Caldwell の原記録 ID・測定値を試料単位で照合し、改訂法の結果を濃度帯別にまとめる | `bennett-facility-comparison.xlsx` | US Letter 横。Bennett の社章・管理欄・反復見出しを継承。両施設の ID と数値を隣接させ、数値の次の文字列には左インデントを取る |
-| Repeatability summary | Bennett、Melissa Watkins が Lauren Brooks の測定出力から単一ランの件数・平均・標準偏差・CV を集計し、Anthony Mendoza の確認記録を参照する | `bennett-repeatability-summary.xlsx` | US Letter 横。Run summary と Run readings の2シート。Bennett の管理欄、アイリスの列見出し、右寄せの測定値と左インデント付きの識別子 |
-| Storage study sample disposition | Bennett、Melissa が保存時間試験の試料と原記録を照合し、Anthony の採否判定を反映する | `bennett-storage-disposition.xlsx` | US Letter 横。Bennett の管理欄とアイリス色の7列見出しを反復。予定時間を右寄せし、右隣の原ラベルは字下げ。集計は最終明細の後に置く |
-| Storage time group summary | Bennett、Melissa が採否確定後の試料で保存時間別の母数・平均・基準比を算出する | `bennett-storage-summary.xlsx` | US Letter 横。群別集計と解析対象の明細を2シートに分け、両シートとも Bennett の社章、淡藤の管理欄とアイリスの7列見出しを反復 |
-| Figure and caption register | Bennett、Melissa が Angela 向け共同報告の図・凡例・母数と本文参照を照合する | `bennett-figure-register.xlsx` | US Letter 横。社章と淡藤の管理欄、アイリスの7列見出しを各ページに反復。母数の右隣に単位を字下げして表示 |
-| Medium certificate reconciliation | Bennett、Melissa が Fairmont の証明書と調製記録の調製日を照合し、差戻し・保留の根拠を記録する | `bennett-certificate-check.xlsx` | US Letter 横。淡藤の管理欄、調製日2列を並べたアイリスの7列見出しを各ページに反復。番号と証明書番号の間は1文字分字下げ |
+| Laboratory records | Bennett、Melissa、Lauren、Anthony が測定値・集計・装置履歴・照合根拠を記録する。用途別のシートは Excel 節を参照 | `bennett-laboratory-records.xlsx` | US Letter 横。円環の社章、淡藤の管理欄、アイリス色の7列見出し。各頁に管理欄と見出しを反復 |
 | Grant budget | Bennett、Melissa が費目ごとの積算と次期予算の配分案をまとめ、Joseph Fernandes が費用の出典を照合する | `bennett-funding-budget.xlsx` | US Letter 横。Cost detail と Allocation comparison の2書式。円環の社章、淡藤の管理欄、アイリスの反復見出し。USD は右寄せ、参照を右隣に字下げして表示 |
 | Laboratory director briefing | Bennett、Melissa が Robert に基準・初回測定・再集計・再試験の提案を説明し、Angela との共同検討では図と改稿箇所を並べる | `bennett-director-brief.pptx` | 16:9。濃い紫の左帯、上部の小さな社章、下部の細線を共有するマスターと5つのレイアウト |
 | Joint report | Bennett、Melissa が組版して Caldwell の Angela Price に共同検討用の報告を渡す | `bennett-joint-report.cls` | US Letter 縦。表紙なし。Bennett の社章、淡藤の管理欄、アイリス色の番号付き節見出しと図番号。左下に JOINT REPORT、右下にページ番号 |
@@ -54,6 +47,20 @@ Fairmont の型の標準採番は `FCM-YYYY-MMDD-COC-NNN`。発行済みの証�
 ### Excel
 
 各ブックのテーマ、既定の `Normal`、見出し、管理欄の入力セル、明細の名前付き書式に Bennett の配色と Liberation Sans を使う。
+
+研究記録には `bennett-laboratory-records.xlsx` を開く。作成する文書を別名保存してから必要なシートだけを残し、明細と集計を追加する。使用するシートを題名に合わせて改名する場合は、集計式に改名後のシート名を使う。予算には `bennett-funding-budget.xlsx` を開く。どちらも明細を持たない型で、管理欄と列見出しは1〜7行、明細は8行目から。
+
+| 研究記録のシート | 使う場面 |
+|---|---|
+| `Run summary`、`Run readings` | 単一ランの集計と明細、培地交換間隔の判断と追跡、9月再試験の日別・条件別集計と明細 |
+| `Culture date` | 培養日を起点に条件別の件数や率を比較 |
+| `Equipment review` | 校正履歴・実稼働時間・点検予定の確認 |
+| `Matched samples` | 施設間の試料照合と濃度帯別の比較 |
+| `Sample disposition` | 保存時間試験の試料別採否と根拠 |
+| `Group summary`、`Eligible readings` | 採否確定後の群別母数・測定値・基準比 |
+| `Figure register` | 図・凡例・母数と原稿の照合 |
+| `Certificate check` | 培地証明書と調製記録の日付照合 |
+
 
 #### 装置レビュー
 
@@ -123,30 +130,43 @@ Fairmont の型の標準採番は `FCM-YYYY-MMDD-COC-NNN`。発行済みの証�
 - Laboratory operating decision は `\BennettOperatingDecision{title}{document no.}{decision date}{prepared by}{approved by}` の後に `\BennettSection{heading}` で Decision、Basis、Application を組む。承認された上限、群別母数と基準比、適用する業務と条件を記し、テキスト層付き PDF として保存する。
 - Mason は `\MasonRecord{title}{service no.}{service date}{issued by}` と `\MasonSection{heading}` を使う。本文は左揃えで、左右 0.9 in の余白内で単語の間を使って折り返す。詳細を別ページに載せる場合は、ページ冒頭にサービス番号・装置識別・日付を再掲し、測定値を校正前・校正後に分ける。Caldwell は `\CaldwellRecord{title}{reference}{date}{from}` と `\CaldwellSection{heading}` を使う。
 
+### 9月の再試験
+
+- Plans の実施許可 PDF は Laboratory operating decision。管理欄の発行日は9月3日、決裁者は Robert。Decision に実施許可、Basis に仮押さえから進める根拠、Application に対象の2日と記録先を入れる。管理欄の引数は値だけとする。
+- 日別の作業票は Measurement work sheet。管理欄は測定日と Lauren の氏名、本文は各日の培養日・受渡しと作業票の照合情報、原 CSV の識別子、紙記録の保管先。日付・作業時刻・原記録の参照は原稿に従い、記入した紙面を `bin/scan` に通す。CSV は装置出力の日付別、写真は Cultures の日付別とし、対応する培養日と受渡し情報は原稿で確認する。
+- Plans の所見 DOCX は Findings review の4節を Records under review、Original readings、By date and condition、Review scope and limits に替え、管理行と各節本文を入れる。照合した24件の範囲と9月10日の1/12、12日の0/12を明記する。超過が片日にあったことまでを所見とする。PNG には該当する点を含め、母数、日付、閾値、出典を入れる。
+
+#### 再試験の日別・条件別集計
+
+1. Laboratory records（`bennett-laboratory-records.xlsx`）を別名で保存し、`Run summary` と `Run readings` を残して、順に `By day and condition` と `September readings` に改名する。両シートとも A2 の表題を替え、B4、E4、B5、E5 に正式な文書番号、作成者、現地レビュー日、対象を入れる。D5 は `Scope`。B5 は実日付とし、他の管理欄は結合の左上セルに値だけを入れる。
+2. `September readings` の A7:G7 は No.、Full record ID、Result (ng/mL)、Measured date、Condition、Reported CV、Source CSV / row。単位は元出力に従う。8行目から1件につき1行を作り、A は `Bennett Number`、B・E・G は `Bennett Text`、C は `Bennett Measurement`、D は `Bennett Date`、F は `Bennett Percent`。原値・CV・全桁の測定IDを保持し、元の CSV と行を引けるようにする。CV は数値の比率で入れ、表示桁は元記録に合わせる。日付と条件を照合し、7月分とは別の24件を収録する。原出力が複数の測定値を持つ場合は CSV に全値を保持する。
+3. `By day and condition` の A7:G7 は Measured date、Condition、Reviewed n、Above 15%、Within 15%、Above rate、Source。8行目から日別・条件別に並べ、各日の最後に `Day total` を置く。A は `Bennett Date`、B・G は `Bennett Text`、C:E は `Bennett Number`、F は `Bennett Percent`。日別計は B・G を `Bennett Total Label`、C:E を `Bennett Total`、F を `Bennett Summary Percent` に替える。C は `COUNTIFS` で日付と条件が合う行を数え、D は同じ条件に報告 CV が厳密に 15% より大きいことを加えて数える。日別計は日付だけで絞り、E は C−D、F は D÷C（C が0なら空欄）。明細の実範囲だけを参照し、欠けた CV、重複ID、日別の母数を集計前に照合する。ちょうど15%は範囲内で、率や日をまたいだ平均を個別判定に使わない。
+4. 両シートとも明細30 ptを目安に折返しに合わせて広げ、数値の右隣の文字列・日付には左インデント1を維持する。最終行の次の A:G を結合して `Bennett Note` で注記を入れ、28 ptを目安に調整する。印刷範囲は A1:G の最終使用行まで。US Letter 横・固定倍率78%・反復行1〜7を保つ。24明細では12件目の後（`Break(id=19)`）で横改ページし、少数明細では改ページを追加しない。管理欄4項目、数値の隣の文字列、続きの見出し、最終明細と注記を全頁で確認する。
+
 ### 初回の施設間比較
 
 Correspondence の送受信は EML、各施設の測定値は各自の CSV、両者の対応は TSV で保存する。Method-comparison の照合 XLSX は2つの原記録を参照できる形にし、図の PNG は原稿で確定した施設別の値と単位を使う。Angela の所見 PDF は Caldwell の型、Lab-share の討議 PPTX と決定 DOCX は Bennett の型で作る。2025年1月16日の判断は18試料の施設間差8.2%と基準10%の照合、および Robert による現条件での継続承認に限る。10月に保留した記録の処分は別の品質記録で管理する。
 
 ### 改訂法の施設間比較と A-24
 
-4月14日の30組は Interlaboratory comparison の明細と濃度帯別集計で扱う。差の図は原稿の単位・差の定義・濃度帯ごとの母数を入れ、Angela の所見は Caldwell の型を使う。7月21日の A-24 は Bennett 単独の24試料で、Lauren の測定 CSV を Repeatability summary から参照する。平均6.8 ng/mL・CV 9.4%と Anthony の確認範囲は Quality confirmation に記す。両案件の母数・確認状況はそれぞれの記録で管理する。Lab-book の作業票は Measurement work sheet を使い、スキャン・写真・観察メモを測定日で対応させる。
+4月14日の30組は Laboratory records の `Matched samples` を明細に使い、「施設間照合」の手順で `By concentration band` を作る。差の図は原稿の単位・差の定義・濃度帯ごとの母数を入れ、Angela の所見は Caldwell の型を使う。7月21日の A-24 は Bennett 単独の24試料で、Laboratory records の `Run readings` に Lauren の測定 CSV の明細と参照先を記し、`Run summary` で集計する。平均6.8 ng/mL・CV 9.4%と Anthony の確認範囲は Quality confirmation に記す。両案件の母数・確認状況はそれぞれの記録で管理する。Lab-book の作業票は Measurement work sheet を使い、スキャン・写真・観察メモを測定日で対応させる。
 
 ### 上清保存時間試験
 
-Storage-study の計画は Study plan を開き、設計の節に 0・24・48 時間の各12試料を記す。Lab-book の受渡し票には Measurement work sheet を使い、管理欄のほかに引渡し側・受領側、原ラベルと受渡し記録の参照、押印・注記を載せる余白を本文に設ける。押印・注記を載せた紙面を `bin/scan` に通す。測定 CSV と試料対応 TSV は原記録の値・記載を保存し、Desktop の照合メモは TXT で残す。採否は Storage study sample disposition に記録し、Quality deviation report で確定した2件と根拠を指す。予定母数と解析対象数は別に記録する。
+Storage-study の計画は Study plan を開き、設計の節に 0・24・48 時間の各12試料を記す。Lab-book の受渡し票には Measurement work sheet を使い、管理欄のほかに引渡し側・受領側、原ラベルと受渡し記録の参照、押印・注記を載せる余白を本文に設ける。押印・注記を載せた紙面を `bin/scan` に通す。測定 CSV と試料対応 TSV は原記録の値・記載を保存し、Desktop の照合メモは TXT で残す。採否は Laboratory records の `Sample disposition` に記録し、Quality deviation report で確定した2件と根拠を指す。予定母数と解析対象数は別に記録する。
 
-8〜10月の解析では、確定した解析対象 12・11・11 件を Storage time group summary にまとめる。比較図 PNG は同じ集計値を使い、0 h 基準と群別の解析対象数を明記する。Findings review の `Date-level review` は `Storage-group comparison` に変更し、結果・解釈・提案を分ける。室長向け説明には Laboratory director briefing を使い、採用された24時間上限と適用範囲は10月16日付の Laboratory operating decision に記す。結論は試験で確認した条件と承認範囲に限る。
+8〜10月の解析では、Laboratory records の `Eligible readings` に採用した明細を記録し、`Group summary` で確定した解析対象 12・11・11 件を群別にまとめる。比較図 PNG は同じ集計値を使い、0 h 基準と群別の解析対象数を明記する。Findings review の `Date-level review` は `Storage-group comparison` に変更し、結果・解釈・提案を分ける。室長向け説明には Laboratory director briefing を使い、採用された24時間上限と適用範囲は10月16日付の Laboratory operating decision に記す。結論は試験で確認した条件と承認範囲に限る。
 
 ### Angela 向け共同報告
 
 - 編集用の本文 DOCX は Findings review の表題と節見出しを差し替え、番号・日付・作成者・確認先を管理行に置く。節と図の番号は組版稿と対応させ、図注には `Caption` を使う。赤字校正紙は対象版の該当ページに削除と修正指示を載せ、`bin/office-pdf` で出した紙面を `bin/scan` に通す。
 - 組版 PDF は Joint report で `\BennettJointReport{title}{document no.}{revision date}{prepared by}{review recipient}` に続けて `\section` と `\subsection` を使う。図は `figure` 内に画像、`\caption`、`\label` の順で置き、本文から `\ref` で参照する。図注には表示単位、系列の解析母数と必要な除外注記を入れる。元の DOCX と同じ版を組む場合は同じ文書番号を使う。
-- 図7枚を Figure and caption register で照合する。保存試験に基づく図では、0・24・48時間の解析母数12・11・11と除外2件（24時間・48時間に各1件）を該当する図注に反映する。保存の結論は評価した範囲の24時間以内に限定する。表示値 CSV には図で用いた単位と値を保持し、PNG に表示した系列を照合表からたどれるようにする。
+- 図7枚を Laboratory records の `Figure register` で照合する。保存試験に基づく図では、0・24・48時間の解析母数12・11・11と除外2件（24時間・48時間に各1件）を該当する図注に反映する。保存の結論は評価した範囲の24時間以内に限定する。表示値 CSV には図で用いた単位と値を保持し、PNG に表示した系列を照合表からたどれるようにする。
 - 共同検討には Laboratory director briefing の2段、表、図と説明のレイアウトを使い、旧記載と改訂後の文言や図注の変更を示す。Angela 宛て EML は照合した版と修正箇所を本文に記し、Caldwell が発行した相互比較所見がある場合は Caldwell の型を使う。
 
 ### 培地交換間隔の再評価
 
-- Medium-exchange の追跡表は Repeatability summary を別名で保存し、2シートを `Decision basis` と `Reading trace` に変更する。A2 の表題を差し替え、両シートの B4・E4・B5・E5 に正式文書番号・作成者・現地レビュー日・参照 CSV 名を入れる。D5 は `Source CSV`、B5 は実日付で表示形式 `mmm d, yyyy`。結合範囲と印刷フッタを維持する。
+- Medium-exchange の追跡表は Laboratory records（`bennett-laboratory-records.xlsx`）を別名で保存する。`Run summary` と `Run readings` だけを残して、順に `Decision basis` と `Reading trace` に改名する。A2 の表題を差し替え、両シートの B4・E4・B5・E5 に正式文書番号・作成者・現地レビュー日・参照 CSV 名を入れる。D5 は `Source CSV`、B5 は実日付で表示形式 `mmm d, yyyy`。結合範囲と印刷フッタを維持する。
 - `Reading trace` の A7:G7 を `Seq.`、`Interval (h)`、`Sample ID`、`Prep. date`、`Measurement round`、`Result`、`Source row / date` に替える。測定単位は原稿に従って Result 見出しに併記する。8行目から A・B に `Bennett Number`、C・E・G に `Bennett Text`、D に `Bennett Date`、F に `Bennett Measurement` を使う。C と G の左インデントで数値列との間隔を取る。調製日は実日付、測定回は初回または調製日をそろえた再試験を原記録の識別子で記し、G からその測定日と元 CSV 行をたどれるようにする。
 - `Decision basis` の A7:G7 を `Interval (h)`、`Basis round`、`Sample n`、`Group CV`、`CV criterion`、`Disposition`、`Evidence reference` に替える。両シートの見出しは `Bennett Header`。各判断の根拠を8行目から置き、A に `Bennett Number`、B・F・G に `Bennett Text`、C に `Bennett Total`、D・E に `Bennett Summary Percent` を使う。G に採用した明細範囲を記し、C と D はその範囲だけを集計する。初回と再試験を併記する場合は判断に用いた行を明示する。同じ試料を複数回測定した場合は、総試料数に重複計上しない。
 - 明細は30 pt、根拠行と集計行は32 ptを目安にし、折返しに合わせて広げる。集計が必要なときは最終根拠行の直後の A:B を結合し `Bennett Total Label`、件数は `Bennett Total`。注記は次の行の A:G を結合して `Bennett Note`。両シートの印刷範囲を A1:G の最終使用行までに更新し、US Letter 横・固定倍率78%・反復行1〜7を保つ。30明細を群別に10行ずつ置く場合は17・27行目の後に横改ページを入れる。少数明細では改ページを追加しない。
@@ -160,7 +180,7 @@ Storage-study の計画は Study plan を開き、設計の節に 0・24・48 �
 #### 証明書と照合表
 
 1. Fairmont の直接組版 PDF は `\FairmontCertificate{certificate no.}{issue date}{issued by}` を使う。 `\FairmontSection{heading}` で Material identification、Preparation record、Issue statement を組み、個別のラベルと値には `\FairmontField{label}{value}` を使う。発行日は管理欄、証明書に記載された調製日は Preparation record に置く。Bennett 側の相違の指摘は照合表と差戻しのメールに記す。
-2. Medium certificate reconciliation の B4:C4 に Bennett の正式な TBL 番号、E4:G4 に作成者、B5:C5 に現地レビュー日、E5:G5 に供給者を入れる。結合の左上セルを使い、B5 は実日付とする。照合表の A7:G7 はアイリス色の `Bennett Header`。
+2. Laboratory records の `Certificate check` の B4:C4 に Bennett の正式な TBL 番号、E4:G4 に作成者、B5:C5 に現地レビュー日、E5:G5 に供給者を入れる。結合の左上セルを使い、B5 は実日付とする。照合表の A7:G7 はアイリス色の `Bennett Header`。
 3. 8行目から証明書1通につき1行を作る。A は `Bennett Number`、B・C は原記録の識別子を文字列で保持し `Bennett Text`、D・E は実日付に `Bennett Date`、F・G は `Bennett Text`。32 pt を行高の目安にし、根拠の折返しが多い行だけ広げる。右寄せした A と B の間は、B の左インデントを維持して離す。
 4. 集計を置く場合は、最終明細の直後で A:B を結合し、A・D・F に `Bennett Total Label`、C・E・G に `Bennett Total`。4通の見本では C に `=COUNTA(B8:B11)`、E に `=COUNTIF(F8:F11,"Dates agree")`、G に `=COUNTIF(F8:F11,"Returned / hold")`。原稿で採用した判定語と明細の実範囲に合わせる。集計行は32 pt、次行の注記は A:G を結合して `Bennett Note` を使い28 ptを目安にする。
 5. A1:G の実際の最終行までを US Letter 横・80%・反復行1〜7で印刷する。4行は改ページなし。明細を32 ptとした24行の見本は10・19件目の後で改ページする（openpyxl の `Break(id=17)` と `Break(id=26)`）。行高を変えた場合は末尾の明細・集計・注記が同じ頁に収まる位置まで改ページを調整する。照合紙は `bin/office-pdf` で書き出し、原稿で特定した日付に丸を置いてから `bin/scan` に通す。調製記録の CSV には元の記載を保持する。
@@ -192,17 +212,17 @@ Storage-study の計画は Study plan を開き、設計の節に 0・24・48 �
 
 ## 印刷見本
 
-b011 の組版確認用。見本の採番、費用の内訳、検討案の配分は成形時に計画と原稿の値へ差し替える。
+9月の見本では印刷を確かめるために測定値・ID・文書番号を入れている。成形時は計画と原稿の値を使う。既存の予算見本は今回の作業先で再レンダリングした。
 
 | 見本 | 元ファイル | レンダリング |
 |---|---|---|
-| 11月の積算・2行 | [XLSX](../../scratch/p06-life-science-researcher/b011/work/templates-0002/samples/whitmore-cost-detail-short.xlsx) | [1頁](../../scratch/p06-life-science-researcher/b011/work/templates-0002/render/whitmore-cost-detail-short/whitmore-cost-detail-short-1.png) |
-| 11月の積算・23行 | [XLSX](../../scratch/p06-life-science-researcher/b011/work/templates-0002/samples/whitmore-cost-detail-long.xlsx) | [1頁](../../scratch/p06-life-science-researcher/b011/work/templates-0002/render/whitmore-cost-detail-long/whitmore-cost-detail-long-1.png), [2頁](../../scratch/p06-life-science-researcher/b011/work/templates-0002/render/whitmore-cost-detail-long/whitmore-cost-detail-long-2.png), [3頁](../../scratch/p06-life-science-researcher/b011/work/templates-0002/render/whitmore-cost-detail-long/whitmore-cost-detail-long-3.png) |
-| 相談時の予算紙・丸印付きスキャン | [PDF](../../scratch/p06-life-science-researcher/b011/work/templates-0002/samples/whitmore-cost-review-scan.pdf) | [1頁](../../scratch/p06-life-science-researcher/b011/work/templates-0002/render/whitmore-cost-review-scan/whitmore-cost-review-scan-1.png) |
-| 改訂原稿と再提出 PDF | [DOCX](../../scratch/p06-life-science-researcher/b011/work/templates-0002/samples/whitmore-revised-justification.docx), [PDF](../../scratch/p06-life-science-researcher/b011/work/templates-0002/samples/whitmore-revised-justification.pdf) | [1頁](../../scratch/p06-life-science-researcher/b011/work/templates-0002/render/whitmore-revised-justification/whitmore-revised-justification-1.png) |
-| 次期配分比較・3行 | [XLSX](../../scratch/p06-life-science-researcher/b011/work/templates-0002/samples/next-allocation-short.xlsx) | [1頁](../../scratch/p06-life-science-researcher/b011/work/templates-0002/render/next-allocation-short/next-allocation-short-1.png) |
-| 次期配分比較・24行 | [XLSX](../../scratch/p06-life-science-researcher/b011/work/templates-0002/samples/next-allocation-long.xlsx) | [1頁](../../scratch/p06-life-science-researcher/b011/work/templates-0002/render/next-allocation-long/next-allocation-long-1.png), [2頁](../../scratch/p06-life-science-researcher/b011/work/templates-0002/render/next-allocation-long/next-allocation-long-2.png), [3頁](../../scratch/p06-life-science-researcher/b011/work/templates-0002/render/next-allocation-long/next-allocation-long-3.png) |
-| 室長説明・5レイアウト | [PPTX](../../scratch/p06-life-science-researcher/b011/work/templates-0002/samples/next-funding-brief.pptx) | [1頁](../../scratch/p06-life-science-researcher/b011/work/templates-0002/render/next-funding-brief/next-funding-brief-1.png), [2頁](../../scratch/p06-life-science-researcher/b011/work/templates-0002/render/next-funding-brief/next-funding-brief-2.png), [3頁](../../scratch/p06-life-science-researcher/b011/work/templates-0002/render/next-funding-brief/next-funding-brief-3.png), [4頁](../../scratch/p06-life-science-researcher/b011/work/templates-0002/render/next-funding-brief/next-funding-brief-4.png), [5頁](../../scratch/p06-life-science-researcher/b011/work/templates-0002/render/next-funding-brief/next-funding-brief-5.png) |
-| 室長の決定 | [PDF](../../scratch/p06-life-science-researcher/b011/work/templates-0002/samples/next-funding-decision.pdf), [TEX](../../scratch/p06-life-science-researcher/b011/work/templates-0002/samples/next-funding-decision.tex) | [1頁](../../scratch/p06-life-science-researcher/b011/work/templates-0002/render/next-funding-decision/next-funding-decision-1.png) |
-| Whitmore の費目説明 | [PDF](../../scratch/p06-life-science-researcher/b011/work/templates-0002/samples/whitmore-cost-guidance.pdf), [TEX](../../scratch/p06-life-science-researcher/b011/work/templates-0002/samples/whitmore-cost-guidance.tex) | [1頁](../../scratch/p06-life-science-researcher/b011/work/templates-0002/render/whitmore-cost-guidance/whitmore-cost-guidance-1.png) |
-| Fairmont の発行済み番号の確認 | [PDF](../../scratch/p06-life-science-researcher/b011/work/templates-0002/samples/fairmont-february-certificate.pdf), [TEX](../../scratch/p06-life-science-researcher/b011/work/templates-0002/samples/fairmont-february-certificate.tex) | [1頁](../../scratch/p06-life-science-researcher/b011/work/templates-0002/render/fairmont-february-certificate/fairmont-february-certificate-1.png) |
+| 9月の集計・4明細 | [XLSX](../../scratch/p06-life-science-researcher/b014/work/templates-0004/samples/september-repeat-short.xlsx) | [1頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/september-repeat-short/september-repeat-short-1.png), [2頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/september-repeat-short/september-repeat-short-2.png) |
+| 9月の集計・24明細 | [XLSX](../../scratch/p06-life-science-researcher/b014/work/templates-0004/samples/september-repeat-full.xlsx) | [1頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/september-repeat-full/september-repeat-full-1.png), [2頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/september-repeat-full/september-repeat-full-2.png), [3頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/september-repeat-full/september-repeat-full-3.png) |
+| 9月3日の実施許可 | [PDF](../../scratch/p06-life-science-researcher/b014/work/templates-0004/samples/september-authorization.pdf) | [1頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/september-authorization/september-authorization-1.png) |
+| 9月10日の作業票 | [PDF](../../scratch/p06-life-science-researcher/b014/work/templates-0004/samples/september-work-sheet-scan.pdf) | [1頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/september-work-sheet-scan/september-work-sheet-scan-1.png) |
+| 9月12日の作業票 | [PDF](../../scratch/p06-life-science-researcher/b014/work/templates-0004/samples/september-work-sheet-12-scan.pdf) | [1頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/september-work-sheet-12-scan/september-work-sheet-12-scan-1.png) |
+| 9月の日別所見 | [DOCX](../../scratch/p06-life-science-researcher/b014/work/templates-0004/samples/september-findings.docx) | [1頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/september-findings/september-findings-1.png) |
+| 積算・2明細 | [XLSX](../../scratch/p06-life-science-researcher/b014/work/templates-0004/samples/whitmore-cost-detail-short.xlsx) | [1頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/whitmore-cost-detail-short/whitmore-cost-detail-short-1.png) |
+| 積算・23明細 | [XLSX](../../scratch/p06-life-science-researcher/b014/work/templates-0004/samples/whitmore-cost-detail-long.xlsx) | [1頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/whitmore-cost-detail-long/whitmore-cost-detail-long-1.png), [2頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/whitmore-cost-detail-long/whitmore-cost-detail-long-2.png), [3頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/whitmore-cost-detail-long/whitmore-cost-detail-long-3.png) |
+| 配分比較・3明細 | [XLSX](../../scratch/p06-life-science-researcher/b014/work/templates-0004/samples/next-allocation-short.xlsx) | [1頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/next-allocation-short/next-allocation-short-1.png) |
+| 配分比較・24明細 | [XLSX](../../scratch/p06-life-science-researcher/b014/work/templates-0004/samples/next-allocation-long.xlsx) | [1頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/next-allocation-long/next-allocation-long-1.png), [2頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/next-allocation-long/next-allocation-long-2.png), [3頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/next-allocation-long/next-allocation-long-3.png) |
