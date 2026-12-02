@@ -6482,3 +6482,5 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-02	p10-management-consultant	b013	check	1	source	Desktop/04 Aug - Meadowbank results v1.0.pptx	body token overlap 0.497 < 0.5
 2026-12-02	p10-management-consultant	b013	check	2	source	Desktop/04 Aug - Meadowbank results v1.0.pptx	body token overlap 0.497 < 0.5
 2026-12-02	p02-site-reliability-engineer	b016	coordinator	0	other	Documents/Mail/Saturday Fare Payments prep for 21 June.eml	統括の抜き取りで不合格
+2026-12-02	p05-bi-data-analyst	b014	build-review	1	V4	Documents/メール/村上/2025-02-14_稲波の区画図に売場の境を入れました.eml	件名・宛先・本文は原稿と一致し、実添付「2025-02-14_稲波_区画図の赤入れ.pdf」も保存版とバイト単位で一致するが、添付1ページ目の管理欄下、平面図の直前に「上を店奥、下を入口側とする」「入口寄りのレジ待ちを示す」などの作図指示が残っている。
+2026-12-02	p05-bi-data-analyst	b014	check	2	plan	Documents/メール/村上/2025-02-14_稲波の区画図に売場の境を入れました.eml	plan: planned file missing。成形の最終出力：対象のメールは成形できませんでした。添付元PDFをレンダリングして確認したところ、前回の不合格理由である作図指示が平面図の直前に残っています。 添付元PDFは今回の編集対象外のため、変更していません。修正済みの添付元が必要です。

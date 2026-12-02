@@ -286,9 +286,9 @@ p10-management-consultant	b013	2026-12-01	38	6	6	1	0	done	25580.29
 p16-clinical-researcher	b017	2026-12-01	30	4	7	1	0	accepted	10232.43
 p11-account-executive	b016	2026-12-02	30	6	4	2	1	accepted	6773.36
 p19-educator-instructional-designer	b013	2026-12-02	31	2	4	0	0	done	15277.85
-p15-recruiter-people-ops	b016	2026-12-02	29	1	9	2	0	done	17848.30
+p15-recruiter-people-ops	b016	2026-12-02	29	1	9	2	0	done	18387.78
 p07-humanities-researcher	b013	2026-12-02	33	4	8	0	0	accepted	8091.52
-p06-life-science-researcher	b015	2026-12-02	26	5	2	2	0	done	7897.11
+p06-life-science-researcher	b015	2026-12-02	26	5	2	2	0	accepted	7897.11
 p16-clinical-researcher	b018	2026-12-02	29	6	7	2	0	done	9145.98
 p01-software-engineer	b016	2026-12-02	34	9	6	2	0	done	12986.72
 p11-account-executive	b017	2026-12-02	31	5	9	1	0	accepted	7573.33
@@ -297,5 +297,5 @@ p13-corporate-privacy-counsel	b017	2026-12-02	30	5	4	0	0	accepted	6646.57
 p14-finance-controller	b019	2026-12-02	34	4	10	1	0	done	13704.75
 p02-site-reliability-engineer	b016	2026-12-02	32	4	6	1	1	accepted	9116.36
 p04-ml-research-engineer	b015	2026-12-02	23	7	0	6	0	done	4045.40
-p05-bi-data-analyst	b014	2026-12-02	33	3	10	2	0	done	8822.06
+p05-bi-data-analyst	b014	2026-12-02	33	3	10	1	0	done	9539.64
 p20-investigative-journalist	b013	2026-12-02	31	4	7	4	0	done	6247.57

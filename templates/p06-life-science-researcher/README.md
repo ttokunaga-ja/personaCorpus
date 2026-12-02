@@ -210,19 +210,24 @@ Storage-study の計画は Study plan を開き、設計の節に 0・24・48 �
 - Robert の判断は Laboratory operating decision に `Decision`、`Basis`、`Application` の3節で組む。`Approved by` には Robert、`Prepared by` には原稿の作成者を入れる。審査した案と承認した配分を明記し、費用明細を参照する。決定の対象は次期申請予算とする。
 - Whitmore 発行の PDF は `\WhitmoreGuidance{title}{guidance ref.}{issue date}{grants officer}` と `\WhitmoreSection{heading}` を使う。`Cost categories`、`Joint measurement`、`Revised package` に費目の説明、共同測定の扱い、改訂書類の指示を記す。管理欄の引数には値だけを渡し、ラベルはクラスに任せる。
 
-## 印刷見本
+### 2024年11月の社内利用と回収
 
-9月の見本では印刷を確かめるために測定値・ID・文書番号を入れている。成形時は計画と原稿の値を使う。既存の予算見本は今回の作業先で再レンダリングした。
+- Lab-share の説明稿は Findings review。表題と管理行に REV 番号・現地日付・作成者・版を入れ、4節を `Materials under review`、`Source-date check`、`Copy handling`、`Hold and filing` に替える。照合した資料、元の測定日、配布の取扱い、回収・保管の担当を記す。会議記録を作る場合は Laboratory review minutes を使う。
+- 配布先別回収票は Measurement work sheet を開き、`\BennettRecord[Return date]{title}{document no.}{return date}{recorded by}` に値だけを渡す。 `Distribution locations`、`Copies located and collected`、`Filing and exceptions` を設ける。 `BennettBenchTable` の4列に通し番号、配布先、回収・交換・継続の状態、対象資料と回収先を入れる。未回収分は所在確認の担当と期限を所見または例外欄に記す。
+- Deviation の利用先別判断は Quality deviation report の3節を維持する。Disposition に資料ごとの取り下げ・差し替え・継続を並べる。差し替えは残す測定日・範囲と旧版の扱い、継続は測定値のない予定表であることを記す。Analysis and filing では Robert が確認した資料の取扱い、Lauren の回収票、Anthony が管理する44件の継続保留を参照する。11月の追加点検は装置の記録として扱う。
+- 赤字スキャンは該当版の配布見本を印刷形式にし、取り下げる図または差し替える範囲に赤字を置いてから `bin/scan` に通す。元の版と指摘箇所が読める状態を確認する。取り下げた PNG は配布前の図を保存し、対応する版と出典日を照合表で引けるようにする。残す範囲の CSV は原稿指定の採用範囲だけを書き出し、行 ID・元の測定日時・単位・原値を維持する。
 
-| 見本 | 元ファイル | レンダリング |
-|---|---|---|
-| 9月の集計・4明細 | [XLSX](../../scratch/p06-life-science-researcher/b014/work/templates-0004/samples/september-repeat-short.xlsx) | [1頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/september-repeat-short/september-repeat-short-1.png), [2頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/september-repeat-short/september-repeat-short-2.png) |
-| 9月の集計・24明細 | [XLSX](../../scratch/p06-life-science-researcher/b014/work/templates-0004/samples/september-repeat-full.xlsx) | [1頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/september-repeat-full/september-repeat-full-1.png), [2頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/september-repeat-full/september-repeat-full-2.png), [3頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/september-repeat-full/september-repeat-full-3.png) |
-| 9月3日の実施許可 | [PDF](../../scratch/p06-life-science-researcher/b014/work/templates-0004/samples/september-authorization.pdf) | [1頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/september-authorization/september-authorization-1.png) |
-| 9月10日の作業票 | [PDF](../../scratch/p06-life-science-researcher/b014/work/templates-0004/samples/september-work-sheet-scan.pdf) | [1頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/september-work-sheet-scan/september-work-sheet-scan-1.png) |
-| 9月12日の作業票 | [PDF](../../scratch/p06-life-science-researcher/b014/work/templates-0004/samples/september-work-sheet-12-scan.pdf) | [1頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/september-work-sheet-12-scan/september-work-sheet-12-scan-1.png) |
-| 9月の日別所見 | [DOCX](../../scratch/p06-life-science-researcher/b014/work/templates-0004/samples/september-findings.docx) | [1頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/september-findings/september-findings-1.png) |
-| 積算・2明細 | [XLSX](../../scratch/p06-life-science-researcher/b014/work/templates-0004/samples/whitmore-cost-detail-short.xlsx) | [1頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/whitmore-cost-detail-short/whitmore-cost-detail-short-1.png) |
-| 積算・23明細 | [XLSX](../../scratch/p06-life-science-researcher/b014/work/templates-0004/samples/whitmore-cost-detail-long.xlsx) | [1頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/whitmore-cost-detail-long/whitmore-cost-detail-long-1.png), [2頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/whitmore-cost-detail-long/whitmore-cost-detail-long-2.png), [3頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/whitmore-cost-detail-long/whitmore-cost-detail-long-3.png) |
-| 配分比較・3明細 | [XLSX](../../scratch/p06-life-science-researcher/b014/work/templates-0004/samples/next-allocation-short.xlsx) | [1頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/next-allocation-short/next-allocation-short-1.png) |
-| 配分比較・24明細 | [XLSX](../../scratch/p06-life-science-researcher/b014/work/templates-0004/samples/next-allocation-long.xlsx) | [1頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/next-allocation-long/next-allocation-long-1.png), [2頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/next-allocation-long/next-allocation-long-2.png), [3頁](../../scratch/p06-life-science-researcher/b014/work/templates-0004/render/next-allocation-long/next-allocation-long-3.png) |
+#### 利用予定と出典日の照合表
+
+1. Laboratory records を別名保存して `Run readings` だけを残し、`Planned uses` に改名する。A2 に表題、B4 に TBL 番号、E4 に作成者、B5 に実日付を入れる。D5 を `Scope` に替え、E5 に装置と利用範囲を入れる。結合・折返し・社章を引き継ぐ。
+2. A7:G7 は `Bennett Header` のまま No.、Material / revision、Desk copies、Measured date、Planned use、Handling、Source / copy location に替える。8行目から資料・出典日・利用先をたどれる行を作る。A・C は右インデント1の `Bennett Number`、B・E:G は左インデント1の `Bennett Text`、D は左インデント1の `Bennett Date`。予定表の D は空欄にし、測定値の列がないことと確認元を G に記す。値を伴う資料は、ファイル保存日から転記せず、元の測定日と参照先を記す。差し替え版の行には残す測定日を入れ、G に旧版の出典範囲を記す。旧版を明細にも載せる場合は行と版を分ける。
+3. 枚数の記録がある行だけ C を埋める。同じ紙が出典日ごとに複数行へ載る場合はその枚数を重ねて数えず、回収の合計は回収票で確認する。明細の最後の次行で A:G を結合し、`Bennett Note` で保留通知番号と判断の範囲を示す。
+4. 明細は43 pt、注記は28 ptを目安にし、折返しに応じて広げる。US Letter 横・固定倍率78%・反復行1〜7を保ち、印刷範囲を A1:G の最終行にする。3行は改ページなし。43 pt の18行は9行目の後（`Break(id=16)`）で改ページする。実際の行数・行高に応じて改ページを調整し、全頁で番号、管理欄の値、A/B と C/D の間隔、折返し、最終明細と注記を確認する。
+
+## 印刷確認
+
+上の成形手順に沿って、明細が少ない場合と続頁がある場合を確認する。9月の再試験集計は4件・24件、予算の積算は2件・23件、配分比較は3件・24件、11月の利用照合表は3件・18件が確認用の行数の目安。4件の再試験集計でも、日別集計と原値明細の2シートを出力する。予算の印刷確認に使う明細と金額は組版用。成形には原稿・計画の明細と金額を使う。
+
+`bin/render` で全ページを画像にし、管理番号・日付・作成者・対象が全文表示され、数値から隣の文字列までに余白があることを確認する。続頁では列見出しと管理欄を確認し、最後の明細・集計・注記が同じ頁にあることを確かめる。9月の実施許可、日別作業票と所見、11月の説明稿、回収票、利用先別判断と赤字スキャンでは、管理欄と各節の本文を確認する。作業票と赤字スキャンは、紙面上の元の記録と追記がいずれも読めることを確かめる。
+
+見本と画像は作業ごとの scratch に置く。scratch は受入または破棄に伴って削除されるため、型の一覧と成形手順は見本ファイルを参照せずに使えるようにしている。

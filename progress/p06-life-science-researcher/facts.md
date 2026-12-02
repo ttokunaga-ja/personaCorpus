@@ -294,3 +294,21 @@
 - Melissa's BCE-CE-2024-REV-005-R00 is the Sep 17 review copy. Anthony marks the causal wording on Sep 18; R01 on Sep 23 keeps the two-day evidence and reports the observed distribution with cause undetermined. The Sep 24 PDF preserves the R01 content and number.
 - Sep 24 10:36, Melissa → Robert, Cc Lauren and Anthony, “Pre-read for the repeat review”: attaches the actual R01 PDF and the separate TBL-016-R00 XLSX for Sep 26.
 - Sep 26, 10:00–10:25: Robert, Melissa, Lauren and Anthony review the September findings. Robert records that the only exceedance was on Sep 10, without attributing cause, and keeps July separate. On Sep 27 Lauren verifies both paper sheets in the September binder and Melissa files the ten-entry index.
+
+## November reader materials — source dates and decision
+
+- November correspondence and desk activity use Philadelphia EST (UTC−05:00); cited October acquisitions retain EDT (UTC−04:00) in their native timestamps. All three materials concern internal Bennett use.
+- Melissa's Nov 4 discussion figure has Oct 8 (6, mean 4.992 ng/mL), Oct 15 (10, 5.018) and Oct 17 (8, 5.009) from the October export. Withdraw it from the Nov 19 Lab-share discussion because the latter two dates are held.
+- Nov 4 summary proof BCE-CE-2024-TBL-017-R00 pools Oct 21 (6) and Oct 22 (4), n=10 and mean 4.996 ng/mL. Anthony marks the Oct 21 group and the pooled line on Nov 8; the Nov 14 TBL-017-R01 for the Nov 20 bench handoff is Oct 22 only.
+- R01 and the Nov 13 extract use OCT-22-01 through -04 exactly as acquired from 11:32:00 to 11:42:29 EDT. Sum 19.79 ng/mL, mean 4.9475 ng/mL (shown as 4.948), range 4.68–5.16; no October hold rows are included.
+- Lauren's BCE-CE-2024-TBL-018-R00 is the Nov 20 room schedule (09:15–09:45). Its only fields are time, location, owner and task, so the two desk copies stay in use.
+- Melissa's Nov 12 crosscheck is BCE-CE-2024-TBL-019-R00. Her Nov 13 draft explanation is BCE-CE-2024-REV-006-R00; the Nov 15 R01 DOCX and PDF are the same pre-read for the Nov 18 meeting.
+- Nov 18, 10:00–10:25, Robert, Anthony, Lauren and Melissa confirm the three dispositions (BCE-CE-2024-MIN-011-R00). Anthony issues BCE-CE-2024-DEV-001-R00 that afternoon; HLD-001-R00 remains in effect with 44 held and zero released through Nov 27. The Nov 6 Mason return is equipment evidence.
+- Source-check thread in order: Nov 5 09:12 Anthony → Melissa, Cc Lauren, “November reader materials check” (no attachment, check due Nov 12); Nov 12 10:34 Melissa → Anthony, Cc Lauren, “Re: November reader materials check” (attaches TBL-019-R00).
+- Nov 15 15:02, Melissa → Robert, Cc Anthony and Lauren, “Pre-read for Monday reader review”, attaches the actual REV-006-R01 PDF and separate TBL-019-R00 workbook for Nov 18.
+
+## Reader desk copies — changeover and returns
+
+- Nov 4 review stacks at the bench worktable and Quality desk contain one figure proof, one TBL-017-R00 proof and one TBL-018-R00 schedule each. Four proofs are due back to the Quality return folder by Nov 25 at 15:00.
+- Nov 19, both summary proofs are exchanged for R01 and the worktable figure is returned. The Quality desk figure is found by Anthony in the Quality desk review binder Nov 25 at 11:35; Lauren signs off BCE-CE-2024-LAB-017-R00 at 14:10 with four proofs in the return folder, zero outstanding, and one R01 and one original schedule at each desk.
+- Changeover thread in order: Nov 18 14:08 Anthony → Lauren and Melissa, Cc Robert, “Reader desk copy changeover” (attaches DEV-001-R00 and TBL-017-R01); Nov 25 14:36 Lauren → Anthony and Melissa, Cc Robert, “Re: Reader desk copy changeover” (attaches LAB-017-R00).
