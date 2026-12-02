@@ -311,12 +311,12 @@ p10-management-consultant	b014	2026-12-02	1	0	0	0	0	accepted	1199.78
 p17-construction-project-manager	b015	2026-12-02	34	5	10	6	0	done	12412.04
 p19-educator-instructional-designer	b014	2026-12-02	33	7	9	4	0	done	13316.56
 p16-clinical-researcher	b019	2026-12-02	31	2	4	0	0	done	9585.35
-p08-product-manager	b015	2026-12-02	25	3	3	0	0	done	15216.08
+p08-product-manager	b015	2026-12-02	25	3	3	0	0	accepted	15216.08
 p01-software-engineer	b017	2026-12-02	29	4	5	0	0	accepted	5574.18
 p15-recruiter-people-ops	b017	2026-12-02	29	8	4	2	0	done	9242.39
 p02-site-reliability-engineer	b018	2026-12-02	25	6	3	4	0	done	8892.01
 p10-management-consultant	b015	2026-12-02	33	7	3	3	0	done	9610.45
-p18-manufacturing-quality-engineer	b017	2026-12-02	31	9	9	2	0	done	11982.52
+p18-manufacturing-quality-engineer	b017	2026-12-02	31	9	9	0	0	done	12333.36
 p20-investigative-journalist	b014	2026-12-02	28	2	2	0	0	accepted	5237.43
 p11-account-executive	b019	2026-12-02	31	10	6	0	0	done	6920.21
 p01-software-engineer	b018	2026-12-02	33	2	4	0	0	accepted	5444.25
