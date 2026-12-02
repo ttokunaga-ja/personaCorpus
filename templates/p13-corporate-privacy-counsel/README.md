@@ -235,19 +235,33 @@ Fairview案件の法務共有用の合意条件要旨と、3月18日の紙の点
 - **東都のTeX**　`\ReviewMatter{販促案内同意整理}` を指定する。向陽への回答はRPT番号で宛先・照合した範囲・条件付きの四区分・除外した二区分を記す。営業配布物はINS番号で参照資料、対象の確認、迷った場合の戻し先を示す。営業企画発行時は `\fancyfoot[L]{\small 営業企画部\TDReviewMatter}` を加える。承認原紙はCHK番号と法務部フッタで照合対象、旧案と差替え文、回覧時の確認・引継ぎを記す。印刷する赤字には `\color[HTML]{B02032}` を該当箇所だけに使い、原稿に手書きの指定がある場合は手書きの印を加えてから原紙PDFを `bin/scan` に通す。
 - **PNG・保存HTML**　図には取得時の説明から案内範囲を照合し、条件に沿う四区分へ進む線と、対象外の二区分で止まる線を置く。社内説明のHTMLには題・法務部・掲載日、照合の前提、対象外の扱いと案内見本を差し替える手順を載せる。どちらも区分単位で示す。
 
+## 2025年6月の代行引受け後の証跡確認
+
+| 名前 | 組織・利用者と用途 | 実際のファイル名 | 見た目 |
+|---|---|---|---|
+| 代行・証跡照合表 | 東都の藤本。4月末に完了確認を保留した4区分を追う | `toto-hold-register.xlsx` | A4横、8列。代行者と引受日、証跡確認者と確認日を個別の欄に置く |
+| 旧窓口の聞取り・確認条件の変更履歴 | 東都の藤本・高田。村田への聞取りと照合条件の改訂を記録 | `toto-consultation.docx`、`toto-review.docx` | A4縦の共通用紙。聞取りは経過順、変更履歴は旧条件・変更後・理由が追える罫線表 |
+| 引受票・受取記録の控え | 東都の藤本。村田の引受けや支援の返送控えの受取記録を紙で確認 | `toto-review-sheet.cls` | A4縦の共通用紙に区分・日付・担当を記載。原紙PDFを `bin/scan` に通す |
+| 月末配布用の結果・購買専用の照会要領 | 東都の藤本から河野・関係部署へ、高田から村田へ。確認済み3区分と継続1区分を配布し、購買の照会条件を伝える | `toto-review-sheet.cls` | A4縦の文字検索できるPDF。紫灰色の節見出し、銅色の上罫、法務部と案件名のフッタ |
+
+- **照合表**　A6:H6は「4月点検 No.／対象区分／代行者／引受日／証跡確認者／確認日／照合した証跡・不足資料／結果・次の照会」。幅は `13, 24, 14, 16, 14, 16, 27, 29` を起点とする。Aは `TD Number`、D・Fは `TD Date`、Hは `TD Note`、他は `TD Text`。明細はNo.8・16・23・35の4行。引受日は引受記録、確認日は証跡を照合した記録に従う。購買は村田と引受日を記録し、完了確認者・確認日を空欄にしてH列を「継続」とする。照会の経過はG列または聞取りに残す。集計を付けるときは直後のB・D・F列に「対象区分」「確認済み」「継続」、C・E・G列にA列の `COUNT` とH列の各 `COUNTIF` を置く。書式と印刷は「Excelの成形」に従う。個々の証跡を複数行で記す参照明細は、数える単位を明細行として表題と集計欄で示す。
+- **聞取りと変更履歴**　聞取りでは日時・同席者、開いた記録と聞いたこと、分かったことと未特定の受渡し先、次の照会を各節に記す。変更履歴は目的、旧版の確認条件、改訂した条件、確認担当と適用時点を記す。表を使うときは改訂日・版と変更理由を残す。
+- **紙票と配布物**　`\ReviewMatter{文書保全期限見直し}` を指定する。引受票はCHK番号で、対象区分、引受日・代行者・引受範囲、引継ぎを入れる。受取記録の控えもCHK番号とし、返送控えの識別、受取記録の参照箇所、藤本の照合日と結果を入れる。月末結果はRPT番号で配布先・対象・確認済みの根拠・購買の継続を記す。照会要領はINS番号で村田宛てとし、No.35の受渡し先を特定するために求める受領控えと回答方法を記す。文書番号・版・作成日・作成者は値だけを `\ReviewHeading` に渡す。
+- **照会メール**　村田への照会はJSTのEMLで保存し、No.35の受渡し先とその受領根拠を尋ねる。返信を保存する場合は先行メールのMessage-IDを参照する。
+
 ## 見本と検証
 
-見本の番号・日付・本文・明細数は印刷確認用。成果物の値は計画と原稿に従う。 [b015の見本](../../scratch/p13-corporate-privacy-counsel/b015/work/templates-0002/examples/)・[全頁画像](../../scratch/p13-corporate-privacy-counsel/b015/work/templates-0002/render/)・[頁数とExcelの検算結果](../../scratch/p13-corporate-privacy-counsel/b015/work/templates-0002/render-results.json)
+見本の番号・日付・明細は印刷確認用。成果物の値は計画と原稿に従う。[b016の見本](../../scratch/p13-corporate-privacy-counsel/b016/work/templates-0013/examples/)・[全頁画像](../../scratch/p13-corporate-privacy-counsel/b016/work/templates-0013/render/)・[頁数とExcelの検算結果](../../scratch/p13-corporate-privacy-counsel/b016/work/templates-0013/render-results.json)
 
 | 確認した型・用途 | 見本ファイル |
 |---|---|
-| 東都のWord。相談・実施指示・判断資料、判断資料の続頁 | `toto-consultation.docx`、`toto-instruction.docx`、`toto-review.docx`、`toto-review-long.docx` |
-| 宮坂・野田の回答とFairviewの証明明細 | `miyasaka-noda-advice.docx`、`fairview-transfer-record-3.docx`、`fairview-transfer-record-33.docx` |
-| Excel。台帳と比較表の3行・18行、同意範囲の突合の6行・30行 | `toto-hold-register-3.xlsx`、`toto-hold-register-18.xlsx`、`toto-decision-comparison-3.xlsx`、`toto-decision-comparison-18.xlsx`、`toto-consent-comparison-6.xlsx`、`toto-consent-comparison-30.xlsx` |
+| 東都のWord。旧窓口の聞取り、照会、確認条件の改訂 | `toto-consultation.docx`、`toto-instruction.docx`、`toto-review.docx` |
+| 宮坂・野田の回答、Fairviewの証明明細（少量・続頁） | `miyasaka-noda-advice.docx`、`fairview-transfer-record-3.docx`、`fairview-transfer-record.docx` |
+| Excelの台帳・比較表。4区分で集計、23行の参照明細で続頁を確認 | `toto-hold-register-4.xlsx`、`toto-hold-register-23.xlsx`、`toto-decision-comparison-4.xlsx`、`toto-decision-comparison-23.xlsx` |
 | PowerPointの5レイアウト | `toto-legal-brief.pptx` |
-| 向陽の依頼書、東都の回答・営業配布物・赤字原紙とスキャン | `koyo-promotion-request.tex`、`toto-review-sheet-reply.tex`、`toto-review-sheet-handout.tex`、`toto-review-sheet-approval.tex` と各PDF、`toto-review-sheet-approval-scan.pdf` |
-| 東都の確認票・棚卸し論点表、大和田の返却明細、高瀬の所見の少量・続頁 | `toto-review-sheet-3.tex`、`toto-review-sheet-39.tex`、`toto-retention-issues-3.tex`、`toto-retention-issues-39.tex`、`owada-return-record-3.tex`、`owada-return-record-39.tex`、`takase-notice-review-3.tex`、`takase-notice-review-39.tex` と各PDF |
-| 契約論点書とWinslowの英文通知・工程説明・作業明細 | `haruka-contract-issues.tex`、`winslow-subprocessor-notice.tex`、`winslow-work-scope-flow.tex`、`winslow-work-scope-3.tex`、`winslow-work-scope-39.tex` と各PDF |
+| 6月末の結果、購買の照会要領、紙票の原紙とスキャン | `toto-monthly-result.pdf`、`toto-procurement-inquiry.pdf`、`toto-handoff-form.pdf`、`toto-receipt-record.pdf`、`toto-handoff-form-scan.pdf`、`toto-receipt-record-scan.pdf` |
+| 東都の確認票・棚卸し論点表、大和田の返却明細、高瀬の所見（少量・続頁） | `toto-review-sheet-3.pdf`、`toto-review-sheet.pdf`、`toto-retention-issues-3.pdf`、`toto-retention-issues.pdf`、`owada-return-record-3.pdf`、`owada-return-record.pdf`、`takase-notice-review-3.pdf`、`takase-notice-review.pdf` |
+| 向陽の依頼書、はるかの契約論点書、Winslowの英文通知・工程説明・作業明細（少量・続頁） | `koyo-promotion-request.pdf`、`haruka-contract-issues.pdf`、`winslow-subprocessor-notice.pdf`、`winslow-work-scope-flow.pdf`、`winslow-work-scope-3.pdf`、`winslow-work-scope.pdf` |
 
 OfficeとPDFの完成ファイルは、`bin/stamp --author "<原稿の作成者>" --date "<原稿の日付>" --timezone Asia/Tokyo <ファイル>` で内部属性を合わせる。更新者や初版日が異なるときは `--modified-by` と `--created` を指定する。
 

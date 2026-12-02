@@ -257,7 +257,7 @@ p03-security-grc-analyst	b013	2026-12-01	37	12	3	0	0	accepted	9862.83
 p04-ml-research-engineer	b013	2026-12-01	27	4	3	0	0	accepted	13012.39
 p01-software-engineer	b014	2026-12-01	28	1	6	0	0	accepted	12916.31
 p12-support-success-lead	b014	2026-12-01	34	5	3	0	0	accepted	8706.92
-p09-ux-researcher	b014	2026-12-01	30	2	8	3	0	done	23399.69
+p09-ux-researcher	b014	2026-12-01	30	2	8	0	0	done	31482.45
 p19-educator-instructional-designer	b012	2026-12-01	29	5	4	1	1	accepted	21610.75
 p02-site-reliability-engineer	b013	2026-12-01	28	3	2	0	0	accepted	7282.02
 p16-clinical-researcher	b015	2026-12-01	31	6	9	0	0	accepted	9301.94
@@ -267,9 +267,9 @@ p07-humanities-researcher	b012	2026-12-01	30	4	2	0	0	accepted	12836.37
 p10-management-consultant	b012	2026-12-01	37	8	13	6	3	accepted	14242.10
 p20-investigative-journalist	b012	2026-12-01	32	8	7	2	0	done	19614.15
 p11-account-executive	b015	2026-12-01	29	5	2	2	0	accepted	14641.94
-p03-security-grc-analyst	b014	2026-12-01	27	6	5	2	0	done	15674.53
+p03-security-grc-analyst	b014	2026-12-01	27	6	5	2	0	done	23326.38
 p02-site-reliability-engineer	b014	2026-12-01	29	3	1	1	0	accepted	5947.12
-p04-ml-research-engineer	b014	2026-12-01	26	7	1	4	0	done	18895.58
+p04-ml-research-engineer	b014	2026-12-01	26	7	1	2	0	done	20030.95
 p12-support-success-lead	b015	2026-12-01	34	9	5	9	0	done	19376.58
 p14-finance-controller	b018	2026-12-01	36	5	11	0	0	accepted	17570.51
 p01-software-engineer	b015	2026-12-01	34	6	4	1	0	accepted	17594.43
@@ -278,7 +278,7 @@ p08-product-manager	b013	2026-12-01	27	3	6	2	0	accepted	8253.27
 p15-recruiter-people-ops	b015	2026-12-01	30	0	7	0	0	accepted	8816.61
 p02-site-reliability-engineer	b015	2026-12-01	27	3	7	0	0	accepted	8727.35
 p05-bi-data-analyst	b013	2026-12-01	27	7	3	3	0	done	15027.47
-p13-corporate-privacy-counsel	b016	2026-12-01	32	14	9	0	0	done	8520.12
+p13-corporate-privacy-counsel	b016	2026-12-01	32	14	9	0	0	accepted	8520.12
 p17-construction-project-manager	b014	2026-12-01	37	9	7	6	0	done	10009.50
 p18-manufacturing-quality-engineer	b016	2026-12-01	0	0	0	0	0	failed	1209.44
 p08-product-manager	b014	2026-12-01	0	0	0	0	0	failed	508.26

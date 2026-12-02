@@ -6124,3 +6124,7 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-02	p13-corporate-privacy-counsel	b016	build-review	0	V1	Documents/メール/2025-06-20_村田さんへ_旧購買窓口の受渡し先の照会.eml	MIMEの添付は指定の保存版とバイト一致するが、原稿で署名後に分けた添付指定「添付：6月20日_購買の受領記録_照会要領.pdf」が受取人に表示される本文末尾に残っている。
 2026-12-02	p13-corporate-privacy-counsel	b016	build-review	0	V1	Documents/メール/2025-06-27_村田さんへ_旧購買窓口の次回照会.eml	MIMEの添付は指定の保存版とバイト一致するが、原稿で署名後に分けた添付指定「添付：6月26日_購買の次回照会票.pdf」が受取人に表示される本文末尾に残っている。
 2026-12-02	p13-corporate-privacy-counsel	b016	build-review	0	V1	Documents/メール/2025-06-27_河野部長へ_代行案件の証跡確認結果.eml	MIMEの添付は指定の保存版とバイト一致するが、原稿で署名後に分けた添付指定「添付：6月27日_代行案件の証跡確認結果.pdf」、「添付：6月26日_代行案件の照合表.xlsx」が受取人に表示される本文末尾に残っている。
+2026-12-02	p03-security-grc-analyst	b014	draft-review	0	D10	Documents/四半期点検/共用書庫/共用書庫_年越し貸出申請.docx	原稿7行目の derived_from が空欄で、前回は一致していた計画指定の派生元 Desktop/共用書庫_年越し貸出申請 v0.1_森赤字.docx が設定から抜けている。
+2026-12-02	p03-security-grc-analyst	b014	check	0	source	Desktop/共用書庫_年越し貸出申請 v0.1_森赤字.docx	body token overlap 0.567 < 0.6
+2026-12-02	p03-security-grc-analyst	b014	check	1	source	Desktop/共用書庫_年越し貸出申請 v0.1_森赤字.docx	body token overlap 0.567 < 0.6
+2026-12-02	p03-security-grc-analyst	b014	check	2	source	Desktop/共用書庫_年越し貸出申請 v0.1_森赤字.docx	body token overlap 0.567 < 0.6
