@@ -338,6 +338,29 @@
 
 # Sales Operations
 
+## 共通営業資料の保管説明を点検
+
+- 2025年3〜4月の時刻はDenver（MDT）。2月のRedfield失注と製品受付をきっかけに、3月13日10:00にMichelleとAllisonが共通資料を点検。旧説明の社外配布を止め、Michelleが説明を改訂、Allisonが製品表現を確認、Tylerが読み合わせを行う。
+- 旧説明の抜粋 HBC-SALES-20250312-COA-01 v0.1（3月12日、Michelle）とAllisonの赤入れ v0.2（3月13日10:48）。曖昧だった文は「Export and archive your activity history in Branch Connect」と「Your administrator can pull archived records back up for an audit」。
+- 確認済みの現行機能は管理者による活動履歴のCSV出力。出力以後の保管先・アクセス権・保持期間は顧客管理。監査時の保存済みCSVは顧客が権限を与えた担当者が顧客指定の保管先から取り出す。サービス内7年保管と同じサービスからの監査取出しは未対応。
+- 差替えの対象は共通営業スライド、配布用一枚紙、訪問セットのローカル控えの3か所。2月のRedfield個別回答とAldridge #34は履歴資料。Redfieldの失注に変更はなく、再提案や提供日の約束はない。
+
+## 監査時の取出し先を聞く説明練習
+
+- 練習の比較スライド HBC-SALES-20250320-COA-01 は3月20日 v0.1（顧客保管までの図）、3月26日 v0.2（顧客側の監査取出し担当を追加）。営業向け質問は履歴と対象拠点、必要年数、サービス内が必須か、監査時に誰がどこから取るかの4問。
+- 3月27日09:00〜09:30と4月8日10:00にTylerが説明し、Michelleが購買担当役、Allisonが同席。3月27日は4項目中2項目を確認。取出し先とサービス内必須時の扱いを持ち越す。
+- 4月8日は4項目すべてを確認。ケースAは顧客側保管の担当と保存先を聞き、ケースBは7年のサービス内保管と監査時の同サービスからの取出しを別々の例外として答える。配布文言はAllisonの承認条件を反映してから使う。
+- 3月25日15:12 Michelle → Tyler、Cc Allison「Thursday export explanation practice」（独立、`Audit questions for account calls.docx` を実添付）。3月28日09:38 Michelle → Tyler「Tyler - Friday role-play follow-up」（独立、添付なし）で4月8日の再練習を指定。
+
+## 活動履歴の配布資料とHollisへの説明訂正
+
+- 一枚紙 HBC-SALES-20250409-BRF-01 は4月9日 v0.1（取出し役を「your administrator」と記載）、4月10日 v1.0（顧客が保管先へのアクセスを許可した担当者に明確化）。Wordと配布PDFは同番号・同版で、工程・担当・確認先の3列表を共有する。
+- 4月10日10:26 Allison → Michelle、Cc Tyler「Approval to use the export handout」（独立、添付なし）。取出し役の明確化と現行の提供範囲の注記を条件に文言を承認。4月11日09:21 Michelle → Tyler・Bradley・Darren「Use the April activity history handout」（独立、`Activity history exports.pdf` を実添付）。ローカル控えの確認期限は4月16日正午。
+- 3月28日のHollis割当説明後、Michelleは口頭で「audit archive」と言い、取出し先を明示しなかった。4月15日14:30の支援読み合わせ後にLawrenceが別件で照会した。割当や配信確認は変更しない。
+- スレッド「Where IT finds the export」①4月15日15:18 Lawrence → Michelle（添付なし）→ ②同日16:06 Michelle → Lawrence（Re:、①の質問段落を引用、`Activity history exports.pdf` を実添付）→ ③4月16日13:13 Lawrence → Michelle（Re:、引用・添付なし）。
+- 同スレッドのMessage-IDは① `<90e170774ed04204b80a8191c2008d40@hollis-medical.example>`、② `<6ad916b20e26476bb3d4b72c9b833322@halstead-branch.example>`、③ `<55953d7e4dae4fa28d9fb8041bc687ca@hollis-medical.example>`。③のIn-Reply-Toは②、Referencesは①・②の順。
+- Lawrenceは4月16日に取出し先がHollis側だと理解を返し、具体的な保存場所と権限担当はITで確認中。Tylerは同日10:34にMichelleとBradleyへ「My meeting pack is updated」（独立、添付なし）。4月17日にBradleyが旧配布経路3か所の差替えを確認し、4月22日にMichelleが説明訂正と資料差替えを別々に締めた。
+
 ## 2025年7月のJDH・Waverley出張手配
 
 - MichelleとDivyaのDenver–Chicago周辺の出張。旧案は7月29日Janet、31日Tracyを個別の往復で訪問。採用案は7月28〜31日の1往復・3泊で、7月30日のChicago現地09:30にJanetと支援窓口、14:00にTracyと6月引継ぎ後の管理者対応を確認する予定。
