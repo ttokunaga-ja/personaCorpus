@@ -757,6 +757,7 @@ fn slides_without_notes(parent: &str, request: &str) -> bool {
                     "発表者ノートを含めない。"
                         | "発表者ノートは含めない。"
                         | "発表者ノートは配布 PDF に含めない。"
+                        | "発表者メモは配布面に出さない。"
                 )
             })
         })
@@ -3741,6 +3742,7 @@ mod handout_and_revision_tests {
     fn slide_face_exports_exclude_only_marked_note_lines() {
         let body = "Sales\nSpeaker notes: private\n発表者メモ：補足\nCosts";
         for request in [
+            "投影面の違いなし。5頁を役員配布用PDFに収める。発表者メモは配布面に出さない。",
             "違いなし",
             "全スライドのスライド面は元の v1.0 と同じ。発表者ノートは配布 PDF に含めない。",
             "通常のスライド表示で出力。スライドの順序と内容は元と同じ。話者ノートは出力しない。",
