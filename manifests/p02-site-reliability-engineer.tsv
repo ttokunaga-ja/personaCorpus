@@ -5,8 +5,11 @@ Desktop/Archive overlap questions.txt	35095a946904de911c2706f2326d00e9b211d8b245
 Desktop/Archive recovery wording notes.txt	53f7633a5edf9b53993d33a78bc7e5a240deab982b46eecb6626404a3cee2f92	497	2026-05-11T12:24:00Z
 Desktop/Archive timestamp worksheet notes.txt	82f1a7c8dcb09043b9e5a4d6ba05258f7056c73a709aba2f929d25a46d5ce028	610	2024-08-16T14:05:00Z
 Desktop/August calendar margin.txt	d70139940f2270ecb25c0fc5ca182d1c53d3a5365489d8b84537a55b03fd393c	170	2024-06-05T15:41:00Z
+Desktop/August closeout filing.txt	84ce33c323101b55b24875e56a46e02785119c9e28e95dca9e48c54a45d62cca	877	2025-09-05T14:04:00Z
+Desktop/CHG-4368 clock notes.txt	02d50aaec4c6082cff6fa5a63580a4984b44e9b97ff3c49c5c203f481c4ac348	589	2025-08-28T08:37:00Z
 Desktop/Chair repair reminder.txt	84fdc8c69570c526a8da37a1ace24a6c534d45846627e74d82cb9651e6ee1944	282	2024-08-20T09:26:00Z
 Desktop/Checkout verification gap.txt	0b439f2a2d4718818d0dd0ad0373ab7c680b17b0f39ba27cff5d58ed34cb680c	406	2025-07-09T09:24:00Z
+Desktop/Closeout handover wording - draft.txt	d0a1c60b6bdf4fc7a0adcdcf826fb2d52c26e453ae865c41cf16a556b04e15a4	278	2025-08-29T10:29:00Z
 Desktop/Coach Yard pad notes.txt	26017dca5222e429c11b4169997dcc078b45efafebcb83b2743c9fce51dbd413	460	2025-03-12T16:14:00Z
 Desktop/Coach Yard ring time query.txt	5cc0c2b8ec2f4528901c0ff0efc409505cdc0ddfad61f68ff89dac5daedf226d	414	2025-02-24T11:49:00Z
 Desktop/Display adaptor return.txt	aa03c78f2e933bfbf4c8e84680558fe3694c6ed63bf176d1678fc34d211c55a4	249	2025-08-18T14:33:00Z
@@ -88,14 +91,26 @@ Documents/Capacity/Saturday ramp review.csv	c5663d918851db8eeeb90a849434a0dd80fd
 Documents/Capacity/Saturday readiness timestamps.csv	4a909db6726bdf2c23bb6374e6b63c1fdc69afcc917367bff3bd0af395470edb	821	2025-06-23T08:24:00Z
 Documents/Capacity/September reserve questions.md	fe47322920046c6ad3e5f288a7afb52cba46b4054ec6cfcbe0155da40a58124a	1106	2025-08-18T13:05:00Z
 Documents/Capacity/Weekend observation checks.md	81714e5874cd583a26002d2efb90a2de003193435f6592127c5b7febd5347cb2	1042	2025-06-13T13:50:00Z
+Documents/Change-decisions/August closeout checks.csv	9443e205bb09bca4dba8940bbb4f9b7fb3b2696217597a552e19de7092138bbd	1931	2025-08-27T14:06:00Z
+Documents/Change-decisions/August closeout evidence.xlsx	9c73b7a21fe479a6a1680febfa1079348ad2e17e67fd63bf924682421a78fe9c	11968	2025-08-28T12:22:00Z
+Documents/Change-decisions/August closeout findings - Matthew.docx	c384a5c73cff60bd36076100fba8761e09731352f77409d544d80459cc3cf370	41069	2025-09-02T14:14:00Z
+Documents/Change-decisions/August closeout findings - draft.docx	89d837d86e3c0719eaa7a01cb65c7f6c61e1d57f24fa150825f2ed71f97dbe73	40153	2025-09-02T10:41:00Z
+Documents/Change-decisions/August closeout findings.docx	bb3c19f8c7ae838e90b4f5243b535c1af585c91e6842333c5e9581f4824bcaae	40383	2025-09-05T12:16:00Z
 Documents/Change-decisions/August reconciliation shadow decision.docx	b405b45fd562168951f76a7b2119a940994ef6dbf2306d4ed519149ded165ecd	39815	2026-08-18T12:05:00Z
+Documents/Change-decisions/August sample selection.md	c82af00c68a167511f3e2af02de23e864af386f8aa3b5c24ff44ab5fd51820e5	1140	2025-08-26T10:24:00Z
+Documents/Change-decisions/CHG-4368 evidence check.md	943a391b66816033c1295ea89a4407cf5ff12e4eae86c5c02ef05c06e0f9ae1e	1556	2025-09-05T10:12:00Z
+Documents/Change-decisions/CHG-4368 retained record.md	8f9755e845fbbc6069b51d262562055127e4ca590411ebae92ec2ac504460e30	684	2025-08-27T09:11:00Z
+Documents/Change-decisions/CHG-4368 verification addendum.md	25622b01af4defddc6f437e288e5fe7b82611331e9df7ae6135e423d3d30a906	1323	2025-08-28T09:32:00Z
+Documents/Change-decisions/Closeout evidence locators.md	ed85ae0ace62fe3cfdf2d956046d99b36fd6a37a486c377f0c8d5761e3a3e597	2169	2025-08-27T13:10:00Z
 Documents/Change-decisions/Fare Payments Tuesday queue check.md	2dc0a06ae61be119a4fc083eb9db8f3053a64a5ef15df796eed35e708846d882	885	2026-07-14T10:17:00Z
 Documents/Change-decisions/Fare Payments closeout checklist.md	8e9ec5fe9ac2b2d3265060065e0b0f82aae98725526f39fcd89bc613c5fc20e6	1826	2025-07-09T14:05:00Z
 Documents/Change-decisions/Fare Payments freeze decision.docx	e659edd3af24a186dc8603aa7f9d01db34c6399e38683d62343d7695245660b2	39600	2026-07-13T12:10:00Z
 Documents/Change-decisions/Faregate exercise closeout.docx	b7fbdb576b7c92396a727f20c823a1bfc765cbf43cc34ad14476c45bd7f9dcc6	40090	2025-01-31T14:37:00Z
 Documents/Change-decisions/Faregate exercise closeout.pdf	5e5ec97af5e3580bc3fafd2f78f08983d8453e37fc7bb2bc320f651c61138483	35481	2025-01-31T14:49:00Z
 Documents/Change-decisions/Faregate worklist under freeze.md	284bd6e7253740085a68b516ddfa37edc712d8dffa8ce3274a27bc824a5fc238	804	2026-07-13T11:44:00Z
+Documents/Change-decisions/Handover field decision.md	3ee3ea003335ea72345d788059f58ec8e293d9cbae3db51d16671162ed2d9b4c	1157	2025-09-03T11:02:00Z
 Documents/Change-decisions/Read-only reconciliation guardrails.md	37d88d7031dcd20622fc3d3e51565130dc62c87e8c2a14e30d06d2de5620952d	1633	2026-08-18T11:34:00Z
+Documents/Change-decisions/Retained closeout entries.md	b64d95d2fd7d768eeed2282c43954b24cccffdd3fa823b03ff3d3c1169ed2bcf	2538	2025-08-27T08:38:00Z
 Documents/Change-decisions/SVC-17 queue at the April review.csv	44b7525c16e29cd019c94747332dc677fc00976c855569718b6266b23db8d001	800	2026-04-07T08:37:00Z
 Documents/Change-decisions/SVC-17 queue follow-up.md	f7538462367d7427a511be4a3d19db0705c6f00f80209e9ac02834a3b0dced2e	1238	2026-04-07T13:53:00Z
 Documents/Change-decisions/Saturday readiness agreement.docx	7e72aaa651fa354bda5c426a7d93f0fefae5354762966a048202af414b357f40	40661	2025-06-18T11:04:00Z
@@ -136,12 +151,15 @@ Documents/Incidents/2026/2026-07-13/Faregate rollout pause log.md	19c0ebace50c34
 Documents/Mail/2024-06-11_9 August storage check and weekend cover.eml	ac27914e2e4a1f3d0cd01f0ecdbe9c63d54d8f98e523fc01c83e06ab8da10879	847	2024-06-11T09:07:00Z
 Documents/Mail/2024-06-13_Re 9 August storage check and weekend cover.eml	c3eb566cca249d4814024ff5002084c42d182581f9a00af772a190e207a1589d	1361	2024-06-13T08:41:00Z
 Documents/Mail/2025-06-23_21 June readiness evidence.eml	80538afaaab14a2a810511a679bbdfdc7cee72a8c6d27c25b9ad8f51e6f09e23	2076	2025-06-23T12:18:00Z
+Documents/Mail/Andrew's checkout entry for CHG-4368.eml	66727b47ebda48ab7ae8b1faccff827e822ec683194e7b54354eed5cb4175278	972	2025-08-27T14:46:00Z
 Documents/Mail/Approval for 19 August reconciliation shadow window.eml	81c39ff954a0443ad5e1108ae63e88c158fc6bb6528b3d9f8caf0c0f8e9c889d	39301	2026-08-18T12:32:00Z
 Documents/Mail/April Identity availability flash.eml	51f8f537a98250246b1e05456687b302a181fbbcc909ffaf22a1a30909340faa	51172	2024-05-01T09:31:00Z
 Documents/Mail/April Identity report and hourly figures.eml	ecf4c5c9fb79121a2cbc1ee5e295796cc6b6c6af5942a423421944b65ba4b1ee	111511	2024-05-10T09:34:00Z
 Documents/Mail/April night review - handover first.eml	a801d377b50ab202ac8ca9023fad98224c46d559504a32e7392cac73520a890e	42602	2024-04-09T14:48:00Z
 Documents/Mail/August Fare Payments capacity check.eml	8e348a134920f2d636dd771f0fcf6efa87e0dcf42a24c9cafe2d7b21f94224d3	83110	2026-08-18T09:15:00Z
 Documents/Mail/August Fare Payments reserve treatment.eml	bc130ae17dd64fb4bae72ad0b2fbc71eeb9d34c7b2619d29fcc1517c117437a7	1022	2025-08-18T11:14:00Z
+Documents/Mail/August closeout findings for duty.eml	96f5abfea5cf3b16b72678a86dbad25dc9b13bd0bfa46417b60b93f92c2d33bc	65408	2025-09-05T13:06:00Z
+Documents/Mail/August closeout sample.eml	c49b3a79b3e0dffe205ae92f22abdcd2ae6dbf602d3f2a695db254a9a66e4de1	919	2025-08-26T08:18:00Z
 Documents/Mail/Bristol Friday post collection.eml	37e23ac659291d0bad0cfd2ed61c11f1023946c0a62537579fc1e1894fd5b612	698	2025-06-19T14:32:00Z
 Documents/Mail/Can Andrew record the Identity exercise decision.eml	e5c4179cbec1a1540ba95893fe75e577eb449f0df8d299074ae1efdd8e6c3181	2279	2024-10-17T11:14:00Z
 Documents/Mail/Can you take the 19 July weekend.eml	22e3d86e6f207e41340babfe309d4013b4d694434f3279165a9e943d15154818	815	2024-06-11T08:22:00Z
@@ -171,6 +189,7 @@ Documents/Mail/Q4 Faregate windows for the Tuesday report.eml	1ecf8d350482a47205
 Documents/Mail/RJS September archive observations.eml	96d72a283a5ec9c65800f9902fa5b7b079596b541f813c752a48ea6637ab7dc3	50908	2024-09-12T09:26:00Z
 Documents/Mail/Re 19 August ticket archive witness notes - Daniel.eml	f1448f03416a789b538e6c33f9aed94a593abc133a27f694a656299680faa868	3270	2024-08-19T13:04:00Z
 Documents/Mail/Re 19 August ticket archive witness notes - Patrick.eml	4cc75b6c3c8bfe401190b2b5c27fc86f0d930131cfe17041cbcc0c72cedbb39e	1947	2024-08-20T08:17:00Z
+Documents/Mail/Re Andrew's checkout entry for CHG-4368.eml	63194168c5979209c719d4ac71207f7591f6e0ce9636ce4cff56f6670e22a165	1551	2025-08-28T08:07:00Z
 Documents/Mail/Re April Identity availability flash.eml	d95218cd5569ee27629573e74d85f1b2f4903b02e4a4829fa4e8f691bee625af	3186	2024-05-02T09:47:00Z
 Documents/Mail/Re Can Andrew record the Identity exercise decision.eml	c9d50b3d962b486caca377a9d0c19ebdc69b660d0d0ef4bdbf23b79e4ac05a3d	2303	2024-10-18T10:04:00Z
 Documents/Mail/Re Can you take the 19 July weekend.eml	e439a02723d9a49b7905bc4ce2b0e8b7ecf4b45a0ac330fc971de075374feff4	1421	2024-06-11T15:08:00Z
@@ -191,6 +210,7 @@ Documents/Mail/Re Westbury refunds still showing as due.eml	0a153f5d32445ea403e0
 Documents/Mail/Re Westbury waits before crew cutoff.eml	50afd393ce4b30a59150c46e5840c722d101eea6a8164e96f0ebab01ef267376	1922	2024-11-04T10:05:00Z
 Documents/Mail/Saturday peak readback.eml	6761dbd40ab0be4263c66006718703d805da1e486161b0e7e362525fca7e69de	16679	2025-06-16T13:06:00Z
 Documents/Mail/September archive observation slots.eml	8b8e0e66901732926fd02267bda56ca7d5755404a954e82e4f46491c0e8cfa3c	1109	2024-09-02T09:16:00Z
+Documents/Mail/September lift inspection.eml	7c055f7db0f3aa85b89a6f49974e864cc7d4be32c1c147ab16f8cf6090329b98	832	2025-09-01T09:18:00Z
 Documents/Mail/Small room until quarter to eleven.eml	404ef2d741a5550c527c294e2fea2f3cb0632c6dae346cd6f16fef24fa013a80	637	2025-02-24T08:37:00Z
 Documents/Mail/Spare USB-C adaptor for Thursday.eml	8336ea2d74c79040772308d4ef2b88d31b85471cdfa0a6f67a66f44807c3b85f	692	2024-05-02T07:52:00Z
 Documents/Mail/Spare keyboard back in the cupboard.eml	fc0a00e511f06752755702df24fd5c6179a29b35e5f92609e62c9988546b9354	595	2024-07-22T09:24:00Z
@@ -223,8 +243,12 @@ Documents/On-call/April night responders.csv	121c340bc1fd95bad672c14b3ffb248b803
 Documents/On-call/August shadow window handover.md	dd529ea257b66ea3c02ebb41f5622f4ff7451af403bbcc46c0c4a6fcba2cacfc	1310	2026-08-18T15:26:00Z
 Documents/On-call/Carys - first night readback.md	76b6412d57c37f0c5647a74a65bfe36aa05711cbec428337c6ca8e8c90e605df	681	2025-11-11T08:24:00Z
 Documents/On-call/Carys checkout cue and readback.txt	10de8d79eb86a4a0994aa72bf4ca59bdc0a9fcd52ba53d21635ad869e4016b7c	490	2025-01-31T10:12:00Z
+Documents/On-call/Closeout handover questions.md	e6cb9b3ac82a554aa99dca74fbc7e17de9e9c3b653761132bc01ad0b937c3951	809	2025-08-29T08:53:00Z
+Documents/On-call/Closeout handover trial.md	a39d8eb7908f3803174b982bfbe6ccf1cce8c2a543f3b5c76188195fa07ce93e	912	2025-08-29T15:04:00Z
+Documents/On-call/Closeout read-through questions.md	771feb58ec4597f429b77a14066f25a232a07f8ac4d5acb6b48e8cb90961ec7b	1491	2025-09-04T12:15:00Z
 Documents/On-call/Daniel checkout watch notes.txt	06765036f8f51d23949a31df872cf08ab2e3873a78b949aff2ca511119d0c579	703	2025-01-31T10:19:00Z
 Documents/On-call/Fare Payments Friday desk note.md	8345c4e773d237d17edd51a1da683d25f62573301c7331befcbae4c8fbed2d66	673	2025-06-20T15:38:00Z
+Documents/On-call/Fare Payments closeout read-through.pptx	ec494fdab19500406ab9a685f3f339dfce6b41c3617b087f7d8087c2dc34a401	34347	2025-09-04T09:08:00Z
 Documents/On-call/Faregate Monday handover.md	8ea96134286e4de6cacf8ad640c9e83bf42582cba4cedb1034774a1aef6affd5	1409	2026-07-13T15:23:00Z
 Documents/On-call/Faregate checkout watch briefing.pptx	104bc06f63068100c10ffd23969b64338b9493e11ca556f930801d92755de7be	59786	2025-01-28T14:33:00Z
 Documents/On-call/Faregate watch acceptance notes.md	f5ba744e55ed714a7cba05d66b614c5b642ef711ee023064d246a421f05dfe9b	1532	2025-01-27T10:44:00Z
@@ -362,6 +386,7 @@ Documents/Service-reviews/BRT Passenger Identity/2026-01-20/Identity timing comp
 Documents/Service-reviews/BRT Passenger Identity/2026-01-20/Repeat watch - Carys.txt	ada62277412921c1275baeb91d9797f410a2428b29b1832bca4f34ce8b1ad5c8	849	2026-01-20T09:27:00Z
 Documents/Shared-drive/April night handover review decisions.pdf	652ce9ed05700a7f4dee66cec678bc97e70a18154a10013ec879df17a4648f91	29978	2024-04-09T14:24:00Z
 Documents/Shared-drive/August archive point - review decisions.pdf	60fbabd2c86ffa89ad24bc4312147cc4d5b14db4bdbbe2da8794dfcf66f51e28	31434	2024-08-20T12:48:00Z
+Documents/Shared-drive/August closeout findings.pdf	9270c321a54a9523f322a730b244508998904bafeaec4687b67cb948609ec77d	34045	2025-09-05T12:42:00Z
 Documents/Shared-drive/August reconciliation shadow approval.pdf	2a230fc5b248b1b2a4905412cf989870a2112a5a581b8d0ce35ba3acda995489	27313	2026-08-18T12:17:00Z
 Documents/Shared-drive/Bristol cycle stand notice.html	98585eb303c038ce4d8246e1f5e3aa0019225c2ee6bfe5759d91da83202e78de	654	2026-02-23T10:04:00Z
 Documents/Shared-drive/Fairfield February review.pdf	62af360a64794dc62c606d9ffab934fc776501c835719e4dced5d5caf8cedb65	33237	2025-02-24T15:47:00Z
@@ -370,6 +395,7 @@ Documents/Shared-drive/Fairfield September readout.pdf	fab0bdce6a94496f8c7efddfd
 Documents/Shared-drive/Fairfield relief note for Support.html	9289fe2d17066b11a217c94042eb32633ea0582b43ce426313ac7e2ab4ca39b4	1562	2025-03-21T10:18:00Z
 Documents/Shared-drive/Fairfield switch card issue notice.html	032063affb5d70b5bfdd4fa5f263a4cc6d407e34434c495bb9d1a786832fc8b4	1071	2025-09-15T15:22:00Z
 Documents/Shared-drive/Fare Payments Saturday duty.html	6528ea504f83cbc7540ae1ef9f659371f62075237c9f7ae6fdb18c198e0891c2	1470	2025-06-18T13:04:00Z
+Documents/Shared-drive/Fare Payments closeout entry examples.html	8d751a81eccd7611cac12377a0b4c1201168a60f211f545c69358f7277f8dbf3	3801	2025-09-03T13:36:00Z
 Documents/Shared-drive/Fare Payments freeze decision.pdf	a012ac7204876cec378c5d61225f6ba2bb9e2b8e09e1ac0b52292d8518a75fb1	26107	2026-07-13T12:19:00Z
 Documents/Shared-drive/Friday duty readback.pdf	8fa44906181505c4706460039d03039b4868dfedce0130a86510c720a0b72e4f	35585	2024-06-21T14:52:00Z
 Documents/Shared-drive/Identity exercise - decision owner.html	88e98136d6a19dd8277a83bd6396738005b822a3b78c64114523a72207ed4b2f	2786	2024-10-18T12:23:00Z
@@ -439,6 +465,7 @@ Downloads/Westbury cutoff bands - November.csv	c24b326894d7c9ba84b8285d94db70ce6
 Downloads/Westbury desk enquiries by week.csv	5dfc091c857f83887c02dea10b043ea1542a8fc0f5af384f103ba6fe50081d6e	239	2026-09-15T08:11:00Z
 Downloads/Westbury evening waits - Support.html	1d09aa65eb8758481f45bb31dff4ad7bae17c41a77a40afd4fdf4be4de8fcdba	2606	2024-11-21T11:28:00Z
 Downloads/Westbury refund desk guidance.html	05a54942f5517d10beb9ce828943df610b60c23327007001cbd134faf3607e92	2189	2025-10-21T14:19:00Z
+Downloads/fare_payments_change_register.csv	791050fa84a3c01903815fd1d44ba3956da5e66ff23034d16df670e2754bcb9e	641	2025-08-26T09:02:00Z
 Downloads/faregate_checkout_hourly.csv	e994c35b603990c2db66d61253a3098244f4048cf8fb1c632becbf4ac67ed1c7	285	2026-07-13T11:04:00Z
 Downloads/faregate_recovery_5min.csv	85b3934d8cc90e31d1058b14e1459cbe917bb27e8ffa2d8f0d46839957b71b8f	259	2026-07-13T09:01:00Z
 Downloads/identity_verifier_apr30.csv	cb53e648ebadc091a7512f58b0490a9b7cf8100cdea27c2f6361dddb02191273	639	2024-05-02T09:26:00Z
@@ -447,6 +474,7 @@ Downloads/travel_claim_items_2026-09.csv	75e77ed1ef21e78d734fa6acfc280958fb59b65
 Pictures/Reliability-charts/April night calls by responder.png	00438445d5ca133d6ce179493e839599b20fddea4012b0ed0e6f9b05732cdc68	76552	2025-05-09T08:46:00Z
 Pictures/Reliability-charts/Archive recovery point age.png	ba1602732710cbc4c769e7c5d4617a106dd9bbdd71b5e3df9d507eea0b7adec9	86108	2026-05-11T11:23:00Z
 Pictures/Reliability-charts/August headroom across the peak.png	8f392889b76b9ac4e751c9618257cabf5b128c69d193030273d81286e8d626e7	130710	2026-08-18T08:38:00Z
+Pictures/Reliability-charts/CHG-4368 evidence timeline.png	ea4947f24adadb61fe4ec18b12e7956b201d8a7291d4227c9da822e350e3cafd	141190	2025-08-28T13:26:00Z
 Pictures/Reliability-charts/Fairfield receipt record sequence.png	20b88a3f609033b9c5a8aed7910668ba672037c3701ce88abc28d470a7a67fd8	104040	2025-03-19T13:52:00Z
 Pictures/Reliability-charts/Fairfield release and readback flow.png	b2f3669ff0d02c5f887fec41f22600c91ea8e1403545ff45d7721965e2a87844	77810	2025-09-12T14:02:00Z
 Pictures/Reliability-charts/Fairfield repeat readback times.png	84c76b25b6869049693d9bfd101aaeec8da499c8d67c1c44b091a4d15e418aa7	74386	2025-09-15T10:21:00Z
@@ -469,5 +497,6 @@ Pictures/Reliability-charts/Westbury delays by acceptance slot.png	73a0681cc5cda
 Pictures/Reliability-charts/Westbury desk questions in two weeks.png	5f19c673d6adc299ff2639c868beaf07676a1e82493ee2c41539089de9761125	55177	2026-09-15T09:07:00Z
 Pictures/Workshop-boards/IMG_0472.jpg	9222242639c81ee354983926752267f0b7a578e524e670c8e26dcd13efcb5f96	338697	2025-05-09T10:27:00Z
 Pictures/Workshop-boards/IMG_0518.jpg	1a6cd087c7d09072626a75f2e1394858650cd7795715d48cbcfd1e56c6cba4aa	380911	2025-01-23T14:09:00Z
+Pictures/Workshop-boards/IMG_0638.jpg	2b5f39ae77a9676e831583585606eac2bb3cd9bae9ec95b72dab4c8930f47155	329063	2025-08-29T14:32:00Z
 Pictures/Workshop-boards/Identity decision handover board.jpg	bcecd44c5379010b4d9f379643ba7166dcdd4ae97086edce8c5dabe5f2cc1528	245386	2024-10-17T10:18:00Z
 Pictures/Workshop-boards/Wednesday closeout board.jpg	ad014b4a6197481d184a2863c428cfc937bc4848ad9e245fa40cdd7c4c7b3d3f	140706	2025-07-09T10:36:00Z

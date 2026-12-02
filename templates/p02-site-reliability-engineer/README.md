@@ -13,6 +13,7 @@
 | Monthly error budget | BRT Reliability Engineering。Daniel が UTC 窓ごとの対象件数・消費量を照合し、月初来の残率を計算 | `brt-error-budget.xlsx` | A4 横。青地白抜きの見出し、橙のブランド罫線、青い上罫線の集計行 |
 | Peak capacity comparison | BRT Reliability Engineering。Daniel が混雑時間帯の同一基準需要に対し、旧上限と承認後の上限を比較 | `brt-capacity-comparison.xlsx` | A4 横。エラーバジェットと共通の段形マークと青・橙。需要・上限・符号付き差分を小数 2 桁で横に並べる |
 | Weekend demand comparison | BRT Reliability Engineering。Daniel が Palmer の予測と Fare Payments の実測を同じ UTC 枠で照合 | `brt-weekend-demand-comparison.xlsx` | A4 横。青地白字の繰返し見出しと橙罫。開始・終了、予測・実測、符号付きの差、根拠を分ける |
+| Closeout evidence | BRT Reliability Engineering。Daniel と Matthew が変更時点の確認と後日の観測を同じ変更番号で照合 | `brt-closeout-evidence.xlsx` | A4 横。Night と Follow-up の両シートに段形マーク・青地白字の繰返し見出し・橙罫線。後日の観測日時と記入日時は別列 |
 | On-call duty exchanges | BRT Reliability Engineering。Daniel と Andrew が翌月の交代枠、交代前と確定後の担当者を照合 | `brt-duty-exchange.xlsx` | A4 横。青地白字の見出し、橙のブランド罫線。英国現地の開始・終了、時間帯、交代前後の担当を分ける |
 | Weekend duty leave overlap | BRT Reliability Engineering。Daniel と Andrew が夏季週末の予定の一次担当、相互代行候補、承諾済みの当番を照合 | `brt-weekend-leave-overlap.xlsx` | A4 横。青地白字の繰返し見出しと橙罫。代行可否と承諾・条件を別欄に置く |
 | Weekend duty and handover | BRT Reliability Engineering。Daniel が確定した当番枠、連絡順と交代時の読合せを部内配布 | `brt-weekend-duty-sheet.cls` | A4 縦、表紙なし。青地白字の繰返し見出し、橙罫、部門名と頁番号。開始と終了はそれぞれ日付・現地時刻・時間帯を表示 |
@@ -89,6 +90,12 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 10. Fare Payments の準備時刻の合意は `brt-reliability-meeting.docx` を開き、管理欄には `MT` 番号、発行日、記録者を入れる。Agenda に照合の対象と参加者、Evidence reviewed に最大値の差と土曜のピーク時刻の差、Decisions and owners に Matthew の台数据置きの判断と週末の準備開始の変更、次回確認の担当と条件を書く。翌週の実測結果はその時点の確認記録に置く。配布 PDF は `bin/office-pdf` で書き出し、`bin/render` で確認する。
 
 ## Excel
+
+### Closeout evidence
+
+1. 原型のブックプロパティのタイトルは `Closeout evidence`。`Night` と `Follow-up` の B3 に同じ完全な `CD` 番号、E3 に作成者、B4 に Excel の日付値で発行日、E4 に点検の対象範囲を入力する。管理欄は B3:C3、E3:F3、B4:C4、E4:F4 の結合セルで、値は左上に入れる。原稿の明細を 7 行目から入れる。A、B（Night のみ）、D:F は `BRT Text` とし、UTC 日時列には Excel の日時値と `BRT UTC Time` を使う。空欄であるべき時刻は空セルのまま残す。
+2. Night は変更番号・確認項目・観測日時・確認者・結果・原記録を並べる。当夜に裏付けのない行は Pending とし、原稿の式で裏付けのある項目数と全項目が揃う変更数を別に集計する。Follow-up は変更番号・観測日時・記入日時・確認者・結果・記録を並べ、後日の明細は Night の集計に含めない。
+3. 行高は折返しと日時の表示に合わせる。集計を置く場合は `BRT Total Text` と `BRT Total Count` を使い、右寄せの集計値と続く左寄せの文字欄でインデント 1 を保つ。原稿の注記は A:F を結合して `BRT Note` を使う。両シートとも A4 横、横 1 ページ・縦自動で 1〜6 行を繰り返し、A1 から F 列の最終使用行までを印刷範囲に設定する。集計と注記が最後の明細から離れたら行高か改ページ位置を調整する。`bin/recalc` 後に `bin/render` で両シートの全頁を確認する。
 
 ### Monthly availability bounds
 
