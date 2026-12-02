@@ -132,6 +132,14 @@ b001は2026-08-10〜09-30の研修設計リード採用3枠を扱う。8観点�
 - 折返し順の検討表は `mirai-evaluation.xlsx` を使う。A〜F列は「順番／受付内容／受付時刻／折返し期限／引継ぎ先／未確定事項・判断の根拠」、列幅は11・32・16・18・23・45を目安とする。A列は `MW Number`、B・E・F列は `MW Text`、C・D列には実時刻に `MW Number` を適用し `hh:mm` で表示する。営業が決める回答時刻は確定値として埋めず、確認先とともにF列に置く。順番・時刻の合計は付けない。
 - 人事チーム会議は `mirai-recruiting.pptx` で匿名の2件を示し、条件の検討へ進む1件と継続見送り1件、それぞれの判断根拠を記す。条件の検討と提示を区別する。加藤が調整した日程と衝突解消の連絡はEMLで保存する。
 
+### 2025年9月の春受付分の紹介経路点検（b016）
+
+- 人事向けの帰属例は `mirai-approval.docx` を使う。ヘッダのロゴを保持して用途を「応募経路の帰属例」に替え、「点検の対象」「初回受付の照合」「訂正結果」「連絡状況の扱い」に本文を置く。例の表は「番号／確認した受付順／集計に残す経路」の3列、幅は15・57・90mmとする。承認欄の代わりに、初回受付の根拠と照会先を記す。文書番号の用途は `REC`。
+- 初回接点の照合は `mirai-evaluation.xlsx` を使い、A〜F列を「番号／照合場面／先の受付／後の連絡／帰属／確認事項」、列幅を10・29・27・27・22・30とする。A列は表内の行順に `MW Number`、B〜F列は `MW Text`。日付が必要な原稿では実日付に `MW Date` を使う。用途コードは `MAP`。照合に必要な記録を匿名でまとめ、応募者別の履歴や照合例の合計は設けない。
+- 件数の訂正表は `mirai-expenses.xlsx` を使い、A〜F列を「区分／照合記録／仮計（件）／訂正後（件）／差分（件）／注記」とする。列幅23・39・18・18・17・30で、C〜E列は `MW Number`、F列は左インデント2の `MW Text`。差分は `=D7-C7` のように訂正後から仮計を引く。原稿の区分が互いに重ならない場合だけ合計を作る。用途コードは `EXP`。両方の照合表は明細40pt、件数訂正の継続表は36ptを目安とし、見本の継続表は14行目の後で分ける。件数訂正の最終頁には合計と追跡範囲の注記を置く。
+- 人事の比較図は `mirai-recruiting.pptx` を使い、`BRF` の管理情報を表紙に入れる。2段で伊藤の仮計94件と4経路計90件を対比し、表で重複4件の訂正、図で直接応募の受理から後着の紹介を照合する順を示す。4〜6月受付分を8月末まで追跡した範囲と、紹介後に返事が途切れた案件の確認を分けて書く。
+- Downloads の青山の紹介計上条件は `aoyama-channel-handout.cls` で組む。山田修二の `AY-CS-YYYYMM-BRF-連番3桁` を使い、「紹介の計上条件」と「受付記録の確認事項」を置く。山田の回答はEML、匿名の受付日・経路別集計はCSVで保存する。2024年の100応募と明星の窓口職17件は別の集計として扱う。
+
 ## 共通の意匠と管理
 
 - 178人の研修会社として、小さな「開いた本」の図形と社名を使う。本の左ページは桑実色 `963A65`、右ページは灰緑 `7B8270`。本文は墨 `34383C`、白地、合計の淡色は桑実色の濃淡 `F5EDF1`。Word・Excelの図形は埋込みPNG、PowerPointはネイティブ図形、TeXはTikZ。外部画像リンクはない。
@@ -218,29 +226,30 @@ Miltonの研修提案書は同じ `TEXINPUTS` で `\documentclass{milton-trainin
 
 ## 今回の見本と確認先
 
-作業フォルダは `scratch/p15-recruiter-people-ops/b015/work/templates-0004/`。表のパスはこのフォルダを基準とする。見本の内容と継続表の反復明細は書式確認用。実際の文書番号・日付・内容は計画・事実台帳・原稿に従う。
+作業フォルダは `scratch/p15-recruiter-people-ops/b016/work/templates-0004/`。表のパスはリポジトリ直下のこのフォルダを基準とする。見本の文書番号・日付と継続表の反復明細は書式確認用。成果物の実値は計画・事実台帳・原稿に従う。
 
 | 型／確認内容 | 見本 | 全ページの画像 |
 |---|---|---|
-| 一次受付の応対確認 | `examples/mirai-interview.docx` | `render/mirai-interview/` |
-| 受電票（短い表） | `examples/mirai-call-slip.docx` | `render/mirai-call-slip/` |
-| 受電票（継続表） | `examples/mirai-call-slip-long.docx` | `render/mirai-call-slip-long/` |
+| 採用枠と報酬帯の承認 | `examples/mirai-approval.docx` | `render/mirai-approval/` |
+| 応募経路の帰属例（3明細） | `examples/mirai-attribution.docx` | `render/mirai-attribution/` |
+| 応募経路の帰属例（継続表） | `examples/mirai-attribution-long.docx` | `render/mirai-attribution-long/` |
+| 面接の追加確認 | `examples/mirai-interview.docx` | `render/mirai-interview/` |
 | 候補者への追加確認の案内 | `examples/mirai-notice.docx` | `render/mirai-notice/` |
-| 折返し順（2明細） | `examples/mirai-evaluation.xlsx` | `render/mirai-evaluation/` |
-| 折返し順（16明細） | `examples/mirai-evaluation-long.xlsx` | `render/mirai-evaluation-long/` |
-| 参加人数の照合（短い表と合計） | `examples/mirai-expenses.xlsx` | `render/mirai-expenses/` |
-| 参加人数の照合（継続表と合計） | `examples/mirai-expenses-long.xlsx` | `render/mirai-expenses-long/` |
-| 法人研修窓口の選考状況（全5レイアウト） | `examples/mirai-recruiting.pptx` | `render/mirai-recruiting/` |
-| 受電票の記入例（短い表） | `examples/mirai-recruiting-note.tex`、`examples/mirai-recruiting-note.pdf` | `render/mirai-recruiting-note/` |
-| 受電票の記入例（継続表） | `examples/mirai-recruiting-note-44.tex`、`examples/mirai-recruiting-note-44.pdf` | `render/mirai-recruiting-note-44/` |
+| 初回接点の照合（2明細） | `examples/mirai-evaluation.xlsx` | `render/mirai-evaluation/` |
+| 初回接点の照合（16明細） | `examples/mirai-evaluation-long.xlsx` | `render/mirai-evaluation-long/` |
+| 件数の訂正（94件から90件へ） | `examples/mirai-expenses.xlsx` | `render/mirai-expenses/` |
+| 件数の訂正（継続表と合計） | `examples/mirai-expenses-long.xlsx` | `render/mirai-expenses-long/` |
+| 春受付分の紹介経路点検（全5レイアウト） | `examples/mirai-recruiting.pptx` | `render/mirai-recruiting/` |
 | 青山の採用支援の連絡 | `examples/aoyama-recruiting-note.docx` | `render/aoyama-recruiting-note/` |
-| 青山の配布資料（短い表） | `examples/aoyama-channel-handout.tex`、`examples/aoyama-channel-handout.pdf` | `render/aoyama-channel-handout/` |
-| 青山の配布資料（40明細） | `examples/aoyama-channel-handout-40.tex`、`examples/aoyama-channel-handout-40.pdf` | `render/aoyama-channel-handout-40/` |
-| 青山の配布資料（44明細） | `examples/aoyama-channel-handout-44.tex`、`examples/aoyama-channel-handout-44.pdf` | `render/aoyama-channel-handout-44/` |
+| 青山の紹介計上条件（短い表） | `examples/aoyama-channel-handout.tex`、`examples/aoyama-channel-handout.pdf` | `render/aoyama-channel-handout/` |
+| 青山の紹介計上条件（42明細） | `examples/aoyama-channel-handout-42.tex`、`examples/aoyama-channel-handout-42.pdf` | `render/aoyama-channel-handout-42/` |
+| 青山の紹介計上条件（46明細） | `examples/aoyama-channel-handout-46.tex`、`examples/aoyama-channel-handout-46.pdf` | `render/aoyama-channel-handout-46/` |
+| 人事の受付確認事項（短い表） | `examples/mirai-recruiting-note.tex`、`examples/mirai-recruiting-note.pdf` | `render/mirai-recruiting-note/` |
+| 人事の受付確認事項（継続表） | `examples/mirai-recruiting-note-42.tex`、`examples/mirai-recruiting-note-42.pdf` | `render/mirai-recruiting-note-42/` |
 | 明星の掲載原稿（短い表） | `examples/myojo-ad-proof.tex`、`examples/myojo-ad-proof.pdf` | `render/myojo-ad-proof/` |
-| 明星の掲載原稿（継続表） | `examples/myojo-ad-proof-44.tex`、`examples/myojo-ad-proof-44.pdf` | `render/myojo-ad-proof-44/` |
+| 明星の掲載原稿（継続表） | `examples/myojo-ad-proof-42.tex`、`examples/myojo-ad-proof-42.pdf` | `render/myojo-ad-proof-42/` |
 | 岡部の演習資料（短い表） | `examples/okabe-interviewer-exercise.tex`、`examples/okabe-interviewer-exercise.pdf` | `render/okabe-interviewer-exercise/` |
-| 岡部の演習資料（44明細） | `examples/okabe-interviewer-exercise-44.tex`、`examples/okabe-interviewer-exercise-44.pdf` | `render/okabe-interviewer-exercise-44/` |
-| 岡部の演習資料（46明細） | `examples/okabe-interviewer-exercise-boundary.tex`、`examples/okabe-interviewer-exercise-boundary.pdf` | `render/okabe-interviewer-exercise-boundary/` |
-| Miltonの英語提案書（短い表） | `examples/milton-training-proposal.tex`、`examples/milton-training-proposal.pdf` | `render/milton-training-proposal/` |
-| Miltonの英語提案書（継続表） | `examples/milton-training-proposal-44.tex`、`examples/milton-training-proposal-44.pdf` | `render/milton-training-proposal-44/` |
+| 岡部の演習資料（42明細） | `examples/okabe-interviewer-exercise-42.tex`、`examples/okabe-interviewer-exercise-42.pdf` | `render/okabe-interviewer-exercise-42/` |
+| 岡部の演習資料（46明細） | `examples/okabe-interviewer-exercise-46.tex`、`examples/okabe-interviewer-exercise-46.pdf` | `render/okabe-interviewer-exercise-46/` |
+| Miltonの英語研修提案（短い表） | `examples/milton-training-proposal.tex`、`examples/milton-training-proposal.pdf` | `render/milton-training-proposal/` |
+| Miltonの英語研修提案（継続表） | `examples/milton-training-proposal-42.tex`、`examples/milton-training-proposal-42.pdf` | `render/milton-training-proposal-42/` |
