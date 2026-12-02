@@ -734,6 +734,11 @@ fn slides_without_notes(parent: &str, request: &str) -> bool {
             {
                 return true;
             }
+            if re(r"^投影面は違いなし。[A-Za-z0-9-]+ v[0-9]+(?:\.[0-9]+)* のスライド1〜[0-9]+を同じ順で1枚ずつ収録し、発表者ノートは出力しない。$")
+                .is_match(request.trim())
+            {
+                return true;
+            }
             if matches!(
                 request.trim(),
                 "通常のスライド表示で出力。スライドの順序と内容は元と同じ。話者ノートは出力しない。"
@@ -3741,6 +3746,7 @@ mod handout_and_revision_tests {
             "通常のスライド表示で出力。スライドの順序と内容は元と同じ。話者ノートは出力しない。",
             "スライドを同じ順序で出力し、発表者ノートは印刷しない。スライドの内容に違いなし。",
             "投影順のスライド面を書き出し、発表者ノートは配布面に含めない。その他の違いなし。",
+            "投影面は違いなし。MW-HR-202509-BRF-002 v1.0 のスライド1〜5を同じ順で1枚ずつ収録し、発表者ノートは出力しない。",
             "The eight slide faces are unchanged and in the same order. Export the slide faces only; omit speaker notes. No post-meeting additions.",
         ] {
             assert_eq!(print_source("deck.pptx", body, request), "Sales\nCosts");
