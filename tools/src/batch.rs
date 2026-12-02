@@ -1880,6 +1880,7 @@ impl Batch {
             }
             let mut lines = vec![];
             let mut in_attachment = false;
+            let mut source_column = None;
             let manuscript = fs::read_to_string(&source).unwrap_or_default();
             let prerequisites = prerequisites(row);
             for link in markdown_link.captures_iter(&manuscript) {
@@ -1910,6 +1911,19 @@ impl Batch {
                 }
             }
             for line in manuscript.lines() {
+                let trimmed = line.trim();
+                if in_attachment && trimmed.starts_with('|') {
+                    let mut cells = trimmed.trim_matches('|').split('|').map(str::trim);
+                    if let Some(column) = source_column {
+                        if let Some(path) = cells.nth(column) {
+                            lines.push(path.trim_matches('`').to_owned());
+                        }
+                    } else {
+                        source_column = cells.position(|cell| cell == "添付元");
+                    }
+                    continue;
+                }
+                source_column = None;
                 if let Some(c) = declaration.captures(line) {
                     in_attachment = true;
                     lines.extend(c[1].split('、').map(str::to_owned));

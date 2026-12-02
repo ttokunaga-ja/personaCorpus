@@ -374,6 +374,10 @@ fn attachment_declarations_schedule_email_after_attachment_review() {
     let email = "Documents/Mail/返事.eml";
     for (heading, detail) in [
         (
+            "## 添付",
+            format!("| 添付名 | 添付元 |\n|---|---|\n| 記録.txt | {FIRST} |"),
+        ),
+        (
             "## Attachment",
             format!("- 記録.txt — text/plain; source: {FIRST}"),
         ),
