@@ -1,5 +1,7 @@
 #![allow(dead_code)]
 //! Public batch command regressions. Every repository and fake executor is disposable.
+#[path = "../common/space.rs"]
+mod space;
 use fs2::FileExt;
 use serde_json::{Value, json};
 use std::{
@@ -609,6 +611,9 @@ impl Fixture {
             .env("CODEX_BIN", self.root.join("fake-codex"))
             .env("FAKE_MODE", mode)
             .envs(&self.env);
+        if matches!(args.first(), Some(&"start" | &"resume")) {
+            space::set_available(&mut c, self._tmp.path(), &self.root, 40_000_000_000);
+        }
         c
     }
     pub fn cli(&self, args: &[&str], mode: &str, ok: bool) -> Output {

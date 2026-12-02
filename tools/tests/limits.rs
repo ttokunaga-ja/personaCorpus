@@ -1,3 +1,5 @@
+#[path = "common/space.rs"]
+mod space;
 use std::{fs, path::Path, process::Command};
 
 #[test]
@@ -17,49 +19,12 @@ fn batch_refuses_admission_below_thirty_gigabytes() {
         "# request\n件数の目安：1\n",
     )
     .unwrap();
-    let source = temp.path().join("space.c");
-    let library = temp.path().join("space.so");
-    fs::write(
-        &source,
-        r#"
-#define _GNU_SOURCE
-#include <sys/statvfs.h>
-#include <dlfcn.h>
-#include <stdlib.h>
-#include <string.h>
-int statvfs(const char *path, struct statvfs *out) {
-    static int (*real_call)(const char *, struct statvfs *);
-    if (!real_call) real_call=dlsym(RTLD_NEXT,"statvfs");
-    int result=real_call(path,out);
-    const char *target=getenv("CORPUS_LOW_SPACE_PATH");
-    if (!result && target && !strcmp(path,target)) {
-        out->f_bavail=29999999999ULL/out->f_frsize;
-        out->f_bfree=out->f_bavail;
-    }
-    return result;
-}
-"#,
-    )
-    .unwrap();
-    let output = Command::new("cc")
-        .args(["-shared", "-fPIC"])
-        .arg(&source)
-        .arg("-o")
-        .arg(&library)
-        .arg("-ldl")
-        .output()
-        .unwrap();
-    assert!(
-        output.status.success(),
-        "{}",
-        String::from_utf8_lossy(&output.stderr)
-    );
-    let output = Command::new(env!("CARGO_BIN_EXE_corpus"))
+    let mut command = Command::new(env!("CARGO_BIN_EXE_corpus"));
+    space::set_available(&mut command, temp.path(), &root, 29_999_999_999);
+    let output = command
         .args(["batch", "start", "p01", "b001"])
         .current_dir(&root)
         .env("CORPUS_BASE", &root)
-        .env("LD_PRELOAD", &library)
-        .env("CORPUS_LOW_SPACE_PATH", &root)
         .output()
         .unwrap();
     assert_eq!(output.status.code(), Some(1));

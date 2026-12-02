@@ -1102,6 +1102,46 @@ fn shortened_pdf_source(
     Some(expected)
 }
 
+// An explicitly rewritten deck supplies the complete new slides and notes.
+fn full_slide_replacement(parent: &str, changes: &str) -> bool {
+    let instruction = re(
+        r"(?m)^Remove the internal review annotations and replace the ([a-z0-9]+) slides and their notes with the ([a-z0-9]+) slides below\.$",
+    );
+    let Some(counts) = instruction.captures(changes) else {
+        return false;
+    };
+    let count = |word: &str| {
+        [
+            "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+        ]
+        .iter()
+        .position(|&n| n == word)
+        .or_else(|| word.parse::<usize>().ok())
+    };
+    let heading = re(r"(?m)^## Slide ([0-9]+) — [^\n]+$");
+    let numbered = |body: &str, declared: &str, check_content: bool| {
+        let headings: Vec<_> = heading.captures_iter(body).collect();
+        !headings.is_empty()
+            && count(declared) == Some(headings.len())
+            && headings.iter().enumerate().all(|(i, h)| {
+                let end = headings
+                    .get(i + 1)
+                    .map_or(body.len(), |next| next.get(0).unwrap().start());
+                let section = &body[h.get(0).unwrap().end()..end];
+                h[1].parse::<usize>() == Ok(i + 1)
+                    && (!check_content
+                        || ["Title: ", "Speaker notes: "].iter().all(|prefix| {
+                            section.lines().any(|line| {
+                                line.strip_prefix(prefix)
+                                    .is_some_and(|value| !value.trim().is_empty())
+                            })
+                        }))
+            })
+    };
+    numbered(parent, &counts[1], false)
+        && numbered(&changes[counts.get(0).unwrap().end()..], &counts[2], true)
+}
+
 fn source(
     root: &Path,
     rel: &str,
@@ -1212,6 +1252,11 @@ fn source_for_output(
                 .is_some_and(|path| path.ends_with(".pptx"))
         {
             slide_pdf_excerpt(&parent_body, &body).unwrap_or_else(|| parent_body + "\n" + &body)
+        } else if rel.ends_with(".pptx")
+            && parent.ends_with(".pptx")
+            && full_slide_replacement(&parent_body, &body)
+        {
+            body
         } else if rel.ends_with(".docx") && parent.ends_with(".docx") {
             if body.contains("の変更履歴をすべて承諾") && output.is_some_and(|file| !reviewed(file))
             {
@@ -3474,6 +3519,45 @@ mod shortened_pdf_tests {
         source(root.path(), "January packet.pdf", &mut Vec::new())
             .unwrap()
             .1
+    }
+
+    #[test]
+    fn full_slide_replacement_excludes_withdrawn_draft_and_review_marks() {
+        let root = tempfile::tempdir().unwrap();
+        let write = |name: &str, parent: &str, body: &str| {
+            fs::write(root.path().join(format!("{name}.md")),
+                format!("---\npath: {name}\nkind: template.pptx\nauthor: Author\nderived_from: {parent}\n---\n{body}")).unwrap();
+        };
+        let slides = (1..=5)
+            .map(|n| format!("## Slide {n} — Draft\nTitle: Withdrawn claim"))
+            .collect::<Vec<_>>()
+            .join("\n");
+        write("draft.pptx", "", &slides);
+        write("review.pptx", "draft.pptx", "Review: old causal claim");
+        let changes = (1..=6)
+            .map(|n| {
+                format!("## Slide {n} — Revised\nTitle: New evidence\nSpeaker notes: New detail")
+            })
+            .collect::<Vec<_>>()
+            .join("\n");
+        let body = format!(
+            "Remove the internal review annotations and replace the five slides and their notes with the six slides below.\n{changes}"
+        );
+        let resolve = |body: &str| {
+            write("final.pptx", "review.pptx", body);
+            source(root.path(), "final.pptx", &mut Vec::new())
+                .unwrap()
+                .1
+        };
+        assert_eq!(resolve(&body), body);
+        for incomplete in [
+            body.replace("## Slide 6", "## Slide 7"),
+            body.replace("and their notes ", ""),
+            body.replace("the five slides", "the four slides"),
+            body.replace("Speaker notes: New detail", ""),
+        ] {
+            assert!(resolve(&incomplete).contains("Withdrawn claim"));
+        }
     }
 
     #[test]
