@@ -377,3 +377,4 @@
 - 7月25日17:04 Colin→Nicholas、Cc Connor「Trial receipt and approval lines」（試行群 CSV 添付）。
 - 7月28日11:18 Connor→Colin、Cc Nicholas「Questions on five purchasing lines」（照会 DOCX 添付、回答期限7月29日15:00）→7月29日14:46 Colin→Connor、Cc Nicholas「Re: Questions on five purchasing lines」（先信を引用、今回の添付なし）。
 - 8月4日11:34 Nicholas→Colin、Cc Neha・Connor「Purchasing findings and monthly check」（提言 PDF・記入例 PDF・点検 XLSX 添付）→同日14:18 Colin→Nicholas、Cc Neha・Connor「Re: Purchasing findings and monthly check」（先信を引用、今回の添付なし）。
+- 2025年8月4日11:34 BST 元便の Message-ID は `<3a432ccfb35646c292969a8b597d4e9c@holt-reeves.example>`。添付の保存名は `01 Aug - Purchasing recommendations.pdf`、`01 Aug - Monthly timing example.pdf`、`01 Aug - Monthly timing check v1.0.xlsx` の順。
