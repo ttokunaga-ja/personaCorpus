@@ -282,3 +282,29 @@
 - 複写返信② 2024-12-03 11:32 GMT（12:32 CET）、Camille → Judith、件名「Re: Pièces du carton 12」。①の葉と余白の照会を引用し、同日午後の発送を回答。添付なし。
 - 読み合わせ依頼 2024-12-11 09:09 GMT、Judith → Stefan <stefan@langley-history.example>、件名「Reading the order slips」。Questions for the December reading.pdf と Lesekalender - edition lines.jpg を添付。
 - 差込み送付 2024-12-19 10:06 GMT、Judith → Roger <roger@langley-history.example>、件名「Chapter 4 acquisition pages」。Chapter 4 - Acquisition.docx、Print and supply - Source passages.pdf、Titles and editions.csv を添付。
+
+## Henderson Humanities Fund の5月募集と複写見積
+
+- 2025年5月募集の窓口は Margaret Houghton（margaret@henderson-humanities.example）。21日17:00 BST が締切で、研究計画 PDF と独立した費目別予算 XLSX をメールで提出。採否は費目別。
+- 申請の研究計画は LHT-20250509-APP-001。Judith が9日に v0.1、Roger が16日に本文を維持した v0.2 に Word コメント、Judith が v0.1 の作業ファイルに指摘を反映して20日付 v1.0 を確定。21日の提出用 PDF は同題・同番号・同版・同じ20日付。
+- 費目別予算は Frances Dixon 作成の LHT-20250520-BUD-001。20日の v1.0 は申請額のみ、27日の v1.1 は申請額を保持し、採択額を別列に記録。
+- 申請額は研究時間42日×GBP 300＝12,600、追加渡航 GBP 4,600、転記整理24日×GBP 150＝3,600、複写 GBP 3,200、合計 GBP 24,000。初回訪問の Judith 1人分は Trust の既存枠。
+- 追加訪問は Judith と Susan の6月23・24日。鉄道・海峡区間の変更可能な往復2人分 GBP 2,560、宿泊2人各3泊 GBP 960、現地移動 GBP 440、日当 GBP 640。
+- 紙複写は CR/12/B ff.055–060、CR/13/B ff.140–145、CR/14/B ff.192–197 の各表裏、18葉36面。Camille Laurent の5月12日付 ASR-20250512-DEV-001 は30日まで有効。閲覧用で、転載は別許可。
+- 見積は各系列12面×EUR 30 の3明細、保存担当立会い12時間 EUR 2,040、取扱い・梱包・紙便 EUR 380、合計 EUR 3,500。GBP 0.88/EUR で GBP 3,080、為替余裕 GBP 120 を加えて GBP 3,200 を申請。
+- 5月15日10:30–11:05 BST に Judith と Frances が費用を確認。Frances が換算・支出区分、Judith が複写の面指定と短縮時の作業順を担当。
+- 見積スレッド① 2025-05-07 10:06 BST、Judith → Camille、件名「Devis pour trois liasses」。添付なし。
+- 見積スレッド② 2025-05-12 10:14 BST（11:14 CEST）、Camille → Judith、件名「Re: Devis pour trois liasses」。①の面指定を引用し、Devis de reproduction - mai.pdf を実添付。
+- 申請 2025-05-21 10:02 BST、Judith → Margaret、件名「Reading societies application」。新規で Reading societies - Application.pdf と 20 May - Henderson budget.xlsx を別々に実添付。
+
+## Henderson の採否と Saint-Aubin-sur-Rive の訪問短縮
+
+- 2025年5月27日付 HHF-2025-DEC-014 は21日申請に対して複写費のみ上限 GBP 3,200 を採択。追加渡航 GBP 4,600 は不採択、研究時間と転記整理も交付対象外で、3費目の採択額は0。30日17:00 BST までに受諾と変更日程を返信し、所蔵館の請求書を保管する。
+- 5月19日付の旧日程 LHT-20250519-REQ-001 v0.1 は、16・17日の現物観察に加え、6月23日10:00 に CR/12/B ff.055–060、24日10:00 に CR/13/B ff.140–145、同日14:00 に CR/14/B ff.192–197 を読む案。各枠は CEST。
+- 5月27日14:30–15:00 BST、Judith・Frances・Roger は6月16・17日のみ残すと決定。Frances は23・24日の追加渡航の仮押さえを外し、Judith は閲覧枠変更と紙36面を手配、Roger は帰着後の読みの範囲を確認。
+- 短縮後は6月16日10:00 CEST に CR/13/B ff.128–129 の綴じ、17日10:00 CEST に CR/14/A ff.178–179 の綴じと折りを現物で確認する。箱は1つずつ。紙3系列36面は York 宛、到着日は未定で、帰着・受領後の読解に回す。
+- 所蔵館宛の変更照会は LHT-20250528-REQ-001 v1.0。Office と送付用 PDF は同一版。基金宛の変更日程は LHT-20250529-PAP-001。
+- 採否スレッド① 2025-05-27 10:06 BST、Margaret → Judith、件名「Henderson funding decision」。Henderson funding decision - May.pdf を実添付。
+- 閲覧スレッド① 2025-05-28 12:04 BST（13:04 CEST）、Judith → Camille、件名「Consultation et commande」。新規で Saint-Aubin - Order of examination.pdf を実添付し、見積に基づき紙複写を発注。
+- 閲覧スレッド② 2025-05-29 11:07 BST（12:07 CEST）、Camille → Judith、件名「Re: Consultation et commande」。①の枠と数量を引用し、16・17日の枠と注文を確認、23・24日の仮枠を解放。添付なし。
+- 採否スレッド② 2025-05-29 14:38 BST、Judith → Margaret、件名「Re: Henderson funding decision」。①の返答期限を引用し、受諾と Henderson - Revised work timetable.pdf を送付。

@@ -281,9 +281,10 @@ p05-bi-data-analyst	b013	2026-12-01	27	7	3	0	0	accepted	15322.06
 p13-corporate-privacy-counsel	b016	2026-12-01	32	14	9	0	0	accepted	8520.12
 p17-construction-project-manager	b014	2026-12-01	37	9	7	6	0	done	11184.27
 p18-manufacturing-quality-engineer	b016	2026-12-01	0	0	0	0	0	failed	1209.44
-p08-product-manager	b014	2026-12-01	31	6	8	5	0	done	8037.81
+p08-product-manager	b014	2026-12-01	31	6	8	5	0	done	9345.83
 p10-management-consultant	b013	2026-12-01	38	6	6	0	0	done	12561.24
 p16-clinical-researcher	b017	2026-12-01	30	4	7	1	0	accepted	10232.43
 p11-account-executive	b016	2026-12-02	30	6	4	2	1	accepted	6773.36
 p19-educator-instructional-designer	b013	2026-12-02	31	2	4	2	0	done	6350.34
 p15-recruiter-people-ops	b016	2026-12-02	29	1	9	0	0	done	7485.67
+p07-humanities-researcher	b013	2026-12-02	33	4	8	0	0	accepted	8091.52
