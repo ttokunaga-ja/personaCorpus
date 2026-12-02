@@ -1375,7 +1375,17 @@ fn word_revision_source(body: &str, path: &Path, zone: chrono_tz::Tz) -> Result<
         {
             return row[0].to_owned();
         }
-        let replacement = revision_text(&row[7]);
+        // Some deletion instructions also identify the cell. Compare that
+        // description as source text even after verifying the deletion itself.
+        let (new_text, location) = if deleted {
+            row[7]
+                .split_once("｜位置：")
+                .filter(|(_, location)| !location.trim().is_empty())
+                .map_or((&row[7], None), |(value, location)| (value, Some(location)))
+        } else {
+            (&row[7], None)
+        };
+        let replacement = revision_text(new_text);
         let payload = if deleted { &row[5] } else { &row[7] };
         let unwrapped = revision_text(payload);
         let matched = labeled_records
@@ -1402,7 +1412,9 @@ fn word_revision_source(body: &str, path: &Path, zone: chrono_tz::Tz) -> Result<
             matched.filter(|_| !deleted || matches!(replacement, "なし" | "なし。"))
         {
             let (_, _, _, text) = labeled_records.swap_remove(index);
-            if matches!(&row[6], "コメント" | "新しい文（コメント本文）") {
+            if let Some(location) = location {
+                format!("{text} {location}")
+            } else if matches!(&row[6], "コメント" | "新しい文（コメント本文）") {
                 format!("{target} {text}")
             } else if text == payload {
                 row[5].to_owned()
@@ -3587,6 +3599,20 @@ mod handout_and_revision_tests {
             word_revision_source(literal, file.path(), zone).unwrap(),
             "“Filing held.”"
         );
+        let located = format!("{literal}｜位置：用途表の期限セル");
+        assert_eq!(
+            word_revision_source(&located, file.path(), zone).unwrap(),
+            "“Filing held.” 用途表の期限セル"
+        );
+        for invalid in [
+            located.replace("13:17", "13:18"),
+            located.replace("なし｜", "別文｜"),
+        ] {
+            assert_eq!(
+                word_revision_source(&invalid, file.path(), zone).unwrap(),
+                invalid
+            );
+        }
         let pipes = insert
             .replace("; 人物", " | 人物")
             .replace("; 日時", " | 日時")
