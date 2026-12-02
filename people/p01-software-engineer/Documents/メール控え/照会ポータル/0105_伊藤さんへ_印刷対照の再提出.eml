@@ -1,0 +1,19 @@
+From: =?utf-8?b?6Yi05pyoIOijleS9sw==?= <yuka.suzuki@asahi-business-systems.example>
+To: =?utf-8?b?5LyK6JekIOijleeroA==?= <hiroaki.ito@asahi-business-systems.example>
+Cc: =?utf-8?b?55Sw5LitIOe+jueUsQ==?= <miyu.tanaka@asahi-business-systems.example>
+Date: Mon, 05 Jan 2026 10:26:00 +0900
+Subject: =?utf-8?b?54Wn5Lya44Od44O844K/44Or77ya5Y2w5Yi35a++54Wn44Gu5YaN5o+Q5Ye6?=
+Message-ID: <cbdaf67b-8e62-4b9a-a102-e61f9a032dc8@asahi-business-systems.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+伊藤さん
+
+年末の再判定で、18行の正常対照は実版が別だったため判定から外しました。18行側だけでなく、004319の24行と004320の18行を、同じ1.4.0-rc2のセッションで組にして取り直してください。
+
+A4縦・100%で、24行側は2ページ目の19〜24行まで、18行側は1ページに収まることを確認したいです。版と各画面の採取時刻を採取一覧に対応付け、1月8日12:00までに送ってください。
+
+旧版の画像は除外理由を後から追えるよう、今回の組とは別に残してください。よろしくお願いします。
+
+鈴木
