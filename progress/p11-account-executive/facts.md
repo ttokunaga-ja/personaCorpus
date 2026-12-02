@@ -160,6 +160,22 @@
 - 01-13 09:30にMichelle、Marisol、Jonathanが社内確認。対象注文書で定める年間継続料金を§11.2のHalsteadの総責任上限とする案を一条項に限って返す。他条項に関する判断と署名は保留。外部版 HBC-ALD-20250113-LEG-01 v1.0 はMarisolの内部コメントを含めない。
 - ①01-08 10:11 Ahmed → Michelle「Aldridge agreement - Section 11.2」（条文は本文、添付なし）。②01-10 15:42 Jonathan → Marisol、Michelle「Aldridge 11.2 - use the order form fee」（添付なし）。③01-13 14:06 Michelle → Ahmed「Halstead counterproposal on Section 11.2」（`Aldridge 11.2 - proposed annual cap.docx`を実添付）。3通は独立メール。01-13時点で先方の回答・合意なし。
 
+## 調達審査への技術索引と契約照会の引継ぎ
+
+- 2025年4〜6月はDenver現地時刻（MDT）。Ahmedの記入要領 ASG-RFP-20250422-01 v1.0 は Technical response references と Contract correspondence の2欄。技術索引の期限は6月18日、相手条文への返答は別便。
+- 4月28日の仕分け表 HBC-ALD-20250428-MAT-01 v0.1 は6点。4月30日のMarisolの v0.2 で1月の顧客送付版を契約側に限定し、社内赤字と承認控えを社内用とする。
+- 5月6日10:00にMichelle・Jonathan・Marisolが仕分けを決定。技術側は Michelle が受け、#5・#14・#24・#34 は Allison、#43 は Divya、#51 は Darren。契約側は原文と版をJonathanへ、責任条項をMarisolが審査し、Michelleが別便で返答。
+- 契約の照合元は1月13日送付の HBC-ALD-20250113-LEG-01 v1.0。返書は相手の条番号・版・原文・受領日時を保持し、他条項と分ける。6月末も§11.2は未合意、相手の返書と署名は未着。
+- 審査順の説明 HBC-ALD-20250502-BRF-01 は5月2日の社内案 v0.1（単一の時系列）、5月14日の面談用 v0.2（技術と契約の2経路）。
+- 5月15日10:00から25分、MichelleとAhmedが審査順を確認。購買向けには技術索引PDF1点を渡し、#24・#34の運用境界を明示。受領時は索引の番号・版を返し、例外6件の採点を別に扱う。
+- 6月12日10:00、BradleyとMichelleが机上で版抜けの受付と#34の照会を切り分けた。版を確認してから受領を記録し、機能の照会はAllisonへ。顧客からの受付はこの時点では未着。
+- 技術索引の社内案 HBC-ALD-20250609-RFP-01 は6月9日 v0.1、6月10日のJonathanコメント版 v0.2。配布用は6月17日発行 HBC-ALD-20250617-RFP-01 v1.0（DOCXとそのままのPDF）。
+- 配布用索引は10月23日の回答PDF・対応表XLSXと11月7日の#34補足を参照。6区分は§2.1〜§2.6、例外6件は§3、XLSXは元の要求番号で検索。6月末も例外の採点結果は未返却。
+- 独立メール（4〜5月、日時順）：4月22日09:24 Ahmed → Michelle「Aldridge procurement review routing」（記入要領PDFを実添付）、4月24日10:11 Michelle → Jonathan・Marisol「Aldridge two review routes」、5月15日14:02 Michelle → Ahmed「May 15 procurement call follow-up」（後2通は添付なし）。
+- スレッド「Aldridge technical references for procurement」①6月18日09:41 Michelle → Ahmed（配布用索引PDFを1点実添付）→ ②6月19日10:18 Ahmed → Michelle（Re:、①の版確認依頼を引用、添付なし）。②は HBC-ALD-20250617-RFP-01 v1.0 の受領のみ。
+- 同スレッドのMessage-IDは① `<ae8bf551fa8748d9b4db7a6407077ba2@halstead-branch.example>`、② `<1ef57fb81fe74f95beb4c92f0f439f5b@aldridge-service.example>`。②のIn-Reply-To・Referencesは①。
+- 6月23日11:06 Michelle → Ahmed「Aldridge Section 11.2 correspondence」（独立、添付なし）。さらなる条文のやり取りには条番号と相手の版を添えてこの件名で返すよう依頼した。新しい対案の送付はなし。
+
 ## 予算凍結と当期予測からの除外
 
 - 2025-10-14の凍結で、当期（2025年Q4）に算入していた社内見込USD 180,000を全額除外。扱いは保留。額は顧客提示額として扱わず、再開の条件は顧客側の予算確認、見込み日は未定。
