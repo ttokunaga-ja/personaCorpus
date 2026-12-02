@@ -58,6 +58,18 @@
 
 2025年4月の販売説明の見直しでは、Nathanから届いた英文PDFをDaltonの販売説明用に組み、石田の原文・修正文の照合には `olta-requests.xlsx` を使う。言い直しの検討は `olta-report.docx` の4節を「読み合わせの対象」「商談での言い直し」「藤原の国内説明との照合」「配付文面の差し替え」に変更する。旧文と新文を引用し、設定の支援、点検の実施、問い合わせの取次ぎで誰が何をするかを記す。読み合わせの記録は `olta-minutes.docx`、話者別の説明は `olta-review.pptx`、商談で読み上げる英文PDFは `olta-extract.cls` を使う。共有控えには実際に渡した版を保存する。Nathanの確認はEMLの返信として、送受信者・日付・引用文を保持する。販売説明の対象期間は暦年2025年Q2／FY2025 Q1（Calendar Q2 2025 / FY2025 Q1）。
 
+### 2025年5月の月次商談会議
+
+| 用途 | 開く型 | 成形時に入れる内容 |
+|---|---|---|
+| 要望の裏付けと確認先 | `olta-requests.xlsx` | 匿名要望番号と商談キーを分け、聞き取った回答・判定・次に聞く相手と項目を記す |
+| 前提別の収入試算 | `olta-payback.xlsx` | 共通管理欄と金額書式を使い、列は下記の収入試算用に替える |
+| 判定例・営業の聞き返し練習 | `olta-review.pptx` | 判定例には表、聞き返しには2段を使い、現場担当への質問と予算担当への質問を分ける。配付用の2資料は別ファイルにする |
+| 中野への試算前提 | `olta-extract.cls` | 事業管理への引継ぎ用の和文PDF。試算へ渡す範囲、収入の比較条件、保留と次回確認の3節に本文を入れる |
+| 未回答を残す聞き取り | `olta-minutes.docx` | 日時と参加者、確認した回答、未回答と試算での扱い、次の確認先と期限の4節に本文を入れる |
+
+この会議の文書は営業・企画・事業管理の社内資料として組む。表紙の期間は暦年2025年Q2／FY2025 Q1とし、試算が扱う対象期間は試算の注記に別記する。藤原の32件に対し、価格か支払条件を相手に確かめた7件を中野へ渡す。残り25件は現場の利便性のみと予算確認待ちに分けて営業へ戻す。7は要望の件数で、試算へ渡す際に商談キーで重複を除く。匿名抜粋CSVは要望番号で照合できるようにし、営業向けの共有フォルダには相手の役割・質問・返答期限を短いMarkdownで置く。CSVとMarkdownは番号付きの便箋にしない。
+
 ## 組織の識別と管理項目
 
 - 自社ロゴは、下を回って右へ上がる青緑の巡回経路と、右上の黄土の矢印、その右の社名。青緑 `006D77`、黄土 `D69E36`、本文の墨 `283C40` の3色。Officeのテーマにも同じ配色を登録している。淡青緑 `EAF3F3` は主色の背景用濃淡。Word・Excelは図形部分を内部に埋め込み、社名は編集可能な文字。PowerPointのマスターとTeXは図形で持つ。外部画像依存はない。
@@ -102,6 +114,15 @@ for index, row in enumerate(table.rows):
 5. `auto_filter.ref` はA6から最終明細のG列まで。合計・注記を含めない。`print_area` はA1から実内容の最終行G列まで。A4横、幅1ページ・高さ自動、1〜6行目の印刷繰返し、C7固定、左右0.3inch・上下0.4inch。全ページをレンダリングし、読める文字サイズ・番号・列見出し・行の折返しを確認する。数式は `bin/recalc` で計算して確認する。
 
 回収比較の列はAから順に試算条件、有償想定社数、月次寄与（円／社）、初期費用（円）、回収月数、未確認の条件、出典・扱い。A・F・Gは `OF Text`、Bは `OF Number`、C・Dは `OF Yen`（円単位・桁区切り）、Eは `OF Months`（小数1桁）。金額と回収月数は右インデント1に加えて数値書式の末尾に `_0` を持つ。LibreOfficeの印刷でも右罫線から数字1字分を空けるため、数値書式ごと名前付きスタイルを適用する。月次寄与と初期費用の範囲は原稿に従う。単純回収月数を使う場合、E7に `=IF(OR(COUNT(B7:D7)<>3,B7<=0,C7<=0),"",D7/(B7*C7))` を入れ、実際の明細行に合わせて参照を変える。未確認の入力セルは値を空にし、回収月数が空になる理由と確認先はF・Gへ記す。仮定の異なるケースは集計せず、必要な注記を末尾へ入れる。
+
+### 月次商談の裏付けと収入試算
+
+両ブックは共通手順で管理欄を埋め、A2とシート名を用途に合わせる。B4は判定または試算の基準日。見出し行は30ptとし、A6:G6の値と列幅を次のとおり設定する。見出し行の書式は型から引き継ぐ。
+
+- **裏付けと確認先**は `olta-requests.xlsx`、番号は `RQ`。列は「照合順」「匿名要望番号」「匿名商談キー」「要望・回答根拠」「判定」「次に聞く相手・項目」「試算での扱い」。列幅は10、17、16、32、24、34、20。Aは `OF Number`、B〜Gは `OF Text`。匿名番号と商談キーは文字列で入れる。要望1件につき1行、44ptを目安に高さを取る。有償化の裏付けを付けた行も商談キーを共有する場合がある。判定と試算での重複除外を別欄に記録する。
+- **前提別の収入試算**は `olta-payback.xlsx`、番号は `KM`。列は「試算条件」「稼働想定（商談）」「月額（円／商談）」「月次収入（円）」「稼働月数」「期間内収入（円）」「前提・確認先」。列幅は23、18、20、18、12、19、33。A・Gは `OF Text`、B・Eは `OF Number`、C・D・Fは `OF Yen`。Gは左インデント1を保つ。商談キーで重複を除いた対象から、同じ月額・同じ月数で稼働するという条件の件数を置く。条件が商談によって異なる場合は前提ごとに分け、同一ケース内の重複を照合する。D7は `=IF(COUNT(B7:C7)=2,B7*C7,"")`、F7は `=IF(COUNT(D7:E7)=2,D7*E7,"")` として、明細に合わせて行参照を変える。月額や時期が未確認のセルは空け、Gに確認先と理由を入れる。行高は46ptを目安に折返しを調整する。代替ケースの収入に合計は付けない。
+
+実明細までフィルタし、必要な注記はその次の行でA:Gを結合して `OF Note` を指定する。印刷範囲は実内容の末尾まで。試算は `bin/recalc` で再計算し、未入力の行に0円が出ないことを確かめる。両表とも明細が少ない版と複数頁の版を印刷し、管理番号と見出しの再掲、匿名番号・確認先と左隣の数値の間隔を全頁で確認する。
 
 ### 拠点ボードの月次判定
 
@@ -200,6 +221,8 @@ for index, row in enumerate(table.rows):
 
 4月9日の承認範囲は `\OFGuideRecord[承認範囲の共有]{題}{文書番号}{版}{発行日}{作成者}{配布先}` で組む。直接出力PDFの文書番号は `EX`。対象四半期、定着を優先する範囲、既存課題に確保した余力とその基準、開発・利用支援の引き継ぎ事項を本文に記す。
 
+中野へ渡す収入試算の前提は `\OFGuideRecord[事業管理への引継ぎ]{題}{文書番号}{版}{発行日}{作成者}{配布先}` を使う。番号は `EX`。配布先には事業管理の中野を記し、管理欄のラベルは型が印刷するため引数には値だけを渡す。「試算へ渡す範囲」「収入の比較条件」「保留と次回確認」に `\OFSection` を使う。照会項目がまとまっている場合は、共通手順の `longtable` で見出しを再掲する。見本の列幅は15、45、85mmで、右寄せの照合順と右隣の文字列との間に5mmを確保する。
+
 `wakamatsu-intake.cls` も原稿と同じディレクトリへコピーし、`\documentclass{wakamatsu-intake}` で読み込む。`\WSKRecord{題}{文書番号}{版}{発行日}{作成者}` に送付元の値を入れ、手順の区切りを `\WSKStep{見出し}` で示す。日本語は Noto Serif CJK JP、欧文は Liberation Serif、本文11pt・墨、題と見出しは灰緑。必要に応じて上と同じ方法で表を置き、見出し行は `\rowcolor{WSKgreen}` と `\WSKHead{列名}` を使う。出力PDFはテキストを選択できることを確認する。
 
 `dalton-request-brief.cls` を原稿と同じディレクトリへコピーし、`\documentclass{dalton-request-brief}` で読み込む。`\DDPRecord{題}{管理番号}{版}{発行日}{作成者}{販売対象期間}` に発行元の実値を入れ、節には `\DDPSection{見出し}` を使う。Letter縦、左右22mm・上35mm・下24mm。本文11pt、題25pt。要望表は `DDPRequests` 環境内に `番号 & 要望名 & 用途・照会事項 \\[4pt]` の形で原稿の行を入れる。番号を右寄せにし、要望名との間隔を確保する。列見出しと続頁の再掲は型に含まれる。受領資料の照会事項は発行時点に合わせる。オルタで検討した採否や提供条件は石田の照合表と判断案へ記録する。`bin/tex` の出力は `bin/render` で全ページを見て、管理ラベルと対応値が同じ行にそろい、番号全文が読めること、明細の折返し、次頁の見出しを確認する。`pdftotext -layout` でも管理ラベルと対応値が同じ行に並び、本文を抽出できることを確かめる。
@@ -214,32 +237,12 @@ CSVは原稿の素の列と値だけを出し、ロゴ・管理行を混入さ�
 
 ## 組版見本
 
-見本は `scratch/p08-product-manager/b013/work/templates-0002/examples/`、全ページの画像は `scratch/p08-product-manager/b013/work/templates-0002/render/` に置いた。表のファイル名・フォルダ名はそれぞれこの場所からの相対パス。見本の文書番号・版・日付・文面は組版確認用。成形には計画・台帳・原稿の値を使う。
+2025年5月の月次商談会議で使う型の見本は `scratch/p08-product-manager/b014/work/templates-0015/examples/`、全ページの画像は `scratch/p08-product-manager/b014/work/templates-0015/render/` に置く。表内の名前は各フォルダからの相対パス。見本の管理情報・明細は組版確認用で、成形には計画・台帳・原稿の値を使う。
 
 | 用途 | `examples/` 内の見本 | `render/` 内のページ画像フォルダ |
 |---|---|---|
-| Daltonの受領販売説明・3項目 | `dalton-sales-3.tex`、`dalton-sales-3.pdf` | `dalton-sales-3/` |
-| Daltonの受領販売説明・24項目 | `dalton-sales-24.tex`、`dalton-sales-24.pdf` | `dalton-sales-24/` |
-| 英文販売説明の原文・修正文・3明細と24明細 | `olta-sales-compare-3.xlsx`、`olta-sales-compare-24.xlsx` | `olta-sales-compare-3/`、`olta-sales-compare-24/` |
-| 発話者別の説明スライド・5レイアウト | `olta-sales-briefing.pptx` | `olta-sales-briefing/` |
-| 商談で読み上げる英文 | `olta-sales-readout.tex`、`olta-sales-readout.pdf` | `olta-sales-readout/` |
-| 言い直しの記録 | `olta-sales-rewording.docx` | `olta-sales-rewording/` |
-| 投資回収の前提比較・3明細と24明細 | `olta-payback.xlsx`、`olta-payback-long.xlsx` | `olta-payback/`、`olta-payback-long/` |
-| 小坂発の無記名引継ぎ票 | `kosaka-shift-handoff.tex`、`kosaka-shift-handoff.pdf` | `kosaka-shift-handoff/` |
-| 小坂の巡回所要時間・3明細と36明細 | `kosaka-round-log.xlsx`、`kosaka-round-log-long.xlsx` | `kosaka-round-log/`、`kosaka-round-log-long/` |
-| ひかりの役割表・3明細と24明細 | `hikari-store-roles.xlsx`、`hikari-store-roles-long.xlsx` | `hikari-store-roles/`、`hikari-store-roles-long/` |
-| 打合せ記録 | `olta-minutes.docx` | `olta-minutes/` |
-| 判断記録・複数頁の表 | `olta-report.docx` | `olta-report/` |
-| 交代時の説明 | `olta-guidance.docx` | `olta-guidance/` |
-| 若松の拠点確認書 | `wakamatsu-confirmation.docx` | `wakamatsu-confirmation/` |
-| 指標の定義・集計 | `olta-metrics.xlsx`、`olta-metrics-long.xlsx` | `olta-metrics/`、`olta-metrics-long/` |
-| 要望と工数の照合 | `olta-requests.xlsx`、`olta-requests-long.xlsx` | `olta-requests/`、`olta-requests-long/` |
-| 公開までの依存工程 | `olta-dependencies.xlsx`、`olta-dependencies-long.xlsx` | `olta-dependencies/`、`olta-dependencies-long/` |
-| 拠点別の利用確認と月次内訳 | `olta-sites.xlsx`、`olta-sites-long.xlsx`、`olta-sites-monthly.xlsx` | `olta-sites/`、`olta-sites-long/`、`olta-sites-monthly/` |
-| 説明図の読み取り・設問別集計 | `olta-reading-results.xlsx`、`olta-reading-results-long.xlsx` | `olta-reading-results/`、`olta-reading-results-long/` |
-| 利用状況の出力 | `olta-extract-usage.tex`、`olta-extract-usage.pdf` | `olta-extract-usage/` |
-| 経営会議資料 | `olta-extract-meeting.tex`、`olta-extract-meeting.pdf` | `olta-extract-meeting/` |
-| 承認担当者の手引き | `olta-extract-guide.tex`、`olta-extract-guide.pdf` | `olta-extract-guide/` |
-| 公開日程変更通知 | `olta-extract-notice.tex`、`olta-extract-notice.pdf` | `olta-extract-notice/` |
-| 若松の依頼受付の手順 | `wakamatsu-intake.tex`、`wakamatsu-intake.pdf` | `wakamatsu-intake/` |
-| Daltonの受領要望書 | `dalton-request-brief.tex`、`dalton-request-brief.pdf` | `dalton-request-brief/` |
+| 要望の裏付けと確認先・抜粋3件と全32件 | `olta-may-evidence-3.xlsx`、`olta-may-evidence-32.xlsx` | `olta-may-evidence-3/`、`olta-may-evidence-32/` |
+| 前提別の収入試算・3条件と19条件 | `olta-may-revenue-3.xlsx`、`olta-may-revenue-19.xlsx` | `olta-may-revenue-3/`、`olta-may-revenue-19/` |
+| 未回答を残す聞き取り・3件と25件 | `olta-may-interview-3.docx`、`olta-may-interview-25.docx` | `olta-may-interview-3/`、`olta-may-interview-25/` |
+| 判定例と聞き返し練習・5レイアウト | `olta-may-meeting.pptx` | `olta-may-meeting/` |
+| 中野への試算前提・要約と照会表付き | `olta-may-assumptions.tex`、`olta-may-assumptions.pdf`、`olta-may-assumptions-detail.tex`、`olta-may-assumptions-detail.pdf` | `olta-may-assumptions/`、`olta-may-assumptions-detail/` |
