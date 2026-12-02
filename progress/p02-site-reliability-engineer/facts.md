@@ -368,3 +368,21 @@
 - Daniel, Andrew and Carys run the 29 August desk trial at 14:00 UTC. Carys initially cannot identify an owner or time from “Duty / before review”; on the second pass she reads back Daniel's name, the three missing night entries and 5 September 09:45 UTC. The board's “Received: Carys” is the trial acknowledgement.
 - On 3 September at 10:00 UTC Anjali, Daniel, Matthew and Carys agree the next spot check will inspect one line per open item: change reference, missing evidence, named owner, next check in UTC and timed acknowledgement by the receiving engineer. Receipt acknowledges the handover while the evidence question stays open.
 - Daniel leads the 4 September 11:00 UTC department read-through with Anjali, Matthew, Andrew and Carys, using the worked handover and the three dated observation periods. Anjali asks for the acknowledgement and any late evidence at the next spot check on 19 September at 09:00 UTC.
+
+## Fare Payments year-end overflow reservation and November close
+
+- November 2025 close covers all 30 UTC dates. The prior booking covers 16–30 November inclusive (15 booked days). Watch evidence records two activations on three UTC dates, 24 November and 28–29 November (one crossing midnight), leaving 12 booked dates idle.
+- Louise Turner issues PCS-DF-20251205-001 on 5 December. It quotes one Fare Payments overflow renewal for 22 Dec 2025 00:00 UTC to 6 Jan 2026 00:00 UTC exclusive; 5 January is the last included date. Existing Palmer duty contact arrangements apply throughout; separate activation charges are outside the quote.
+- The quote has one December 2025 expected payment of GBP 1,050 and 15 reserved days at GBP 70/day. By UTC date of cover, 22–31 Dec 2025 are 10 days/GBP 700 and 1–5 Jan 2026 are 5 days/GBP 350. Forecast applies to this quote only; January expected payment for it is zero and there is no settlement evidence.
+- Use the UTC date at the inclusive start of each daily interval for usage month. November's closed day count checks the booked-versus-activated distinction; the forward dates and price are from the Palmer quote.
+- On 11 December at 14:00 UTC Matthew, Daniel and Andrew read back the duty route and the expiry, with no activation request. The existing route and reservation reference apply through the reporting boundary at 1 January 00:00 UTC.
+
+## Fare Payments December reserve forecast decision and holiday handover
+
+- Richard Fenner, Daniel Jennings, Matthew Pickering and Anjali Shah review the reservation at 10:00 UTC on 19 December. Richard confirms GBP 1,050 once in December's payment forecast, GBP 700 in December's reserved cover and GBP 350 in January 2026's reserved cover. Duty access continues for the whole block.
+- Daniel issues BRT-PR-20251219-001 for the review and BRT-MT-20251219-001 v1.0 as the decision record, then exports the latter unchanged to PDF. Richard owns the forecast entries, Matthew owns the holiday duty arrangements and Daniel files the decision and evidence.
+- “December overflow reserve forecast”: standalone, 1 December 09:12 GMT, Richard → Daniel, asking for the two month views before the 19 December review.
+- “Year-end Fare Payments cover dates” thread, GMT: (1) 3 December 14:18 Daniel → Louise, Cc Matthew, asking for a reply by noon on 5 December; (2) 5 December 10:37 Louise → Daniel, Cc Matthew, “Re: Year-end Fare Payments cover dates”, quoting (1) and attaching Palmer year-end reserve quotation.pdf.
+- Message-IDs for the cover-dates thread, in order: `<1b84daf3-f3a8-4466-a8c6-f2a73f1bd62a@brt-booking.example>`, `<35a67168-a5a7-466c-88c4-a1652520970e@palmer-capacity.example>`.
+- “December reserve forecast confirmed”: standalone, 19 December 10:42 GMT, Richard → Daniel, Cc Anjali and Matthew, confirming the forecast treatment and the continuing holiday cover.
+- “Year-end reserve review papers”: standalone, 19 December 13:06 GMT, Daniel → Richard, Anjali and Matthew, with Year-end reserve decision.pdf and December reserve reconciliation.xlsx attached.

@@ -12,6 +12,7 @@
 | Change decision | BRT Operations。Anjali が通常変更の凍結・延期・限定再開の判断、根拠、次回確認の条件を記録。承認記録はこの型で編集して PDF にできる | `brt-change-decision.docx` | A4 縦、独立表紙なし。冒頭が判断欄。フッタは Operations • Internal |
 | Monthly error budget | BRT Reliability Engineering。Daniel が UTC 窓ごとの対象件数・消費量を照合し、月初来の残率を計算 | `brt-error-budget.xlsx` | A4 横。青地白抜きの見出し、橙のブランド罫線、青い上罫線の集計行 |
 | Peak capacity comparison | BRT Reliability Engineering。Daniel が混雑時間帯の同一基準需要に対し、旧上限と承認後の上限を比較 | `brt-capacity-comparison.xlsx` | A4 横。エラーバジェットと共通の段形マークと青・橙。需要・上限・符号付き差分を小数 2 桁で横に並べる |
+| Reserve capacity payment and usage | BRT Reliability Engineering。Daniel が Palmer の見積と利用日別集計を照合し、Richard に支払月と利用月の見込みを示す | `brt-reserve-period-reconciliation.xlsx` | A4 横。段形マーク、橙罫と青地白字の繰返し見出し。支払月・利用月と、それぞれの GBP 金額を別列に置く |
 | Weekend demand comparison | BRT Reliability Engineering。Daniel が Palmer の予測と Fare Payments の実測を同じ UTC 枠で照合 | `brt-weekend-demand-comparison.xlsx` | A4 横。青地白字の繰返し見出しと橙罫。開始・終了、予測・実測、符号付きの差、根拠を分ける |
 | Closeout evidence | BRT Reliability Engineering。Daniel と Matthew が変更時点の確認と後日の観測を同じ変更番号で照合 | `brt-closeout-evidence.xlsx` | A4 横。Night と Follow-up の両シートに段形マーク・青地白字の繰返し見出し・橙罫線。後日の観測日時と記入日時は別列 |
 | On-call duty exchanges | BRT Reliability Engineering。Daniel と Andrew が翌月の交代枠、交代前と確定後の担当者を照合 | `brt-duty-exchange.xlsx` | A4 横。青地白字の見出し、橙のブランド罫線。英国現地の開始・終了、時間帯、交代前後の担当を分ける |
@@ -49,6 +50,8 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 
 2025 年 6 月の Fare Payments 週末照合では、Louise の予測 PDF に `palmer-capacity-forecast.cls`、Daniel の比較表に `brt-weekend-demand-comparison.xlsx`、準備時刻の合意 PDF に `brt-reliability-meeting.docx` を使う。実測 CSV、時系列 PNG、Reading-notes の MD、当番向け HTML はそれぞれの原稿から成形する。CSV・表・図の時間軸と集計条件を照合する。当番向け HTML では準備を始める時刻と準備が完了した時刻を区別し、現地時刻には BST を明記する。
 
+2025 年 12 月の年末容量費用の照合では、Louise の見積 PDF に `palmer-capacity-forecast.cls`、Daniel の支払月・利用月照合に `brt-reserve-period-reconciliation.xlsx`、予算説明に `brt-reliability-briefing.pptx` を使う。共有用の決定控えは `brt-reliability-meeting.docx` から PDF に書き出す。利用日別 CSV、費用推移 PNG、Richard の確認 EML は各原稿の形式を使い、表と図の金額は系列ごとの月の定義と照合する。
+
 ## 共通の書式
 
 - BRT は、高さの異なる青い矩形三つと最後の橙の短線に、社名 `BRT Booking Systems Ltd` を添える。交通事業者向けの予約基盤を運用する 135 人の会社の社内書式として、白地に青 `#233E8B`、橙 `#DB703A`、本文の濃い青灰 `#242D3B` を使う。Office の和文・欧文は Noto Sans CJK JP。TeX は和文 Noto Sans CJK JP、欧文 Liberation Sans。PDF の英数字は ASCII のまま検索・コピーできる。織庭の藍と織り目や、オルタの青緑の巡回矢印とはマークと罫線で区別する。
@@ -68,6 +71,7 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 - Office のファイル内部の作成者と日時は、配布物の成形後に進行役が `bin/stamp` で原稿の作成者と計画の日時にそろえる。Excel は保存時に更新日時が書き換わるため、この処理は保存と再計算の後に行う。
 
 - 出張経費では `EC` が原申請・訂正共通の参照番号、`ER` が照合表、`ES` が月末精算控え。発行日の日付と連番は共通書式に従う。評価面談の合意記録には打合せ記録の `MT` を使い、配布 PDF にも同じ番号を残す。
+- 年末の予約費用では見積に Palmer の `PCS-DF`、照合表に BRT の `PR`、予算説明に `RB`、決定控えに `MT` を使う。利用月の年を省略せず、見積の利用期間には両端の日付を入れる。
 
 ## Word
 
@@ -88,6 +92,8 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 9. Fairfield の机上確認の役割カードは `brt-desk-handover-role-card.docx` を開き、`Record metadata` で完全な `RC` 番号、発行日、作成者を入れる。Starting position に演習開始時点で誰が連絡を持ち、何が既に届いているか、Role instructions に発信役・昼番・遅番・観察役が行うこと、Close and debrief に終了条件と聞き取る項目を入れる。配布時点で分かっている内容は原稿に従う。表を使う場合は共通の Word 手順で明細を組む。
 
 10. Fare Payments の準備時刻の合意は `brt-reliability-meeting.docx` を開き、管理欄には `MT` 番号、発行日、記録者を入れる。Agenda に照合の対象と参加者、Evidence reviewed に最大値の差と土曜のピーク時刻の差、Decisions and owners に Matthew の台数据置きの判断と週末の準備開始の変更、次回確認の担当と条件を書く。翌週の実測結果はその時点の確認記録に置く。配布 PDF は `bin/office-pdf` で書き出し、`bin/render` で確認する。
+
+11. 年末容量費用の決定控えも `brt-reliability-meeting.docx` を使う。Agenda に支払月と利用月の照合の目的、Evidence reviewed に Palmer の見積番号と利用日別集計の対象、Decisions and owners に Richard が確認した支払見込みと利用見込み、年末当番向けの容量の扱いを入れる。発行済みの控えは `bin/office-pdf` で書き出す。
 
 ## Excel
 
@@ -115,8 +121,8 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 ### Peak capacity comparison
 
 1. `Capacity` シートを開き、管理欄は Budget と同じセルに入力する。E4 にはサービス名と比較に使う基準を入れる。横 1 ページ・縦自動の A4 横、1〜6 行の繰返しと、最終使用行までの印刷範囲も Budget と同じ。
-2. 7 行目から、A に行番号 (`BRT Count`)、B に比較案または時間帯 (`BRT Text`)、C に予測需要、D に設備の上限、E に `=D7-C7` の形式で差分を入れる。C:E は `BRT Multiple`。基準に対する倍率を小数 2 桁で右寄せし、負の差分を不足として表示する。F は根拠または判断 (`BRT Text`)。数値側と文字側のインデント 1 を保つ。明細の行高は 25 pt を目安に折返しに合わせて調整する。
-3. 同じ基準の差分を要約する場合は最後の明細の直後に集計行を作る。A:B を結合して A に `BRT Total Text` を指定し、B:D に A と同じ上罫線を設定する。E は `BRT Total Multiple` で `=MIN(E7:E<最終明細行>)`、F は `BRT Total Text` で集計の意味を書く。倍率の単純合計は行わない。次行の A:F を結合し、左上に `BRT Note` で差分の定義や基準の補足を入れる。集計と注記の行高は 25 pt を目安にする。集計がページから離れたら、行高または改ページ位置を調整する。
+2. 7 行目から、A に行番号 (`BRT Count`)、B に比較案または時間帯 (`BRT Text`)、C に予測需要、D に設備の上限を入れる。C:D は `BRT Multiple`。E の差分は `=D7-C7` と `BRT Signed Multiple` を使い、正値 `+0.50`、負値 `-0.30`、零 `0.00` のように表示する。負の差分は不足を示す。F は根拠または判断 (`BRT Text`)。数値側と文字側のインデント 1 を保つ。明細の行高は 25 pt を目安に折返しに合わせて調整する。
+3. 同じ基準の差分を要約する場合は最後の明細の直後に集計行を作る。A:B を結合して A に `BRT Total Text` を指定し、B:D に A と同じ上罫線を設定する。E は `BRT Total Signed Multiple` で `=MIN(E7:E<最終明細行>)`、F は `BRT Total Text` で集計の意味を書く。倍率の単純合計は行わない。次行の A:F を結合し、左上に `BRT Note` で差分の定義や基準の補足を入れる。集計と注記の行高は 25 pt を目安にする。集計がページから離れたら、行高または改ページ位置を調整する。
 4. 翌年の実測余裕は観測条件を添えて割合で記録する。比較表の差分（基準に対する倍率）とは単位が異なるため、この差分列には入れない。
 
 ### Weekend demand comparison
@@ -166,8 +172,15 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 ### Travel claim reconciliation
 
 1. `Claim check` シートの B3 に照合表の完全な番号、E3 に作成者、B4 に発行日、E4 に申請番号を入れる。A4 横、横 1 ページ・縦自動。1〜6 行目を各ページに繰り返す。
-2. 7 行目から A に申請行 ID、B に費目と日付、F に証憑番号・扱い・理由を `BRT Text` で入れる。C に元の申請額、D に取下げ後の額、E に `=D7-C7` の形式で符号付き差額を入れ、C:E に `BRT Money` を使う。取下げ行は元の金額と証憑を残し、訂正額を 0.00 にする。
-3. 明細直後に合計行を置き、C:E は各列の SUM と `BRT Total Money`、A:B と F は `BRT Total Text` を使う。折返しに合わせて行高を確保し、注記を挿入する場合は A:F を結合して `BRT Note` を使う。印刷範囲を最終使用行まで設定し、再計算後に確認する。
+2. 7 行目から A に申請行 ID、B に費目と日付、F に証憑番号・扱い・理由を `BRT Text` で入れる。C の元の申請額と D の訂正後の額には `BRT Money` を使う。E の差額は `=D7-C7` と `BRT Signed Money` を使い、正値 `+16.00`、負値 `-168.00`、零 `0.00` のように表示する。取下げ行は元の金額と証憑を残し、訂正額を 0.00 にする。
+3. 明細直後に合計行を置き、C:E に各列の SUM を入れる。C:D は `BRT Total Money`、E は `BRT Total Signed Money`、A:B と F は `BRT Total Text` を使う。折返しに合わせて行高を確保し、注記を挿入する場合は A:F を結合して `BRT Note` を使う。印刷範囲を最終使用行まで設定し、再計算後に確認する。
+
+### Reserve capacity payment and usage
+
+1. `Reserve periods` シートを開き、結合セルの左上 B3、E3、B4、E4 に完全な `PR` 番号、作成者、Excel の日付値で発行日、照合範囲を入れる。管理欄が折り返すときは行高を調整する。
+2. 7 行目から見積の予約と利用月の組み合わせごとに 1 行を作る。A に支払月、B に利用月を各月初の Excel 日付値と `BRT Month` で入れる。C に利用日別集計と照合した日数を `BRT Count`、D に支払見込み、E にその利用月の金額を `BRT Money`、F に見積番号と利用期間または照合根拠を `BRT Text` で入れる。同一予約が複数の利用月に渡るときは支払月を各行に載せ、D の支払見込みは最初の行に全額を入れ、以降の行の D は空欄にする。1 件の 12 月支払見込み GBP 1,050 を、利用見込みの 12 月 GBP 700 と翌年 1 月 GBP 350 に対応させる。
+3. 最終明細の直後で A:C を結合して集計名を `BRT Total Text` で表示し、B:C に同じ上罫線を設定する。D と E はそれぞれ列の SUM と `BRT Total Money`、F は `BRT Total Text`。各利用月の金額は B 列と E 列で照合する。利用日数は予約ごとの明細で確認する。直後の A:F を結合し `BRT Note` で金額の月の取り方や年末当番向けの容量の扱いを補足する。
+4. 明細・集計・注記の行高は 25 pt を目安に、根拠欄や注記の折返しに合わせて広げる。数値と右隣の文字のインデント 1 を保つ。印刷範囲は A1:F の最終使用行まで延ばす。A4 横、横 1 ページ・縦自動で 1〜6 行を繰り返す。集計・注記が単独で次頁に送られる場合は改ページ位置を調整する。`bin/recalc` と `bin/render` で確認する。
 
 ## PowerPoint
 
@@ -186,6 +199,8 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 Faregate の担当者向け説明では、左右の欄で Matthew の経路復帰と Daniel の決済監視の担当を示す。時刻の表では、経路復帰と決済成功確認を別々の UTC の記録として扱う。図では初回の観測が抜けた区間と、再演習で担当者を配置した時点を示す。
 
 Fairfield の勤務前説明では、表紙に対象と管理欄、本文に演習中の判断、左右欄に昼番・遅番の担当、表に対象の引渡しケース、図に発信役と窓口席の関係を入れられる。勤務が続く窓口では従来の受領手順を示す。演習の指示と聞取り後の取決めは、説明の発行時点に合わせる。
+
+年末容量費用の説明では、本文に年末当番向けの容量を維持する判断、左右欄に支払見込みと利用見込み、表に利用月別金額を置ける。図には系列ごとの月と GBP の単位が分かる費用推移を入れ、支払月と利用月を区別する。
 
 表の先頭行は青地 `#233E8B` に白の太字、明細は白地に濃い青灰。表の文字は 17 pt、左右のセル余白は約 0.19 インチを目安とする。右寄せの数値の次に左寄せの文字を置くときも、この余白を保つ。載せきれない表は後続のスライドに分け、同じ列名を表示する。間隔候補の選定では、観測条件、両候補の扱い、重複数とその母数、開始と完了の二段図、運行側に示す復旧点の扱いを入れる。
 
@@ -210,6 +225,7 @@ Fairfield の勤務前説明では、表紙に対象と管理欄、本文に演�
 - 根拠の一覧は `PalmerChecks` 環境に `番号 & 前提・確認項目 & 扱いまたは制約 \\` を 1 行ずつ入れる。番号は右寄せ、次列との間は 6 mm。濃い紫の表見出しを改ページ後も繰り返す。予測倍率の基準または実測余裕の条件を、数値と一緒に記す。ビルドと確認には上記と同じ `TEXINPUTS`・`bin/tex`・`bin/render` を使う。
 - 比較の基準値など表全体にかかる注記は、最終明細を `\\*` で終え、表の中の次行に `\PalmerCheckNote{注記}` を入れる。最終明細と注記を同じページに載せる。
 - 週末の時間帯別予測は `Coverage and rate basis`、`Forecast windows`、`Comparison and limitations` に対象と率の定義、予測の明細、実測との照合条件を書く。`PalmerWindows` に `開始日時 & 終了日時 & 予測率 & 想定条件 \\` を入れる。両端は日付付き UTC、率の単位と集計方法は本文に示す。率は右寄せで、後続の想定条件欄との間に 6 mm の間隔を取る。列見出しは続頁でも繰り返す。短い表と改ページする表の両方で、管理欄と全頁を確認する。
+- 期間入り見積は `Coverage and rate basis` に予約対象・見積総額・支払対象月、`Reservation and usage periods` の `PalmerChecks` に明細番号・両端の日付を含む利用期間・当該期間の GBP 金額を入れる。`Comparison and limitations` に利用可能な条件を記す。管理欄にはラベルを含めず値だけを渡す。後続の BRT 照合では利用日別集計を使い、見積と同じ期間境界を確認する。
 
 ### 引継ぎの再受講記録
 
@@ -268,5 +284,6 @@ Fairfield の勤務前説明では、表紙に対象と管理欄、本文に演�
 
 見本は実行ごとの作業フォルダに保存する。受入後に作業フォルダが削除されるため、ここには成形手順を記す。
 
+- 容量比較と出張精算の見本では、差分列の正・負・零と集計行の符号を確認する。年末の支払月・利用月照合では `BRT-PR-20251219-001`、`19 Dec 2025`、`Daniel Jennings` のように管理欄をすべて埋め、短い表と改ページする表で、番号全文・続頁の見出し・最終明細に続く集計と注記を確認する。
 - 乗務締切案内では `WCC-CN-20241104-001`、`04 Nov 2024`、`Stephen Cartledge` のように管理欄をすべて埋める。数行の表と改ページする表で、番号と隣の列の間隔、ページごとの列見出し、最終明細に続く注記、全ページのフッタを確かめる。
 - BRT の回答と窓口説明案も完全な番号・発行日・作成者を入れる。各節の本文がそろっていることと、番号の末尾まで表示されることを確認する。回答 PDF に表がある場合は、明細が少ない場合と複数ページに及ぶ場合を上記の表の手順で成形し、全ページを確かめる。
