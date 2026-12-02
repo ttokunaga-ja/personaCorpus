@@ -6352,3 +6352,23 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-02	p16-clinical-researcher	b018	build-review	0	V2	Desktop/1222_年末当番_読み合わせ投影.pptx	1枚目で型の表紙レイアウトと18ptの副題欄が使われておらず、別の14ptのテキスト枠の1行目に開催日時と参加者、2・3行目に文書番号・版と作成日・作成者が残っている。型は副題の1・2行目を管理欄とし、作成日は2025-12-22の形式で表示する。
 2026-12-02	p16-clinical-researcher	b018	build-review	1	V2	Desktop/1222_年末当番_読み合わせ投影.pptx	1枚目の18pt副題欄は管理情報2行と作成日2025-12-22に修正済みだが、4枚目「再試行で見比べる項目」の表は型の表レイアウト（index 3）の表用プレースホルダーを使わず、図レイアウト（index 4）に配置されている。全4枚の右下に型の手順で指定された頁番号もない。
 2026-12-02	p09-ux-researcher	b015	coordinator	0	other	Documents/Night-shift/2025-07-15 Quantity readback sequence.pptx	統括の抜き取りで不合格
+2026-12-02	p18-manufacturing-quality-engineer	b016	check	2	plan	Documents/メール控え/2025-08-21_今井さんへ NP-J03の再研磨依頼.eml	plan: planned file missing。成形の最終出力：対象メールは未作成です。原稿が実添付を指定する [新田_NP-J03再研磨依頼.pdf](</home/ttokunaga-ja/dev/github.com/ttokunaga-ja/personaCorpus/people/p18-manufacturing-quality-engineer/Documents/供給者/新田精密研磨/新田_NP-J03再研磨依頼.pdf>) は、今回も指定先に存在しませんでした。 PDF は今回の対象行ではないため作成していません。添付元が用意された後、実ファイルを添付してメールを成形する必要があります。ファイルの変更、stage・commit・push は行っていません。
+2026-12-02	p14-finance-controller	b019	templates-review	0	other	README.md	「実地棚卸票の配置確認」が参照する scratch/p14-finance-controller/b018/work/templates-0002/examples/ と render/ の両方が存在せず、記載されたTeX・PDF・PNGを開けない。
+2026-12-02	p14-finance-controller	b019	draft-review	0	D1	OneDrive - Cedar Works/経理財務部 共有/2024-05_棚札記入例.pdf	「記入済みの例」は金物の117個だけで、末尾は合板を枚・半製品を工程付きの台で記入する説明にとどまり、計画が求める合板と半製品の具体的な記入例が本文にない。
+2026-12-02	p14-finance-controller	b019	draft-review	0	D3	Documents/月次/2024/2024-05/凍結中の受払.xlsx	「待機と解除後」6行目のSZ-ISS-240530-07の依頼時刻10:10は末尾の参照先へたどれない。取引CSVは14:40の登録だけ、待機控えは金具の11:05到着だけを裏付ける。10:10を記した14:25の解除通知が参照にない。
+2026-12-02	p14-finance-controller	b019	draft-review	0	D10	OneDrive - Cedar Works/経理財務部 共有/2024-05_棚札と集計欄の引継ぎ.xlsx	両シートの3行目にcedar-reconciliation.xlsxの管理欄F3「確認」に入れる当該文書の確認者または未確認の指定がない。千田・柳瀬は配布先で、明細の千田は次回原紙の確認担当。
+2026-12-02	p14-finance-controller	b019	draft-review	0	D3	Desktop/2024-05_静岡棚卸の解除確認.xlsx	解除確認の9行目F列は14:20時点の現物移動・登録を各0件とするが、区画外の待機2件を記すだけで、3区画の現物確認およびLedgerlineの登録確認をどの記録で行ったかをたどれない。
+2026-12-02	p14-finance-controller	b019	draft-review	1	D3	Desktop/2024-05_静岡棚卸の解除確認.xlsx	9行目F列に3区画の担当者への確認とLedgerlineの8:45〜14:20の照会が追記されたが、8行目F列が14:20の照合根拠として挙げる「部門別棚卸集計.xlsx」SUM-01版1.0は計画上のパスに原稿がなく、その版で対象8品番の実地・帳簿各2,764,400円、差0円を確認したという参照をたどれない。
+2026-12-02	p14-finance-controller	b019	build-review	0	V2	Desktop/2024-05_部門別棚卸集計_三枝初版.xlsx	「担当別集計」「根拠明細」の両シートで、型の必須管理欄A3:B3「基準日」が「作成日時 2024-05-30 11:00」に置き換わり、8:45帳簿との比較に使う基準日が管理欄にない。
+2026-12-02	p14-finance-controller	b019	build-review	0	V2	Documents/月次/2024/2024-05/品番別換算.xlsx	「換算」の管理欄E3から型と換算見本にある「確認」ラベルが削除され、印刷面にも出ない。I9:I11の式と計算結果930個・360個・120組は原稿と一致。
+2026-12-02	p14-finance-controller	b019	build-review	0	V2	Documents/月次/2024/2024-05/部門別棚卸集計.xlsx	「担当別集計」と「根拠明細」の両方で管理欄E3の「確認」ラベルが欠落し、どちらの印刷面にも出ない。H-01の950個→930個の訂正と帳簿・実地各2,764,400円、差0円は原稿と一致。
+2026-12-02	p14-finance-controller	b019	build-review	0	V2	Desktop/2024-05_静岡棚卸の解除確認.xlsx	追加の「8品番照合」シートに型指定のC6でのウィンドウ固定がなく、「解除確認」のC6:C10およびD6:D9の時刻が型指定の時刻値でなく文字列。印刷面の解除前の実績欄D10:E12は原稿どおり空欄。
+2026-12-02	p14-finance-controller	b019	build-review	0	V2	Documents/月次/2024/2024-05/凍結中の受払.xlsx	「凍結中」シートの印刷面でA9「合計」が右寄せ。型READMEの合計ラベルは左寄せ・インデント1の指定で、表の先頭列のほかのラベルと位置がそろっていない。
+2026-12-02	p14-finance-controller	b019	build-review	0	V2	Documents/月次/2024/2024-05/解除後の残高つなぎ.xlsx	「残高つなぎ」のA5:L5が本文書式の黒字・無地で、型と見本の深緑地・白字の見出しが印刷面にない。A14「対象計」も合計ラベルの左寄せ指定に反して右寄せ。
+2026-12-02	p14-finance-controller	b019	build-review	0	V1	Outlook 保存/静岡棚卸/2024-05_棚札の開封箱欄.eml	MIMEのtext/plainを復号すると、署名「千田」の後に成形用の添付指定「添付：なし」が受取人向け本文として残っている。
+2026-12-02	p14-finance-controller	b019	build-review	0	V1	Outlook 保存/静岡棚卸/2024-05_Re_棚札の開封箱欄.eml	MIMEのtext/plainを復号すると、10:00の照会の引用末尾「> 千田」の後に成形用の添付指定「添付：なし」が受取人向け本文として残っている。
+2026-12-02	p14-finance-controller	b019	build-review	0	V1	Desktop/2024-05_金物換算の取込確認.xlsx	原稿の表題「金物換算の取込確認」が取込試行シート内にも印刷ページにもなく、ページ上部には型の共通ヘッダ「Cedar Works | Finance」だけが表示される。D6とF6の数式および150個と33個の計算結果は一致した。
+2026-12-02	p14-finance-controller	b019	build-review	1	V3	Documents/月次/2024/2024-05/部門別棚卸集計.xlsx	両シートでE3「確認」は復元したが、印刷2ページ目の「根拠明細」K9でH-01の訂正理由の末尾「正」が行高不足で切れ、印刷面では「…としたため訂」までしか読めない。
+2026-12-02	p14-finance-controller	b019	build-review	1	V1	Documents/月次/2024/2024-05/凍結中の受払.xlsx	「凍結中」A9「合計」は左寄せに直ったが、印刷2ページ目の「待機と解除後」で原稿の集計表見出しA9:E9「集計／件数／数量／単位／内容」が欠け、A10:E13の件数と数量の列に見出しがない。
+2026-12-02	p14-finance-controller	b019	build-review	0	V2	Outlook 保存/静岡棚卸/2024-05_静岡半期棚卸の立会いと集計.eml	本文・署名と送信ヘッダーは原稿どおりで、MIME添付2点も保存版とバイト一致したが、実添付の部門別棚卸集計.xlsxでは担当別集計・根拠明細の両シートで管理欄E3「確認」の値F3が空欄で、担当別集計ではF3が印刷範囲A1:E10からも外れている。
+2026-12-02	p14-finance-controller	b019	build-review	2	V2	Outlook 保存/静岡棚卸/2024-05_静岡半期棚卸の立会いと集計.eml	実添付「部門別棚卸集計.xlsx」は保存版とバイト一致したが、担当別集計・根拠明細の両シートで管理欄E3「確認」に対応するF3が空欄のまま。担当別集計ではF3が印刷範囲A1:E10からも外れ、印刷画像でも両シートとも確認者が表示されない。
