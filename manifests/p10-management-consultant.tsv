@@ -3,6 +3,8 @@ Desktop/03 Jul - Whitfield payment timing v0.2.pptx	2aebd2a19c71a2d4edc40d9d912e
 Desktop/04 Feb - Whitfield rota questions.txt	7bf6ca836d73cde2773528ebd22db573d7f6e9e13353306d809d886f3a27aa67	937	2025-02-04T08:42:00Z
 Desktop/04 Jun - Pioneer demand timestamp notes.txt	a00f4278e7f00810be183f93309cb9a98364531ba296657c1d4e9eacd570ed2c	473	2025-06-04T08:18:00Z
 Desktop/05 Aug - Marston cost kickoff v0.1.pptx	7f91c0a9cbec393d720b85abb20170c89cbd2b6b7751ffcddf19b87794bea1e6	34289	2024-08-05T07:44:00Z
+Desktop/05 Sep - Colin's first check.txt	e1b559ab45ca089d092299753c9914505857ebe67df7ccd72ac6076a503f9ac2	631	2025-09-05T09:43:00Z
+Desktop/06 Aug - Colin's handover notes.txt	4f8a6ef4ed671b48e2e2d65b2141ee1b7ed36e1b23be44264ac1c4cb50270e9b	794	2025-08-06T10:36:00Z
 Desktop/07 Apr - Pioneer supplier boundary v0.3.pptx	7287b781bb915a392bcaf9c6359fbe44ab2b31566355395ab102e7f40bd72adf	30847	2025-04-07T11:04:00Z
 Desktop/07 Oct - Questions for Caroline.txt	7dce575920fb29104707c9ee5bf36f6e1e504af54496486bec87e6eeaa6afa3e	998	2024-10-07T07:31:00Z
 Desktop/07 Sep - Pioneer close-out v0.2.pptx	000a8dd49bf58a7dbc2b3873a724dc82603ba030ca62a19c17b6cef38bcd3665	30411	2026-09-07T10:42:00Z
@@ -35,6 +37,7 @@ Desktop/25 Sep - Marston feeder case v0.2.pptx	b67ae0d9731d37ad5b18b26cf8d778919
 Desktop/27 Aug - Pioneer Aug evidence plan v0.1.pptx	d655cabb04a79f182939e628bdd267d766067385aa728dfb7b01d6dbaf747669	30918	2026-08-27T10:05:00Z
 Desktop/28 Jul - Meadowbank progress notes.txt	c7d576c98fd9adaa1dd6adff4fb613ec623ab0e88a73e18c241d2eb38dc933ec	897	2025-07-28T09:35:00Z
 Desktop/30 Jan - Denton trial timing v0.2.pptx	c77ef2445b2d1bb46ecd55eeee477a36cce2f1299c889a1ee5e81e5b7052920d	30939	2026-01-30T15:34:00Z
+Desktop/30 Sep - Meadowbank filing.txt	6a36735a122ba7d44d6f0e5e4799a39967b6510f115ad8f9ddb7f86d2662f5ed	1305	2025-09-30T15:08:00Z
 Documents/Clients/Denton/04 Feb - December close baseline.xlsx	b4b1e0faf738e94841c41a9bbc36c5205475dc62a97cea5ca1cf69776d279ad6	8223	2026-02-04T14:23:00Z
 Documents/Clients/Denton/06 Mar - Friday close evidence tracker.xlsx	ddb4886872c299a149f2e9c865734787ff937fa76294ddd96fa97b5c2e696233	6137	2026-03-06T14:47:00Z
 Documents/Clients/Denton/11 Mar - Close evidence and pack timings.xlsx	6cf6c98a13132253823c3d6da51a8caa64fddab9973b5f664f4ee9c559a0e376	7455	2026-03-11T13:41:00Z
@@ -96,30 +99,44 @@ Documents/Clients/Meadowbank/01 Aug - Monthly timing example.pdf	d73128de8d3a55f
 Documents/Clients/Meadowbank/01 Aug - Purchasing recommendations.pdf	e99761c4989b4f60492bf21f899aceda2b3f33ebb1fb4b15969733a8852db096	37263	2025-08-01T14:32:00Z
 Documents/Clients/Meadowbank/04 Aug - Extract retention reminder.txt	567766ecfc3f66db7d0979f5ec67ba2a00d8ba9f3f4fedf3ac0bacb03ffd6b8c	996	2025-08-04T15:13:00Z
 Documents/Clients/Meadowbank/04 Aug - Handover minutes.docx	73acdb3ef6c80347607a99f9e692b95743b8cd77614a5f8ceb422578439ff111	40877	2025-08-04T10:18:00Z
+Documents/Clients/Meadowbank/05 Sep - August timing check v0.1.xlsx	ca0bd1b913db428739fe2fdbad7882ed7097c7ea11cf24cf1f12006fd69d1ff9	15235	2025-09-05T08:08:00Z
+Documents/Clients/Meadowbank/05 Sep - First check issues.docx	2a0369c3b2702bec80439e4d1e20d68a3715f32a11dc611f5f934d3f6e7a21ae	40956	2025-09-05T13:22:00Z
 Documents/Clients/Meadowbank/07 May - Timing admission checks.xlsx	ab8b45d7963a5c1d3fbf111c6cb56fdeafec76c1c8880f467f59eb828280a143	6773	2025-05-07T09:46:00Z
+Documents/Clients/Meadowbank/08 Sep - Candidate pairing v0.1.xlsx	a3dd6f6faee287dca8dd3047a0700ecb977a334630e3cac83356b3ab95e3c22d	7476	2025-09-08T10:16:00Z
+Documents/Clients/Meadowbank/09 Sep - Site returns call notes.docx	69e787e9c0cfeacc5847f68b2a39cc8afb8c944626a803f8ae344eba265ce3d3	40463	2025-09-09T15:22:00Z
+Documents/Clients/Meadowbank/10 Sep - Request cross-reference.xlsx	5f44d42d27ea0c1f6ebc4469b0cc4fc8f35a009a649f9a26513e2edbfd1b2d4f	7615	2025-09-10T09:41:00Z
+Documents/Clients/Meadowbank/11 Sep - August timing check v1.0.xlsx	59bf776af2b52ff8700c940895208fe8964d1ad88132c2e600b72d4ba210ca54	15697	2025-09-11T10:32:00Z
 Documents/Clients/Meadowbank/12 May - Scope discussion minutes.docx	ca7c62977fa7130328d631b11474741072a93302614e9068c890061c3b7c54aa	40375	2025-05-12T10:52:00Z
+Documents/Clients/Meadowbank/12 Sep - August check decisions.docx	a67d272289a5ee9c081866c4f544c54aa8001a206c61d6d52b605374c7ee5dd2	41092	2025-09-12T10:08:00Z
+Documents/Clients/Meadowbank/12 Sep - August count reconciliation.pdf	37981951a5d1e31ce6f5f09c36b4172909c853a7c27c019fb9150104487e0df9	37812	2025-09-12T13:06:00Z
 Documents/Clients/Meadowbank/15 Apr - Purchasing intake minutes.docx	4291f6c804361364118f20f4ba93ec3173ae54e8214cbdb9d224c1db5e811c14	42318	2025-04-15T10:24:00Z
 Documents/Clients/Meadowbank/16 Apr - Purchasing event sources.xlsx	d41bdd9d918976f33f36478f93691badb945ec42cf569976cb0004d81faaab14	7258	2025-04-16T14:31:00Z
 Documents/Clients/Meadowbank/16 May - Data provision schedule.pdf	bd9bf397a71cce37e7c28768a5856cd5d310800ac3299eb5ea104d07704d1d9f	35509	2025-05-16T13:56:00Z
+Documents/Clients/Meadowbank/16 Sep - September check worksheet.xlsx	a85d87a5165527bbb724041761d27d63c41ae0da4a1558b7f570382a4fb773ab	23484	2025-09-16T10:24:00Z
 Documents/Clients/Meadowbank/17 Apr - Purchasing boundary note.docx	32327205c43e0df7526c06bafbd3e63d6faacbbadf47d50db96b8867d1d4a1c6	40584	2025-04-17T13:22:00Z
+Documents/Clients/Meadowbank/17 Sep - Read-through v0.1.pptx	ac956754df79fb501bf3f7d087cbe7864c2ca3710c0b0720242a562bb32432e8	34072	2025-09-17T09:14:00Z
 Documents/Clients/Meadowbank/18 Jul - Interview gaps and revisit.xlsx	ed2b6e719c688d94c87b352c9066c72c5b84984b0fa6106b6a056f65fda600ea	8532	2025-07-18T14:42:00Z
 Documents/Clients/Meadowbank/19 May - Purchasing review signed.pdf	8b207a21da11c27e123aa06d08c4322fd490be658749d91b6abbd69911771b96	654952	2025-05-19T10:37:00Z
+Documents/Clients/Meadowbank/19 Sep - Shift read-through v1.0.pptx	214d78f61054637ecbdd8c8cb0028f3808e0d4c646b45a7129e8f0189fd916f0	37038	2025-09-19T13:53:00Z
 Documents/Clients/Meadowbank/20 Jun - Baseline timing extract.csv	3d5fc5d226f7f9526f00c3e8039790c709320106533379c86f57a84ddc7c7f14	920	2025-06-20T13:05:00Z
 Documents/Clients/Meadowbank/20 May - Kickoff minutes.docx	94e0c35406dfcd2639aeb8cfc9db29954530f82e12df8bbbffe372eda1ddeff8	40447	2025-05-20T10:35:00Z
 Documents/Clients/Meadowbank/21 Jul - Weekly decision minutes.docx	7793654ed6aac518931d5b1bdb849642f54be783fa7103207f3de9642efc34b6	40683	2025-07-21T10:12:00Z
 Documents/Clients/Meadowbank/23 May - Interview booking grid.xlsx	67027ccd63c8ee2510eda512ceefc10255825aa71558bff80adad138bf88c293	6469	2025-05-23T14:22:00Z
 Documents/Clients/Meadowbank/24 Apr - Request key trials.xlsx	78646fff77b630f05820d6397bdbf32d128c913c0696c2927964084b5595ff95	6522	2025-04-24T13:37:00Z
 Documents/Clients/Meadowbank/24 Jun - Purchase handoff trial v0.2.pptx	9e725576ad5ef0ac8e40ec11872faae928edce06f7ae6d4a1abc2db480abe93d	31907	2025-06-24T13:32:00Z
+Documents/Clients/Meadowbank/24 Sep - Read-through minutes.docx	e03118487444e8da198ed54384830e08a0d14c86f6179318bfd05a7909e9678b	40780	2025-09-24T11:03:00Z
 Documents/Clients/Meadowbank/25 Apr - Timing extract fields.xlsx	5cfb99b94d6d0bdcca11097c3a5dc4156c1d02b82680e4279f1020aca014e4a7	7820	2025-04-25T10:18:00Z
 Documents/Clients/Meadowbank/25 Jul - Return visit evidence.docx	7f4f90686da924d4d014e4f0cdc1c8ed90e4c7f506edb940fd7b7bfeb62b8cb3	40633	2025-07-25T15:24:00Z
 Documents/Clients/Meadowbank/25 Jul - Trial timing extract.csv	cc7327d4afe408476fd2f3c3d45f785cbe2c811fa1b35f15bab21679f8e28c0b	871	2025-07-25T15:50:00Z
 Documents/Clients/Meadowbank/25 Jun - Shift handoff trial minutes.docx	e1a9133cb3c6dec4a86875d6d23eaa05c3371a8635b20af1962e97de32d36b3e	40443	2025-06-25T13:47:00Z
+Documents/Clients/Meadowbank/25 Sep - September check owners.xlsx	d7a78e72c74fbf9cc19feebfd5e636d0a3ccdac37de7d83ed1069a20e9c9c531	7882	2025-09-25T12:26:00Z
 Documents/Clients/Meadowbank/28 Jul - Site median summary v0.2.xlsx	ac5dc2379ec9ddaf46973ca3a680f6df549fe7471576d54d0cddd80e61b77ab5	6166	2025-07-28T07:58:00Z
 Documents/Clients/Meadowbank/28 Jul - Source time questions.docx	ead40036ec9f60273d11773658ff304328147bb60b53340e6dff62225accea0e	40614	2025-07-28T09:57:00Z
 Documents/Clients/Meadowbank/29 Apr - Data schedule v0.1.docx	1ec29f7f8b0a880d9ea8c9c5352cc4f1b8ac7fd118eb5fbf23fb0b8b7e53db71	40274	2025-04-29T10:52:00Z
 Documents/Clients/Meadowbank/30 Apr - Data schedule v0.2 JH.docx	46dcc02f3d88963b98edb10f99e9f381d333c54c8e0bc2dabca85fe40ad5e2e6	40604	2025-04-30T09:45:00Z
 Documents/Clients/Meadowbank/30 Jul - Approval timings v1.0.xlsx	18b047bf7b2003b04eb181a38393ceaff72d0d3277faa6f4ce15f0f2700e0667	14618	2025-07-30T10:08:00Z
 Documents/Clients/Meadowbank/30 May - Site 02 desk interview.docx	7c6e3fcd6cb551281b5384ee075cf78c7ad7414558844dd4e3e9882c88617eaf	40104	2025-05-30T13:18:00Z
+Documents/Clients/Meadowbank/30 Sep - Monthly check custody.pdf	37f1c2ef3542650126b79504e01128455e540f0b87bdd90aea57d4546fa5067d	35160	2025-09-30T10:12:00Z
 Documents/Clients/Pioneer/Buying/02 Sep - First dispatch evidence guide.docx	000e4ced8833de3088ba2ed624653e6ce0c666f39f37d0f61a11107a6214be38	40351	2026-09-02T09:20:00Z
 Documents/Clients/Pioneer/Buying/03 Dec - S036 receipt date check.xlsx	d59ee702d5637dde7a012703b76df04e17c20f0367bc69d4888eaf14236f14d2	6420	2025-12-03T12:29:00Z
 Documents/Clients/Pioneer/Buying/04 Sep - August purchase reconciliation.xlsx	ee96fc073569613a50868f8541cda205bfff88645a446483d6ae26189b1f030f	8140	2026-09-04T14:31:00Z
@@ -247,7 +264,9 @@ Documents/Clients/Whitfield/Meetings/26 Jun - Timing review and limitations.docx
 Documents/Clients/Whitfield/Meetings/26 Mar - March start comparison.pdf	b57d22898bc310686a3a5c1750d8f934d667e173acd6c3f9b49c9353946cfa25	42058	2025-03-26T11:12:00Z
 Documents/Clients/Whitfield/Meetings/26 Mar - March start decision.docx	c70b0bb87937a603b01251972e3cef4a1b580e6ee6744807b9951a3d7e779bba	40907	2025-03-26T10:26:00Z
 Documents/Clients/Whitfield/Meetings/29 May - Approval timing workshop notes.docx	10d0a9a4a3f844beaf3e002823c595518283875a18aa8391d34f0a19685934ef	40329	2024-05-29T10:14:00Z
+Documents/Internal-review/02 Sep - Meadowbank review access.docx	710fa46514ba155e15dab550d4aff86685cd3fd80c360f809b80fd3bb72783f8	40356	2025-09-02T14:10:00Z
 Documents/Internal-review/03 Oct - Pilot expansion v0.3.pptx	627cb58df6dde9c0c45ad3533015f27a47cede1b8b082fe7c4c4074e22c00f2f	31431	2025-10-03T14:22:00Z
+Documents/Internal-review/03 Sep - Meadowbank retention check.xlsx	780779aa40b8b1537c94c0e8ea5e530e5e929be7d6e14873d0c8588e155c0629	7948	2025-09-03T14:28:00Z
 Documents/Internal-review/04 Oct - Release conditions for Marston.docx	0a58115e5749a2a3dd93f8cc44ad3966e4b948e1eb5020e7b8ff9ae44a7aceb9	41947	2024-10-04T14:08:00Z
 Documents/Internal-review/06 Oct - Pilot expansion v0.4 EH markup.pptx	42ac64ac46f74705224b28e1db5cdb3879b750c4006f71286dd38ac6ac72f88e	32038	2025-10-06T09:36:00Z
 Documents/Internal-review/07 Oct - Pilot expansion agreement terms.docx	5446c8b0235c3d58f0f0ce4d10f370065cc0644aadb5a82446b75e948f644738	40549	2025-10-07T09:22:00Z
@@ -257,14 +276,17 @@ Documents/Internal-review/09 Sep - Pioneer close-out v0.3 EH marks.pptx	45b7a013
 Documents/Internal-review/10 Jan - Implementation case v0.3.pptx	14dba4a7b8b086fb90aec82b833e8f4c61efbb4a81bb9436498d777b8cefa1b8	36241	2025-01-10T16:07:00Z
 Documents/Internal-review/10 Jul - Payment diagnosis review reply.docx	e24979c8a9a2d1e956b277c9f9d965e4c83a989ca8835f71cf6388928c47bdc0	40706	2024-07-10T13:35:00Z
 Documents/Internal-review/10 Jul - Phase 1 approval rehearsal v0.1.pptx	6d7f93b6be54c4a509471f201bc1d42a7eb6c86e502b396379bba4a7b9d20614	33404	2026-07-10T13:06:00Z
+Documents/Internal-review/10 Sep - August timing review EH.docx	b1e591cb1a88bff0aff569c061b39e10a382d26c4f72da56865e7cdd0d88a7c5	41467	2025-09-10T14:47:00Z
 Documents/Internal-review/11 Jul - Urgent exceptions review reply.docx	a09e812fa733d66dfdea2502a2f4022b3843fe34240092756041ea0eb3aacd08	40783	2025-07-11T13:36:00Z
 Documents/Internal-review/11 Jul - Urgent exceptions v0.5 EH marks.pptx	6f53f0422cddb551623258f29cf85d893c2b63fc63b440d6ef6dcaa3948ccf0a	28881	2025-07-11T12:18:00Z
+Documents/Internal-review/11 Sep - August denominator check.xlsx	517c0df03151e239b6895098fc8913d0bd982140bf9f3e261c48c32121d2f285	9452	2025-09-11T14:25:00Z
 Documents/Internal-review/12 Mar - Denton close trial review reply.docx	a2cb9e3e3435013134fd40d56d7faf9dc7118cd4a0649a567a5169582c3db592	40613	2026-03-12T13:52:00Z
 Documents/Internal-review/12 Mar - Denton close trial v0.3 EH.pptx	25b66531651005a710e86802f147400bbb529d89e7e326577f69e04c149f42bc	31725	2026-03-12T10:08:00Z
 Documents/Internal-review/13 Apr - Phase 1 scope review minutes.docx	2c935126598da87c63a011fe7debda90287d63894be06b712e4996fbc4928da6	40548	2026-04-13T10:12:00Z
 Documents/Internal-review/13 Jan - Implementation case v0.4 EH.pptx	bed5f99d91c68284f805d5c94cdb5266f8c67063cf72392278939ba62071a110	38756	2025-01-13T11:26:00Z
 Documents/Internal-review/16 Jan - Q4 savings review EH comments.docx	988bce91775af9ef29158f62f622f1eafd8f3d7c1e476b589bcc576328040661	40375	2026-01-16T15:26:00Z
 Documents/Internal-review/17 Jun - Delivery clauses v0.3.docx	08d62f5440e5ef7572ef0432ead72bdab8564182cd0722ffd9244993a55be22a	40614	2026-06-17T13:52:00Z
+Documents/Internal-review/18 Sep - Read-through v0.2 NH.pptx	d58c779f0f99c6d4e0c977fb1d69614cf19e4a3fa464f5d5b354d5c3c2f5748c	35338	2025-09-18T13:37:00Z
 Documents/Internal-review/19 Feb - Whitfield cover walk-through.pptx	a9d9c7f2aec93e11e0fdee082e577c94a869fdad1426e607e74d33ea1aba80ee	28867	2025-02-19T15:22:00Z
 Documents/Internal-review/19 Jun - Delivery clauses v0.4 JH markup.docx	8e4a73dec28beaa265bccf9a0e978f4459a288d211b122843d9346a0ecbc1891	41611	2026-06-19T14:26:00Z
 Documents/Internal-review/20 Jan - Implementation case v1.0.pptx	101719c4907ed3b2bf87af71b1a798f0dc270c2b6cd1bc365c462ffc7ddf30e5	37528	2025-01-20T08:54:00Z
@@ -294,14 +316,19 @@ Documents/Mail/Marston/23 Oct - HT-07 back in good stock.eml	749e8c38aaa744de1f4
 Documents/Mail/Meadowbank/02 May - Timing fields for the review.eml	1e0fd01e343483443c37158550d70f31cf3f3646c84a357bb8d4ca3d00a463f6	12508	2025-05-02T10:19:00Z
 Documents/Mail/Meadowbank/04 Aug - Purchasing findings and monthly check.eml	6556aab0e3f15a1bb4d73efdba753ac0886a289d80b76371d8907001adec9fee	127518	2025-08-04T10:34:00Z
 Documents/Mail/Meadowbank/04 Aug - Re Purchasing findings and monthly check.eml	3b03db1235b122af7cf89f4e66426b3aefef00da64bb575ccd6b63704d5050da	2864	2025-08-04T13:18:00Z
+Documents/Mail/Meadowbank/04 Sep - August purchasing lines.eml	1bbc3e6c5dc24e4c023cbad09ae548296b3dd70dd925605c3663b8b9c11603eb	4311	2025-09-04T12:19:00Z
 Documents/Mail/Meadowbank/06 May - Re Timing fields for the review.eml	63af2a464da769b41a3cc78deeef8ea07f7b27d0d0bb749bdfa9ee2da404b501	2489	2025-05-06T08:21:00Z
+Documents/Mail/Meadowbank/08 Sep - Checks on six August pairs.eml	36f3e84006962174d2d8f6407ce60f0656fb1604006210d51b757adb0fb5357c	58291	2025-09-08T14:02:00Z
+Documents/Mail/Meadowbank/10 Sep - Re Checks on six August pairs.eml	9c22ae96fbf25b319fb55fd4fdc5b7334a53462664ed317c36bbe26294105679	14092	2025-09-10T10:03:00Z
 Documents/Mail/Meadowbank/14 Apr - Purchasing request papers.eml	84f201d088ba7cf36bda4ef64e9c15502116bf42e0c669d5ed597ec552270a4a	93769	2025-04-14T12:08:00Z
 Documents/Mail/Meadowbank/16 May - Papers for Monday’s agreement.eml	e9534fbb26df76d1e935b741267f1acb733bb60ac2ac7e59e1935267b6a9ce17	115400	2025-05-16T10:12:00Z
 Documents/Mail/Meadowbank/20 Jun - Baseline receipt and approval lines.eml	1a9c95dd30811dfdc46bbaccb455b69ae4b99bb3a53229397fa8b5de2c1ee1d9	2590	2025-06-20T13:23:00Z
 Documents/Mail/Meadowbank/21 Jul - Review date and the three return visits.eml	faa7876dcb081e06f8d2c9a2212e41f0f28601a2db576a849537a399bab0b53f	1068	2025-07-21T10:27:00Z
 Documents/Mail/Meadowbank/21 Jul - Three interview slots still open.eml	d8e0a0ba13041016f5c35ee401540c17360a7cbc67dce6cc9bbd5f812150a472	1054	2025-07-21T07:48:00Z
 Documents/Mail/Meadowbank/22 Jul - Re Review date and the three return visits.eml	f116e2b998a6d79c3a795c671a624fab76864aac4a8b83e7862b714c2ac67810	1856	2025-07-22T08:06:00Z
+Documents/Mail/Meadowbank/22 Sep - Papers for Wednesday read-through.eml	8b6b5c3397f5fb27e179285285a6a7c2bdb898724918f1de19ca67afcbdf0be1	136805	2025-09-22T13:12:00Z
 Documents/Mail/Meadowbank/25 Jul - Trial receipt and approval lines.eml	f04c16a576fd011f7a2d38d19a3d93f82fb65dc774d82d7a2f457f2b720dc04a	2560	2025-07-25T16:04:00Z
+Documents/Mail/Meadowbank/26 Sep - October purchasing check ownership.eml	b929606a5650b08626512282c18f3010ca4c02316ad13d284a2e9ef856d77f80	1368	2025-09-26T09:27:00Z
 Documents/Mail/Meadowbank/28 Jul - Questions on five purchasing lines.eml	fa4a78feabdec795c0d1109728716af480ed72555523df3151bbcc990280cdfc	57201	2025-07-28T10:18:00Z
 Documents/Mail/Meadowbank/29 Jul - Re Questions on five purchasing lines.eml	5f13a70ca7cfd872767cf0468f9e9fddbbd292319210ba801ccb8bd7d8091bb0	2504	2025-07-29T13:46:00Z
 Documents/Mail/Pioneer/03 Sep - August dispatch rows for the handover.eml	50d1c43c2ad13ea22d2fc24f7d3f6a31fa7ca099b6613222773484db10271b87	3303	2026-09-03T12:22:00Z
@@ -344,6 +371,7 @@ Documents/Practice-notes/06 Jun - Purchase tray observation.txt	a6922c8aab237ad0
 Documents/Practice-notes/15 Oct - Savings deduplication notes.md	9b8fafba813b26d4a75a827cc9b68ff974e2731547867c1424ac298743d8d190	1334	2024-10-15T10:16:00Z
 Documents/Practice-notes/Handoff interview prompts.txt	8b433240f8ea006a3c0aee3985710684d8d7691a7737c75a4b2ddabfd7335dd7	885	2024-04-10T14:27:00Z
 Documents/Practice-notes/Mixed request timing notes.txt	877c274fdeb41b73198f0a05a143cb424469b81449ca3ed9606eb2c43a69ebd0	769	2025-04-17T08:26:00Z
+Documents/Practice-notes/Separate approval questions.md	234c394bf86e09ffa910cbe14fc154c11d7803fc1dc365118cc0ba6695748a9e	1997	2025-09-15T15:18:00Z
 Documents/Practice-notes/Volume-tier forecasting.md	c4d9500fbce41d5a600e51f74ceab36ea7bd5d7e44365507fdd485540f0269e5	968	2025-12-17T16:38:00Z
 Documents/Practice-notes/Weekend timing notes.txt	82b9e72dba518384b6d05d81c53a8eaaa3aa3b65e4b8bce4ba4784d26fbab6ec	618	2024-06-14T14:29:00Z
 Documents/Proposals/01 May - Meadowbank options v0.3.pptx	7aac208a51cf9a74ded2aee7744669fcb85d6fa8d88d1604738638729ada7ff3	34032	2025-05-01T13:14:00Z
@@ -365,6 +393,7 @@ Documents/Proposals/25 Jul - Shared payment queue v0.1.pptx	085cd9f982f3b4fa228d
 Documents/Team-development/02 May - Training room swap.eml	ed3fcd285d7ac8f633920e6dc5d5412456c5a6f38a9c071bdb7a366150e85dad	748	2025-05-02T10:23:00Z
 Documents/Team-development/03 Jun - Oliver interview coaching.txt	6ee0ee09f089d91f1adaab3ccda9036cfdcc303c4197c86cd148fcf4ef90375c	522	2024-06-03T15:18:00Z
 Documents/Team-development/07 Sep - Deepa rehearsal cover.txt	39cc01b195d7a85909126f6224b564542515b048f812250c6a49e4125add0bbb	686	2026-09-07T08:08:00Z
+Documents/Team-development/09 Sep - Quiet room after lunch.eml	3e4b74d74f1612a23eb72eb5cf8dca3905a98e507a2c514182e6253f84351d4b	640	2025-09-09T11:14:00Z
 Documents/Team-development/12 Jun - Practice bookshelf move.eml	03f12d141a0b0fa5097c3bced1a472f8449517e52873ee70daeecec6a032da55	701	2025-06-12T14:37:00Z
 Documents/Team-development/14 Nov - Keep Deepa's Wednesday slot.eml	7ef85c6db7cf71ce5616b8093176a084145b084bbc6ad43af39cd22c2459bda8	650	2025-11-14T10:18:00Z
 Documents/Team-development/23 Aug - Oliver debrief coaching.txt	c023b0fd5142760d6b829685c795e551d256c01cea04a6753e6c75da77ad00ad	720	2024-08-23T15:09:00Z
@@ -383,7 +412,9 @@ Downloads/Marston trial tickets Oct-Nov.csv	cb23546eebd3550367885b861ac566006548
 Downloads/Marston weight extracts Oct-Nov.csv	da666586f01b80be3e57bedc38f2cfd9e2e8c33405c3f51311691b566d105b49	1672	2024-11-11T09:03:00Z
 Downloads/Purchasing Request Example.pdf	0815789e6c31380315cd45510d4631d527222889826b8b0ca9824384d97c5c93	33585	2025-04-14T07:55:00Z
 Downloads/Purchasing Request Guidance.pdf	6561384fb418919d5419dd5c8926ca751f47f01b4fb837b88c8ab756cc4080fb	33796	2025-04-14T07:42:00Z
+Downloads/Purchasing copy instructions.pdf	24d7bd4527ee919031543714b5a6456cf2ea6ca026c7944be96ccc106200533d	32740	2025-08-21T09:18:00Z
 Downloads/Whitfield Japan engagement request.pdf	45b3bdf10435661156e176821a19df5ba2bcefa22f7cef42fe510617e36b30a8	33789	2026-04-13T07:38:00Z
+Downloads/purchasing_lines_2025-08.csv	3ce2a09d1ae62574bd3bd724108c36a635f37402cca0a66d9746cbe35944c75f	1978	2025-09-04T12:07:00Z
 OneDrive - Holt/Team-room/02 Oct - Marston shift trial plan v0.3.pdf	e4854a87109bb29fbde8a2bcb7e35508ea9099f559d62e9e6c7325df44ce57f7	110689	2024-10-02T12:38:00Z
 OneDrive - Holt/Team-room/03 Jun - Whitfield review calendar v0.2.pptx	1a3830010e665b30c6777fbfa1de4842c6c3556f51d3a79c80e5fc1720e7faec	31205	2026-06-03T14:48:00Z
 OneDrive - Holt/Team-room/05 Nov - Pioneer S042 pack conversion.xlsx	d13108f1d1865ed71bc84ee2f10ceb87970b4dc2afb4ccf6915b2e0057c97638	7570	2025-11-05T12:41:00Z

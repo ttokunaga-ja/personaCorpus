@@ -1,0 +1,76 @@
+From: Colin Houghton <colin@meadowbank-care.example>
+To: Nicholas Hargreaves <nicholas@holt-reeves.example>
+Cc: Connor Atkinson <connor@holt-reeves.example>
+Date: Thu, 04 Sep 2025 13:19:00 +0100
+Subject: August purchasing lines
+Message-ID: <fea410e21b3144f3a7e01236516bff8d@meadowbank-care.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============7842690374239460392=="
+
+--===============7842690374239460392==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Nicholas,
+
+The August purchasing return is attached for tomorrow's check. It shows the p=
+osition at noon BST today, 4 September, with ten lines from each of the three=
+ sites. The four columns are site code, replacement purchasing line reference=
+, receipt and purchasing approval. The sites have kept the original records a=
+nd the reference key.
+
+I'll check three lines with the sites. A-209 at Site 01 is showing as awaitin=
+g approval. I'll confirm its status at noon. Site 02 has given a receipt date=
+ for A-229 without a time. Site 03 has confirmed A-249 belongs in August, but=
+ its receipt field is blank. I'll ask both sites for the original receipt tim=
+es.
+
+Connor, please keep those three on the list for follow-up and leave their ela=
+psed times blank for the first check.
+
+Thanks,
+Colin
+
+--===============7842690374239460392==
+Content-Type: text/csv
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="purchasing_lines_2025-08.csv"
+MIME-Version: 1.0
+
+U2l0ZSBjb2RlLFB1cmNoYXNpbmcgbGluZSByZWYsUmVjZWl2ZWQgYXQsUHVyY2hhc2UgYXBwcm92
+ZWQgYXQKU2l0ZSAwMSxBLTIwMSwyMDI1LTA4LTA2VDA5OjAwOjAwKzAxOjAwLDIwMjUtMDgtMDhU
+MTA6MDA6MDArMDE6MDAKU2l0ZSAwMSxBLTIwMiwyMDI1LTA4LTA3VDExOjAwOjAwKzAxOjAwLDIw
+MjUtMDgtMDhUMTA6MDA6MDArMDE6MDAKU2l0ZSAwMSxBLTIwMywyMDI1LTA4LTEyVDEwOjAwOjAw
+KzAxOjAwLDIwMjUtMDgtMTRUMTQ6MDA6MDArMDE6MDAKU2l0ZSAwMSxBLTIwNCwyMDI1LTA4LTEz
+VDA5OjMwOjAwKzAxOjAwLDIwMjUtMDgtMTRUMTQ6MDA6MDArMDE6MDAKU2l0ZSAwMSxBLTIwNSwy
+MDI1LTA4LTA0VDA5OjAwOjAwKzAxOjAwLDIwMjUtMDgtMDVUMTE6MDA6MDArMDE6MDAKU2l0ZSAw
+MSxBLTIwNiwyMDI1LTA4LTExVDE0OjAwOjAwKzAxOjAwLDIwMjUtMDgtMTJUMTA6MDA6MDArMDE6
+MDAKU2l0ZSAwMSxBLTIwNywyMDI1LTA4LTE4VDA5OjAwOjAwKzAxOjAwLDIwMjUtMDgtMTlUMTI6
+MDA6MDArMDE6MDAKU2l0ZSAwMSxBLTIwOCwyMDI1LTA4LTIyVDExOjAwOjAwKzAxOjAwLDIwMjUt
+MDgtMjVUMDk6MDA6MDArMDE6MDAKU2l0ZSAwMSxBLTIwOSwyMDI1LTA4LTI5VDExOjIwOjAwKzAx
+OjAwLApTaXRlIDAxLEEtMjEwLDIwMjUtMDgtMjhUMTA6MDA6MDArMDE6MDAsMjAyNS0wOC0yOVQx
+NTowMDowMCswMTowMApTaXRlIDAyLEEtMjIxLDIwMjUtMDgtMThUMDk6MTU6MDArMDE6MDAsMjAy
+NS0wOC0yMFQxNToxNTowMCswMTowMApTaXRlIDAyLEEtMjIyLDIwMjUtMDgtMTlUMTM6MDA6MDAr
+MDE6MDAsMjAyNS0wOC0yMFQxNToxNTowMCswMTowMApTaXRlIDAyLEEtMjIzLDIwMjUtMDgtMjBU
+MDk6MDA6MDArMDE6MDAsMjAyNS0wOC0yMVQxMDowMDowMCswMTowMApTaXRlIDAyLEEtMjI0LDIw
+MjUtMDgtMjFUMTM6MDA6MDArMDE6MDAsMjAyNS0wOC0yMlQxMjowMDowMCswMTowMApTaXRlIDAy
+LEEtMjI1LDIwMjUtMDgtMDVUMTA6MDA6MDArMDE6MDAsMjAyNS0wOC0wNlQxNDowMDowMCswMTow
+MApTaXRlIDAyLEEtMjI2LDIwMjUtMDgtMDhUMDk6MDA6MDArMDE6MDAsMjAyNS0wOC0xMVQxMTow
+MDowMCswMTowMApTaXRlIDAyLEEtMjI3LDIwMjUtMDgtMTJUMTE6MDA6MDArMDE6MDAsMjAyNS0w
+OC0xM1QxMzowMDowMCswMTowMApTaXRlIDAyLEEtMjI4LDIwMjUtMDgtMjVUMDk6MDA6MDArMDE6
+MDAsMjAyNS0wOC0yNlQxNjowMDowMCswMTowMApTaXRlIDAyLEEtMjI5LDIwMjUtMDgtMjcsMjAy
+NS0wOC0yOVQxMDowMDowMCswMTowMApTaXRlIDAyLEEtMjMwLDIwMjUtMDgtMjlUMDk6MDA6MDAr
+MDE6MDAsMjAyNS0wOS0wMVQxMDowMDowMCswMTowMApTaXRlIDAzLEEtMjQxLDIwMjUtMDgtMDRU
+MTA6MDA6MDArMDE6MDAsMjAyNS0wOC0wNVQxNTowMDowMCswMTowMApTaXRlIDAzLEEtMjQyLDIw
+MjUtMDgtMTFUMDk6MDA6MDArMDE6MDAsMjAyNS0wOC0xMlQxNDowMDowMCswMTowMApTaXRlIDAz
+LEEtMjQzLDIwMjUtMDgtMjZUMTA6MDA6MDArMDE6MDAsMjAyNS0wOC0yOFQwOTowMDowMCswMTow
+MApTaXRlIDAzLEEtMjQ0LDIwMjUtMDgtMjdUMTA6MzA6MDArMDE6MDAsMjAyNS0wOC0yOFQwOTow
+MDowMCswMTowMApTaXRlIDAzLEEtMjQ1LDIwMjUtMDgtMjdUMDk6MzA6MDArMDE6MDAsMjAyNS0w
+OC0yOFQwOTowMDowMCswMTowMApTaXRlIDAzLEEtMjQ2LDIwMjUtMDgtMjhUMTE6MDA6MDArMDE6
+MDAsMjAyNS0wOC0yOVQxMTozMDowMCswMTowMApTaXRlIDAzLEEtMjQ3LDIwMjUtMDgtMTNUMDk6
+MDA6MDArMDE6MDAsMjAyNS0wOC0xNFQxMTowMDowMCswMTowMApTaXRlIDAzLEEtMjQ4LDIwMjUt
+MDgtMjBUMTA6MDA6MDArMDE6MDAsMjAyNS0wOC0yMVQxNDowMDowMCswMTowMApTaXRlIDAzLEEt
+MjQ5LCwyMDI1LTA4LTI4VDE1OjMwOjAwKzAxOjAwClNpdGUgMDMsQS0yNTAsMjAyNS0wOC0yOVQw
+OTowMDowMCswMTowMCwyMDI1LTA5LTAxVDEyOjAwOjAwKzAxOjAwCg==
+
+--===============7842690374239460392==--

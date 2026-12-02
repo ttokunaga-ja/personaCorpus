@@ -378,3 +378,36 @@
 - 7月28日11:18 Connor→Colin、Cc Nicholas「Questions on five purchasing lines」（照会 DOCX 添付、回答期限7月29日15:00）→7月29日14:46 Colin→Connor、Cc Nicholas「Re: Questions on five purchasing lines」（先信を引用、今回の添付なし）。
 - 8月4日11:34 Nicholas→Colin、Cc Neha・Connor「Purchasing findings and monthly check」（提言 PDF・記入例 PDF・点検 XLSX 添付）→同日14:18 Colin→Nicholas、Cc Neha・Connor「Re: Purchasing findings and monthly check」（先信を引用、今回の添付なし）。
 - 2025年8月4日11:34 BST 元便の Message-ID は `<3a432ccfb35646c292969a8b597d4e9c@holt-reeves.example>`。添付の保存名は `01 Aug - Purchasing recommendations.pdf`、`01 Aug - Monthly timing example.pdf`、`01 Aug - Monthly timing check v1.0.xlsx` の順。
+
+## Meadowbank の8月受付分と初回点検
+
+- 2025年、時刻は BST（+01:00）。8月6日11:15に Colin と Nicholas が初回点検の日程と照会窓口を再確認。Colin が8月21日に施設保管票の記入説明 MBC-OPS-PUR-GD-2025-002 Issue 1 を出し、差戻し日・後続行参照・決裁参照を控えと台帳に残す。
+- 9月2日に Colin が今回の置換参照つき購買4列の閲覧用控え・集計・演習例の共有に同意し、Elizabeth が確認、Joanne が記録。原控え・台帳・参照の対応鍵は施設内。旧調査の作業領域・作業用コピーの片付けは Connor と Nicholas が9月3日に確認し、旧調査の期限と新しい点検控えの取扱いを分ける。
+- 8月受付分のスナップショットは9月4日12:00、Colin が同日13:07に4列を出力。Site 01〜03で各10行、計30行。未確定は Site 01 A-209（8月29日11:20受付、承認空欄）、Site 02 A-229（8月27日の日付のみ、8月29日10:00承認）、Site 03 A-249（受付欄空欄、8月28日15:30承認、施設側で8月受付分と確認）。
+- 9月5日10:00に Colin・Nicholas・Connor が初回点検。Colin が A-201/A-202 の同じ決裁時刻を見つけ、暫定集計を配布前に止める。正しく異なる行参照の組でも同じ依頼が2行あり、元行にも後続行と同じ決裁日時が表示される場合があった。
+- 9月9日14:30に Colin・Neha・Connor が施設で調べる証拠の所在を電話で確認。9月10日12:00までに Colin が3施設の控えと台帳を照合し、受付控えの続きと品目範囲、決裁の独立性を回答する。
+
+## Meadowbank の再提出4組と別決裁2組
+
+- 以下は施設外向け置換参照。元行／後続行の順に記す。同件は元控えが後続を指し、品目範囲も決裁も一つ。30行の閲覧出力では各行に同じ決裁時刻が表示されるが、訂正時は元受付から単一の決裁までを元行で1件として計時し、後続参照は追跡用に保持する。
+- Site 01 A-201/A-202：清掃用クロス12箱、納入先欄の補記。8月6日09:00／7日11:00受付、8日10:00決裁 D-301。A-201 を計上（49時間）、A-202 は後続（暫定23時間）。
+- Site 01 A-203/A-204：使い捨てエプロン6箱、費用欄の補記。8月12日10:00／13日09:30受付、14日14:00決裁 D-304。A-203 を計上。
+- Site 02 A-221/A-222：ラベルロール8巻、包装単位の記載を補記。8月18日09:15／19日13:00受付、20日15:15決裁 D-311。A-221 を計上。
+- Site 02 A-223/A-224：8月20日09:00受付・21日10:00決裁 D-312 のペーパータオル6箱に対し、清掃用ワイパー2箱が21日13:00受付・22日12:00決裁 D-313。元品の決裁後に増えた別品目で、A-223・A-224 の両方を計上（25時間・23時間）。
+- Site 03 A-243/A-244：ごみ袋4箱、納品曜日の補記。8月26日10:00／27日10:30受付、28日09:00決裁 D-321。A-243 を計上。
+- Site 03 A-245/A-246：8月27日09:30受付・28日09:00決裁 D-322 の洗剤4箱に対し、詰替えノズル6個が28日11:00受付・29日11:30決裁 D-323。ノズルの別決裁を購買台帳と発注控えで確認し、A-245・A-246 の両方を計上。
+- HRA-MEA-BUY-TIM-2025-003 は Connor の9月5日 v0.1 と9月11日 v1.0。両版に元30行を保持。26件＝算入23＋承認待ち1＋時刻未確認2。施設順の件数8／9／9、算入7／8／8。暫定算入27、6組すべてを寄せる仮案なら24件・算入21。確定中央値は全施設の算入23件の未丸め経過日数から求める。
+
+## Meadowbank の施設当番との読合せと次回点検
+
+- 9月12日10:00の採否確認は Colin・Nicholas・Connor・Neha。8月の採否と分母を確定し、未確定3件の照会は Colin に残す。Nicholas の配布用対照紙 HRA-MEA-BUY-NTE-2025-003 v1.0 の例は A-201/A-202 と A-223/A-224。
+- 読合せ資料 HRA-MEA-BUY-BRF-2025-012 は9月17日 Neha の v0.1、18日 Nicholas の赤字 v0.2、19日 Neha の v1.0。実習は A-201/A-202 と A-245/A-246、短問は A-229。答え合わせまで結論を伏せる。
+- 9月24日11:00から25分、Colin、Site 01〜03 各当番1人、Nicholas・Neha・Oliver が読合せ。日付だけを午前0時とせず A-229 は時刻照会へ。9月分は10月3日12:00で締め、10月6日10:00に Colin が施設側で照合と集計を担当。施設原本は施設の担当者が持ち、Holt の Nicholas は手順照会の窓口。
+- 次回用は Connor の HRA-MEA-BUY-TIM-2025-004 v1.0。9月16日の引渡し版は未入力で算入0、中央値空欄。9月30日は窓口・担当の確認で、10月の実施結果はまだない。
+
+## Meadowbank の8月点検資料のメール
+
+- 全通 BST。9月4日13:19 Colin→Nicholas、Cc Connor「August purchasing lines」（購買明細 CSV 添付）。
+- 9月8日15:02 Nicholas→Colin、Cc Connor・Neha「Checks on six August pairs」（照会 DOCX 添付）→9月10日11:03 Colin→Nicholas、Cc Connor・Neha「Re: Checks on six August pairs」（引用、照合 XLSX を新規添付）。
+- 9月22日14:12 Nicholas→Colin、Cc Neha・Oliver「Papers for Wednesday read-through」（読合せ PPTX、訂正対照 PDF、次回点検 XLSX の順に添付）。
+- 9月26日10:27 Colin→Nicholas、Cc Neha・Oliver「October purchasing check ownership」（読合せ後の新規便、添付なし）。
