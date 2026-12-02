@@ -8,3 +8,4 @@
 | p17-construction-project-manager | b014 | 監査 hold: progress/p17-construction-project-manager/b014.audit.md | 2026-12-02T16:44:57.925141+00:00 |
 | p19-educator-instructional-designer | b013 | 監査 hold: progress/p19-educator-instructional-designer/b013.audit.md | 2026-12-02T16:54:16.367586+00:00 |
 | p11-account-executive | b018 | 監査 hold: progress/p11-account-executive/b018.audit.md | 2026-12-02T16:57:51.905735+00:00 |
+| p01-software-engineer | b016 | 監査 hold: progress/p01-software-engineer/b016.audit.md | 2026-12-02T17:09:59.722900+00:00 |
