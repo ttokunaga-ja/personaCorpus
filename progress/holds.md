@@ -8,3 +8,4 @@
 | p11-account-executive | b018 | 監査 hold: progress/p11-account-executive/b018.audit.md | 2026-12-02T16:57:51.905735+00:00 |
 | p01-software-engineer | b016 | 監査 hold: progress/p01-software-engineer/b016.audit.md | 2026-12-02T17:09:59.722900+00:00 |
 | p14-finance-controller | b019 | 監査 hold: progress/p14-finance-controller/b019.audit.md | 2026-12-02T17:11:29.373348+00:00 |
+| p18-manufacturing-quality-engineer | b016 | 監査 hold: progress/p18-manufacturing-quality-engineer/b016.audit.md | 2026-12-02T17:24:51.255642+00:00 |
