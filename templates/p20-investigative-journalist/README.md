@@ -1,6 +1,6 @@
 # Leslie Crawford の文書の型
 
-Allegheny Civic News Cooperative の調査報道デスク、Mapleton Falls Borough、Keller Municipal Paving Inc、Parkview Court Tenants Association の文書に使う。本文は英語（en-US）、時刻は America/New_York、用紙は US Letter。見本の参照番号・明細・金額などは書式の確認用。制作時の値は計画と事実の台帳から取る。
+Allegheny Civic News Cooperative の調査報道デスク、Mapleton Falls Borough、Keller Municipal Paving Inc、Parkview Court Tenants Association、Eastbrook Water District の文書に使う。本文は英語（en-US）、時刻は America/New_York、用紙は US Letter。見本の参照番号・明細・金額などは書式の確認用。制作時の値は計画と事実の台帳から取る。
 
 | 名前 | 組織・利用者と用途 | ファイル名 | 見た目 |
 |---|---|---|---|
@@ -11,13 +11,15 @@ Allegheny Civic News Cooperative の調査報道デスク、Mapleton Falls Borou
 | Records scope workbook | 同編集部、Leslie。契約別の範囲と、年度・区画ごとの請求資料種別を対照 | `acn-records-scope.xlsx` | Letter 横。題と管理欄を上段に置き、淡い赤みの地にえんじの見出し。本文は白地と細い横罫 |
 | Story source check workbook | 同編集部、Veronica が Sources と Holds で根拠の範囲と保留を管理。Leslie と Miguel は Tax basis で税区分を照合し、Leslie は同シートを設備の見積比較にも使う | `acn-source-check.xlsx` | Letter 横。えんじの見出し。Sources と Holds は資料と頁・時刻を追える6列。Tax basis は根拠・条件、右寄せの金額3列、判定を並べる8列 |
 | Editorial brief | 同編集部、Leslie から Richard らへ。編集会議で問い、根拠、区画を説明 | `acn-editorial-brief.pptx` | 16:9。白地、えんじの細い上下罫、左上にマストヘッド。表紙・本文・2 段・表・図の実レイアウト |
-| Public records correspondence | 同編集部、Leslie から Dorothy へ。最初の請求と、対象を絞った再請求の添付 PDF | `acn-records-letter.cls` | Letter 縦。編集部のマストヘッド、管理欄、宛先、本文と署名。必要な場合は明細を添える |
+| Public records correspondence | 同編集部、Leslie から Dorothy Hensley または Russell Thompson へ。最初の請求と、対象を絞った再請求の添付 PDF | `acn-records-letter.cls` | Letter 縦。編集部のマストヘッド、管理欄、宛先、本文と署名。必要な場合は明細を添える |
 | Public Records Office reply | Mapleton Falls Borough、Dorothy から Leslie へ。窓口が独立した PDF として出す回答、通知、開示送付状 | `mapleton-falls-records.cls` | Letter 縦。丸い庁舎章と名称の中央組み、青い帯の件名とラベル付きの管理欄。サンセリフ体 |
 | Library procurement records | Mapleton Falls Borough。図書室の見積集計、保守条件の記録、選定資料。開示資料中の区役所作成分に使う | `mapleton-falls-records.cls` | 庁舎章、青い件名帯、原記録の参照・日付・担当を置いた管理欄。金額明細は青の横罫 |
 | Public Works contract and change schedule | Mapleton Falls Borough が契約当事者と作成・保管する契約書、変更指示、価格明細 | `mapleton-falls-records.cls` | 同じ庁舎章と青帯。契約参照番号と契約先の欄、金額を右揃えにした明細と繰り返し見出し |
 | Public Works field records | Mapleton Falls Borough、Eleanor Briggs が管理する受領簿・入構票・交通整理準備票の紙控え | `mapleton-falls-records.cls` | Public Works の庁舎章と青帯。受領簿は受付明細の横罫、入構票と準備票は欄名と記入値の組 |
 | Supplemental work schedule | Keller Municipal Paving Inc、Raymond Salazar が提供する自社の工事・数量明細 | `keller-work-schedule.cls` | Letter 縦。路面と破線のマークを左上に置き、黄土色の上罫と砂色の明細見出し。番号と数量は右寄せ |
 | Repair record | Parkview Court Tenants Association、Theresa Coleman。住所を含まない修繕記録の紙控え | `parkview-repair-record.cls` | Letter 縦。家形と名称、深緑の題、薄緑の管理欄。控えの参照番号は等幅、明細は日付・記録種別・修繕内容を横罫で整理 |
+| Records release inventory | Eastbrook Water District、Russell Thompson が Leslie に渡す交付目録。電子資料と紙の工事概要の交付範囲・単位を記録する | `eastbrook-water-records.cls` | Letter 縦。曲管のマークと地区名、右上に Records desk。青緑の上下罫、淡い水色の管理欄と繰返し見出し |
+| Water main work summary | Eastbrook Water District、Engineering and operations が作る区間単位の紙の工事概要。Russell が写しを交付する | `eastbrook-water-records.cls` | Letter 縦。地区の共通書式。区間と原記録の管理欄、工事項目・範囲・数量・単位の明細、原記録番号とページを下端に置く |
 | Staff travel claim | Allegheny Civic News Cooperative、Leslie から Wayne への旅費申請と Wayne の返却 | `acn-staff-claim.docx` | Letter 縦。社内マストヘッド、申請番号と版、走行・駐車・申請額の三節 |
 | Reporting mileage and expenses | 同組織、Leslie が Wayne に出す日別の走行・実費の検算 | `acn-staff-mileage.xlsx` | Letter 横。Summary に旅程と金額の9列、上段に番号・作成者・日付・換算率 |
 | Staff travel records | 同組織、Wayne の提出案内と精算明細、Leslie の旅程変更票 | `acn-staff-travel.cls` | Letter 縦。社内マストヘッド、Staff and grants のフッタ、用途ラベル、内訳を組める横罫の表 |
@@ -25,6 +27,14 @@ Allegheny Civic News Cooperative の調査報道デスク、Mapleton Falls Borou
 
 保存した公示 HTML は Mapleton Falls Borough の掲載物として、庁舎章の円と青・濃灰のサンセリフ体を使う。公示の表題、掲載日、発注参照番号、掲示された区画を保存時点の文面で残す。メールは EML のヘッダと本文を使い、差出人・宛先・日付・件名と返信関係を保つ。請求 PDF は Leslie が書く一通の請求につき一つ。手書きの区画メモは原稿に沿って手帳の画像を作り `bin/scan` で組む。掲示写真は現場の掲示物と読める区画表記を画像にする。これらの形式はそれぞれ元資料の外観を使う。
 
+
+## 管路更新の初回取材（2025年2〜3月）
+
+2月11日の請求は `acn-records-letter.cls` で組む。From は Leslie Crawford と編集部名、To は Russell Thompson, Eastbrook Water District。文書番号は `ACN-INV-20250211-REQ-001` の形式。本文で更新12件をまとめて指定し、明細で更新台帳、工事概要、漏水受付の地区別抜粋とそれぞれの範囲を示す。住民住所と宅内図は対象から外す。末尾に Leslie の署名を置く。
+
+地区の交付目録は組版 PDF、紙で届いた工事概要は同じ地区の型を組版してからスキャンする。台帳抜粋は Downloads に発行元の列名と識別子を保った交付形式で保存する。漏水受付番号は通報の記録、工事概要の区間名は工事の範囲を示す。欄対応の PNG や編集メモにもこの違いと、直接対応を確認できなかったことを残す。通報件数から更新件数を推定した導入案の撤回は取材側の記録に書く。
+
+公開事業案内 HTML は地区の掲載物として、地区名と曲管のマーク、下記の配色、掲載日、更新区間、公開された範囲の予定を使う。現地掲示 JPG には公道から読める見出しと区間表記を収める。面談原音は M4A、取材ノートは TXT とし、帳票の記入単位に関する説明を対応する時刻で追えるようにする。
 
 ## 道路の追加工事の取材（2025年6〜7月）
 
@@ -70,6 +80,7 @@ Theresa が提供する協会控えは `parkview-repair-record.cls` で組んで
 - 区役所は、丸い枠に庁舎の輪郭を描いた章と名称を並べる。欧文は **Liberation Sans**。青 `#234C69` は章、タイトル帯、ラベル、罫。濃灰 `#293942` は本文。フッタは発行部署（Public Records Office、Public Works、Library など）とページ番号。公開窓口の発行番号は `MFB-PRO-YYYYMMDD-連番3桁`（例 `MFB-PRO-20240726-001`）。図書室の発行番号を割り当てる場合は `MFB-LIB-YYYYMMDD-連番3桁`。受領資料に記載済みの番号は原表どおり転記する。照会相手の番号を引用する場合は本文に記す。契約書と変更明細の管理欄には、記録自体の契約参照番号（例 `PW-23-03`）と、原表にある変更番号を使う。開示の番号や日時は送付状で管理する。
 - Keller は、車道をかたどった平行四辺形と二本の区画線を社名の左に置く。欧文は **Liberation Sans**。アスファルト色 `#252C30` をロゴと本文、黄土色 `#AE741C` を区画線と罫、砂色 `#F3EAD8` を表の見出し地に使う。下端に Project records とページ番号。Reference には契約参照・変更番号と、別の発行番号がある場合はその番号を併記する。Keller が新たに発行する工事明細の番号は `KMP-YYYYMMDD-WS-連番3桁`（例 `KMP-20250715-WS-001`）。受領済み資料の管理番号・日付は原記録から転記する。
 - Parkview は、家形と協会名を用いる。欧文は **Liberation Sans**、参照番号のみ **Liberation Mono**。深緑 `#315642` は組織名・題・罫、墨緑 `#28332E` は本文、薄緑 `#E7EDE4` は管理欄と表の見出し。下端に Association file copy とページ番号。協会が発行する控えの参照番号は `PCTA-RPR-YYYYMMDD-連番3桁`（同日内の通番）。原記録の参照がある場合は全文を転記する。表示日付は英語表記の月・日・年。
+- Eastbrook は、曲管の線画と地区名を左上、部署名を右上に置く。欧文は **Liberation Sans**。青緑 `#164F52` はロゴ・題・見出し・罫、濃灰 `#202D31` は本文、淡い水色 `#E7F3F2` は管理欄と表の見出し。下端に文書自身の番号とページ番号。地区の交付目録は `EWD-RLS-YYYYMMDD-連番3桁`、工事概要は `EWD-ENG-YYYYMMDD-連番3桁`（文書日付、同日・同用途内の通番）。原票に既存の番号があれば全文を転記する。日付は英語表記の月・日・年。編集部の請求番号は目録の Request reference に置く。
 - 作成者・日付は管理欄とファイルの内部プロパティを揃える。既定の文書言語は英語。地名・日付・文書番号は行の隣に実際の値を入れて読み合わせる。
 
 ## Word
@@ -163,6 +174,12 @@ TZ=America/New_York pdfinfo "$pdf"
 `\ParkviewRecord{帳票名}{記録参照の全文}{控えの日付}{作成者}` の後に、原記録の明細を `ParkviewEntries` 環境で組む。各行は `番号 & 記録された日付 & 記録種別 & 修繕の記載 \\` の順。通番と日付列の間隔は 0.18 in、見出しは各ページに繰り返す。受付・訪問・完了・台帳記入の日付は、原記録にある種別のまま示す。
 
 `bin/tex` で組んだ PDF を `bin/scan "$pdf" "$scan"` に通し、協会控えの作成者と計画上の保存日時を `bin/stamp` で設定する。`pdftotext` で抽出できる文字がないこと、`bin/render` の画像で管理欄・記録種別・日付が読めることを確かめる。
+
+### Eastbrook の交付目録と工事概要
+
+- 交付目録では本文冒頭に `\EastbrookRelease{交付番号}{交付日}{編集部の請求番号}{発行者氏名}{受取人氏名と所属}` を置く。続いて `\EastbrookSection{Release scope}` に対象と交付範囲、`\EastbrookSection{Records supplied}` に実明細を書く。`EastbrookReleaseItems` 環境の行は `番号 & 資料名と媒体 & 収録範囲・交付上の注記 & 紙面数 \\`。行番号は目録の通番。電子データなど紙面数で数えない資料は Pages を空欄にし、媒体と交付単位を他欄に記す。注記があれば `\EastbrookSection{Release notes}` を使う。電子 PDF のまま交付し、Russell の氏名と計画の発行日時でスタンプする。
+- 工事概要では `\EastbrookWorkSummary{工事概要番号}{原記録の日付}{公共工事の区間名}{原記録の作成者}` を置く。`\EastbrookSection{Work limits}` に区間と作業範囲、`\EastbrookSection{Work recorded}` に原票の工事項目を書く。`EastbrookWorkItems` 環境の行は `番号 & 工事項目 & 範囲または原票の注記 & 数量 & 単位 \\`。数量は原票に記載された場合に入れる。原票にある補足は `\EastbrookSection{Field notes}` に置く。発行用の管理欄にはラベルを含めず値だけを渡す。原記録作成者と交付者はそれぞれ工事概要と目録に記録する。
+- 両表は実明細の行だけを組み、改ページ時に列見出しを繰り返す。通番の右と、工事概要の数量・単位の間に 0.18 in の間隔を取る。異なる単位を集計する合計行は設けない。紙の工事概要は `bin/scan "$pdf" "$scan"` で画像だけの PDF にしてから、`bin/stamp` で原記録の作成者と計画上の保存日時を設定する。`pdfinfo` で組版 PDF とスキャン PDF のページ数、`pdftotext` でスキャンに抽出可能な文字がないことを確認する。`bin/render` で全ページの番号、原票の記入値、繰返し見出し、数量と単位の間隔を確かめる。
 
 ## 記入見本の確認
 

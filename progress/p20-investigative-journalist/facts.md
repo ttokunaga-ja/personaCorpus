@@ -263,3 +263,26 @@
 - 2024-11-04 09:20–09:37 EST、Leslie と Wayne が予定表、乗車メモ、手帳と駐車票を照合。25日の復路だけを除外し、駐車2票の認定を維持。再提出の目安は同日11:30。
 - 新規件名 “Revised October travel claim” は2024-11-04 11:19 EST Leslie → Wayne。申請v1.0 DOCX・距離と実費のXLSX・旅程変更票PDF・手帳スキャンPDFを実添付。駐車票は10月31日提出分を使う。
 - Wayne は11月7日に10月分を USD 127.90 で締め、支払処理待ちとした。同日15:56 ESTに Wayne → Leslie の新規件名 “October travel is closed” で精算明細 ACN-STAFF-20241107-SET-001 のPDFを実添付。
+
+## Eastbrook の管路更新12件の初回請求
+
+- Eastbrook Water District は2025-01-29に「Water Main Renewal Program」を掲載。Leslie は2月3日に保存し、2月7日に Canal Ward の Dock Lane（Canal Street–Towpath Gate）の公道掲示を撮影。2月17日週は路面復旧の予定で、2024年の原票の作成日や施工実績とは区別する。
+- Leslie が Russell Thompson（`russell@eastbrook-water.example`、地区広報）へ2025-02-11に署名した請求は ACN-INV-20250211-REQ-001。2024年1月1日〜12月31日の管路更新12件を一括で扱い、更新台帳、工事概要、漏水受付の地区別抜粋を求める。住民住所・宅内図・個人連絡先は対象外。
+- 件名 “Eastbrook main renewal records” は①2025-02-11 09:19 EST Leslie → Russell（2025-02-11 - Main renewal request.pdf を添付）、②02-13 10:32 EST Russell → Leslie（①を引用、添付なし）。②では2月26日14:00の紙の引き渡し見込みを伝える。
+
+## Eastbrook の2月26日の初回交付と帳票の記入単位
+
+- EWD-RLS-20250226-001 は2025-02-26 09:24 EST発行。案内メール “Eastbrook renewal extracts and pickup” は同日09:40 EST Russell → Leslie の新規便で、2025-02-26 - Release inventory.pdf、2024 Main Renewal Ledger.csv、2024 Leak Intake by Area.csv の3点を実添付。
+- 同日14:00 ESTに Leslie が窓口で受領した工事概要は Ridge Walk、Dock Lane、Foundry Bend の順で紙3票・各1面。2月27日に一つの画像PDFにまとめる。残る9件の工事概要と、受付と工事の共通照合表は初回交付に含まれない。
+- 更新台帳の Renewal Ref / Service Area / Work Segment / Register Date は更新1件につき1行（EWR-2401〜EWR-2412）。漏水受付の Intake No. / Logged Date / Service Area は通報一報につき1行。同じ漏水へ複数の通報が入りうる。工事概要の Work Segment は工事の範囲を示す。
+- North Bench、Canal Ward、South Flats の順に、更新台帳12行は5・4・3、漏水受付31行は14・10・7。両表の共通列 Service Area は地区集計に使えるが、個別の対応は示さない。
+- 台帳 EWR-2403 は Canal Ward の Dock Lane / Canal Street–Towpath Gate で Register Date は2024-10-10。受付 L-1042 の Logged Date も2024-10-10で Canal Ward だが、受付には区間名も更新番号もない。工事概要 p.2 EWD-ENG-20241007-001 の原記録日は2024-10-07で、受付番号欄はない。3種の日付を同じ業務上の日付として扱わない。
+- 件名 “How Eastbrook fills out the two forms” は①2025-03-03 09:42 EST Leslie → Russell、②03-04 11:06 EST Russell → Leslie（①を引用）。添付なし。②で3月6日14:10の面談と地区広報としての記名・録音に同意。
+- 面談は2025-03-06 14:10 EST、地区窓口の面談室、Leslie と Russell の2人。原音4分20秒の0:00から同意再確認、0:36から通報の記入単位、1:34から工事区間、2:38から L-1042 を Dock Lane と結べない理由、3:36から初回交付範囲の確認と締め。
+
+## Eastbrook の導入案の取り下げと編集部への回覧
+
+- ACN-INV-20250228-DRF-001 は2月28日15:12 ESTに Leslie が v0.1 を作成、3月10日15:22 EDT に Miguel が同番号 v0.2 に赤字・コメントを入れる。v0.1 が仮に示した12÷31（約4割）は通報が更新に至る割合として使えない。
+- 3月10日13:55〜14:25 EDTに Leslie と Miguel が机上照合し、通報件数から更新件数を推定する導入を取り下げる。更新理由を示す記録と残る9票の所在は次に確認する事項とし、掲載判断は求めない。
+- Miguel の3月11日付「Renewal source check」は ACN-INV-20250311-LOG-001 v1.0。Leslie の3月12日回覧メモと同版PDFは ACN-INV-20250312-MEM-002 v1.0。
+- 件名 “Eastbrook opening for the desk” は2025-03-12 16:35 EDT Leslie → Richard、Cc Veronica・Miguel の新規便。2025-03-12 - Renewal desk memo.pdf と 2025-03-11 - Renewal source check.xlsx を別々に実添付。
