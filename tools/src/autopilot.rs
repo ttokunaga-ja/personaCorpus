@@ -307,9 +307,16 @@ fn table(p: &Path, columns: &[&str], root: &Path) -> Result<Vec<Row>> {
             p.strip_prefix(root).unwrap_or(p).display()
         )
     }
+    parse_table(p, columns, read(p)?.lines())
+}
+fn parse_table<'a>(
+    p: &Path,
+    columns: &[&str],
+    lines: impl IntoIterator<Item = &'a str>,
+) -> Result<Vec<Row>> {
     let mut header: Option<Vec<String>> = None;
     let mut out = Vec::new();
-    for (i, l) in read(p)?.lines().enumerate() {
+    for (i, l) in lines.into_iter().enumerate() {
         if !l.trim().starts_with('|') {
             continue;
         }
@@ -1346,7 +1353,11 @@ impl Pilot {
         if !drop_set.is_subset(&paths) || lines[0] == "verdict: accept" && drops.len() > 1 {
             bail!("監査のdropが計画外またはacceptで2件以上")
         }
-        let inspected = table(&path, &["パス", "判定", "理由"], &self.root)?;
+        let verdict_lines = lines
+            .iter()
+            .copied()
+            .take_while(|line| line.trim() != "## 全体の所見");
+        let inspected = parse_table(&path, &["パス", "判定", "理由"], verdict_lines)?;
         let seen = inspected
             .iter()
             .map(|r| r.get("パス").to_string())

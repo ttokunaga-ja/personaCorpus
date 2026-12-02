@@ -407,6 +407,33 @@ fn accept_drop_pushes_roadmap() {
     );
 }
 #[test]
+fn overall_audit_findings_can_contain_a_separate_table() {
+    let f = Fixture::new();
+    f.done();
+    f.once();
+    f.audit("accept", "[]");
+    fs::write(
+        f.r.join("progress/p01-test/b001.audit.md"),
+        "verdict: accept
+drop: []
+
+| パス | 判定 | 理由 |
+|---|---|---|
+| ok.txt | 合格 | 確認 |
+
+## 全体の所見
+
+| 欠品パス | 状態・理由と影響 |
+|---|---|
+| missing.txt | 計画で破棄 |
+",
+    )
+    .unwrap();
+    f.once();
+    assert_eq!(f.called("batch", "accept"), 1);
+}
+
+#[test]
 fn failed_accept_holds_instead_of_retrying() {
     let f = Fixture::new();
     f.done();
