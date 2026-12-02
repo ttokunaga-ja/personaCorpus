@@ -2026,3 +2026,43 @@ fn a_pause_stops_the_loop_until_start_and_a_reserved_pause_outlives_the_reset() 
     let log = fs::read_to_string(g.r.join("scratch/autopilot/log.tsv")).unwrap();
     assert!(log.contains("pause"), "{log}");
 }
+
+#[test]
+fn the_force_stop_line_cuts_off_running_jobs_and_their_redo_is_not_a_failure() {
+    let mut f = Fixture::new();
+    let sessions = codex_usage(&f, 50.0, 4_000_000_000);
+    f.env.push((
+        "AUTOPILOT_CODEX_SESSIONS".into(),
+        sessions.to_string_lossy().into_owned(),
+    ));
+    f.cli(&["usage", "--stop-at", "80", "--kill-at", "95"]);
+    f.roadmap(None);
+    f.once();
+    assert_eq!(f.called("batch", "start"), 1);
+    f.job("p01-b001", "running");
+    // Past the safe line only: nothing is cut off.
+    codex_usage(&f, 85.0, 4_000_000_000);
+    f.once();
+    assert_eq!(f.called("codex-job", "stop"), 0);
+    // The force line: the running job is cut off and the autopilot pauses.
+    codex_usage(&f, 96.0, 4_000_000_000);
+    f.once();
+    assert!(f.calls().contains(&vec![
+        "codex-job".into(),
+        "stop".into(),
+        "personaCorpus".into(),
+        "p01-b001".into()
+    ]));
+    assert!(f.r.join("scratch/autopilot/pause").exists());
+    let log = fs::read_to_string(f.r.join("scratch/autopilot/log.tsv")).unwrap();
+    assert!(log.contains("force-stop"), "{log}");
+    // After the reset and `start`, the cut-off batch is redone without counting
+    // a failure.
+    f.job("p01-b001", "failed");
+    codex_usage(&f, 1.0, 4_000_000_000);
+    f.cli(&["start"]);
+    f.once();
+    assert_eq!(f.called("batch", "resume"), 1);
+    assert!(f.holds().is_empty() || !f.holds().contains("p01"), "{}", f.holds());
+    assert_eq!(f.state()["batches"]["p01-test/b001"]["resumes"].as_i64().unwrap_or(0), 0);
+}

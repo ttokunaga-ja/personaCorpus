@@ -55,11 +55,15 @@ enum Action {
         #[arg(long)]
         now: bool,
     },
-    /// Show the Codex usage, or set the usage at which new work stops safely
-    /// (running batches still finish through acceptance).
+    /// Show the Codex usage, or set the two lines: --stop-at (safe stop: no new
+    /// batch, running batches still finish through acceptance; lifts after the
+    /// reset) and --kill-at (force stop: every running Codex session is cut off
+    /// and the autopilot pauses until `start`; the cut-off work is redone then).
     Usage {
         #[arg(long)]
         stop_at: Option<f64>,
+        #[arg(long)]
+        kill_at: Option<f64>,
         #[arg(long)]
         off: bool,
         /// Ignore readings made so far (after a reset ticket on the same account).
@@ -74,6 +78,9 @@ enum Action {
     Pause {
         #[arg(long)]
         at_usage: Option<f64>,
+        /// Force stop now: also cut off the running Codex sessions.
+        #[arg(long, conflicts_with = "at_usage")]
+        kill: bool,
     },
     /// Reserve the next stage's target: it starts once every persona is within
     /// one batch of its current goal.
@@ -627,6 +634,9 @@ impl Pilot {
     }
     /// A Codex job that ended on the usage limit (its log says so).
     fn limited(&self, job: &str) -> bool {
+        if self.interrupted(job) {
+            return true;
+        }
         let home = std::env::var_os("AGENT_OPS_HOME")
             .map(PathBuf::from)
             .unwrap_or_else(|| self.root.join("ops"));
@@ -637,6 +647,9 @@ impl Pilot {
     }
     /// Stop launching Codex for 30 minutes after a job hit the usage limit.
     fn note_limit(&mut self, job: &str) -> Result<()> {
+        if self.interrupted(job) {
+            return Ok(());
+        }
         if !self.paused() {
             self.log(
                 "limit",
@@ -797,6 +810,49 @@ impl Pilot {
         read(&self.home.join("next-target"))
             .ok()
             .and_then(|t| t.trim().parse::<i64>().ok())
+    }
+    fn usage_kill(&self) -> Option<f64> {
+        read(&self.home.join("usage-kill"))
+            .ok()
+            .and_then(|t| t.trim().parse::<f64>().ok())
+    }
+    /// The usage window at or past `limit` that has not reset yet.
+    fn reached(&self, limit: f64) -> Option<String> {
+        let now = chrono::Utc::now().timestamp();
+        self.usage
+            .iter()
+            .find(|w| w.used >= limit && w.resets_at.is_none_or(|r| now < r))
+            .map(|w| format!("Codex の利用枠（{}）{}% が {limit}% に達した", w.label(), w.used))
+    }
+    /// Force stop: pause, then cut off every running Codex job (batches,
+    /// audits, roadmaps, the coordinator). The jobs are listed in `interrupted`
+    /// so their failure is not counted and the work is redone after `start`.
+    fn force_stop(&mut self, why: &str) -> Result<()> {
+        fs::write(self.home.join("pause"), "")?;
+        let names = self
+            .jobs
+            .iter()
+            .filter(|(n, s)| {
+                ACTIVE.contains(&s.as_str()) && !regex(r"^autopilot(?:-r\d+)?$").is_match(n)
+            })
+            .map(|(n, _)| n.clone())
+            .collect::<Vec<_>>();
+        let mut list = OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(self.home.join("interrupted"))?;
+        for n in &names {
+            std::io::Write::write_all(&mut list, format!("{n}\n").as_bytes())?;
+            self.job(&argv(&["stop", "personaCorpus", n]))?;
+            self.jobs.insert(n.clone(), "failed".into());
+        }
+        self.log("force-stop", "", "", &format!("{why}: {} 件を打ち切った", names.len()))
+    }
+    /// A job cut off by a force stop: its failure counts neither as a failure
+    /// nor as a usage limit.
+    fn interrupted(&self, job: &str) -> bool {
+        !job.is_empty()
+            && read(&self.home.join("interrupted")).is_ok_and(|t| t.lines().any(|l| l == job))
     }
     fn pause_at(&self) -> Option<f64> {
         read(&self.home.join("pause-at"))
@@ -1415,9 +1471,11 @@ impl Pilot {
             );
             // bin/batch records a usage-limit failure as the reason; the tail may be left
             // over from an earlier Codex run and must not hide a later plan or check failure.
-            let limited = regex(r"(?i)利用上限|usage limit|rate limit|\b429\b|\bquota\b")
-                .is_match(state["reason"].as_str().unwrap_or(""));
-            if limited {
+            let interrupted = latest.as_deref().is_some_and(|n| self.interrupted(n));
+            let limited = interrupted
+                || regex(r"(?i)利用上限|usage limit|rate limit|\b429\b|\bquota\b")
+                    .is_match(state["reason"].as_str().unwrap_or(""));
+            if limited && !interrupted {
                 if rec.get("limit_since").is_none() {
                     rec["limit_since"] = json!(epoch());
                     self.state["batches"][&key] = rec.clone()
@@ -1746,18 +1804,15 @@ impl Pilot {
         {
             bail!("自動運転は main で実行する")
         }
-        if let Some(limit) = self.pause_at() {
-            let now = chrono::Utc::now().timestamp();
-            if let Some(w) = self
-                .usage
-                .iter()
-                .find(|w| w.used >= limit && w.resets_at.is_none_or(|r| now < r))
-            {
-                fs::write(self.home.join("pause"), "")?;
-                fs::remove_file(self.home.join("pause-at"))?;
-                let text = format!("Codex の利用枠（{}）{}% が {limit}% に達した", w.label(), w.used);
-                self.log("pause", "", "", &text)?;
+        if let Some(why) = self.usage_kill().and_then(|l| self.reached(l)) {
+            if !self.home.join("pause").exists() {
+                self.force_stop(&why)?;
             }
+        }
+        if let Some(why) = self.pause_at().and_then(|l| self.reached(l)) {
+            fs::write(self.home.join("pause"), "")?;
+            fs::remove_file(self.home.join("pause-at"))?;
+            self.log("pause", "", "", &why)?;
         }
         if self.home.join("pause").exists() {
             return Ok(());
@@ -2629,9 +2684,11 @@ impl Pilot {
             if live { "稼働中" } else { "停止" }
         );
         println!(
-            "Codex の利用枠: {} / 安全な停止: {} / 一時停止の予約: {}",
+            "Codex の利用枠: {} / 安全な停止: {} / 強制停止: {} / 一時停止の予約: {}",
             self.usage_text(),
             self.usage_stop()
+                .map_or("なし".to_string(), |l| format!("{l}% 以上")),
+            self.usage_kill()
                 .map_or("なし".to_string(), |l| format!("{l}% 以上")),
             self.pause_at()
                 .map_or("なし".to_string(), |l| format!("{l}% に達したら"))
@@ -2734,22 +2791,31 @@ fn execute(a: Action) -> Result<i32> {
         }
         Action::Usage {
             stop_at,
+            kill_at,
             off,
             recheck,
         } => {
             fs::create_dir_all(&pilot.home)?;
-            let file = pilot.home.join("usage-stop");
             if off {
-                if file.exists() {
-                    fs::remove_file(&file)?;
+                for n in ["usage-stop", "usage-kill"] {
+                    let file = pilot.home.join(n);
+                    if file.exists() {
+                        fs::remove_file(&file)?;
+                    }
                 }
                 pilot.log("usage-stop", "", "", "解除")?;
-            } else if let Some(limit) = stop_at {
-                if !(0.0..=100.0).contains(&limit) {
-                    bail!("--stop-at は 0〜100")
+            }
+            for (limit, name, flag) in [
+                (stop_at, "usage-stop", "--stop-at"),
+                (kill_at, "usage-kill", "--kill-at"),
+            ] {
+                if let Some(limit) = limit.filter(|_| !off) {
+                    if !(0.0..=100.0).contains(&limit) {
+                        bail!("{flag} は 0〜100")
+                    }
+                    fs::write(pilot.home.join(name), format!("{limit}\n"))?;
+                    pilot.log(name, "", "", &format!("{limit}%"))?;
                 }
-                fs::write(&file, format!("{limit}\n"))?;
-                pilot.log("usage-stop", "", "", &format!("{limit}%"))?;
             }
             if recheck {
                 fs::write(
@@ -2761,13 +2827,22 @@ fn execute(a: Action) -> Result<i32> {
             pilot.usage = codex_usage(pilot.usage_cutoff());
             println!("{}", pilot.usage_text());
             println!(
-                "安全な停止: {}",
+                "安全な停止: {} / 強制停止: {}",
                 pilot
                     .usage_stop()
+                    .map_or("なし".to_string(), |l| format!("{l}% 以上")),
+                pilot
+                    .usage_kill()
                     .map_or("なし".to_string(), |l| format!("{l}% 以上"))
             );
         }
-        Action::Pause { at_usage } => {
+        Action::Pause { kill: true, .. } => {
+            pilot.refresh()?;
+            fs::create_dir_all(&pilot.home)?;
+            pilot.force_stop("ユーザー")?;
+            println!("強制停止した。動いていた Codex のセッションを打ち切り、start まで一時停止する");
+        }
+        Action::Pause { at_usage, .. } => {
             fs::create_dir_all(&pilot.home)?;
             match at_usage {
                 Some(limit) => {
