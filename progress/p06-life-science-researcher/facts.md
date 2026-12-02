@@ -312,3 +312,23 @@
 - Nov 4 review stacks at the bench worktable and Quality desk contain one figure proof, one TBL-017-R00 proof and one TBL-018-R00 schedule each. Four proofs are due back to the Quality return folder by Nov 25 at 15:00.
 - Nov 19, both summary proofs are exchanged for R01 and the worktable figure is returned. The Quality desk figure is found by Anthony in the Quality desk review binder Nov 25 at 11:35; Lauren signs off BCE-CE-2024-LAB-017-R00 at 14:10 with four proofs in the return folder, zero outstanding, and one R01 and one original schedule at each desk.
 - Changeover thread in order: Nov 18 14:08 Anthony → Lauren and Melissa, Cc Robert, “Reader desk copy changeover” (attaches DEV-001-R00 and TBL-017-R01); Nov 25 14:36 Lauren → Anthony and Melissa, Cc Robert, “Re: Reader desk copy changeover” (attaches LAB-017-R00).
+
+## Fairmont 147C — March date correction and carton inspection
+
+- Fairmont's archived preparation entry FCM-P-0131-C and Bennett's PR-250131-06 both give January 31, 2025. February 3 is shipment date on SL-250203-08. The earlier certificate FM-250204-19 printed February 3 and FCM-P-0203-C in the preparation fields.
+- Deborah Sanders issues FCM-2025-0305-COC-001 on March 5, superseding FM-250204-19 for FCM-147C. She provides the archived preparation entry as a true-copy scan and a two-line dispatch extract along with the corrected certificate.
+- Date-correction thread, EST: March 3 09:16, Melissa Watkins → Deborah Sanders, “Source records for FM-250204-19,” a new thread referring to the February discrepancy request and asking for an update by March 6. March 5 09:12, Deborah → Melissa, “Re: Source records for FM-250204-19,” replies with all three actual PDFs.
+- March 5 11:18 EST: Anthony Mendoza's BCE-CE-2025-QCF-003-R00 reconciles the date to PR-250131-06. Both cartons remain held under BCE-CE-2025-HLD-001-R00 pending physical identification and disposition.
+- SL-250203-08 lists two expected numbers, 147C-C04 and 147C-C05. At 10:05 EST on March 7, Patricia Jensen observes FCM-147C on both cartons and reads 147C-C04 at H-2 and only 147C-C0 at H-3, where the last character is abraded. H-3's verified-number field is blank and 147C-C05 remains a dispatch-list entry only.
+- Patricia's paper is BCE-CE-2025-LAB-014-R00 and Melissa's reconciliation workbook is BCE-CE-2025-TBL-011-R00. The inspection, transcription and check reflect two cartons inspected and still held, with one verified and one unresolved.
+
+## Fairmont 147C — disposition, return and receipt
+
+- Melissa's March 10 draft is BCE-CE-2025-REV-006-R00; Anthony marks that same printed version on March 11. March 12 at 09:40 EDT, Melissa, Anthony, Patricia and Lauren Brooks review the evidence and agree to separate the dispositions, pending Anthony's sign-off.
+- Melissa brings BCE-CE-2025-REV-006-R01 to the March 12 review, replacing the general hold-closure wording with two proposed outcomes. The 09:40 review is recorded in BCE-CE-2025-MIN-008-R00.
+- BCE-CE-2025-DEV-002-R00 is effective March 12 at 10:44 EDT. Anthony releases H-2 / 147C-C04 for research stock and keeps H-3 segregated for return. At 11:02 EDT, Anthony → Lauren, Patricia and Melissa, “147C carton disposition,” attaches the signed decision PDF and the reconciliation XLSX.
+- Lauren posts +1 carton at 12:45 EDT on March 12 under BCE-CE-2025-LAB-015-R00. Bennett assigns RT-274 to the H-3 return for custody tracking. RT-274 is a local handling reference, and H-3's supplier carton number remains unverified.
+- Return thread, EDT: March 12 14:17, Melissa → Deborah, “Return request for one 147C carton,” starts the thread on RT-274. March 13 09:48, Deborah → Melissa, “Re: Return request for one 147C carton,” replies with the actual authorization PDF for one carton under RMA-0313-274.
+- March 14 at 14:20 EDT, Melissa and Benjamin Ortiz record collection of one H-3 carton under RMA-0313-274 / RT-274 in BCE-CE-2025-LAB-016-R00. Fairmont physically receives it on March 18 at 15:40 EDT and issues receipt FM-RCV-0318-274 on March 19 with both references and the count of one.
+- Receipt thread, EDT: March 18 15:29, Melissa → Deborah, “Receiving copy for RMA-0313-274,” requests dated confirmation. March 19 09:06, Deborah → Melissa, “Re: Receiving copy for RMA-0313-274,” replies with the actual receipt PDF.
+- March 21 at 10:45 EDT, Anthony checks the stock posting and the supplier receipt with Melissa. Final custody balance for the original two-carton hold is one added to research stock, one received by Fairmont and zero remaining in local hold. The return records preserve the incomplete number at H-3.

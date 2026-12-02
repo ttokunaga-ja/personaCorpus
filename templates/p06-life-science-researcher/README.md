@@ -27,6 +27,7 @@ Bennett Cell Evaluation Inc の Cell Evaluation Laboratory が、非臨床の測
 | Calibration service record | Mason Laboratory Maintenance、Christopher Medina が校正・点検の記録を発行 | `mason-service-record.cls` | US Letter 縦。Liberation Mono、墨色 `#26291F`、オリーブ `#515A34`、紙色 `#F0EDDF`。三段の白いゲージと大文字の社名を反転帯に置き、管理欄を3行に分ける |
 | Interlaboratory comparison note | Caldwell Assay Services、Angela Price が測定の相互比較所見を Melissa に送付 | `caldwell-comparison-note.cls` | US Letter 縦。Liberation Serif、濃紺 `#18354B`、青緑 `#1B6473`、淡青 `#E7F1F2`。菱形の社章と社名を中央に置き、件名と識別番号を細罫の下に配置 |
 | Medium preparation certificate | Fairmont Culture Materials Inc、Deborah Sanders が供給側の培地証明書を発行 | `fairmont-medium-certificate.cls` | US Letter 縦。Liberation Sans、墨色 `#282D29`、赤錆色 `#923C24`、淡い砂色 `#F5E7D7`。高さの違う3本の矩形と社名を左上に置き、赤錆色の横罫・節見出し、砂色の証明書管理欄を使う |
+| Supply record | Fairmont Culture Materials Inc、Deborah Sanders が調製原簿の写し・対象出荷行・返品承認・受領控えを提出 | `fairmont-supply-record.cls` | US Letter 縦。証明書と同じ社章・赤錆色と砂色を使い、SUPPLY RECORDS の行と文書ごとの表題、参照番号・記録日・発行者欄を置く |
 | Applicant budget guidance | Whitmore Science Fund、Monica Robinson が費目の説明と改訂提出物を申請者に案内する | `whitmore-budget-guidance.cls` | US Letter 縦。右上に二重のアーチと社名、金色の横罫、左に大きなセリフ体の表題。本文は Liberation Serif、社名・管理欄・フッタは Liberation Sans。深緑 `#1D5748`、墨緑 `#293A31`、金 `#AD843F` |
 
 Mason は `MLM-YYYY-MMDD-SV-NNN`、Caldwell は `CAS-YYYY-MMDD-CMP-NNN`、Whitmore の費目説明は `WSF-YYYY-MMDD-BUD-NNN`。年月日には発行日、連番には発行側の番号を使う。Caldwell の宛先は管理欄の直後に置く。
@@ -184,6 +185,12 @@ Storage-study の計画は Study plan を開き、設計の節に 0・24・48 �
 3. 8行目から証明書1通につき1行を作る。A は `Bennett Number`、B・C は原記録の識別子を文字列で保持し `Bennett Text`、D・E は実日付に `Bennett Date`、F・G は `Bennett Text`。32 pt を行高の目安にし、根拠の折返しが多い行だけ広げる。右寄せした A と B の間は、B の左インデントを維持して離す。
 4. 集計を置く場合は、最終明細の直後で A:B を結合し、A・D・F に `Bennett Total Label`、C・E・G に `Bennett Total`。4通の見本では C に `=COUNTA(B8:B11)`、E に `=COUNTIF(F8:F11,"Dates agree")`、G に `=COUNTIF(F8:F11,"Returned / hold")`。原稿で採用した判定語と明細の実範囲に合わせる。集計行は32 pt、次行の注記は A:G を結合して `Bennett Note` を使い28 ptを目安にする。
 5. A1:G の実際の最終行までを US Letter 横・80%・反復行1〜7で印刷する。4行は改ページなし。明細を32 ptとした24行の見本は10・19件目の後で改ページする（openpyxl の `Break(id=17)` と `Break(id=26)`）。行高を変えた場合は末尾の明細・集計・注記が同じ頁に収まる位置まで改ページを調整する。照合紙は `bin/office-pdf` で書き出し、原稿で特定した日付に丸を置いてから `bin/scan` に通す。調製記録の CSV には元の記載を保持する。
+
+#### 外箱の照合と返品
+
+- Fairmont の原簿写し・出荷明細・返品関連書類は `\FairmontSupplyRecord{title}{reference}{record date}{issued by}` を使い、宛先をヘッダの直後に置く。既存の `\FairmontField` と `\FairmontSection` を使い、調製日、出荷日、返品受領日をそれぞれ実際の欄名で示す。原簿の写しでは原記録の日付と写しの確認日を分け、台紙を組んでからスキャンする。訂正証明は Medium preparation certificate を使用する。
+- 外箱照合 XLSX は Laboratory records の `Certificate check` の書式を引き継ぎ、`Dispatch reference` と `Carton check` の2シートで使う。前者は出荷明細の記載、後者は現物で読めた文字と確認済みの番号を別々に保持する。両シートの社章・管理欄・反復見出しを残し、明細行数に合わせて印刷範囲を設定する。
+- 外箱の現品票・在庫移動票・返送引渡し票は Measurement work sheet を使い、実際の業務に応じて管理欄を `Inspection date`、`Posting date`、`Handoff date` とする。確認できた文字と照合によって確定した番号は別欄に記す。外箱の判定書には Quality deviation report を使用する。
 
 #### 巡回票・処置・再教育
 
