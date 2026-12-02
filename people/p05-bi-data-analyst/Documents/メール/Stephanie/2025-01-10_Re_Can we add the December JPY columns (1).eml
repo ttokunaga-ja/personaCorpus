@@ -1,0 +1,50 @@
+From: Stephanie Freeman <stephanie@hollowreed-buying.example>
+To: Misa Yoshida <misa.yoshida@oriba-retail.example>
+Date: Fri, 10 Jan 2025 16:03:00 +0900
+Subject: Re: Can we add the December JPY columns?
+Message-ID: <fce3a702-f9f3-4e04-88a2-6f01531c5984@hollowreed-buying.example>
+In-Reply-To: <0fc4c793-6c70-4df6-b0cc-002a921713e9@oriba-retail.example>
+References: <8d407be6-b322-4f08-bc33-84eed4148e59@hollowreed-buying.example>
+ <0fc4c793-6c70-4df6-b0cc-002a921713e9@oriba-retail.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Misa,
+
+Thanks for sending these. I opened the December FX Basis PDF and the December=
+ Costs by Type CSV. I added the three JPY rows in the CSV: 5,308,972 for merc=
+handise, 337,936 for freight and 157,974 for inspection. They come to 5,804,8=
+82 JPY, which matches the total in the PDF. I=E2=80=99ll use that figure for =
+Hollowreed=E2=80=99s December reconciliation.
+
+I could see the 31 December 2024 rate date and the Finance FX Rate Lookup ref=
+erence (FX-202412-C) in the restated table in the PDF and on all three CSV ro=
+ws. That gives me what I need to check the basis when I come back to the figu=
+res.
+
+Thanks,
+Stephanie
+
+On 10 January 2025 at 13:28 JST, Misa Yoshida wrote:
+> Hi Stephanie,
+>
+> Thanks for checking the original amounts with me yesterday. As agreed, I=E2=
+=80=99ve recalculated all three cost types using the 31 December 2024 rates f=
+rom Finance FX Rate Lookup (FX-202412-C): 157.20 JPY per USD and 163.50 JPY p=
+er EUR. The original USD and EUR amounts are unchanged, including the freight=
+ amounts you flagged.
+>
+> Please use 5,804,882 JPY for Hollowreed=E2=80=99s December reconciliation. =
+That=E2=80=99s the sum of the three JPY amounts after rounding each cost-type=
+ subtotal to the nearest yen. Please leave the 5,571,446 JPY sum of the 6 Jan=
+uary provisional columns out of the reconciliation, since those columns used =
+three different rate dates.
+>
+> I=E2=80=99ve attached December FX Basis as a PDF so you can trace the old r=
+ate dates and see how the total changed. The separate December Costs by Type =
+CSV is the file to import. It has one row each for merchandise, freight and i=
+nspection, with the rate date and source on each row.
+>
+> Thanks,
+> Misa

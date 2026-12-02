@@ -6128,3 +6128,46 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-02	p03-security-grc-analyst	b014	check	0	source	Desktop/共用書庫_年越し貸出申請 v0.1_森赤字.docx	body token overlap 0.567 < 0.6
 2026-12-02	p03-security-grc-analyst	b014	check	1	source	Desktop/共用書庫_年越し貸出申請 v0.1_森赤字.docx	body token overlap 0.567 < 0.6
 2026-12-02	p03-security-grc-analyst	b014	check	2	source	Desktop/共用書庫_年越し貸出申請 v0.1_森赤字.docx	body token overlap 0.567 < 0.6
+2026-12-02	p10-management-consultant	b013	draft-review	0	D3	Documents/Clients/Meadowbank/28 Jul - Source time questions.docx	Site 02 / P-109 の Question 欄に「10 July 18:03」が残るが、7月25日の抜粋にあるのは受付09:00と決裁13:48で、再訪記録は決裁と後の台帳入力を区別する運用までしか示さず、18:03を確認できるのは翌29日14:46のColinの返信のため、28日の照会でその時刻を挙げた出所をたどれない。
+2026-12-02	p10-management-consultant	b013	draft-review	1	D1	Documents/Clients/Meadowbank/28 Jul - Source time questions.docx	Site 02 / P-109 の Question 欄は13:48が決裁時刻かを尋ね、後の入力時刻を未確認として照会しているため前回のD3は解消したが、現行計画が指定する「18:03が台帳入力時刻か」という質問とは一致しない。18:03は翌29日14:46のColinの返信で確認される。
+2026-12-02	p15-recruiter-people-ops	b016	templates-review	0	other	README.md	「今回の見本と確認先」（220〜246行）の基準フォルダ scratch/p15-recruiter-people-ops/b015/work/templates-0004 が存在せず、表に記載された見本・画像の56参照をすべて開けない。
+2026-12-02	p15-recruiter-people-ops	b016	templates-review	0	other	README.md	「今回の見本と確認先」の基準フォルダ scratch/p15-recruiter-people-ops/b015/work/templates-0004/ が存在せず、表の見本と画像の参照先56件すべてを辿れない。
+2026-12-02	p15-recruiter-people-ops	b016	draft-review	0	D3	Documents/採用/経路の点検/春受付_経路別訂正表.xlsx	「月別照合」B7:B9の照合記録が「紹介送信控え」のみで、初回受付月と直接受理が先だった根拠であるみらい側受付履歴や、両方の記録を照合した「初回接点の照合」7〜9行を示していないため、各行の重複除外1・2・1件を記載の証跡からたどれない。
+2026-12-02	p15-recruiter-people-ops	b016	build-review	0	V2	Documents/採用/経路の点検/2025-09-09_初回接点の確認事項.docx	1ページ目の担当別確認表の見出し3セルが #795668 で、mirai-approval.docx の組織色指定および見本の桑実色 #963A65 と異なる。
+2026-12-02	p15-recruiter-people-ops	b016	build-review	0	V2	Documents/採用/経路の点検/春受付_初回接点の照合.xlsx	「月別照合」A10の合計ラベルが型の左寄せ・インデント2に対して右寄せ・インデント0で、「確認場面」には型の印刷タイトル行1〜6とC7のウィンドウ枠固定が設定されていない。
+2026-12-02	p15-recruiter-people-ops	b016	build-review	0	V2	Documents/採用/経路の点検/2025-09-10_青山との受付照合記録.docx	1ページ目の初回受付月別表の見出し3セルが #70465A で、mirai-approval.docx の組織色指定および見本の桑実色 #963A65 と異なる。
+2026-12-02	p15-recruiter-people-ops	b016	build-review	0	V2	Documents/採用/経路の点検/春受付_経路別訂正表.xlsx	印刷1頁目の「経路別訂正」A11・C11:E11と、2・3頁目の「月別照合」A10・C10:E10およびA14・C14:E14に、型の合計書式（淡色背景・太字・下二重罫）がない。
+2026-12-02	p15-recruiter-people-ops	b016	build-review	0	V2	Documents/採用/経路の点検/春受付_日別集計の検算.xlsx	「日別データ」の印刷2・3頁に文書番号MW-HR-202509-EXP-002、版v1.0、作成日2025-09-12、作成者伊藤 真由子のラベルと値がない。日別36行はCSVと一致し、主シートのSUMIFSによる12区分は確定値と一致、差分0・総計90。
+2026-12-02	p15-recruiter-people-ops	b016	build-review	0	V2	Documents/採用/経路の点検/応募経路の帰属例.docx	「初回受付の照合」の3列表が型・見本のMW Tableを使わず、桑実色に白字の見出しと明細の下罫がない。列幅も指定15・57・90mmに対し実測11・74・75mm。
+2026-12-02	p15-recruiter-people-ops	b016	build-review	0	V2	OneDrive - みらい職場研修/チーム会議/2025-09-19_春受付の経路点検.pptx	第4枚の受付順の図が、見本で使う桑実色と灰緑の配色を適用せず、全4箱が淡い桃色で矢印も桑実色系に統一されている。全5枚の内容・発表者ノート、第3枚の実表と第4枚の矢印図は原稿と照合した。
+2026-12-02	p15-recruiter-people-ops	b016	build-review	0	V2	OneDrive - みらい職場研修/チーム会議/2025-09-19_春受付の経路点検_決定記録.docx	「担当と予定」の表が型のMW TableではなくTableGridで、見出しが桑実色に白字の指定に反して白地・黒字、明細が横罫中心の指定に反して黒の格子罫。
+2026-12-02	p15-recruiter-people-ops	b016	build-review	0	V2	Documents/採用/経路の点検/2025-09-22_青山向け春受付件数の訂正.pdf	1頁目の管理欄で型の「作成日」「作成者」ラベルがなく、日付・社名・氏名だけが並ぶ。月別訂正表の見出しも、型の指定する桑実色に白字ではなく白地・黒字。4月1・5月2・6月1件の除外と25→21の内容は原稿に一致する。
+2026-12-02	p08-product-manager	b014	templates-review	0	other	README.md	「組版見本」が指す scratch/p08-product-manager/b013/work/templates-0002/ の examples/ と render/ が存在せず、一覧の見本とページ画像を参照できない。
+2026-12-02	p08-product-manager	b014	templates-review	0	other	hikari-store-roles.xlsx	管理番号と日付は一行に収まり、店番64と「64号店」は離れているが、READMEの合計手順でA9にHK Totalを左寄せで適用すると、隣の件数セルの手前で「確認済みの対象店舗数」が「確認済みの対」の途中までしか印字されない。
+2026-12-02	p08-product-manager	b014	templates-review	0	other	README.md	「組版見本」が参照する scratch/p08-product-manager/b013/work/templates-0002/ が存在せず、examples/ の見本ファイルと render/ の画像フォルダへの参照82件を開けない。
+2026-12-02	p08-product-manager	b014	draft-review	0	D4	Desktop/2025-05-28_月次商談の残件説明.pptx	スライド2のMR-32行（35行目）は「5月23日までに分かったこと」に「営業窓口に紹介を依頼」と記すが、5月23日基準の持越し表21行目と聞き取り記録41行目では営業窓口への紹介依頼を6月6日までの次の対応としている。
+2026-12-02	p08-product-manager	b014	draft-review	0	D4	Documents/会議のあと/2025-05-29_商談資料の整理メモ.md	14行目は共有の営業向け確認事項を5月23日までの回答として読み「今ある回答」の下に追記する前提だが、共有原稿12〜24行目には質問と提出期限があり、実際の途中回答は5月23日の聞き取り記録および5月26日の持越し表に収録されている。
+2026-12-02	p08-product-manager	b014	draft-review	0	D4	Desktop/2025-05-02_月次商談の判定例.pptx	2枚目『相手が何に答えたか』のMR-07行は年1回払い・年度初め一括請求を経理が『希望』したとするが、4月25日の匿名抜粋CSVと台帳では経理が『必要』と回答しており、必須の支払条件を希望に変えている。
+2026-12-02	p08-product-manager	b014	draft-review	0	D3	Documents/四半期計画/2025/Q2/月次商談5月分_裏付けと確認先.xlsx	『要望・回答根拠』のMR-08・10〜15・17〜22・24〜27・29〜31の20行は、例えばMR-08の未着確認が便利との評価やMR-24の予算照会中という記載に聴取日・回答者または照会記録の参照先がなく、計画の関連CSVにも該当行がないため判定根拠を元の記録までたどれない。
+2026-12-02	p08-product-manager	b014	draft-review	0	D1	Desktop/2025-05-12_営業の聞き返し練習.pptx	スライド2のMR-09の発話は交代時の確認頻度だけで、計画にある現行手順を班長に尋ねる発話がない。発表者メモの「今の手作業を一つずつ聞く」は進行指示にとどまる。
+2026-12-02	p08-product-manager	b014	draft-review	0	D3	Documents/四半期計画/2025/Q2/月次商談5月分_回答の持越し表.xlsx	6明細の商談キー列は関連する5月23日の聞き取り記録に載っておらず、キーを照合できる5月5日基準の「月次商談5月分_裏付けと確認先」への参照が表にも注記にもないため、S-53〜S-51の対応を表の読者が出典から追えない。
+2026-12-02	p08-product-manager	b014	draft-check	1	source	Documents/四半期計画/2025/Q2/月次商談5月分_裏付けと確認先.xlsx	/home/ttokunaga-ja/dev/github.com/ttokunaga-ja/personaCorpus/sources/p08-product-manager/Documents/四半期計画/2025/Q2/月次商談5月分_裏付けと確認先.xlsx.md: No such file or directory (os error 2)
+2026-12-02	p08-product-manager	b014	draft-review	1	D3	Documents/四半期計画/2025/Q2/月次商談5月分_回答の持越し表.xlsx	13行目は17〜22行目の商談キー6件の出典に5月5日基準の「月次商談5月分_裏付けと確認先」OFS-202505-RQ-001 v1.0を挙げるが、その原稿が計画のパスに存在せず、6件が一致する匿名抜粋CSVは表に示されていないため、読者が記載された出典からキーを照合できない。
+2026-12-02	p08-product-manager	b014	draft-review	2	D3	Documents/四半期計画/2025/Q2/月次商談5月分_裏付けと確認先.xlsx	原稿24〜47行目のうちMR-08・10〜15・17〜22・24〜27・29〜31の20件は、匿名抜粋CSVに対応行がなく、MR-08の現場担当の発言には聴取日や記録の参照先、MR-24の予算側回答待ちには照会日・照会元や記録の参照先がないため、各行の利便性または予算確認待ちの判定を元の記録までたどれない。
+2026-12-02	p08-product-manager	b014	draft-review	2	D3	Documents/四半期計画/2025/Q2/月次商談5月分_回答の持越し表.xlsx	原稿16〜21行目の6件の商談キーは再提出されたRQ-001および藤原の匿名抜粋CSVと全件一致するが、23行目のキー照合先は今回不合格のRQ-001だけで、当該表が破棄されると、匿名抜粋CSVへの参照がないため配布される記録からキーを照合できない。
+2026-12-02	p08-product-manager	b014	build-review	0	V2	Desktop/2025-05-28_月次商談の残件説明.pptx	スライド2の表は見出し16pt・明細15pt、スライド3の経路図の文字は15ptで、型の表・図の下限18ptを下回る。スライド2の第1列でMR-23・MR-28・MR-32がハイフンの直後で改行され、識別子が行をまたぐ（V3）。
+2026-12-02	p08-product-manager	b014	build-review	0	V2	Documents/四半期計画/2025/Q2/2025-05-28_月次商談の残件確認.docx	1ページ目の管理欄にOF Metadataが指定されず、2ページ目「担当と期限」の表がOF TableではなくTable Gridで、見出し「担当／次の確認／時期」が見本の青緑地・白太字の書式になっていない。見出しの再掲と各行の途中改ページ防止も未設定。
+2026-12-02	p08-product-manager	b014	build-review	0	V2	Documents/四半期計画/2025/Q2/2025-05-05_月次商談会議の議事録.docx	1ページ目「担当と次の対応」の表に型のOF TableとOF Table Headerが適用されておらず、TableGridの白地・墨文字の見出しになっている。型と見本の見出しは青緑地・白文字。
+2026-12-02	p08-product-manager	b014	build-review	0	V2	Documents/四半期計画/2025/Q2/月次商談5月分_前提別の収入試算.xlsx	前提別収入の11・16・20行目の期間内合計に型のOF Total（淡青緑・太字・二重下罫線）がなく、A6:G20のフィルター範囲に3つの合計行が含まれている。
+2026-12-02	p08-product-manager	b014	build-review	0	V2	Desktop/2025-05-12_営業の聞き返し練習.pptx	スライド2・3の上下段（MR-09・16・23・28）で担当役割が発話と同じ無地の本文になっており、商談練習の縦配置で付ける話者表示の色帯がない。
+2026-12-02	p08-product-manager	b014	build-review	0	V2	Documents/四半期計画/2025/Q2/2025-05-12_営業の聞き返し練習記録.docx	1ページ目の表題直下の文書番号・版・対象と、作成者・作成日・宛先の2段落に型のOF Metadata（9pt）が適用されず、通常本文の書式で表示されている。
+2026-12-02	p08-product-manager	b014	build-review	0	V2	Documents/四半期計画/2025/Q2/月次商談5月分_聞き返しの手引き.docx	1ページ目の「役割別の質問」「記録例と戻し方」の両表がTable Gridで、型のOF Tableの青緑地・白字の見出しがない。表題直下の管理情報にもOF Metadataが適用されていない。
+2026-12-02	p08-product-manager	b014	build-review	0	V2	Documents/四半期計画/2025/Q2/2025-05-23_商談聞き取りと未回答.docx	1ページ目の「確認した回答」「次の確認先と期限」の両表がTable Gridで、型と組版見本にある青緑地・白字の表見出しがない。表題直下の管理情報にもOF Metadataが適用されていない。
+2026-12-02	p08-product-manager	b014	build-review	1	V2	Documents/四半期計画/2025/Q2/月次商談5月分_前提別の収入試算.xlsx	前提別収入の11・16・20行はOF Totalに修正されたが、シートとテーブル両方のオートフィルター設定がなく、型の手順が求める明細7〜10・12〜15・17〜19行の絞り込みができない。
+2026-12-02	p08-product-manager	b014	build-review	2	V2	Documents/四半期計画/2025/Q2/月次商談5月分_前提別の収入試算.xlsx	前提別収入のオートフィルターA6:G19に明細外の小計11・16行が含まれ、LibreOfficeで試算条件を「基本・7月開始」に絞ると両小計が非表示になり、20行の小計だけ残る。小計ラベルA11・A16・A20も型の手順で指定された左揃えに対して右揃え。
+2026-12-02	p17-construction-project-manager	b014	check	0	source	Documents/海田西配送棟増築/施工記録/1204_Y2土間_打設割り_ZP-051 Rev0.pdf	body token overlap 0.642 < 0.8
+2026-12-02	p17-construction-project-manager	b014	check	0	source	Documents/海田西配送棟増築/施工記録/1220_Y2土間_墨出しの確認範囲.pdf	body token overlap 0.704 < 0.8
+2026-12-02	p17-construction-project-manager	b014	check	1	source	Documents/海田西配送棟増築/施工記録/1204_Y2土間_打設割り_ZP-051 Rev0.pdf	body token overlap 0.668 < 0.8
+2026-12-02	p17-construction-project-manager	b014	check	1	source	Documents/海田西配送棟増築/施工記録/1220_Y2土間_墨出しの確認範囲.pdf	body token overlap 0.708 < 0.8
+2026-12-02	p17-construction-project-manager	b014	check	2	source	Documents/海田西配送棟増築/施工記録/1204_Y2土間_打設割り_ZP-051 Rev0.pdf	body token overlap 0.676 < 0.8
+2026-12-02	p17-construction-project-manager	b014	build-review	2	V4	Documents/海田西配送棟増築/施工記録/1220_Y2土間_墨出しの確認範囲.pdf	1ページ図下の「凡例・運用」に作図指示「A中央、A端、Bを別のハッチと日付で区別」が印刷され、横線・橙斜線・青灰斜線と各施工範囲の対応を示す凡例になっていない。V1として、計画と原稿のパスには一致するが、ファイル名に図番ZP-052と改訂記号Rev0がない。
