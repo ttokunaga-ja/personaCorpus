@@ -5947,3 +5947,20 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-02	p20-investigative-journalist	b012	build-review	0	V1	Documents/Mail/Eastbrook renewal extracts and pickup.eml	復号した受取人本文の署名「Eastbrook Water District」の直後に、前回はなかった成形用の添付指定「Attachments: 2025-02-26 - Release inventory.pdf; 2024 Main Renewal Ledger.csv; 2024 Leak Intake by Area.csv」が混入している。MIME添付3点は指定の保存版とバイト単位で一致した。
 2026-12-02	p20-investigative-journalist	b012	check	1	source	Documents/Stories/Water-renewal/Eastbrook opening - Miguel markup.docx	body token overlap 0.522 < 0.6
 2026-12-02	p20-investigative-journalist	b012	check	2	source	Documents/Stories/Water-renewal/Eastbrook opening - Miguel markup.docx	body token overlap 0.522 < 0.6
+2026-12-02	p01-software-engineer	b015	check	0	source	Documents/自分の勉強/0819_設計レビューの待ちを読む.pptx	missing source values: 10426, 10467, 1253, 1606, 1712
+2026-12-02	p16-clinical-researcher	b017	draft-review	0	D3	Documents/研究費/1212_研究補助の作業控え_1月用.xlsx	15・26行目の記入欄は7〜26行の20件でC27の集計も同範囲に固定されているが、12月2日付の曜日別CSVでは19稼働日に作業の予定がある日付・作業区分の組が34件あり、各組を1行に記録すると14件分の記入・集計枠が足りない。
+2026-12-02	p16-clinical-researcher	b017	draft-review	0	D4	Documents/事務局メモ/1212_照合席の年明け引継ぎ.docx	15行目は保存する添付の協議用表を「12月10日に岡田へ回した」とするが、台帳と計画では協議用表v0.1の添付送付は12月9日14:04で、12月10日は岡田が配置を承認した協議日。
+2026-12-02	p16-clinical-researcher	b017	draft-review	0	D3	Documents/事務局運営/1211_照合席の登録確認票.pdf	印刷面の照合資料に挙げた「1211_1月の照合席予約表.xlsx」v1.0の原稿がなく、1月14日の午前・午後登録、28日の午後空欄、同席・同時刻の重複なしの3つのチェックを登録明細までたどれない。
+2026-12-02	p16-clinical-researcher	b017	draft-review	1	D3	Documents/事務局運営/1211_照合席の登録確認票.pdf	11行目の照合先「1211_1月の照合席予約表.xlsx」v1.0の原稿がなく、18〜24行目に追加された7枠は協議用v0.1と一致するものの、30〜32行目の1月14日の午前・午後登録、28日の午後枠なし、同日同席の開始時刻の重複なしを登録版の明細と突合できない。
+2026-12-02	p16-clinical-researcher	b017	draft-review	1	D1	Documents/事務局メモ/1212_照合席の年明け引継ぎ.docx	20行目の協議用表の送付日時は台帳どおり12月9日14:04に直ったが、24・33行目は作業控えへの記入と木村の根拠確認までで、計画と藤田の12月10日の指示にある根拠確認後の実績欄への記入が引継ぎに含まれていない。
+2026-12-02	p16-clinical-researcher	b017	draft-review	2	D3	Documents/事務局運営/1211_照合席の登録確認票.pdf	11行目が照合先とする「1211_1月の照合席予約表.xlsx」v1.0の原稿が依然なく、20〜26行目の7枠は承認記録と協議用v0.1に一致するものの、30〜32行目の1月14日の午前・午後登録、28日の午後枠なし、同日同席の開始時刻の重複なしを登録版の明細で確認できない。
+2026-12-02	p16-clinical-researcher	b017	draft-review	0	D7	Desktop/1205_研究補助の配置協議_木村さん赤字.docx	表題下で当該版の作成者を木村麻子としているが、宛先も下書きの「木村 麻子」のままで、木村から鈴木への返却先が文書に示されていない。
+2026-12-02	p16-clinical-researcher	b017	draft-review	1	D7	Desktop/1205_研究補助の配置協議_木村さん赤字.docx	表題下の宛先は鈴木美津子に修正されたが、木村麻子を作成者とする返却版の「背景」冒頭が「木村さん、曜日別の積み上げを」と旧稿の呼びかけのままで、鈴木から木村への旧稿本文であることも示されず、管理欄と本文の宛先が食い違う。
+2026-12-02	p16-clinical-researcher	b017	build-review	0	V2	Documents/研究費/1208_1月の研究補助_作業別時間見積り.xlsx	「所内予算配分」シートの印刷2頁目で、A5:I5の結合セルが印刷範囲A1:H11を越え、原稿の「宛先：藤田 典美」と「単位：時間」を記した上部欄が印刷から脱落している。
+2026-12-02	p16-clinical-researcher	b017	build-review	0	V2	Documents/研究費/1212_研究補助の作業控え_1月用.xlsx	印刷3ページすべてで、6列の明細表がF列で終わる一方、見出し帯だけが見出し・記入欄のないG6:H6に延び、未使用の型の列が印刷に残っている。
+2026-12-02	p16-clinical-researcher	b017	build-review	0	V2	Documents/事務局運営/1212_原控えの引継ぎ票.pdf	受領簿・送付票の部分が黒罫の3列表になっており、指定型の項目ごとの「確認」「備考」欄とくすみ紅の区切り罫が原紙にない。
+2026-12-02	p16-clinical-researcher	b017	build-review	0	V2	Documents/事務局メモ/1212_照合席の年明け引継ぎ.docx	「申し送り」の表がKRC Research TableではなくTableGridで、見本の赤紫地に白文字の列見出しとくすみ紅の横罫が、淡色地に黒文字と黒い格子罫に変わっている。
+2026-12-02	p16-clinical-researcher	b017	build-review	0	V2	Documents/事務局運営/1202_研究補助の曜日別作業案_木村さん.docx	全2頁のヘッダで、相談書の型にあるセンター名の左の円形ロゴが欠落している。
+2026-12-02	p16-clinical-researcher	b017	build-review	0	V2	Desktop/1204_研究補助の配置協議_下書き.docx	1頁目のヘッダで、相談書の型にあるセンター名の左の円形ロゴが欠落している。
+2026-12-02	p16-clinical-researcher	b017	build-review	0	V1	Desktop/1205_研究補助の配置協議_木村さん赤字.docx	1頁目「配置の案」の「午前を分ける」は4セル内の文字だけに削除履歴があり、承認後も空の表行が残るため、原稿が指定する案の行の削除にならない。V2として全2頁のヘッダでセンター名の左の円形ロゴも欠落している。
+2026-12-02	p16-clinical-researcher	b017	build-review	1	V1	Documents/研究費/1208_1月の研究補助_作業別時間見積り.xlsx	「所内予算配分」の印刷2頁目に宛先・単位が復元され、見積り74時間と所内予算800時間の式と結果も一致するが、印刷1頁目のA2の表題が「1月見積り」で、原稿の「1月の研究補助　作業別時間見積り」が欠落している。

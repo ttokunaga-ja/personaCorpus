@@ -272,7 +272,7 @@ p02-site-reliability-engineer	b014	2026-12-01	29	3	1	1	0	accepted	5947.12
 p04-ml-research-engineer	b014	2026-12-01	26	7	1	4	0	done	12340.34
 p12-support-success-lead	b015	2026-12-01	34	9	5	11	0	done	13165.81
 p14-finance-controller	b018	2026-12-01	36	5	11	0	0	accepted	17570.51
-p01-software-engineer	b015	2026-12-01	34	6	3	1	0	failed	9460.87
+p01-software-engineer	b015	2026-12-01	34	6	4	1	0	accepted	17594.43
 p16-clinical-researcher	b016	2026-12-01	26	6	7	0	0	accepted	13288.39
 p08-product-manager	b013	2026-12-01	27	3	6	2	0	accepted	8253.27
 p15-recruiter-people-ops	b015	2026-12-01	30	0	7	0	0	accepted	8816.61
@@ -283,4 +283,4 @@ p17-construction-project-manager	b014	2026-12-01	0	0	0	0	0	failed	708.40
 p18-manufacturing-quality-engineer	b016	2026-12-01	0	0	0	0	0	failed	1209.44
 p08-product-manager	b014	2026-12-01	0	0	0	0	0	failed	508.26
 p10-management-consultant	b013	2026-12-01	0	0	0	0	0	failed	1840.81
-p16-clinical-researcher	b017	2026-12-01	30	0	0	0	0	failed	2552.18
+p16-clinical-researcher	b017	2026-12-01	30	4	7	1	0	done	10232.43
