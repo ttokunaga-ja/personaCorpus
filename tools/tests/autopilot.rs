@@ -1989,3 +1989,40 @@ fn a_short_roadmap_row_needs_the_prefix_or_a_matching_accepted_reproduction() {
         );
     }
 }
+
+#[test]
+fn a_pause_stops_the_loop_until_start_and_a_reserved_pause_outlives_the_reset() {
+    let f = Fixture::new();
+    f.roadmap(None);
+    f.cli(&["pause"]);
+    f.once();
+    assert_eq!(f.called("batch", "start"), 0);
+    let status = f.cli(&["status", "--target", "30"]);
+    assert!(status.contains("一時停止"), "{status}");
+    f.cli(&["start"]);
+    assert!(!f.r.join("scratch/autopilot/pause").exists());
+    f.once();
+    assert_eq!(f.called("batch", "start"), 1);
+    // Reserved at a usage: the loop pauses itself when the usage is reached,
+    // and the pause stays after the window resets.
+    let mut g = Fixture::new();
+    let sessions = codex_usage(&g, 50.0, 4_000_000_000);
+    g.env.push((
+        "AUTOPILOT_CODEX_SESSIONS".into(),
+        sessions.to_string_lossy().into_owned(),
+    ));
+    g.roadmap(None);
+    g.cli(&["pause", "--at-usage", "90"]);
+    g.once();
+    let log = fs::read_to_string(g.r.join("scratch/autopilot/log.tsv")).unwrap_or_default();
+    assert_eq!(g.called("batch", "start"), 1, "{log}");
+    assert!(!g.r.join("scratch/autopilot/pause").exists());
+    codex_usage(&g, 100.0, 4_000_000_000);
+    g.once();
+    assert!(g.r.join("scratch/autopilot/pause").exists());
+    codex_usage(&g, 2.0, 1_000);
+    g.once();
+    assert!(g.r.join("scratch/autopilot/pause").exists());
+    let log = fs::read_to_string(g.r.join("scratch/autopilot/log.tsv")).unwrap();
+    assert!(log.contains("pause"), "{log}");
+}

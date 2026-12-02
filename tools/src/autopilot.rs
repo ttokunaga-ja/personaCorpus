@@ -66,6 +66,15 @@ enum Action {
         #[arg(long)]
         recheck: bool,
     },
+    /// Pause at once: no new Codex session starts anywhere (batch stages,
+    /// audits, coordinator), running sessions finish and their batches wait;
+    /// the loop does nothing (no acceptance). Lasts until `start`. With
+    /// --at-usage, the loop pauses itself once the Codex usage reaches it, and
+    /// stays paused after the window resets.
+    Pause {
+        #[arg(long)]
+        at_usage: Option<f64>,
+    },
     /// Reserve the next stage's target: it starts once every persona is within
     /// one batch of its current goal.
     Next {
@@ -719,6 +728,10 @@ impl Pilot {
         if self.home.join("stop").exists() {
             reasons.push("stop".into())
         }
+        if self.home.join("pause").exists() {
+            reasons.push("一時停止（新しい Codex のセッションを起動しない。`start` で再開）".into())
+        }
+
         if self.low_space()? {
             reasons.push("空き容量30GB未満".into())
         }
@@ -784,6 +797,11 @@ impl Pilot {
         read(&self.home.join("next-target"))
             .ok()
             .and_then(|t| t.trim().parse::<i64>().ok())
+    }
+    fn pause_at(&self) -> Option<f64> {
+        read(&self.home.join("pause-at"))
+            .ok()
+            .and_then(|t| t.trim().parse::<f64>().ok())
     }
     fn usage_stop(&self) -> Option<f64> {
         read(&self.home.join("usage-stop"))
@@ -1728,6 +1746,22 @@ impl Pilot {
         {
             bail!("自動運転は main で実行する")
         }
+        if let Some(limit) = self.pause_at() {
+            let now = chrono::Utc::now().timestamp();
+            if let Some(w) = self
+                .usage
+                .iter()
+                .find(|w| w.used >= limit && w.resets_at.is_none_or(|r| now < r))
+            {
+                fs::write(self.home.join("pause"), "")?;
+                fs::remove_file(self.home.join("pause-at"))?;
+                let text = format!("Codex の利用枠（{}）{}% が {limit}% に達した", w.label(), w.used);
+                self.log("pause", "", "", &text)?;
+            }
+        }
+        if self.home.join("pause").exists() {
+            return Ok(());
+        }
         // Another Codex account: its limits replace the old account's. A wait
         // for the old account's usage limit and a recheck mark no longer apply.
         let login = login_time();
@@ -2595,10 +2629,12 @@ impl Pilot {
             if live { "稼働中" } else { "停止" }
         );
         println!(
-            "Codex の利用枠: {} / 安全な停止: {}",
+            "Codex の利用枠: {} / 安全な停止: {} / 一時停止の予約: {}",
             self.usage_text(),
             self.usage_stop()
-                .map_or("なし".to_string(), |l| format!("{l}% 以上"))
+                .map_or("なし".to_string(), |l| format!("{l}% 以上")),
+            self.pause_at()
+                .map_or("なし".to_string(), |l| format!("{l}% に達したら"))
         );
         if let Some(next) = self.next_target() {
             println!("次の段階: 全 persona が目標まで 30 件未満になったら --target {next} に進む");
@@ -2731,6 +2767,24 @@ fn execute(a: Action) -> Result<i32> {
                     .map_or("なし".to_string(), |l| format!("{l}% 以上"))
             );
         }
+        Action::Pause { at_usage } => {
+            fs::create_dir_all(&pilot.home)?;
+            match at_usage {
+                Some(limit) => {
+                    if !(0.0..=100.0).contains(&limit) {
+                        bail!("--at-usage は 0〜100")
+                    }
+                    fs::write(pilot.home.join("pause-at"), format!("{limit}\n"))?;
+                    pilot.log("pause-at", "", "", &format!("{limit}%"))?;
+                    println!("利用枠が {limit}% に達したら一時停止する");
+                }
+                None => {
+                    fs::write(pilot.home.join("pause"), "")?;
+                    pilot.log("pause", "", "", "ユーザー")?;
+                    println!("一時停止した。動いている Codex のセッションは提出まで続き、新しいセッションは起動しない");
+                }
+            }
+        }
         Action::Next { target, clear } => {
             // A file, not the loop's state: a running loop would overwrite it.
             let path = pilot.home.join("next-target");
@@ -2802,15 +2856,19 @@ fn execute(a: Action) -> Result<i32> {
                     regex(r"^autopilot(?:-r\d+)?$").is_match(n) && ACTIVE.contains(&s.as_str())
                 })
             {
+                let paused = clear_pause(&pilot.home)?;
                 let stop = pilot.home.join("stop");
-                if stop.exists() {
-                    fs::remove_file(stop)?;
+                if stop.exists() || paused {
+                    if stop.exists() {
+                        fs::remove_file(stop)?;
+                    }
                     println!("自動運転は起動済み（停止の指示を解除した）");
                 } else {
                     println!("自動運転は起動済み");
                 }
                 return Ok(0);
             }
+            clear_pause(&pilot.home)?;
             for n in ["stop", "stop-now"] {
                 let p = pilot.home.join(n);
                 if p.exists() {
@@ -2897,6 +2955,18 @@ fn execute(a: Action) -> Result<i32> {
         }
     }
     Ok(0)
+}
+/// `start` lifts a pause and a reserved one; true if there was any.
+fn clear_pause(home: &Path) -> Result<bool> {
+    let mut any = false;
+    for n in ["pause", "pause-at"] {
+        let p = home.join(n);
+        if p.exists() {
+            fs::remove_file(p)?;
+            any = true;
+        }
+    }
+    Ok(any)
 }
 pub fn run(args: &[String]) -> i32 {
     let cli = match Cli::try_parse_from(

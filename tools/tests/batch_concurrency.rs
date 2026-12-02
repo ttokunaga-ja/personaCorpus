@@ -468,3 +468,20 @@ fn auxiliary_process_group_death_releases_global_slot() {
         thread::sleep(Duration::from_millis(10));
     }
 }
+#[test]
+fn a_pause_holds_new_codex_sessions_until_it_is_lifted() {
+    let f = Fixture::new();
+    f.planned();
+    let before = f.lines("contexts.jsonl").len();
+    let pause = f.root.join("scratch/autopilot/pause");
+    write(&pause, "");
+    let mut c = f.command(&["run", "p01", "b001"], "ok");
+    c.stdout(Stdio::piped()).stderr(Stdio::piped());
+    let mut child = c.spawn().unwrap();
+    thread::sleep(Duration::from_millis(1500));
+    assert!(child.try_wait().unwrap().is_none(), "batch ran while paused");
+    assert_eq!(f.lines("contexts.jsonl").len(), before, "a Codex session started while paused");
+    fs::remove_file(&pause).unwrap();
+    completed(child);
+    assert!(f.lines("contexts.jsonl").len() > before);
+}

@@ -610,7 +610,13 @@ fn slot(root: &Path) -> Result<File> {
                 .open(folder.join(i.to_string()))
         })
         .collect::<std::io::Result<_>>()?;
+    // `bin/autopilot pause`: wait here, before a new Codex session starts.
+    let pause = root.join("scratch/autopilot/pause");
     loop {
+        if pause.exists() {
+            thread::sleep(Duration::from_secs(1));
+            continue;
+        }
         for (i, f) in handles.iter().enumerate() {
             if FileExt::try_lock_exclusive(f).is_ok() {
                 let f = handles.into_iter().nth(i).unwrap();
