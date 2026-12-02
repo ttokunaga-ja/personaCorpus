@@ -37,7 +37,11 @@
       \end{tabularx}}}\par}
   \medskip}
 \newcommand{\ReviewPoint}[2]{%
-  \Needspace{4\baselineskip}%
-  \par\medskip{\bfseries\color{PressBlue}#1\par}\nopagebreak
+  \par
+  % Preserve the no-break link from a section heading to its first point.
+  \if@nobreak\else\Needspace{4\baselineskip}\fi
+  \medskip
+  {\interlinepenalty\@M\noindent{\bfseries\color{PressBlue}#1}\par}%
+  \nobreak\@afterheading
   \noindent #2\par}
 \endinput

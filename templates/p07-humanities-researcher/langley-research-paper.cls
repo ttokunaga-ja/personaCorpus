@@ -3,8 +3,9 @@
 \LoadClass[11pt,a4paper]{article}
 \RequirePackage[left=26mm,right=24mm,top=29mm,bottom=23mm,headheight=16pt,headsep=8mm,footskip=11mm]{geometry}
 \RequirePackage{fontspec,luatexja-fontspec,xcolor,graphicx,fancyhdr,titlesec,tabularx}
-% Keep Latin curly quotes in the proportional Latin font.
-\ltjdefcharrange{10}{"2018-"2019,"201C-"201D}
+% Treat German opening quotes as Latin too, so LuaTeX-ja cannot break
+% between the quote and the following Latin word.
+\ltjdefcharrange{10}{"2018-"201A,"201C-"201E}
 \ltjsetparameter{jacharrange={-10}}
 \setmainfont{Liberation Serif}
 \setsansfont{Liberation Serif}

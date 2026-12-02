@@ -265,3 +265,20 @@
 - 閲覧照会② 2024-11-05 13:34 GMT（14:34 CET）、Camille → Judith、件名「Re: Consultation des cartons 13 et 14」。①の葉指定を引用し予約枠と窓口渡しを回答。添付なし。
 - 読み合わせ依頼 2024-11-12 09:32 GMT、Judith → Julie、件名「Room wording for Thursday」。箱14の218–219・220–221の両スキャンPDFを添付。
 - 章稿送付 2024-11-21 15:56 GMT、Judith → Roger、件名「Chapter 3 rooms and keys」。章稿 v0.3 の DOCX と所在注別紙のテキストPDFを添付。
+
+## Saint-Aubin-sur-Rive の印刷物の予約・注文・初回調達
+
+- Camille Laurent が2024年12月3日に箱12 CR/12/B 065r–072rの各表1面を紙便で発送し、Judith Morris が5日午前に York で8枚を受領した。会計系列に綴じ込まれた紙片の閲覧用複写で、公表・転載の許諾は含まない。
+- 1868年3月4日の065rは Elisabeth Kern『Lesestücke für den Sonntag』初版、3月31日締切で希望12部。3月12日の066rは Friedrich Mertens『Kleine Gewerbekunde』第2版、4月10日締切、印刷条件は全体で50部、Saint-Aubin の希望は8部。
+- 1868年3月6日の067rは Anna Reuter『Briefe für den Leseabend』、版表示なし、3月20日締切で希望10部。065r–067rの3題は募集・希望までで記録が途切れ、希望計30部は注文・購入・受取の数に入れない。
+- 1868年4月14日の068rで会の書記が取次へ Lesebuch am Fluss（Livre de lecture au bord du fleuve）第2版6部、Werkstattblätter（Feuilles de l’atelier）初版4部、Abendlesungen（Lectures du soir）第2版3部を注文。余白の4月15日は注文書の発送日。
+- 1868年4月21日の069rで同じ書記が Dorfchronik（Chronique du village）初版2部、Lesekalender 1868（Calendrier de lecture pour 1868）初版5部を追加注文。暦は初版指定で、品切れなら照会し、取次の判断で代替しない。
+- 1868年4月27日の070rは Lesebuch am Fluss 第2版6部と Werkstattblätter 初版3部、5月2日の071rは Abendlesungen 第2版2部と Dorfchronik 初版2部の受取。後者の控えは4月14日と21日の注文をまたぐ。
+- 1868年7月9日の072rは Lesekalender 1868 第2版5部の受取。4月21日との差は79日で、初版注文を指す記載も代替承諾も確認できないため、対応受取には加えない。
+- 8題のうち注文を確認できるのは5題計20部、同じ注文への受取を時期と版で照合できるのは4題計13部。Werkstattblätter と Abendlesungen の残各1部、暦初版5部の受取は未確認で、未着の確定や精算の裏付けまでは得ていない。
+- Judith と Stefan Albrecht は2024年12月12日10:00–11:15 GMT、York の長机で8題を読み合わせた。題だけで結んだ試算の18部（13＋暦の第2版5）を取り下げ、版と時期を併記して受取を確認した。
+- 第4章差込み LHT-20241209-CHP-001 は12月9日の v0.1（希望30部と注文20部を合わせ50部買い付けたと誤記）、16日10:18 GMT の Stefan の Word コメント入り v0.2、17日の Judith の v0.3。20日14:20–14:45 GMT に Judith と Roger Hewitt が York で v0.3 の初回調達節への挿入を確認した。
+- 複写依頼① 2024-12-02 10:14 GMT、Judith → Camille、件名「Pièces du carton 12」。065r–072rの版記・余白も含む複写を依頼、添付なし。
+- 複写返信② 2024-12-03 11:32 GMT（12:32 CET）、Camille → Judith、件名「Re: Pièces du carton 12」。①の葉と余白の照会を引用し、同日午後の発送を回答。添付なし。
+- 読み合わせ依頼 2024-12-11 09:09 GMT、Judith → Stefan <stefan@langley-history.example>、件名「Reading the order slips」。Questions for the December reading.pdf と Lesekalender - edition lines.jpg を添付。
+- 差込み送付 2024-12-19 10:06 GMT、Judith → Roger <roger@langley-history.example>、件名「Chapter 4 acquisition pages」。Chapter 4 - Acquisition.docx、Print and supply - Source passages.pdf、Titles and editions.csv を添付。

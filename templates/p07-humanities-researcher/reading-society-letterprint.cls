@@ -20,4 +20,8 @@
   \noindent #3\par}
 \newcommand{\LetterClosing}[2]{%
   \par\medskip\begin{flushright}#1\\[3pt]\MakeUppercase{#2}\end{flushright}}
+\newcommand{\LetterEndorsement}[1]{%
+  \par\medskip\begingroup\small\raggedleft
+  \noindent\parbox{0.36\linewidth}{\raggedright
+    \rule{14mm}{0.4pt}\par\smallskip #1}\par\endgroup}
 \endinput
