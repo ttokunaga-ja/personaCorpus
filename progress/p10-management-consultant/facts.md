@@ -341,3 +341,39 @@
 - 5月2日11:19 Nicholas→Colin「Timing fields for the review」（項目辞書 XLSX 添付）→5月6日09:21 Colin→Nicholas「Re: Timing fields for the review」（元メールを引用、今回の添付なし）。
 - 5月16日11:12 Nicholas→Colin「Papers for Monday’s agreement」。見積説明 PDF と人日配分 XLSX を添付。
 - 5月19日12:18 Colin→Nicholas、Cc Elizabeth・Joanne「Purchasing review agreement」。署名済み契約スキャン PDF を添付。
+
+## Meadowbank の購買面談と交代時の回付確認
+
+- 5月20日10:00に Colin・Nicholas・Neha・Oliver・Connor が開始を確認。Oliver は Site 01〜03 に各4面談を割り当て、Colin が各施設の窓口と調整した。
+- 5月29日の Site 02 施設事務面談で、Neha と担当者が受付控え・行区分・承認台帳・発注を書き、遅い受付を置くトレーと引継ぎを疑問として欄外に残した。Nicholas は11:18に紙を撮影。
+- 6月25日14:00の Colin・Nicholas・Neha・Oliver の確認で、7月1日から既存3施設で各班の交代時に未回付の購買行を1回読み合わせると決めた。受付控えと承認台帳の記録方法は維持した。
+- 7月21日10:00の週次確認に Colin・Nicholas・Oliver・Neha が出席。予定12枠中9枠実施、未実施は7月8日の Site 01 遅番受付、10日の Site 02 夕方承認当番、17日の Site 03 の金曜引継ぎ担当への聞き取り。
+- Colin と Nicholas は通常担当の3班を含めてから最終提言を出すと決め、7月28日を進捗のみ、8月4日10:00を結果会とした。再訪は Oliver が7月23日15:30（Site 01）、24日16:00（Site 02）、25日15:00（Site 03）に行い、計12枠を完了。
+- 再訪では、Site 01 は遅番も受付時刻を控えに記す、Site 02 は承認決裁と後の入力を分ける、Site 03 は金曜から持ち越しても受付時刻を維持すると確認。原時刻の採否は各班の説明と別に原記録で確認する。
+
+## Meadowbank の受付から購買承認までの期間比較
+
+- 基準群は5月20日〜6月13日受付（6月20日14:05 BST の抜粋）、試行群は7月1〜18日受付（7月25日16:50 BST の抜粋）。Colin が施設側で受付窓への所属を確認して各13購買行を抽出。受領 CSV は契約どおりの4列とし、時分付きの原時刻は +01:00 を保持する。
+- 両端の原時刻が確認済みで順序が正しい行を算入し、受付から購買承認までの24時間を1暦日とする。土日・交代時の滞留も含め、発注への引渡しと転記は計測端点に使わない。
+- 各群の算入件数は Site 01／02／03 の順に3／3／5、合計11。施設別中央値は基準群4.0／5.0／8.0日、試行群2.5／3.2／4.5日。旧表 v0.2 は3施設の中央値を単純平均し、表示値を5.7／3.4日とした。
+- 基準群の除外は Site 02 / B-091（受付日付のみ）と Site 03 / B-097（承認が受付より前で原時刻を確定できず）。試行群は Site 01 / P-116（基準時点で承認待ち、承認欄空欄）と Site 03 / P-118（承認済みだが受付控え未確認、受付欄空欄）。欠落を推定で埋めない。
+- Site 02 / P-109 は7月7日09:00受付、10日13:48承認で76時間48分。7月10日18:03は台帳入力。7月29日に Colin が両原時刻と4除外の状態を回答し、スナップショットの確定時刻を差し替える行はなかった。
+- 7月28日10:00の進捗確認は Colin・Nicholas・Oliver。面談完了と7月抜粋の受領を確認し、5行照会の回答を翌日15:00までとした。承認日数はこの会議では提示しなかった。
+- Connor は7月30日に旧 v0.2 を取り下げ、HRA-MEA-BUY-TIM-2025-001 v1.0 に2群26行と採否を保存。各群の算入11行を3施設一緒に並べたときの第6位は120時間／76時間48分、表示中央値は5.0日／3.2日。Deepa が同日に独立検算した。
+- 結果会資料 HRA-MEA-BUY-BRF-2025-010 は7月31日 Nicholas の v0.3、同日 Elizabeth が更新した v0.4、8月4日 Nicholas の v1.0。1.8日は観測差とし、交代時の読み合わせ単独の効果とは断定しない。
+
+## Meadowbank の購買結果と月次点検の受領
+
+- 8月4日10:00の結果会は Colin・Nicholas・Neha・Oliver・Connor。3施設で読み合わせを継続し、8月受付分を施設事務が9月4日12:00 BST時点の4列と未確定の行参照にまとめ、Colin が9月5日に初回点検する。承認待ちと欠測・逆転は理由別に確認し、中央値は全施設の算入行から出す。
+- 引渡しは Holt の提言 HRA-MEA-BUY-NTE-2025-002 v1.0、Colin の施設事務用記入例 MBC-OPS-PUR-EX-2025-002 Issue 1、月次点検 HRA-MEA-BUY-TIM-2025-002 v1.0 の3点。記入例と点検表には P-109 の算入例と P-116 の承認待ち例を使う。
+- Colin は8月4日14:18に最終納入物の受領を確認。契約の30暦日を適用し、Holt の作業用抜粋は9月3日までに削除する。8月4日の手控えは期限の記録で、削除実績は記さない。
+
+## Meadowbank の再訪・原時刻照会・点検資料のメール
+
+- 全通 BST（+01:00）。Holt は nicholas、oliver、neha、connor @holt-reeves.example、Colin は colin@meadowbank-care.example。
+- 6月20日14:23 Colin→Nicholas、Cc Connor「Baseline receipt and approval lines」（基準群 CSV 添付）。
+- 7月21日08:48 Oliver→Nicholas、Cc Neha「Three interview slots still open」（添付なし）。
+- 7月21日11:27 Nicholas→Colin、Cc Oliver・Neha「Review date and the three return visits」→7月22日09:06 Colin→Nicholas、Cc Oliver・Neha「Re: Review date and the three return visits」（先信を引用、両通添付なし）。
+- 7月25日17:04 Colin→Nicholas、Cc Connor「Trial receipt and approval lines」（試行群 CSV 添付）。
+- 7月28日11:18 Connor→Colin、Cc Nicholas「Questions on five purchasing lines」（照会 DOCX 添付、回答期限7月29日15:00）→7月29日14:46 Colin→Connor、Cc Nicholas「Re: Questions on five purchasing lines」（先信を引用、今回の添付なし）。
+- 8月4日11:34 Nicholas→Colin、Cc Neha・Connor「Purchasing findings and monthly check」（提言 PDF・記入例 PDF・点検 XLSX 添付）→同日14:18 Colin→Nicholas、Cc Neha・Connor「Re: Purchasing findings and monthly check」（先信を引用、今回の添付なし）。

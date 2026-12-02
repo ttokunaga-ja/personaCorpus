@@ -2,6 +2,7 @@
 \ProvidesClass{marston-bench-card}[2024/11/21 Marston production bench card]
 \LoadClass{marston-work-standard}
 
+\hypersetup{pdfduplex=DuplexFlipLongEdge}
 \geometry{a5paper,top=21mm,bottom=15mm,left=12mm,right=12mm,headheight=22pt,headsep=5mm,footskip=8mm}
 \setlength{\headwidth}{\textwidth}
 \fancyhead[L]{\mcmark\hspace{2mm}\textcolor{mcblue}{\textbf{Marston Carton Packaging Ltd}}}

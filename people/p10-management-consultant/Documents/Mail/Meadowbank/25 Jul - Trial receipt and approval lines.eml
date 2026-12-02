@@ -1,0 +1,52 @@
+From: Colin Houghton <colin@meadowbank-care.example>
+To: Nicholas Hargreaves <nicholas@holt-reeves.example>
+Cc: Connor Atkinson <connor@holt-reeves.example>
+Date: Fri, 25 Jul 2025 17:04:00 +0100
+Subject: Trial receipt and approval lines
+Message-ID: <82271c0533f14cd8b4745baa864d5f38@meadowbank-care.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============6002554548689822968=="
+
+--===============6002554548689822968==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Nicholas,
+
+The July extract is attached. It covers 13 routine replenishment lines for th=
+e 1=E2=80=9318 July receipt window, using the same four fields as in June. Th=
+e file is the position at 16:50 BST today, 25 July.
+
+For the checks, could you keep Site 03 P-118, which shows an approval but has=
+ no receipt time, separate from Site 01 P-116, which has a receipt time and a=
+ blank approval field? I'll need to check the receipt copy for the first and =
+approval status at the cut-off for the second. I've left both gaps in the ext=
+ract.
+
+Best,
+Colin
+
+--===============6002554548689822968==
+Content-Type: text/csv
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="25 Jul - Trial timing extract.csv"
+MIME-Version: 1.0
+
+U2l0ZSBjb2RlLFB1cmNoYXNpbmcgbGluZSByZWYsUmVjZWl2ZWQgYXQsUHVyY2hhc2UgYXBwcm92
+ZWQgYXQKU2l0ZSAwMSxQLTEwMSwyMDI1LTA3LTAxVDA5OjAwOjAwKzAxOjAwLDIwMjUtMDctMDJU
+MjE6MDA6MDArMDE6MDAKU2l0ZSAwMSxQLTEwMiwyMDI1LTA3LTAzVDA5OjAwOjAwKzAxOjAwLDIw
+MjUtMDctMDVUMjE6MDA6MDArMDE6MDAKU2l0ZSAwMSxQLTEwMywyMDI1LTA3LTA3VDA5OjAwOjAw
+KzAxOjAwLDIwMjUtMDctMTBUMTM6NDg6MDArMDE6MDAKU2l0ZSAwMSxQLTExNiwyMDI1LTA3LTE4
+VDEwOjAwOjAwKzAxOjAwLApTaXRlIDAyLFAtMTA3LDIwMjUtMDctMDJUMDk6MDA6MDArMDE6MDAs
+MjAyNS0wNy0wNVQwOTowMDowMCswMTowMApTaXRlIDAyLFAtMTA5LDIwMjUtMDctMDdUMDk6MDA6
+MDArMDE6MDAsMjAyNS0wNy0xMFQxMzo0ODowMCswMTowMApTaXRlIDAyLFAtMTEwLDIwMjUtMDct
+MDhUMDk6MDA6MDArMDE6MDAsMjAyNS0wNy0xMVQyMTowMDowMCswMTowMApTaXRlIDAzLFAtMTEx
+LDIwMjUtMDctMDFUMDk6MDA6MDArMDE6MDAsMjAyNS0wNy0wNFQxMToyNDowMCswMTowMApTaXRl
+IDAzLFAtMTEyLDIwMjUtMDctMDNUMDk6MDA6MDArMDE6MDAsMjAyNS0wNy0wN1QwOTowMDowMCsw
+MTowMApTaXRlIDAzLFAtMTEzLDIwMjUtMDctMDRUMDk6MDA6MDArMDE6MDAsMjAyNS0wNy0wOFQy
+MTowMDowMCswMTowMApTaXRlIDAzLFAtMTE0LDIwMjUtMDctMDdUMDk6MDA6MDArMDE6MDAsMjAy
+NS0wNy0xMlQwOTowMDowMCswMTowMApTaXRlIDAzLFAtMTE1LDIwMjUtMDctMDhUMDk6MDA6MDAr
+MDE6MDAsMjAyNS0wNy0xNFQwOTowMDowMCswMTowMApTaXRlIDAzLFAtMTE4LCwyMDI1LTA3LTE4
+VDE0OjAwOjAwKzAxOjAwCg==
+
+--===============6002554548689822968==--

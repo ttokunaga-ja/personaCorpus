@@ -364,7 +364,7 @@ def finish_phase_sheet(sheet, last_row):
 
 `tex:marston-bench-card.cls` は同じディレクトリの `marston-work-standard.cls` からロゴ・色・書体・版管理を引き継ぐ。LuaLaTeX のプリアンブルで `\mccontrol{早見表番号}{版}{発効日}{発行者}` を設定する。早見表の番号は `MCP-OPS-QRC-<西暦4桁>-<連番3桁>`。参照する作業標準の番号・版は本文に置く。
 
-本文は `\mcbface{Front}{表面タイトル}` で送出側を始め、`\newpage` の直後に `\mcbface{Back}{裏面タイトル}` で受取側を始める。各面の操作は `\mcbaction{短い見出し}{手順本文}` で組む。テンプレートのディレクトリを `TEXINPUTS` に追加して末尾を `:` にし、`bin/tex` でテキスト PDF にする。両面印刷用の A5 縦2頁で、用紙端の切れや3頁目へのあふれがないことを確かめる。
+本文は `\mcbface{Front}{表面タイトル}` で送出側を始め、`\newpage` の直後に `\mcbface{Back}{裏面タイトル}` で受取側を始める。各面の操作は `\mcbaction{短い見出し}{手順本文}` で組む。テンプレートのディレクトリを `TEXINPUTS` に追加して末尾を `:` にし、`bin/tex` でテキスト PDF にする。型は PDF の印刷設定（`/ViewerPreferences /Duplex /DuplexFlipLongEdge`）に両面・長辺とじを指定する。A5 縦2頁で、用紙端の切れや3頁目へのあふれがないことを確かめる。
 
 ## Pioneer 発行の例外申請要領 PDF
 
@@ -479,3 +479,37 @@ LuaLaTeX の入力に `\documentclass{meadowbank-purchasing}` を指定し、プ
 - **契約書**は当事者と発効、対象と期間、成果物と責務、データ提供と除外、固定報酬、範囲変更の条項に本文を置く。章番号は `\mbcsection{1. Parties and effective date}` のように見出しに含める。末尾の `\mbcsignatures{Colin の氏名と役職}{署名日}{署名画像}{Holt 側署名者の氏名と役職}{署名日}{署名画像}` は両社を横に並べる。署名画像は実行専用の作業フォルダに置き、画像名か絶対パスを渡す。空の原紙を作る場合は画像引数を空にする。手書き欄の成形は `prompts/build.md` の手順に従う。
 
 型のディレクトリを末尾コロン付きで `TEXINPUTS` に加えて `bin/tex <入力.tex> <出力.pdf>` で組む。要領と記入見本はテキスト層を保持する。契約書は筆跡を載せた原紙を `bin/scan <原紙.pdf> <署名済み.pdf> --quality 85` に通す。すべての出力を `bin/render` で全ページ点検する。
+
+## Meadowbank の面談・承認日数の検証と引継ぎ（b013）
+
+| 文書 | 使う型と成形 |
+|---|---|
+| 許可済み受付・承認抜粋 | Meadowbank の CSV。受領時の `Site code`、`Purchasing line ref`、`Received at`、`Purchase approved at` の4列を保つ。原時刻のオフセットと空欄を保持する |
+| 面談の空き枠・再訪案 | Oliver の `Working sheet`。施設・班、当初枠、実施状況、候補枠、確認先を置き、候補と確定を区別する |
+| 施設への聞き返し | `holt-handoffs.docx`（`EV`）。施設コードと購買行参照、どちらの原時刻をどの控えで確認するか、Colin への照会と回答の状態を示す |
+| 延期判断と結果会 | `holt-diagnosis.pptx`（`BRF`）で別々の資料を作る。7月21日の資料は予定12件中の未実施3件、再訪と1週延期の判断。8月4日の資料は対象行を合わせた中央値、承認日数の照合根拠、月次点検の引継ぎを示す |
+| 施設担当への記入例 | Colin 発行の `tex:meadowbank-purchasing.cls`（`EX`）。上記の記入見本と同じ3節で、受付控え・承認台帳と照合して月次点検に渡せる項目を示す |
+| 面談で描いた回付経路 | Pictures の JPG。面談時の紙上の回付図を扱う。資料へ載せる場合は `Process Figure` を使い、図の縦横比を保つ |
+
+### Excel — 3施設の購買承認日数
+
+`holt-whitfield-pilot.xlsx` を別名で開き、`Approval cases` を `Request timings`、`Days comparison` を `Median comparison` に改名する。`Hold reconciliation` はこのブックから外す。番号は `HRA-MEA-BUY-TIM-<年>-<3桁>`。管理欄の記入例は `HRA-MEA-BUY-TIM-2025-001 v1.0`、`04 Aug 2025`、`Connor Atkinson`。A2・A4・D4・F4 とフッタは前述の Whitfield 試行の型と同じ方法で埋める。
+
+6行目の見出しを書き換え、7行目から実データ分だけ明細を作る。スタイル名の前に `Holt ` を付けて指定する。
+
+| 列 | Request timings | Median comparison |
+|---|---|---|
+| A | Ref. / `Index` | Cohort / `Text` |
+| B | Purchasing line ref / `Text` | Sites / `Text` |
+| C | Cohort / `Text` | Observation window / `Text` |
+| D | Site code / `Text` | Start event / `Text` |
+| E | Received at / `Timestamp` | End event / `Text` |
+| F | Purchase approved at / `Timestamp` | Included cases / `Total Count` |
+| G | Treatment / evidence / `Text` | Median days / `Total Hours` |
+| H | Elapsed days / `Days` | Basis / `Text` |
+
+数値見出しは明細の A・H と比較の F・G に `Holt Number Header`、ほかは `Holt Text Header`。明細の E・F は幅28を起点とし、行高は32 pt以上で調整する。原時刻とオフセットは CSV に残し、経過時間を引き算する E・F は同じ時間基準の Excel 日時値にそろえ、見出しか注記に基準を明記する。24時間を1日とする場合の H7 は `=IF(AND(G7="Included",ISNUMBER(E7),ISNUMBER(F7),F7>=E7),F7-E7,"")`。承認待ち、欠測、日付のみ、時刻逆転などで算入できない行は G に理由を書き、H は空表示とする。両端が確認できた実測ゼロは数値のまま残す。
+
+明細を比較区分ごとの連続した行にまとめ、各区分に Site 01〜03 の対象行を含める。比較表には区分ごとの集計行を作る。例えば対象区分の明細範囲が7〜15行なら、F7 に `=COUNT('Request timings'!H7:H15)`、G7 に `=IF(F7=0,"",MEDIAN('Request timings'!H7:H15))`。別の区分にはその区分の範囲を指定し、明細の並べ替えや追加の後は参照先を照合する。全施設の算入行から中央値を出し、日数は表示時に小数1桁にする。H に算入条件・明細への参照を書き、注記で施設別中央値の平均を用いた旧表の取下げと訂正理由を説明する。確認済みの比較は 5.0 日から 3.2 日。
+
+注記は最後のデータ行の次で A:H を結合し `Holt Note` を適用し、27 pt以上にする。明細のフィルタは `A6:H<明細最終行>`。印刷は A4 横、横1ページ・縦自動で、6行目を続頁に繰り返す。各シートで `A1:H<最終行>` に印刷範囲を設定し、管理番号全文、連番・日数の右隣に続く文字、罫線と注記を全ページで点検する。
