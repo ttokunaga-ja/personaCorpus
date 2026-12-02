@@ -12,7 +12,12 @@
 \fancyhead[R]{\small 静岡工場 管理課}
 \fancyfoot[L]{\small Cedar Works | 静岡工場}\fancyfoot[R]{\small\thepage}
 \renewcommand{\headrulewidth}{0.6pt}
-\newcommand{\CountHeading}[4]{{\LARGE\bfseries\color{brand}実地棚卸票}\par\medskip 管理番号：#1\hfill 実施日：#2\par 区画：#3\hfill 票番号：#4\par}
+\NewDocumentCommand{\CountHeading}{ommmm}{%
+  {\LARGE\bfseries\color{brand}実地棚卸票}\par\medskip
+  管理番号：#2\hfill 実施日：#3\par
+  区画：#4\hfill 票番号：#5\par
+  \IfValueT{#1}{作成：#1\par}%
+}
 \newcommand{\CountTableWidth}{\dimexpr140mm+10\tabcolsep+6\arrayrulewidth\relax}
 \NewDocumentEnvironment{CountTable}{mmm}{%
   \renewcommand{\arraystretch}{2.1}%

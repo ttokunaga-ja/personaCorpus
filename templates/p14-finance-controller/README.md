@@ -21,6 +21,7 @@
 | 残高証明書 | みなと中央銀行横浜支店、小田切。月次照合用の証明原紙 | `minato-balance.cls` | A4縦、Noto Serif CJK JPとLiberation Serif。えんじ色の円と山形のロゴ、細い罫線、広い余白、右下の発行者。Cedarの緑は使わない |
 | Ledgerline帳票 | Cedar Works経理のLedgerline出力。補助元帳、照会、月次・四半期の集約試算表と照合明細 | `ledgerline-report.cls` | A4縦、Cedarの木材ロゴと深緑。右上にシステム名、横罫線中心の密度の高い表、基準日・出力日時を区別 |
 | 実地棚卸票の印刷原紙 | Cedar Works静岡工場、三枝。区画別の手書き棚卸票の原紙 | `cedar-count-sheet.cls` | A4縦、木材ロゴと深緑、Noto Sans CJK JP。品番・品名と工程・実数・単位・備考の囲み表、数えた人と確認した人の署名欄。本文幅170mm |
+| 棚卸区画図・棚札記入例 | Cedar Works静岡工場 管理課、三枝から計数者へ。区画の割当・票の回収と梱包単位の記入方法 | `cedar-stocktake-guide.cls` | A4縦、Noto Sans CJK JP。木材ロゴ、深緑 264D3C の見出しと区画枠、灰緑 59615C の本文、黄土 AE8244 の回収先枠と注記。右上に「静岡工場 管理課｜半期棚卸」、下に工場名とページ番号 |
 | 北斗合板の請求書 | 北斗合板の請求管理。紙で届く当初・訂正請求書の原紙 | `hokuto-invoice.cls` | A4縦、茶 `654B35` と墨、Noto Serif CJK JP／Liberation Serif。合板の積層を表す長方形ロゴ、中央の明朝タイトル、右寄せ管理項目、枠付き請求額、細い横罫線 |
 | 遠州金物の請求書 | 遠州金物の営業管理。紙で届く当初・訂正請求書の原紙 | `enshu-invoice.cls` | A4縦、鋼青 `384D6A` と墨、Noto Sans CJK JP／Liberation Sans。六角ナットの図形ロゴ、左寄せの大きな題と太線、白抜き請求額帯、横罫線明細 |
 | 横浜なぎさタクシーの領収証 | 横浜なぎさタクシーが乗車後に交付する紙の領収証 | `yokohama-nagisa-taxi.cls` | 幅80mmの縦長レシート、黒一色、中央に発行者と領収証の題、金額は右寄せ |
@@ -65,7 +66,7 @@
 ## 棚卸票と仕入先請求書
 
 - 棚卸集計初版・再集計、在庫調整、支払予定は `cedar-reconciliation.xlsx` を開き、原稿に従って列名・幅・式を変える。区画、品番、棚卸票参照、帳簿、実地、差異、追記照合など必要な列だけを設ける。締め工程は既存チェックリスト、CFO向け報告は既存PowerPointを使う。
-- 棚卸票は `\documentclass{cedar-count-sheet}` を指定し、`\CountHeading{管理番号}{実施日}{区画}{票番号}` で管理欄を作る。管理番号体系は `CW-SZ-YYYYMM-COUNT-連番`。実際の番号は計画で確定する。
+- 棚卸票は `\documentclass{cedar-count-sheet}` を指定し、`\CountHeading[作成者]{管理番号}{実施日}{区画}{票番号}` で管理欄を作る。原稿に作成者欄がない用紙は角括弧を省く。管理番号体系は `CW-SZ-YYYYMM-COUNT-連番`。実際の番号は計画で確定する。
 - `\begin{CountTable}{数えた人}{確認した人}{注記}` から `\end{CountTable}` までに原稿の明細を入れる。注記がない場合は第3引数を `{}` にする。成形時に品番・品名と工程・実数・単位・備考を `&` で区切り、明細の間を `\\\hline` でつなぐ。最終明細の直後に `\end{CountTable}` を置く。型が末尾罫線・署名欄・注記を組み、最終明細と同じページに載せる。
 - 実数は右寄せ、単位は左寄せ。罫線の両側にセル余白を各6pt取り、実数と単位を離す。継続ページには表見出しを繰り返す。
 - `cedar-count-sheet.cls` は用紙の印刷書式であり、手書きそのものを作る型ではない。原稿が指定する筆記・署名・品番追記はimagegen skillで作る。読める文字はすべて原稿に記す。活字の検査見本を手書きの成果物として使わない。手書き画像を `bin/scan` に通して画像のみのPDFとする。
@@ -139,20 +140,24 @@
 - Ledgerlineの原価明細PDFは `ledgerline-report.cls`。基準日と出力日時を分け、品番・数量・単価・原価額を原稿どおりに入れる。紙の検収控えはCedar Worksの保管用記録として `cedar-evidence.cls` で組み、引渡日・得意先・品番・検収数量と原稿にある確認欄を載せてから `bin/scan` で変換する。
 - 出荷・在庫・仕訳のCSVと荷札・出庫控えの照合写真は「型なしの記録」に従う。
 
-## 実地棚卸票の配置確認
+## 2024年5月 静岡工場の半期棚卸
 
-見本のTeXとPDFは `scratch/p14-finance-controller/b018/work/templates-0002/examples/`、画像は `scratch/p14-finance-controller/b018/work/templates-0002/render/` に置いた。見本名は `cedar-count-sheet-N.tex` と `cedar-count-sheet-N.pdf`、画像は `cedar-count-sheet-N/cedar-count-sheet-N-P.png`（Nは明細数、Pはページ番号）。明細は配置確認用。
+- 区画図と棚札記入例は `\documentclass{cedar-stocktake-guide}` を使い、`\BudgetHeading{題}{文書番号}{発行日}{作成者}{版}` に値だけを渡す。番号は `CW-SZ-YYYYMM-MAP-連番`（区画図）、`CW-SZ-YYYYMM-TAG-連番`（棚札記入例）。区画図には計数区画と票の受け渡し、割当・凍結中の扱い、集計への引継ぎを載せる。原稿の区画・回収先・線を `tikzpicture` 内で `stocktake zone`・`stocktake checkpoint`・`stocktake route` で描く。箱や矢印の意味は `\BudgetNote` に記す。
+- 棚札記入例には記入欄と記入済みの例、棚卸票への転記方法を載せる。`BudgetTable` の列指定は `@{}p{35mm}>{\raggedleft\arraybackslash}p{23mm}p{18mm}p{70mm}@{}` を目安とし、表見出しの末尾を `\\\midrule\endhead` にする。明細は `\\` でつなぎ、最終行は改行指示を入れない。型の7ptの列余白で右寄せした数値と左寄せした単位を離す。両資料ともテキストPDFとして `bin/tex` で組む。
+- 署名のある棚卸票は `cedar-count-sheet.cls` で原紙を組む。計数者の筆記と千田の再計数署名は上記「棚卸票と仕入先請求書」に従う。再計数した開封箱の範囲と実数を備考または末尾注記に入れる。梱包単位と開封箱を撮った写真、Ledgerlineの在庫CSVは「型なしの記録」に従う。
+- 共有の立会い記録は `cedar-review.docx`。立会いの範囲、再計数と元帳照合、凍結解除と処理を記す。表を入れる場合は「Cedar Worksの共通書式」に従い、数量を右寄せ、直後の照合根拠に左インデント3mmを付ける。
+- 凍結中の受払、品番別換算、部門別集計は `cedar-reconciliation.xlsx`。受払は凍結区画・受入・払出・移動の各記録と解除時点を、品番別換算は箱数・入数・開封箱の実数・換算数・照合根拠を、部門別集計は対象部門と計数範囲・比較結果を原稿から入れる。番号の用途には原稿に応じて `MOV`・`UNIT`・`SUM` を使う。計数の数量・件数は整数右寄せ。確認済みのゼロを明示するときは `#,##0;[Red](#,##0);0`、未確認や該当しない入数は空欄。合計は同じ単位で意味のある列だけに `CW Total` を適用し、注記は本文の最終行の次に `CW Note` で追加する。金物の確認は未開封18箱×50個と開封箱30個で930個。一次集計950個の訂正を残し、元帳930個と一致した結果と減耗処理なしを記録する。
 
-| 明細数 | ページ数 | 注記 |
-|---:|---:|---|
-| 3 | 1 | 1行 |
-| 18 | 2 | 1行 |
-| 19 | 2 | なし |
-| 38 | 3 | 1行 |
-| 39 | 3 | 2行に折返し |
-| 54 | 3 | 1行 |
+### 印刷配置の見本
 
-`bin/tex` で成形し、`bin/render` の全14ページで第2列の見出し「品名と工程」、実数と単位の間隔、ページ番号を確認した。各見本の先頭ページに管理番号全文が入り、最終明細、末尾罫線、署名欄、指定した注記が同じページに収まった。
+見本の本体は `scratch/p14-finance-controller/b019/work/templates-0002/examples/`、各ページの画像は `scratch/p14-finance-controller/b019/work/templates-0002/render/` に置いた。画像は見本名の拡張子を除いたディレクトリの中に、同名とページ番号を付けて保存した。文書番号と長い明細は配置確認用で、実際の値は計画・原稿に従う。
+
+| 用途 | 見本名（拡張子を除く） | 形式 |
+|---|---|---|
+| 棚卸票の少数行・継続ページ・署名 | `cedar-count-sheet-3`、`cedar-count-sheet-18`、`cedar-count-sheet-18-plain`、`cedar-count-sheet-39` | TeX、PDF |
+| 区画図と棚札記入例 | `cedar-stocktake-zones`、`cedar-stocktake-tag`、`cedar-stocktake-tag-multiple` | TeX、PDF |
+| 立会い記録 | `cedar-stocktake-witness`、`cedar-stocktake-witness-multiple` | DOCX |
+| 受払・換算・部門別集計 | `cedar-stocktake-mov`、`cedar-stocktake-unit`、`cedar-stocktake-unitpages`、`cedar-stocktake-sum` | XLSX |
 
 ## b008で使う型
 
