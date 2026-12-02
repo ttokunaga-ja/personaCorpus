@@ -1,0 +1,23 @@
+diff --git a/progress/p19-educator-instructional-designer/b013.request.md b/progress/p19-educator-instructional-designer/b013.request.md
+index 4ded9bc13d8d81ce57dc4e6fa191d039b516e70c..abd679e3ba5ff22d50f7e95995ac3e37546c618d 100644
+--- a/progress/p19-educator-instructional-designer/b013.request.md
++++ b/progress/p19-educator-instructional-designer/b013.request.md
+@@ -5,3 +5,5 @@
+ - 重点：YusufとHeatherは、面談予約の掲示と訂正紙を対読させる。訂正で変わるのは受付階だけで、予約時刻と持参書類は元の掲示が有効。2月の書き込み12枚で4枚が持参書類まで取り消したため、3月は変更線を引いた後、当日に必要な行動を元の掲示から復元する問いを採る。
+ - 含めたいもの：Previousに訂正前後を取り違えた問いのDOCXと旧教材、教室用の掲示PDF、二枚を重ねて読む投影PPTX。授業前の準備に訂正箇所を囲む試案、Picturesに掲示の配置JPG、Work-examplesに取り消し線の残るスキャンPDF。
+ - 避けるもの：Ashfordの招待状・雨天通知、2024年の例外時刻、同一掲示の文言だけを替えた連作。
++
++写真の原稿から、実際に掲示する二枚を原寸の同寸Letterとする。机上の縮小模式図と現物の区別を保つ。2月10日便は本文・引用と実添付を分け、添付名は原稿、組込み元パスは計画に記す。試写は図形配置を計画に、表示する語・話者ノートを原稿に記し、中央でBringが隠れる状態と右寄せ後を実画面で比較する。再監査で写真、両PDF、印刷送受信、3月27日メモまで照合する。
+diff --git a/progress/p19-educator-instructional-designer/b013.md b/progress/p19-educator-instructional-designer/b013.md
+index dea677702622faf816c9b24a31955f8a9ce2fd04..e6ff63237d7060e82b500ab1214186fb91d6fa27 100644
+--- a/progress/p19-educator-instructional-designer/b013.md
++++ b/progress/p19-educator-instructional-designer/b013.md
+@@ -15,7 +15,7 @@
+ | My files/Mail/Printing the appointment notices.eml | 2025-02-10 11:18 | text | 成形待ち：source: body token overlap 0.773 < 0.8 。HeatherがArjunへ、Room 2の授業用に “Appointment notice.pdf” と “Appointment correction slip.pdf” を実際に添付して送る。2月12日正午までに各1枚をLetter片面で印刷し、元掲示と訂正紙を別々の紙のままRoom 2に置くよう頼む。 | | Google Drive/My Drive/Teaching/条件を読む仕事術/Previous/Appointment notice.pdf, Google Drive/My Drive/Teaching/条件を読む仕事術/Previous/Appointment correction slip.pdf |
+ | My files/Mail/Re - Printing the appointment notices.eml | 2025-02-12 11:43 | text | ArjunがHeatherへ、添付の二枚を片面で各1枚刷ってRoom 2の入口側の配布机に置いたと返信する。掲示の持参欄まで読めるよう原寸で出したことを伝え、元の依頼本文を引用する。返信に新規添付はない。 | | My files/Mail/Printing the appointment notices.eml |
+ | Google Drive/My Drive/Teaching/条件を読む仕事術/Previous/Appointment notice overlay.pptx | 2025-02-12 14:26 | elmwood-classroom.pptx | Heatherが受講者に二枚を重ねて読ませる ELM-CRW-2025-SLD-003 v1.0。初めに元の三行、次に右から重ねる訂正紙、最後に元の受付一行に対応する差替え線を図形で示し、時刻欄と持参欄を見える位置に残す。二枚の掲示から投影文言を取り、試写で隠れた持参欄を開けたうえで、初めから答えに下線を引いた画面を出さない進行をノートに残す。 | | My files/授業前の準備/Overlay sightline - rehearsal.pptx, Google Drive/My Drive/Teaching/条件を読む仕事術/Previous/Appointment notice.pdf, Google Drive/My Drive/Teaching/条件を読む仕事術/Previous/Appointment correction slip.pdf |
+-| My files/Pictures/教室/IMG_0473.jpg | 2025-02-13 09:41 | photo | HeatherがRoom 2で授業前に撮った配置の控え。入口側のコルク板の左に “Appointment check-in” の元掲示、右に “Correction — Appointment check-in” の訂正紙を、二枚の間から板が見える位置に留めた様子を写す。左の三行と右の “Level 1 reception” が読め、冬のトロントの教室の窓際まで入り、人や個人名は写らない。 | | Google Drive/My Drive/Teaching/条件を読む仕事術/Previous/Appointment notice.pdf, Google Drive/My Drive/Teaching/条件を読む仕事術/Previous/Appointment correction slip.pdf |
++| My files/Pictures/教室/IMG_0473.jpg | 2025-02-13 09:41 | photo | HeatherがRoom 2で授業前に撮った配置の控え。入口側のコルク板の左に “Appointment check-in” の元掲示、右に “Correction — Appointment check-in” の訂正紙を、同寸のLetter用紙のまま二枚の間から板が見える位置に留めた様子を写す。左の三行と右の “Level 1 reception” が読め、冬のトロントの教室の窓際まで入り、人や個人名は写らない。 | | Google Drive/My Drive/Teaching/条件を読む仕事術/Previous/Appointment notice.pdf, Google Drive/My Drive/Teaching/条件を読む仕事術/Previous/Appointment correction slip.pdf |
+ | Google Drive/My Drive/My-reflections/2025-02-13_Correction lesson notes.txt | 2025-02-13 12:48 | text | Heatherが10:35に終えた授業の直後に自分宛てに残す記録。回収した匿名の12枚を机に並べ、正しい階を書いていても持参欄まで線が伸びている紙に気づいた経過を書く。授業中に「場所はどこ？」と先に聞いたため、書類をどう扱ったかを口頭で聞き逃したと記しておく。 | Google Drive/My Drive/Teaching/条件を読む仕事術/Previous/February correction lesson.docx | |
+ | Google Drive/My Drive/Assessment/Work-examples/Appointment exercise - crossed out.pdf | 2025-02-14 10:09 | scan:Google Drive/My Drive/Teaching/条件を読む仕事術/Previous/February appointment exercise.pdf | HeatherがYusuf用に残した2月13日の匿名答案1枚。紙面の記入欄に “Level 1 reception” と書いてあるが、余白に書き写した元の “Level 2 reception” と “Bring: your appointment confirmation and completed intake form” の双方に鉛筆の取り消し線が残る。Heatherが点検用に紙の隅に03を記した控えで、旧教材の印刷部分を保ち、手書き・線・軽いスキャンの傾きだけを加える。 | | Google Drive/My Drive/Teaching/条件を読む仕事術/Previous/February appointment exercise.pdf |
+ | Google Drive/My Drive/Assessment/Work-examples/Appointment exercise - floor only.pdf | 2025-02-14 10:22 | scan:Google Drive/My Drive/Teaching/条件を読む仕事術/Previous/February appointment exercise.pdf | Heatherが同じ授業から保管する別の匿名答案で、余白に書き写した “Level 2 reception” だけに一本線、答え欄に “Level 1 reception” と “location only” が見える。持参欄を取り消した紙と比較して読めるが、この設問の回答から二つの書類を覚えていたかまでは分からない。Heatherが点検用に紙の隅に07を記した控えで、旧教材の印刷部分を保ち、書き込みだけを差分として残す。 | Google Drive/My Drive/Assessment/Work-examples/Appointment exercise - crossed out.pdf | Google Drive/My Drive/Teaching/条件を読む仕事術/Previous/February appointment exercise.pdf |

@@ -1,0 +1,23 @@
+diff --git a/progress/p10-management-consultant/b013.request.md b/progress/p10-management-consultant/b013.request.md
+index b2adcb20ba69535ddfec4d8ae449ce712adf6de6..573e4f02568d29fb93e2b8d715ecaba186e44283 100644
+--- a/progress/p10-management-consultant/b013.request.md
++++ b/progress/p10-management-consultant/b013.request.md
+@@ -5,3 +5,5 @@
+ - 重点：Oliver が7月21日に予定12面談のうち3件の未実施を報告。Colin と未面談の班を含めて確認するため最終提言を1週延ばす。Connor が施設別中央値の平均を用いた旧表を取り下げ、3施設の対象依頼を合わせた中央値5.0日から3.2日を照合し、8月4日に点検を渡す。
+ - 含めたいもの：Meadowbank に許可済み受付・承認抜粋（CSV）、面談の空き枠と再訪案、対象行と中央値の計算（XLSX）、施設への聞き返し（DOCX）。Desktop に延期判断と結果会の別々の資料（PPTX）、施設担当に渡す記入例（テキストPDF）、Pictures に面談で描いた回付経路（JPG）。
+ - 避けるもの：契約条件の再交渉、施設別に同型の報告書を作ること
++
++28日の照会は既知の承認欄13:48が決裁時刻かを尋ね、別の転記時刻があれば施設に回答を求める。照会票・28日実添付・29日の返信中の引用を照合する。18:03の初出は29日の施設回答。月次記入例では確認済みの時刻を使う。前世代の適合部分を活用する。
+diff --git a/progress/p10-management-consultant/b013.md b/progress/p10-management-consultant/b013.md
+index 6b9535e81724b1941d5b29ab0589a3d7aef7a8ae..23ddc1ac98f287ba7da1eff4bd24a4870b437999 100644
+--- a/progress/p10-management-consultant/b013.md
++++ b/progress/p10-management-consultant/b013.md
+@@ -27,7 +27,7 @@
+ | Documents/Mail/Meadowbank/25 Jul - Trial receipt and approval lines.eml | 2025-07-25 17:04 | text | Colin が Nicholas 宛て、Cc Connor に「Trial receipt and approval lines」を送り、13行の CSV を実添付する。受付なしで承認がある行と承認欄が空の行を区別するよう頼み、7月25日16:50が抜粋の基準時刻だと伝える。 | | Documents/Clients/Meadowbank/25 Jul - Trial timing extract.csv |
+ | Documents/Clients/Meadowbank/28 Jul - Site median summary v0.2.xlsx | 2025-07-28 08:58 | Working sheet | Connor が Nicholas との確認用に、2期間×3施設の暫定算入数と施設別中央値を並べた旧表を残す。各期間の3中央値を AVERAGE し、5.7日と3.4日を誤って全体値のように表示した当時の式と見出しを保つ。28日の進捗会議には持ち出さず、後日取り下げた版とする。 | Documents/Clients/Meadowbank/30 Jul - Approval timings v1.0.xlsx | |
+ | Desktop/28 Jul - Meadowbank progress notes.txt | 2025-07-28 10:35 | text | Nicholas が Colin と Oliver との10:00の進捗確認を手控えに残す。面談は12枠終了、7月の13行は受領済みだが、施設へ五つの原時刻照会を出してから日数を説明すると伝えた。Colin が翌日15:00までに返すことと、8月4日に現場担当用の記入例を持つことを宿題に残す。 | Documents/Clients/Meadowbank/25 Jul - Return visit evidence.docx, Documents/Clients/Meadowbank/28 Jul - Source time questions.docx | |
+-| Documents/Clients/Meadowbank/28 Jul - Source time questions.docx | 2025-07-28 10:57 | holt-handoffs.docx | Connor が Colin 経由で施設の受付・購買台帳担当に HRA-MEA-BUY-EV-2025-004 v1.0 を渡す。B-091 は受付控えに時分があるか、B-097 は承認と転記の箇所を読み違えていないか、P-116 は承認待ちか、P-118 は受付控えを探せるか、P-109 は18:03が台帳入力時刻かを、施設コードと行参照付きで問う。7月29日15:00までに原時刻か確認可否のみ Colin へ戻してもらう。 | Documents/Clients/Meadowbank/25 Jul - Return visit evidence.docx | |
++| Documents/Clients/Meadowbank/28 Jul - Source time questions.docx | 2025-07-28 10:57 | holt-handoffs.docx | Connor が Colin 経由で施設の受付・購買台帳担当に HRA-MEA-BUY-EV-2025-004 v1.0 を渡す。B-091 は受付控えに時分があるか、B-097 は承認と転記の箇所を読み違えていないか、P-116 は承認待ちか、P-118 は受付控えを探せるか、P-109 はCSVの13:48が決裁か転記か、転記が別ならその時刻も確認できるかを、施設コードと行参照付きで問う。7月29日15:00までに原時刻か確認可否のみ Colin へ戻してもらう。 | Documents/Clients/Meadowbank/25 Jul - Return visit evidence.docx | |
+ | Documents/Mail/Meadowbank/28 Jul - Questions on five purchasing lines.eml | 2025-07-28 11:18 | text | Connor が Colin 宛て、Cc Nicholas に「Questions on five purchasing lines」を送り、聞き返し DOCX を実添付する。7月29日15:00までに回答を取りまとめ、時分が取れない場合は原記録の写しを付けず状態を返してほしいと頼む。 | | Documents/Clients/Meadowbank/28 Jul - Source time questions.docx |
+ | Documents/Mail/Meadowbank/29 Jul - Re Questions on five purchasing lines.eml | 2025-07-29 14:46 | text | Colin が Connor 宛て、Cc Nicholas に「Re: Questions on five purchasing lines」で先信を引用する。B-091 は日付のみ、B-097 は正しい順序を確認できず、P-116 は締め時点で未承認、P-118 は受付控えが見つからないと答える。P-109 は決裁が7月10日13:48 BST、18:03は入力時刻で、CSV の承認日時を採用できると確認する。 | Documents/Clients/Meadowbank/28 Jul - Source time questions.docx | Documents/Mail/Meadowbank/28 Jul - Questions on five purchasing lines.eml |
+ | Documents/Clients/Meadowbank/30 Jul - Approval timings v1.0.xlsx | 2025-07-30 11:08 | holt-whitfield-pilot.xlsx | Connor が Nicholas と Deepa に HRA-MEA-BUY-TIM-2025-001 v1.0 を渡し、CSV 計26行を Request timings に転記して同一時刻基準で24時間を1日とした経過日数を計算する。4除外は理由を残し、Median comparison では各期間の全3施設の算入11行を COUNT と MEDIAN で集計して5.0日・3.2日を再現する。旧 v0.2 を取り下げ、Site 03 の5行と他施設の各3行を同じ重みで扱っていたことを注記する。 | Documents/Clients/Meadowbank/28 Jul - Site median summary v0.2.xlsx, Documents/Mail/Meadowbank/29 Jul - Re Questions on five purchasing lines.eml | Documents/Clients/Meadowbank/20 Jun - Baseline timing extract.csv, Documents/Clients/Meadowbank/25 Jul - Trial timing extract.csv |
