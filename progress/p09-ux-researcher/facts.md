@@ -398,3 +398,25 @@
 - 引継ぎ CWR-SR-20250618-DEC-01 v1.0 は同内容の Word と PDF。6/19 09:14 Jennifer → Jeremy（Cc Brian）「Dispatch sort design handoff」（新規、引継ぎ PDF と照合 XLSX の2点）。
 - 6/20 10:22 Jeremy → Jennifer・Brian「Dispatch sort prototype follow-up」（新規、添付なし）。D3 相当の通知と W3 相当の再探索を次の試作で確認する。実施日は未定。
 - 6/13の分析会で Jennifer が6/19までの引継ぎを担当。引継ぎの Word／PDF は、D3・W3・D2 を条件・期待する読み上げ・次の確認の3列で示す。
+
+## 夜勤棚卸観察 — 同じ棚の数量引渡しと復唱
+
+- 2025年7月8日・10日20:00〜21:15 CDT、Kenton のシカゴ倉庫。入口集合は両日19:50。Jennifer Salazar が行動を取り、Ayesha Siddiqui が8日の4人と10日の2人の同意を開始前に確認。Ronald Perez が現場を調整し、録音はしない。
+- 単位は1組の引渡しを1件とし、現場は H1〜H3 の3件、単位の誤った復唱は H2 の1件で Save 前に訂正。紙の小計は引渡し時点の数量。残りを数えて棚全体の数量を Count List の Save で確定する。引渡し票は別紙の提案。
+- 7月8日 H1（K-06）20:17、紙で17 eachを渡し、同じ単位で復唱。受け手が未集計の4 eachを足して20:21に21 eachを Save。
+- 7月8日 H2（K-12）20:48、「three」は渡し手の未開封3箱。受け手は3 eachと復唱し、紙に「3 ea」と書いた。20:49、札「12 EACH PER BOX」で36 eachと確認し紙を訂正。別に数えた6 eachを足し、20:54に42 eachを Save。訂正前の3 eachは Save しなかった。
+- 7月10日 H3（K-19）20:33、渡し手は札の8 each/boxを指して未開封2箱を渡し、受け手は16 eachと復唱。未集計の同じ封入数の未開封1箱を足して20:37に24 eachを Save。
+- H2の受け手の方眼紙は7月9日に Ronald の許可で匿名控えをスキャン。7月10日19:56の IMG_0489.jpg は Ronald の許可による机上再現（無地の空箱1つ、札「12 EACH PER BOX」）。紙の控え、写真、野帳と組別の照合表は社内保管。
+- 組別観察 CWR-NS-20250709-OBS-01 は7月9日 v0.1（H1/H2）と11日 v1.0（H1〜H3）。観察時の発言は筆記の控えに基づき、録音からの逐語引用として扱わない。
+
+## 夜勤棚卸観察 — 引渡し票の机上確認と配布
+
+- 7月14日14:00〜14:30、Jennifer と Brian Chen が紙票を読み合わせた。未開封3箱×12は36 each、札が読めない箱は小計保留。別例の未開封2箱×8＋開封分の実数5 eachは、Brian が最初に16と置いた後に21 eachへ訂正。現場の H3 とは別で、観察3件の集計外。
+- 引渡し票 CWR-NS-20250711-DEC-01 は7月11日 Jennifer v0.1（開封分は備考）、14日 Brian の赤入れ v0.2（Loose eachを独立）、16日 Jennifer v1.0。7月15日の単位換算表は現場3件と机上2件を区分し、棚をまたいで数量を合計しない。
+- 確定した社内案の欄は Handed quantity、Unit、Sealed boxes、Each per box、Loose each、Subtotal each、Read back。箱と個が混在する記入では両方の数量と単位を明示し、開封分を公称封入数で換算しない。封入数不明の箱が入るときは小計を空欄にして Ronald に確認する。
+- 7月16日10:00〜10:25、Jennifer・Brian・Patrick Delgado は匿名の記入例1頁だけを顧客へ出すと決めた。17日13:15〜13:35の説明で Ronald は夜勤責任者との紙上確認に同意。7月18日までに確認日・運用変更は未決定。
+
+## 夜勤棚卸観察 — 数量引渡しの訪問調整と受領メール
+
+- 訪問調整の順は ①2025-07-01 09:36 CDT、Ronald → Jennifer、件名 `Quantity handoff visits`、②同日14:22、Jennifer → Ronald、件名 `Re: Quantity handoff visits` で初信を引用。両通とも添付なし。両者のアドレスは夜勤棚卸の2024年8月21日の初信と同じ。
+- 記入例送付の順は ①2025-07-17 14:10 CDT、Jennifer → Ronald、件名 `Handoff slip examples for Kenton`、`2025-07-17 Handoff slip examples.pdf` 1点添付。②2025-07-18 08:54、Ronald → Jennifer、件名 `Re: Handoff slip examples for Kenton` で初信を引用し受領、添付なし。

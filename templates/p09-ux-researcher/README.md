@@ -13,6 +13,7 @@
 | 日英質問対照 | Carver、Jennifer・金子。並べた質問を読み合わせ、言い直しや採否を照合 | `carver-prompt-review.xlsx` | Letter 横。日英の列を同幅に取り、黒鉛色の列見出しと煉瓦色の管理ラベルを配置 |
 | 予定時間帯の現地日付照合 | Carver、Jennifer と金子。発地の出発と着地の予定帯の両端を現地日付で照合し、読み合わせの正答根拠を引く | `carver-local-date-key.xlsx` | Letter 横、Carver の共通ロゴと管理欄。3つの現地日時を左寄せで並べ、判定と根拠を右に置く |
 | 再開手掛かりの分類照合 | Carver、Brian と Jennifer。2人の初回コードと場面ごとの確定理由を照合 | `carver-field-coding.xlsx` | Letter 横。日英質問対照と同じ Carver の紙面で、場面・初回2列・確定・一致判定・行動根拠を6列で示す |
+| 引渡し数量の単位換算 | Carver、Jennifer と Brian。夜勤の引渡し小計を単位換算し、現場観察と机上確認を区分 | `carver-count-unit-crosscheck.xlsx` | Letter 横。共通ロゴと管理欄、黒鉛色の6列見出し。箱数・封入数・ばら実数・小計は右寄せ、照合根拠は右端で折り返す |
 | 読み上げ順の項目表 | Carver、Jennifer。Amanda の観察を Jeremy に渡す際、期待順・観察順・判定・修正観点を項目別に整理 | `carver-reading-order.xlsx` | Letter 横。黒鉛色の6列見出し。先頭の期待順は右寄せ、直後の項目名は1字下げ |
 | 並べ替え後の便番号照合 | Carver、Brian と Jennifer。読み上げ配車点検でフォーカス位置・選択便・初読便を別々に照合する | `carver-sort-crosscheck.xlsx` | Letter 横、共通ロゴと管理欄、黒鉛色の6列見出し。右端に折り返しの根拠欄 |
 | 募集条件照合 | Carver、Carolyn。候補を符号で扱い、3条件の回答と最初に外れた条件を週次の募集会議で照合する | `carver-participant-eligibility.xlsx` | Letter 横、共通ロゴ、黒鉛色の6列見出しと麻色の集計欄。1候補1行で根拠欄を広く取る |
@@ -80,6 +81,13 @@
 
 - 明細は `CWR Text`、根拠列は `CWR Note`。一致欄は初回2列を比べる式で Agree または Review を表示する。集計は明細の次の行から始め、A列に初回一致数または確定コードの件数を `COUNTIF` で入れ、B列にラベルを書く。行全体に `CWR Total` を適用し、B列だけ `CWR Text` の位置揃えをコピーする。ラベルの行数に合わせて高さを調整する。
 - 列幅は A〜F が14、21、21、20、18、44。根拠は折り返して内容に合わせて行高を調整する。A6:F最終明細行にフィルター、印刷は A1:F最終使用行、B7 で固定。印刷時は幅1頁・高さ自動、1〜6行繰返し。集計を含め `bin/recalc` と `bin/render` で確認する。
+
+### 引渡し数量の単位換算
+
+`carver-count-unit-crosscheck.xlsx` のシート `Count unit crosscheck` を開く。Carver の共通管理欄を使い、案件は `NS`、用途は `DEC`。6行目の見出しの下に1組または机上確認1例につき1行で、A列は `CWR Text`、B〜E列は `CWR Integer`、F列は `CWR Note`。F列で現場観察と机上確認を区分し、札や復唱で確認したことを書く。
+
+- 未開封箱なしはB列を0、C列を空欄とし、個で受け取った実数をD列に入れる。ばらが無いことを確認した行はD列を0、封入数不明はC列を空欄。E列はたとえば7行目なら `=IF(OR(B7="",D7=""),"",IF(B7=0,D7,IF(OR(C7="",C7<=0),"",B7*C7+D7)))`。保留は小計を空欄にしF列に理由を記載。棚全体の Save 値や複数棚の合計は入れない。
+- フィルターは A6:F最終明細行、ペインは B7、印刷範囲は A1:F最終使用行。Letter 横・幅1頁・高さ自動で1〜6行を繰り返す。明細は根拠欄に応じて行高を調整し、`bin/recalc` と `bin/render` で数値、小計の空欄、根拠欄を確認する。
 
 ### 読み上げ順の項目表
 

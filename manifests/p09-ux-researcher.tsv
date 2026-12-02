@@ -20,6 +20,8 @@ Desktop/2025-06-02 Sort scope notes.txt	4e3f33b94dc783e97518b0c39a9f0680236db7ae
 Desktop/2025-06-09 Sort debrief.txt	766ed51c3ca13fc9b603d2fc5b3e070a17aab853db65e0da666c54ea984356da	682	2025-06-09T16:29:00Z
 Desktop/2025-06-09 Speech Viewer notes.txt	99bb83701369b13722299be13b3379f96d8131a302ef72bc46a84a17379b3e6f	479	2025-06-09T14:51:00Z
 Desktop/2025-06-13 Sort analysis questions.txt	1a4ca6f784699f9ad04a1f9d37d18bcc23e813f7e39e0ffa04b44a1b76012c7d	779	2025-06-13T14:03:00Z
+Desktop/2025-07-08 Handoff observer cues.txt	f2986b73b9a74fb9e3254cd3b171b6d5720205caaab239be98ea529cb3019277	784	2025-07-08T22:34:00Z
+Desktop/2025-07-11 Single quantity field.png	22ffaa37db9adfc7e4d3d634566e41f02ab40e563a229c5718d2bf0d8c60dac2	52245	2025-07-11T18:48:00Z
 Desktop/2025-07-23 Wada pilot debrief.txt	9469d420d3269061790dc087e11a8324381389136c2990b2d26899f3c0248266	1321	2025-07-23T13:29:00Z
 Desktop/2025-11-05 Ayesha consent practice notes.txt	f5d4630a82b0ea4353c9093ef3ead1c20d9e4fac0b6a9d9a7ee1e2a4546ee8a8	591	2025-11-05T20:51:00Z
 Desktop/2026-04-13 Follow-up quota notes.txt	490e48e9bf572bb4de694e2eb4d1521568f6d2dfd64aeedcc898be0c6983b057	814	2026-04-13T14:35:00Z
@@ -74,6 +76,7 @@ Documents/Methods-diary/2025-03-21 Return study closeout.md	f22265da05b3bc4ddb3a
 Documents/Methods-diary/2025-04-18 Archived profile notes.txt	130c8c7120984c8f98b2b0f1170f838f07054c876cbb3b9cc7fbdca80c3b9476	1281	2025-04-18T20:48:00Z
 Documents/Methods-diary/2025-06-16 List reread option.md	ff79e856337b4588d3409c3a66b04c91fceb2084cfd3424c2da6712052f9532a	1088	2025-06-16T14:20:00Z
 Documents/Methods-diary/2025-06-17 Sort wording check.txt	ebb57cfc0fa2da89c007a1e29b9bd63d1d697b382fc978467af08157d3fd48da	547	2025-06-17T18:43:00Z
+Documents/Methods-diary/2025-07-18 Readback field reflections.md	32d7342bce0b2bf74e8006b5485ad5ba8b13f72cf5e35a63d96d2309cddc3a8b	1417	2025-07-18T16:42:00Z
 Documents/Methods-diary/2025-09-30 Handoff scoring notes.md	aadf869149a154a2d835e5cc42071c7073daccfbf4fef6ef8983ddc45d8e5f09	930	2025-09-30T21:31:00Z
 Documents/Methods-diary/2025-11-04 Recording consent rehearsal.md	c4dea871792347984059fb80bd5f177ef71e7cb33671c98f8e50975de7f4cbb7	804	2025-11-04T21:44:00Z
 Documents/Methods-diary/2026-05-15 Report counterexample notes.md	e416ce2823b5e263b22568bbda665d6e352a3a2d29250d50c4103592299d095f	1437	2026-05-15T15:43:00Z
@@ -127,6 +130,27 @@ Documents/Night-shift/2024-11-21 Kenton shelf check handout.pdf	44d54445004f774a
 Documents/Night-shift/2024-11-21 Ronald walkback notes.txt	9fec3d5fa1796f38d715ee0e4c26603702345ef12d74568b0ec661a47c6fd028	968	2024-11-21T19:47:00Z
 Documents/Night-shift/2024-11-22 Kenton follow-up desk note.txt	e6683d91d16ee75636293b89388d706f9982de13beb752f7b4d5b1791f0feb89	1159	2024-11-22T21:24:00Z
 Documents/Night-shift/2024-11-22 Re Kenton aisle return readout.eml	acb0ac881549e6157ade2649b61f4231afed215ecef54392228cce90315b2956	2186	2024-11-22T14:42:00Z
+Documents/Night-shift/2025-07-01 Quantity handoff visits.eml	7ed03c3591e109fbf483fe2bb56da50983a558c036b17c86b2adefccc9195747	885	2025-07-01T14:36:00Z
+Documents/Night-shift/2025-07-01 Re Quantity handoff visits.eml	958ee388e7cad8580c82b31345b64306662a5f4414e6bbb7bfd25508ac855cb9	1538	2025-07-01T19:22:00Z
+Documents/Night-shift/2025-07-02 Handoff visit plan.docx	9c65162e358c09105d0e539176f272768dccbad8d96a2a1dd99149aa94f3b898	46344	2025-07-02T20:10:00Z
+Documents/Night-shift/2025-07-08 Tuesday field notes.txt	a4a8979e727d6575c78c4f95b774ca8062d8b017d47c845a7f30c58064904807	1640	2025-07-09T02:39:00Z
+Documents/Night-shift/2025-07-09 Corrected count slip.pdf	77029bbe13e204b17be94974ff6b828dd1c0c82d918177c0889457da180ca262	156515	2025-07-09T15:18:00Z
+Documents/Night-shift/2025-07-09 Handoff pair observations.docx	a948957019e69a37b14cc2294ded10f456fc93f7f845572786a005f33213e46d	46034	2025-07-09T20:20:00Z
+Documents/Night-shift/2025-07-10 Thursday field notes.txt	29557f15614de0758568d6cdcd10e9b007c8daef99bf64bb315b19cb07b0fed3	901	2025-07-11T02:37:00Z
+Documents/Night-shift/2025-07-11 Pair observation log.csv	1d149ba7cb332a0c2e0420c048d22a8f0d0ff485d91ac604f4afd9b20537f4b8	358	2025-07-11T15:50:00Z
+Documents/Night-shift/2025-07-11 Pair observation summary.docx	91285acbed5554cfaf9b3893defb5279c7d1e0b71620c158978526f2005fa440	46527	2025-07-11T17:05:00Z
+Documents/Night-shift/2025-07-11 Quantity slip draft.docx	82df66417e97bd68a355ebf50efd4070f078c54da793646cdd95f62c3dd3d7fe	45750	2025-07-11T21:12:00Z
+Documents/Night-shift/2025-07-14 Paper slip walkthrough.pdf	efac02022445a6e3df31176efdfa0d134460635b956b4ba1fde2ac97a7730ecb	37516	2025-07-14T16:05:00Z
+Documents/Night-shift/2025-07-14 Quantity slip Brian edit.docx	9d5edcde88bafdc5b1aac7bb991bbd7d1afab7ae56867fab2e816657106e9ada	46845	2025-07-14T20:36:00Z
+Documents/Night-shift/2025-07-14 Walkthrough answer notes.txt	3d971953e4a53dd13b832848c7f804d952e1fc10d6b2897175e232f942e10e37	935	2025-07-14T19:48:00Z
+Documents/Night-shift/2025-07-15 Count unit crosscheck.xlsx	024765a19c40fa29f3e97aac50a979c88526a48f7b1d780294efba2dd93daea5	14248	2025-07-15T15:28:00Z
+Documents/Night-shift/2025-07-16 Paper slip scope decision.docx	d41c3032702512f5b9ccb09a2b93d3ad2915ddec00d9d316daa0785fa3c1b680	45733	2025-07-16T15:40:00Z
+Documents/Night-shift/2025-07-16 Quantity handoff slip.docx	101fa7368244a43cb76828075fbe1dcbd381a7c29f471d7114eadb9f9aef90ca	45689	2025-07-16T19:35:00Z
+Documents/Night-shift/2025-07-17 Handoff slip examples for Kenton.eml	d7ac135c61037c9ce74557d450ac3c846bdff5d71ce3883a4a6202d7646df2cf	66941	2025-07-17T19:10:00Z
+Documents/Night-shift/2025-07-17 Handoff slip examples.pdf	0cea19ba1f40a5e19fb762ca8d20450ad9f37f7ba9874ff620dea253a98c55e6	47845	2025-07-17T15:18:00Z
+Documents/Night-shift/2025-07-17 Ronald call notes.txt	75cdf868fdd6b24c90adafe40ade604c8874adfce588a7e616a69db8af06fcf0	874	2025-07-17T18:52:00Z
+Documents/Night-shift/2025-07-18 Kenton handoff follow-up.txt	52d13e4c5a04c20ca62134b6f69bbbc84035a65d038971a899b1b444267890e7	1133	2025-07-18T20:26:00Z
+Documents/Night-shift/2025-07-18 Re Handoff slip examples for Kenton.eml	8288d3ed4494fa838bd1798e2bcadb8887b86a7ce8a3a904f9d953356d3ce132	1756	2025-07-18T13:54:00Z
 Documents/Participants/2024-06-04 Dispatch capture permissions.docx	d7dfcbd1d60dc609aaf7a474ac9d3c59f6e3298a5ab2bccef58121cfe8408657	45620	2024-06-04T16:12:00Z
 Documents/Participants/2024-09-03 Kenton capture permissions.docx	f9f2d26aaa6b0608e2eede86bc27c5ecb1508f6979aff71dec72b3901ae3497b	46016	2024-09-03T19:15:00Z
 Documents/Participants/2024-11-08 Kenton visit record limits.docx	823218951ef0dc21b10d6eef11ee992cd65abb446b1c64de4e90801088d65d7b	45880	2024-11-08T16:04:00Z
@@ -136,6 +160,8 @@ Documents/Participants/2025-03-07 つばさ研修 ご参加の案内.pdf	d30e0ee
 Documents/Participants/2025-03-10 Tsubasa session slots.csv	2367d5d116f5b18a7c4eb858827962de0b468ef386ca03bbf974e2a6b10a1378	779	2025-03-10T14:48:00Z
 Documents/Participants/2025-03-13 Tsubasa note permissions.csv	03fb471c0a41e2be44cf9b2c6b47605192b68b45e87e41c8402004c69967fe38	827	2025-03-14T00:54:00Z
 Documents/Participants/2025-05-09 Oakridge capture limits.docx	01c6eca346c1cbe230f02d6a5bb77d5be832fcbf68082c91cbde71c7661020ec	45601	2025-05-09T19:28:00Z
+Documents/Participants/2025-07-07 Kenton handoff permissions.docx	dc3603d45b76f5e5c1fd3feafe5f485f99574c860360288ed679f82dc0e542df	45922	2025-07-07T19:25:00Z
+Documents/Participants/2025-07-11 Kenton records check.txt	5800517deb23c6f6ace104921a1106bca17c2432a26a9e997ca3e76e221ebe7b	742	2025-07-11T14:23:00Z
 Documents/Participants/2025-08-05 Japanese invite for the September slots.eml	d030a4e4e340817dc2a0a89a64120614d4e1206ed876cd1778bf719ee0bc09da	64263	2025-08-05T15:38:00Z
 Documents/Participants/2025-08-05 交代申し送り調査のご案内.docx	3a19073291352182b7d8777d45fb211b98f4910e5e5b55522c150e2366e4d499	45856	2025-08-05T15:04:00Z
 Documents/Participants/2025-08-19 Handoff eligibility criteria.docx	10ec9efbb25b461a645614491a610e2c96d9082ae60311e8c250482a563e745f	45719	2025-08-19T20:18:00Z
@@ -206,6 +232,7 @@ Documents/Team-and-expenses/2024-12-05 December reading lunch.eml	dd5e0c115eec28
 Documents/Team-and-expenses/2025-03-11 Small room cable swap Thursday.eml	54737169334454b6a53605c9d315c2f174c4a3322dbe73d4dc0db5356a3455cd	736	2025-03-11T18:46:00Z
 Documents/Team-and-expenses/2025-05-16 Fridge cleared at three.eml	2774fd492000c60455d74d921e7e27edd047df5ab05bee477d3bf251486b755b	696	2025-05-16T15:36:00Z
 Documents/Team-and-expenses/2025-06-03 Small room on Monday.eml	8854384c854b8429f24c505611e6d35766d0548c8f6bee12b78dbe6b6f33cc25	710	2025-06-03T15:27:00Z
+Documents/Team-and-expenses/2025-07-03 Spare clipboard in supply room.eml	6cf0b1c6e432b854dd2d8926458bb5ae3953cd7b132aa8672f6776d3e0f28d1b	626	2025-07-03T16:04:00Z
 Documents/Team-and-expenses/2025-09-04 Small room whiteboard storage.txt	51d15e0f31cea6a760581da95af1a3fe84f159704f3819db3644143d2ec4de6f	334	2025-09-04T21:08:00Z
 Documents/Team-and-expenses/2025-11-03 Consent role-play script.docx	6942023ae714fa2defe8f699db8753d2cd64eb41c1b0144b2681ba72ba467a25	46364	2025-11-03T20:35:00Z
 Documents/Team-and-expenses/2025-11-06 Recording consent cue card.md	d2d48ffec8078e4710cd9f19c86716800a151d98c867b0c71acec8b306c98ffe	1191	2025-11-06T17:27:00Z
@@ -399,6 +426,7 @@ Pictures/Analysis/2025-03-14 Tsubasa return routes.png	7d8d8a4f47ba7325b215c2a48
 Pictures/Analysis/2025-03-17 Chapter card comparison.png	e9214ec5cc720a89c57e80f9abd05bf949b00774ba426b6705233dfefb0928e3	74769	2025-03-17T18:42:00Z
 Pictures/Analysis/2025-04-08 Job-role sorting wall.jpg	3db499aa0d046a389b1768ccd6a4cf394b524d2268a898091850091752eece44	468254	2025-04-08T19:23:00Z
 Pictures/Analysis/2025-06-16 R-369 cue sketch.png	6319bc7e859fef9094e12594469efca26f447e1a8367926444dbd1af37d04e8e	74790	2025-06-16T19:37:00Z
+Pictures/Analysis/2025-07-15 Paper slip field layout.png	87585ebeef08e596b2fa2aff95e97f6de52b3312a47a8a32867c57ff94a95086	239314	2025-07-15T18:17:00Z
 Pictures/Analysis/2025-07-28 Open-item sort sketch photo.jpg	66cf19dc41cfa8ac21c276c1774fc24c36f85644c4c979e47cc7ce1d3081fc89	505253	2025-07-28T20:34:00Z
 Pictures/Analysis/2026-06-16 Training save and submit flow.png	e85ff2e53ed4a29b23106c1571a7db771d9104b64c075ab44fbfe261386293b7	66172	2026-06-16T19:08:00Z
 Pictures/Analysis/2026-07-14 R-476 Held and stop 02.png	0f83bc7490a510fe3fd3219ef4d57a3145848030ae50a68134a506c63d7f16ad	45587	2026-07-14T16:35:00Z
@@ -412,3 +440,4 @@ Pictures/Analysis/2026-09-17 Reason probe timeline.png	feff452a1620c02de51b9af04
 Pictures/Field-visits/2024-09-04 Count area notice.jpg	5e1d8842fcc4ed48cd7e22b6665f7a3eaca2e5fe3203b9a99244da77ae07734f	403064	2024-09-05T01:19:00Z
 Pictures/Field-visits/IMG_0412.jpg	a580f667e512fc94bc4ee9bc295393c361194044da824a1683221ef19e2e8307	397561	2024-09-05T01:24:00Z
 Pictures/Field-visits/IMG_0476.jpg	d190b321416b4d76e4df366a14ff07b22b334862cd3483105075ddfeaa559551	705217	2024-11-08T01:41:00Z
+Pictures/Field-visits/IMG_0489.jpg	8af9cb5f26c19d6f8e610d2383f9f76aecd50c250cf59baeb647e6c6ab26a722	344292	2025-07-11T00:56:00Z
