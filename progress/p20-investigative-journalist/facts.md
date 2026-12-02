@@ -107,6 +107,24 @@
 - 最初の記録請求は ACN-INV-20251022-REQ-001。2025-10-22 09:18、Leslie → Dorothy Hensley「Library equipment purchase records」。閲覧カウンター設備 LP-25-04 の仕様・見積・保守・受領・選定・会議記録を対象とした。
 - 2025-11-17 の引用研修は Leslie、Danielle Romero、Alicia Dawson。録音10か所のうち前後の文脈が欠けた2か所を引用候補から外した。
 
+## 5月20日の電話と実演
+
+- 訪問のスレッドは 2025-05-08 10:12 Leslie → Gerald Scott「Library counter visit」、05-12 13:26 Gerald → Leslie「Re: Library counter visit」の順。Gerald は図書室責任者としての記名・録音と、利用者や利用記録の入らない撮影を承諾。
+- 2025-05-16 11:18 Gerald → Leslie「Tuesday counter briefing」は独立したメール。面談用PDF MFB-LIB-20250516-001（同日11:03）を添付した。
+- 2025-05-20 10:40 に Leslie が Gerald に電話して金額の範囲を照会し、同日午前に旧見出しを撤回。14:10 に図書室のカウンター職員側で記名を再確認して約4分の説明を録音し、直後に実演を見た。
+- 実演は端末1台のカード読取とカードプリンター1台の試し刷り。印字は “PRINT CHECK”。写真4枚はいずれも利用者・利用記録なし。IMG_2743 は反射で表示が読めず、Francesca は残る全景・背面配線・試し刷りの3枚を候補にした。
+- 14:10 の録音の照合位置は 00:00 記名・録音承諾、00:35 頃に金額の範囲、01:35 頃に実演各1台、02:20 頃に保守の起算と対象、03:20 頃に保守価格・検収日の留保。
+- Gerald が現地で渡した紙は Library の保守説明 MFB-LIB-20250520-001 と書き込み入り価格控え MFB-LIB-20250520-002。いずれも面談用に作った1面の説明で、提出見積原票・保守条件綴り・選定記録はこの時点で受領していない。
+- 紙の説明では Q01・Q02 の設備欄は同社の4端末・2プリンター、納入・据付・動作確認を含む税別 USD 44,800。Q01 の保守は据付・動作確認後の検収起算で、対象故障の部品・作業を含み、カード用消耗材と通常使用外の損傷は除外。
+- 保守照会は 2025-05-23 09:34 Leslie → Gerald「Q02 service line」、05-27 10:51 Gerald → Leslie「Re: Q02 service line」の順。追加保守価格と署名済み検収日は面談控えから確認できず、発注・検収の確認先は購買側。
+
+## 5月のカウンター見出しと机上点検
+
+- 見出し案 ACN-INV-20250505-OUT-001 は 2025-05-05 Leslie の v0.1（“Library checkout equipment quoted at an $18,600 premium”）、05-22 Richard の赤字 v0.2、05-28 Leslie の v0.3（“Library counter quotes cover different services”）。
+- 2025-05-28 16:08 Leslie → Richard と Veronica「Counter headline for review」。見出し案の改訂 DOCX と、Veronica の5月21日付の出典点検 XLSX ACN-INV-20250521-LOG-001 を別々に添付した。
+- 2025-05-29 の写真メモ ACN-INV-20250529-MEM-001 は Leslie が Francesca と Richard 用に作成。候補3枚のキャプション表を校正用 PDF にそのまま書き出した。
+- 2025-05-30 の机上点検は Leslie、Richard、Veronica。改訂見出しは次の取材用に置き、掲載は保留。提出見積原票・別紙、検収記録、会議体の判断を示す記録を後で確認する。
+
 ## LP-25-04 の価格と保守条件
 
 - 比較条件は税別、閲覧用セルフチェックアウト端末4台・カードプリンター2台、据付・動作確認、36か月の現地保守（部品と作業込み）。Q01・Q03・Q04の3件が揃い、照合表は ACN-INV-20260113-LOG-001。
