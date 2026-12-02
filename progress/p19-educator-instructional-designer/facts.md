@@ -301,3 +301,25 @@
 - 「Brookdale December training check-in」2024-12-17 11:20 Heather → Janice、単独、添付なし。参加32と暫定完了28をJaniceの社内資料の下書き用に知らせ、1/15に更新すると伝える。
 - 「Brookdale training outcomes for January」① 2025-01-15 11:05 Heather → Janice、添付は Brookdale training outcomes.pdf のみ。② 同日13:18 Janice → Heather、「Re: Brookdale training outcomes for January」で①へ返信。②は本文引用・新規添付ともなし。照会とは別のスレッド。
 - 報告スレッドの Message-ID は① <1687dca5-a6a3-47e2-82f1-c21e6a8cc5e1@elmwood-learning.example>、② <e6b6629a-bfd7-417d-9322-99c553f3e3b6@brookdale-service.example>。②の In-Reply-To と References は①。
+
+## 冬の一般読解講座で使う面談掲示と訂正紙
+
+- Elmwood の一般講座 Reading Conditions at Work の教室ケース。20 Jan 2025付 “Appointment check-in”（ELM-CRW-2025-HO-004 v1.0）の三行は “Appointment: Thursday, 27 March, at 10:40 a.m.”、“Check in: Level 2 reception.”、“Bring: your appointment confirmation and completed intake form.”。
+- 22 Jan 2025付 “Correction — Appointment check-in”（ELM-CRW-2025-HO-005 v1.0）は20 Jan付の掲示と27 Marchの面談を参照し、“Check in: Level 1 reception.”、“This correction applies to the check-in location only.” と発行。3月の受講者が復元する行動は、27 Marchの10:40 a.m.に Level 1 reception へ行き、元掲示の二書類を持参すること。
+- ELM-CRW-2025-IR-002 v0.1 は1月17日の設問草案。1月23日のYusufのコメントは同じ版で、訂正前を Level 1 とした答え欄と、書類を訂正紙から探す指示を指摘。3月6日の受講者用Wordと書き出しPDFは同じIR-002 v1.0。
+- 投影 ELM-CRW-2025-SLD-003 v0.1 は1月30日の机上確認で中央の訂正紙が元の持参欄を覆った。2月12日の v1.0 は右から重ねて受付行の対応だけを示し、元の時刻と持参欄を見せたままにする。2月13日のRoom 2の写真は入口側コルク板の左に元掲示、右に訂正紙を並べた状態。
+
+## 2月の書き込み点検と3月の行動の問い
+
+- Heatherが2025年2月13日10:00〜10:35 ESTのRoom 2で ELM-CRW-2025-HO-006 v1.0 を使う。変わると思う文言を元掲示から用紙に写して線を引き、訂正後の受付場所を書く問い。回収は無記名12枚。
+- 2月18日13:00〜13:40 ESTにHeatherとYusufが点検し、持参欄まで取り消した紙は4/12。03のスキャンは Level 1 を答えながら階と持参欄の両方を消し、07は Level 1 を答えて階だけを消した。残り8枚について時刻・書類の理解や講座の到達は判定していない。
+- 3月4日11:00〜11:30 ESTにHeatherとYusufは、3月20日10:00〜10:35 EDTのRoom 2で、変更線を引いた後に元掲示へ戻り、日時・受付階・書類二点を含む当日の行動とその出所を書かせることを決定した。
+- 3月20日のペア照合でHeatherは、階だけを書いた受講者が相手の問いで元掲示へ戻り書類二点を足す場面を聞いた。全体集計なし。3月27日の教材整理で掲示を外し、Previousに二枚の原紙と2月・3月の演習を残した。
+
+## 冬の読解講座で保存した連絡
+
+- 「Two papers for the winter reading group」2025-01-16 10:06 EST Yusuf Mahmood（yusuf@elmwood-learning.example）→ Heather、単独・添付なし。1月23日の読み合わせに設問を持参するよう依頼。
+- 「Room 2 chairs after Thursday」2025-02-04 09:21 EST Arjun → Heather、単独・添付なし。2月13日12:15までに椅子を壁際へ戻す。
+- 「Printing the appointment notices」① 2025-02-10 11:18 EST Heather → Arjun、HO-004とHO-005のPDFを添付、2月12日正午までに各1枚。② 02-12 11:43 EST Arjun → Heather、「Re: Printing the appointment notices」で①を引用、片面原寸でRoom 2入口側の配布机に置いたと報告。②に新規添付なし。
+- 「What the pencil lines show」2025-02-19 10:32 EST Heather → Yusuf、単独。点検明細の ELM-CRW-2025-MAP-004 v1.0（February mark-up tally.xlsx）を添付。
+- 「Source check cards for 20 March」2025-03-17 10:36 EDT Heather → Arjun、単独。ELM-CRW-2025-HO-007 v1.0 の Appointment source check.pdf を添付し、3月19日正午までに14部を別の束で用意するよう依頼。
