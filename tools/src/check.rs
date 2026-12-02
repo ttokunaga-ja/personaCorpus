@@ -798,6 +798,55 @@ fn print_source(parent: &str, body: &str, request: &str) -> String {
 
 // A Word revision can supply complete replacement text under the draft's headings.
 // Keep inherited text outside those sections, including the document control block.
+// Once a named reviewer's edits have been accepted, their log entries no
+// longer belong to the submitted text. The parent's post-edit prose remains.
+fn accepted_word_history(parent: &str, changes: &str) -> String {
+    let directive = re(r"^([^。、\n]+)の変更履歴をすべて承諾(?:し、|する。)");
+    let Some(accepted) = directive.captures(changes.trim_start()) else {
+        return parent.to_string();
+    };
+    let author = &accepted[1];
+    let comment =
+        re(r"^([0-9]{1,2})月([0-9]{1,2})日([0-9]{2}:[0-9]{2})の[^。、\n]+コメントを削除する。")
+            .captures(&changes.trim_start()[accepted[0].len()..])
+            .map(|c| format!("-{:0>2}-{:0>2} {}", &c[1], &c[2], &c[3]));
+    let mut retained = Vec::new();
+    let mut lines = parent.lines().peekable();
+    while let Some(line) = lines.next() {
+        if line.trim() != "## 変更履歴" {
+            retained.push(line);
+            continue;
+        }
+        let mut records = Vec::new();
+        while lines
+            .peek()
+            .is_some_and(|l| !l.trim_start().starts_with('#'))
+        {
+            records.push(lines.next().unwrap());
+        }
+        let resolved_comment = |line: &str| {
+            let mut fields = line.trim().split('｜');
+            fields.next() == Some("- コメント")
+                && fields.next() == Some(author)
+                && comment.as_ref().is_some_and(|stamp| {
+                    fields.next().and_then(|date| date.get(4..16)) == Some(stamp.as_str())
+                })
+        };
+        let single_comment = records.iter().filter(|l| resolved_comment(l)).count() == 1;
+        records.retain(|l| {
+            let mut fields = l.trim().split('｜');
+            let edit =
+                matches!(fields.next(), Some("- 削除" | "- 挿入")) && fields.next() == Some(author);
+            !(edit || single_comment && resolved_comment(l))
+        });
+        if records.iter().any(|l| !l.trim().is_empty()) {
+            retained.push(line);
+            retained.extend(records);
+        }
+    }
+    retained.join("\n")
+}
+
 fn revised_word_source(parent: &str, changes: &str) -> String {
     let mut headings = HashSet::new();
     let mut replacements = false;
@@ -832,18 +881,36 @@ fn revised_word_source(parent: &str, changes: &str) -> String {
             table_sections.insert(heading);
         }
     }
+    let prose_directive = re(r"(?m)^「([^」\n]+)」の本文を次の内容に差し替える。");
+    let mut prose_sections = HashSet::new();
+    for c in prose_directive.captures_iter(changes) {
+        let heading = format!("## {}", &c[1]);
+        let mut following = changes[c.get(0).unwrap().end()..]
+            .lines()
+            .skip_while(|l| l.trim() != heading)
+            .skip(1);
+        if following
+            .find(|l| !l.trim().is_empty())
+            .is_some_and(|l| !l.trim_start().starts_with(['#', '|', '-']))
+            && parent.lines().filter(|l| l.trim() == heading).count() == 1
+        {
+            prose_sections.insert(heading);
+        }
+    }
+    let mut replace_prose = false;
     let mut replaced = false;
     let retained = parent
         .lines()
         .filter(|line| {
             if line.trim_start().starts_with('#') {
+                replace_prose = prose_sections.contains(line.trim());
                 if table_sections.contains(line.trim()) {
                     replaced = true;
                     return true;
                 }
                 replaced = headings.contains(line.trim());
             }
-            !replaced
+            !replaced && (!replace_prose || line.trim_start().starts_with(['#', '|']))
         })
         .collect::<Vec<_>>()
         .join("\n");
@@ -1024,6 +1091,15 @@ fn source(
     rel: &str,
     chain: &mut Vec<String>,
 ) -> Result<(BTreeMap<String, String>, String)> {
+    source_for_output(root, rel, chain, None)
+}
+
+fn source_for_output(
+    root: &Path,
+    rel: &str,
+    chain: &mut Vec<String>,
+    output: Option<&Path>,
+) -> Result<(BTreeMap<String, String>, String)> {
     let rp = Path::new(rel);
     if rp.is_absolute()
         || rp
@@ -1091,6 +1167,10 @@ fn source(
         {
             slide_pdf_excerpt(&parent_body, &body).unwrap_or_else(|| parent_body + "\n" + &body)
         } else if rel.ends_with(".docx") && parent.ends_with(".docx") {
+            if body.contains("の変更履歴をすべて承諾") && output.is_some_and(|file| !reviewed(file))
+            {
+                parent_body = accepted_word_history(&parent_body, &body);
+            }
             revised_word_source(&parent_body, &body)
         } else {
             parent_body + "\n" + &body
@@ -2413,7 +2493,7 @@ fn inspect(
                         Err(e) => fail(&mut r, "metadata", format!("Error: {e}")),
                         _ => (),
                     }
-                    match source(source_root, &rel, &mut Vec::new()) {
+                    match source_for_output(source_root, &rel, &mut Vec::new(), Some(p)) {
                         Err(e) => fail(&mut r, "source", format!("Error: {e}")),
                         Ok((scfg, body)) => {
                             let body = if ext == "xlsx" {
@@ -3750,6 +3830,34 @@ mod workbook_manuscript_tests {
 #[cfg(test)]
 mod derived_word_tests {
     use super::*;
+
+    #[test]
+    fn accepted_revisions_keep_visible_parent_text_and_unresolved_comments() {
+        let parent = "# 申請\n## 対象\n旧本文。\n| 保持する表 |\n## 変更履歴\n- 削除｜森｜2024-12-19 10:00 JST｜対象：旧数｜新しい文：なし\n- コメント｜森｜2024-12-19 10:08 JST｜対象：返却｜コメント：紙票待ち。\n## その他\n保持する注記";
+        let changes = "森の変更履歴をすべて承諾し、紙票を確認した。\n「対象」の本文を次の内容に差し替える。\n## 対象\n新本文。";
+        let result = revised_word_source(&accepted_word_history(parent, changes), changes);
+        assert!(!result.contains("旧数"));
+        assert!(!result.contains("旧本文。"));
+        for kept in ["保持する表", "保持する注記", "新本文。", "紙票待ち。"] {
+            assert!(result.contains(kept));
+        }
+        assert!(accepted_word_history(parent, "作成日を更新").contains("旧数"));
+        let dated = "森の変更履歴をすべて承諾し、12月19日10:08の紙票待ちコメントを削除する。";
+        assert!(!accepted_word_history(parent, dated).contains("## 変更履歴"));
+        assert!(
+            accepted_word_history(parent, &dated.replace("10:08", "10:09")).contains("紙票待ち。")
+        );
+        assert!(accepted_word_history(parent, &dated.replace("森の", "山田の")).contains("旧数"));
+        let ambiguous = parent.replace(
+            "## その他",
+            "- コメント｜森｜2024-12-19 10:08 JST｜対象：別件｜コメント：もう一件。\n## その他",
+        );
+        assert!(accepted_word_history(&ambiguous, dated).contains("紙票待ち。"));
+        assert!(
+            revised_word_source(parent, "「対象」の本文を次の内容に差し替える。")
+                .contains("旧本文。")
+        );
+    }
 
     #[test]
     fn named_body_and_table_replacement_keeps_unrelated_sections() {
