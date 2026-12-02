@@ -28,7 +28,7 @@
 \newcommand{\HidakaHeading}[5]{%
   {\centering\LARGE\bfseries\color{HDTeal}#1\par}
   \par\medskip
-  {\small 管理番号：#2\hfill 版：#3\par
+  {\small 発行番号：#2\hfill 版：#3\par
   発行日：#4\hfill 作成者：#5\par}\medskip}
 \newcommand{\HidakaSection}[1]{\par\medskip{\large\bfseries\color{HDTeal}#1\par}}
 \newcolumntype{H}[1]{>{\raggedright\arraybackslash}p{#1}}
