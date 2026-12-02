@@ -246,6 +246,36 @@
 - 04-30 11:00、Michelle・Lawrence・Divya・Darrenの支援引継ぎ。名簿はLawrence、取込差異はDivya、稼働後の運用相談はDarren、契約照会はMichelle。引継ぎHBC-HOL-20250430-WRK-01 v1.0のDOCX/PDFは同版、月末の割当集計HBC-HOL-20250430-IMP-01 v1.0は別文書。
 - 04-30 14:18 Michelle → Lawrence、Darren「Hollis - April support handoff」（Cc Divya、独立、引継ぎPDFと月末割当集計XLSXを実添付）。この節と前2節の時刻は2025年のDenver（MDT）。
 
+## 7月の業務宛先の修正と承認
+
+- この件は2025年のDenver（MDT）。Darren Vasquezは darren@halstead-branch.example。7月9日09:32のDock 2搬入口変更は、本来のRC-01でなく旧夜間受付RC-03へ送信。受領は未確認で、Lawrenceが14:20にRC-03を停止した。
+- 7月10日の照合用台帳はReceiving 3、Warehouse 5、Facilities 4の12行（停止行を含む）。部署回答の締切は7月17日正午。コードは宛先行用で、席番号や実アドレスは共有しない。
+- Receiving（7月15日回答）：RC-01 Receiving Deskは搬入口・納品時刻の変更、RC-02 Receiving Leadは搬入口が使用不可の場合に維持。RC-03 Old Night Receiving Deskは廃止。
+- Warehouse（7月16日回答）：WH-01 Inventory Desk、WH-02 Dispatch Desk、WH-03 Warehouse Leadは維持。WH-04 Overnight Warehouse Contactを役割窓口Warehouse Shift Deskへ付替え、WH-05 Inventory Count Teamは廃止。
+- Facilities（7月17日回答）：FA-01 Building Services Desk・FA-02 Access Deskを維持、FA-03 Dock Notice Boardは搬入口設備の不具合を受けるFacilities Deskへ付替え、FA-04 General Facilitiesは管理者の承認根拠がなく除外。
+- 修正表 HBC-HOL-20250718-ADP-01 v1.0 は維持7・付替え2・除外3。Lawrenceが7月22日11:23に9行を承認（期限15:00）。7月23日11:00にDarrenとLawrenceが選択可の9行・除外3行を照合した。
+- Hollis ITが管理する Operations Contacts / Current の7月23日版はReceiving 2、Warehouse 4、Facilities 3。勤務班はこの共用先を開く。照合用CSVはHalsteadへの控えとして渡し、勤務班への配布元にしない。
+- スレッド「Hollis receiving notice went to the old desk」①7月9日10:14 Lawrence → Darren、Michelle（添付なし）→②同日13:06 Darren → Lawrence、Cc Michelle（Re:、誤宛先報告を引用、添付なし）。
+- 同スレッドのMessage-IDは① `<653701b5133547958e723858b9841879@hollis-medical.example>`、② `<3d634672e4c4475b8294fde029069032@halstead-branch.example>`。②のIn-Reply-ToとReferencesは①。
+- 7月10日09:36 Lawrence → Darren、Michelle「Hollis July register for review」（12行のCSVを実添付）。独立の部署回答は、7月15日10:02「Receiving - July contact return」と7月17日10:51「Facilities - July contact return」がLawrence → Darren、Cc Michelle、7月16日13:24「Warehouse - July contact return」がLawrence → Darren、Michelle。部署回答はいずれも添付なし。
+- スレッド「Hollis destination corrections for approval」①7月18日15:03 Darren → Lawrence、Cc Michelle（修正XLSXを実添付）→②7月22日11:23 Lawrence → Darren、Cc Michelle（Re:、承認依頼を引用、添付なし）。7月23日11:58 Lawrence → Michelle、Darren「July operations contacts are posted」は独立、9行のCSVを実添付。
+- 同スレッドのMessage-IDは① `<e3e3cbfd664448eb9ee2304d201f1ad6@halstead-branch.example>`、② `<43992342f0344b638b743d5d25fc3e54@hollis-medical.example>`。②のIn-Reply-ToとReferencesは①。
+
+## 勤務班での共用表の参照と運用引継ぎ
+
+- 8月6日の訪問はMichelle・Darren・Lawrenceと3部署の交代担当。8月6日・13日とも日勤14:00、夜勤15:30に各3場面（Dock 2搬入口変更→RC-01、棚卸引継ぎ→WH-04、搬入口設備の不具合→FA-03）。当番が共用表の版日を読み、宛先選択までを確認し、送信操作はしない。
+- 訪問PPTXはHBC-HOL-20250805-BRF-01 v1.0。「Dock 2 access change」でRC-01を選んだ練習画面を使う。版の照合はHollisの共用表で行い、Halstead Branch Connectには既出の宛先選択と送信を表示する。配信ログは送信の根拠で、受領の折返しはHollisの運用。
+- 記入用原紙と手書き控えはHBC-HOL-20250806-WRK-01 v1.0。8月6日は5/6。夜勤Warehouseの棚卸のみ端末の旧ショートカットから旧表を開き、旧WH-04を見て中止した。他の5場面は7月23日版を開いた。
+- Lawrenceが8月12日13:50に共用表へのリンクへ差替え。旧表はITの照合控えとして残し、当番端末の参照先からは外した。8月13日は同じ6場面を順序を変えて確認し、6/6で共用表を開けた。
+- 8月14日10:30にMichelle・Lawrence・Darrenが結果を読み合わせた。版が違う・開かない・選択名が違うときは送信を止めて、開いた場所と版日をLawrenceへ返す。
+- 8月21日の端末掲示 HBC-HOL-20250821-BRF-01 v1.0 は同じ1枚をPPTX/PDFで保持する。掲示を手がかりとした9月4日14:00・15:30の確認は、初見の各班1人がRC-01・FA-03の2場面ずつ、計4/4で共用表の7月23日版を開いて選択できた。再案内・送信なし。集計は HBC-HOL-20250904-ADP-01 v1.0。
+- 引継ぎ HBC-HOL-20250908-SVC-01 v1.0 はWordと配布PDFで同版。9月10日までの回答依頼にLawrenceが応じ、変更受付・承認・登録・共用表の版更新・両班への周知はHollis ITが担当し、選択ができない場合の運用相談はDarrenが受ける。
+- スレッド「Hollis night desk contact shortcut」①8月6日17:24 Michelle → Lawrence、Cc Darren（訪問PPTXを実添付）→②8月12日14:09 Lawrence → Michelle、Cc Darren（Re:、差替えと再確認の依頼を引用、新規添付なし）。
+- 同スレッドのMessage-IDは① `<81b331477ca54781afe0806938f6b7b6@halstead-branch.example>`、② `<143174d5af0e40c4aea4e47f1a598f10@hollis-medical.example>`。②のIn-Reply-ToとReferencesは①。
+- 独立メールは8月21日14:51 Darren → Lawrence、Cc Michelle「Hollis desk reference for both shifts」（掲示PDFを実添付）と、9月4日15:54 Lawrence → Darren、Cc Michelle「September contact lookup from the desk」（添付なし）。
+- スレッド「Hollis operations contact handoff」①9月8日11:04 Michelle → Lawrence、Cc Darren（引継ぎPDFと9月4日集計XLSXを実添付）→②9月10日09:42 Lawrence → Michelle、Cc Darren（Re:、引受け依頼を引用、新規添付なし）。
+- 同スレッドのMessage-IDは① `<ce8f79b6f3cb468c929e8096839ddf46@halstead-branch.example>`、② `<b7fe790e52a1477098f0a240a1e46825@hollis-medical.example>`。②のIn-Reply-ToとReferencesは①。
+
 # Waverley Commercial Storage Inc
 
 ## 120席の導入負荷と6月の引継ぎ

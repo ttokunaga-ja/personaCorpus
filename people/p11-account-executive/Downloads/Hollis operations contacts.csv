@@ -1,0 +1,10 @@
+Code,Department,Display name,Purpose
+RC-01,Receiving,Receiving Desk,Entrance or delivery time changes
+RC-02,Receiving,Receiving Lead,Escalation when entrance unavailable
+WH-01,Warehouse,Inventory Desk,Inventory coordination
+WH-02,Warehouse,Dispatch Desk,Dispatch coordination
+WH-03,Warehouse,Warehouse Lead,Warehouse escalation
+WH-04,Warehouse,Warehouse Shift Desk,Shift handoff business communications
+FA-01,Facilities,Building Services Desk,Building services
+FA-02,Facilities,Access Desk,Access coordination
+FA-03,Facilities,Facilities Desk,Receiving entrance equipment faults

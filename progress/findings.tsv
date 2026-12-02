@@ -6794,3 +6794,15 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-02	p20-investigative-journalist	b013	coordinator	0	other	Documents/Desk-notes/2025-05-30 - Counter desk decision.txt	統括の抜き取りで不合格
 2026-12-02	p20-investigative-journalist	b013	coordinator	0	other	Documents/Interviews/Scott quote listening notes.txt	統括の抜き取りで不合格
 2026-12-02	p20-investigative-journalist	b013	coordinator	0	other	Pictures/Reporting/IMG_2743.jpg	統括の抜き取りで不合格
+2026-12-02	p16-clinical-researcher	b019	draft-review	0	D10	Documents/来所説明負担調査/0216_泉台勉強会の回答範囲_読合せ.docx	表題直下のv1.0の管理欄に会議の「日時：2026年2月16日 14:00〜14:25」と「記録：鈴木美津子」はあるが、katsuragawa-minutes.docxの管理段落が求める当該版の作成日が原稿にない。
+2026-12-02	p16-clinical-researcher	b019	draft-review	0	D10	Documents/講演と勉強会/0218_泉台勉強会_斎藤さん注記.docx	原稿13行目の表題下の作成日が元稿v0.1の2026年2月17日のままで、相談書の型が求める当該版の作成日が管理欄に入っていない。計画・台帳上、v0.2は2月18日15:36の注記版。
+2026-12-02	p16-clinical-researcher	b019	build-review	0	V3	Documents/講演と勉強会/0227_泉台勉強会_質疑要旨.docx	説明用の作例表が1ページ末尾のA行と2ページ冒頭のB行に分かれ、比較の要点である同時該当2組・0組と範囲30分・0分を同じ紙面で対照できない。
+2026-12-02	p16-clinical-researcher	b019	build-review	0	V2	Documents/講演と勉強会/0218_泉台勉強会_斎藤さん注記.docx	1・2頁のヘッダで「かつら川臨床研究センター」の左にあるべき円と観察点のロゴが欠落し、相談書の型と元稿v0.1のヘッダにある画像の配置要素が注記稿のheader1.xmlにない。
+2026-12-02	p16-clinical-researcher	b019	build-review	0	V1	Desktop/0220_泉台勉強会_説明スライド 草稿.pptx	原稿4枚目のレイアウト指定は「本文と説明図」だが、現物の4枚目「区間ごとの度数表からは結べない」には本文3段落だけがあり、説明図が欠けている。
+2026-12-02	p16-clinical-researcher	b019	build-review	0	V2	Documents/講演と勉強会/0224_泉台勉強会_説明スライド.pptx	3枚目の集計表と6枚目の本文はいずれも「図」レイアウトで、3枚目は型の「表」プレースホルダを使用していない。4・5枚目の補図を共に8.2×3.8インチに引き伸ばしており、元PNGの縦横比（約1.78と2.00）が約2.16に変わっている。
+2026-12-02	p16-clinical-researcher	b019	build-review	1	V2	Desktop/0220_泉台勉強会_説明スライド 草稿.pptx	4枚目の説明図は復元されたが、3枚目「待機20分以上は何件か」の集計表が型の「表」プレースホルダー（idx=1）を使わない独立した表として置かれている。
+2026-12-02	p16-clinical-researcher	b019	build-review	1	V2	Documents/講演と勉強会/0224_泉台勉強会_説明スライド.pptx	3枚目の「表」と6枚目の「見出しと本文」のレイアウト、4・5枚目の補図の縦横比は修正済みだが、3枚目「待機20分以上は何件か」の集計表が型の「表」プレースホルダー（idx=1）に入らず独立した表のまま。
+2026-12-02	p16-clinical-researcher	b019	build-review	1	V2	Documents/講演と勉強会/0227_泉台勉強会_質疑要旨.docx	2頁の作例表はA・Bを同じ紙面で比較できるが、表が型の KRC Research Table ではなく Table Grid で、列見出しが規定の赤紫（742747）に白字ではなく淡色（F7EDF1）に黒字になっている。
+2026-12-02	p16-clinical-researcher	b019	build-review	2	V2	Desktop/0220_泉台勉強会_説明スライド 草稿.pptx	3枚目の集計表は型の表プレースホルダー（idx=1）に接続済みだが、型の左0.72・上2.48インチに対し表の左端は0.90・上端は3.25インチで、件数行の数値も型指定の右寄せから中央揃えになっている。
+2026-12-02	p16-clinical-researcher	b019	build-review	2	V2	Documents/講演と勉強会/0224_泉台勉強会_説明スライド.pptx	3枚目の集計表は型の表プレースホルダー（idx=1）に接続済みだが、型の左0.72・上2.48・幅11.83インチに対し左2.00・上2.55・幅9.00インチで、待機分数20〜28のセルも型指定の右寄せから左寄せになっている。
+2026-12-02	p16-clinical-researcher	b019	build-review	2	V2	Documents/講演と勉強会/0227_泉台勉強会_質疑要旨.docx	2頁目のA/B表はKRC Research Tableと赤紫（742747）地・白字の見出しに修正済みだが、1頁目のKRC Controlの作成日が型のYYYY-MM-DD指定（2026-02-27）に対し「2026年2月27日」と表示される。
