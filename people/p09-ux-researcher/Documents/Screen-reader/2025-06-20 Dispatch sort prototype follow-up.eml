@@ -1,0 +1,32 @@
+From: Jeremy Sutton <jeremy.sutton@carver-workplace.example>
+To: Jennifer Salazar <jennifer@carver-workplace.example>,
+ Brian Chen <brian.chen@carver-workplace.example>
+Date: Fri, 20 Jun 2025 10:22:00 -0500
+Subject: Dispatch sort prototype follow-up
+Message-ID: <d8a0a7c2-6c72-4a7a-a87d-193f4811b521@carver-workplace.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Jennifer and Brian,
+
+I got the handoff and Brian=E2=80=99s crosscheck yesterday. I=E2=80=99d like =
+to start both prototype checks with R-354 selected and the reading position o=
+n the row below it.
+
+For the D3 case, sort by Route descending. If the selection moves to R-369, c=
+an the listener tell which route is now selected from =E2=80=9CSelected route=
+ R-369=E2=80=9D? Let=E2=80=99s listen from the sort through the first ordinar=
+y row read so we can catch any repeat of the number. I=E2=80=99ll note where =
+keyboard focus lands before we move on.
+
+For the W3 case, sort by Window start time, earliest first. With R-354 still =
+selected and R-347 heard first, can the listener find R-354 again through ord=
+inary row reading? I=E2=80=99d keep the extra selection announcement off for =
+that run.
+
+There=E2=80=99s no date for the prototype check yet. I=E2=80=99ll send a time=
+ once the two cases are ready to try.
+
+Thanks,
+Jeremy

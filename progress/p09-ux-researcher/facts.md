@@ -369,3 +369,32 @@
 - 教材解説 CWR-TC-20250318-BRF-01 v1.0 は3月18日14:16 CDTに発表用 PPTX、18:32に同版の配布用 PDF。経路の分岐図、匿名の二例の対照表、案内二案の比較を両方に載せる。
 - 3月18日19:04 CDT Jennifer → 中山「研修再開の教材解説と次の確認」。教材解説 PDF 1点を添付する新規メール、Message-ID `<218e38ce-4394-4a0b-a40a-0b35b64992fd@carver-workplace.example>`。
 - 3月20日18:17 CDT（3月21日08:17 JST）中山 → Jennifer「Re: 研修再開の教材解説と次の確認」、Message-ID `<4cddfa38-40b8-44db-8a57-8efe69de4a23@tsubasa-workplace.example>`。In-Reply-To と References は18日の Message-ID。受領を返し、案内面を二通りに書いてから連絡すると伝える。本文の引用と添付はなし。
+
+## 読み上げ配車点検 — 並べ替えの準備と開始位置
+
+- 2025年6月9日10:00–10:35 CDT、Amanda が Fuller の検証端末（NVDA・Firefox）を操作し、Jennifer が選択表示とキーボードフォーカスを控える。6月3日 Christine が認めた検証用4便の表示と文字記録・画面控えを使用し、Carver／Fuller の範囲で扱う。
+- 一覧は Route・Plan status・Window・Vehicle、下に選択便の Stops（Stop・Note）。今回の並べ替えは Route と Window の見出しで行う。5月の R-226 で出した読み上げ順と停車 Note の修正は別件で、確認済みとして扱わない。
+- 初期表示順は R-371（Ready／08:00–09:30／Van 12）、R-354（Held／14:00–15:30／Van 24）、R-369（Ready／09:30–11:00／Van 31）、R-347（Ready／11:00–12:30／Van 19）。R-354・R-369 の選択はハイライトと Stops 見出しの便番号で照合する。
+- 各回、同じ初期順に戻す。Window 開始時刻昇順は R-371／R-369／R-347／R-354、Route 番号降順は R-371／R-369／R-354／R-347。どちらも4便の行順が変わる。
+- Window 昇順を W1–W3、Route 降順を D1–D3 とし、各組の開始点は①対象列見出し（選択 R-371）、②選択行の Route（選択 R-354）、③初期順でその直下の行の Route（R-369、選択は R-354）。②・③は閲覧カーソルの位置で、選択操作は行わない。
+- Amanda は閲覧位置を取ってから見出しをポインターで作動し、Tab や行の再選択を挟まず、NVDA の閲覧を先へ進めて最初に聞こえる Route を控える。見出しの発話があれば便番号と区別する。Speech Viewer の練習時の残りは対象外で、音声記録は保存しない。
+- 手順票 CWR-SR-20250605-OBS-01 v1.0。6/2 09:16 Jennifer → Amanda「Dispatch sort check」（初信、添付なし）、6/4 09:36 Amanda → Jennifer「Re: Dispatch sort check」（初信への引用返信、添付なし）、6/5 13:54 Jennifer → Amanda（Cc Brian）「Sort check instructions」（別件、手順票 DOCX 1点）。
+- 検証範囲の新規連絡は6/3 09:44 Christine → Jennifer「Dispatch rows for the sort check」、添付なし。Amanda、Brian の業務アドレスはそれぞれ amanda.shah@fuller-accessibility.example、brian.chen@carver-workplace.example。時刻はすべて CDT。
+- 6/9の初期表示4便は手順票の復帰確認表と開始位置の画面控えで照合する。開始位置の画面控えは R-354 を選択した状態で、①の R-371 選択は画面外の注記で示す。
+- 開始位置と W3 の画面控えで共通の Stops — R-354 には、01 “Use west gate” と 02 “Check in at receiving” を表示する。並べ替え後も、この詳細欄は R-354 のまま。
+
+## 読み上げ配車点検 — 初読と選択状態の照合
+
+- 実施順・時刻は W1 10:06、W2 10:11、W3 10:18、D1 10:23、D2 10:27、D3 10:32。操作直後のキーボードフォーカスは全経路で作動させた列見出し。これは読み上げの閲覧位置や選択行の記録とは別。
+- 直後の選択便／最初に聞いた便の組は W1 R-371／R-371、W2 R-354／R-354、W3 R-354／R-347、D1 R-371／R-371、D2 R-354／R-354、D3 R-369／R-369。W3 は第3行を読んだ後、第4行の R-354 まで進めた。D3 は R-369 が選択され、次の行読みで元の R-354 を再発見した。
+- 分母は行順が変わった6経路。元の選択と初読が異なるのは W3・D3 の2経路で、選択そのものが変わったのは D3 の1経路。初読と直後選択の不一致は W3 の1経路。選択が変わった仕組みや別環境での頻度は未確認。
+- 観察票 CWR-SR-20250609-OBS-01 は6/9 Jennifer の v0.1（W3・D3 とも仮判定）、6/11 Brian の赤入れ v0.2、6/12 Jennifer の照合後 v1.0。Brian の照合表は CWR-SR-20250612-ORD-01 v1.0。
+- Fuller の所見 FAL-20250610-OBS-01 は6/10 12:40発行、同日12:56 Amanda → Jennifer「Dispatch sort observations」（新規、Dispatch Sort Observations.pdf 1点）。Fuller は発話と再探索、Carver は選択とフォーカスの観察を照合する。
+
+## 読み上げ配車点検 — 選択が変わるときの通知案
+
+- 6/13 13:30–14:15 CDT の分析会は Jennifer・Brian・Jeremy。2/6を確認し、全行を自動で再読する案は見送る。追加通知の条件を選択便番号の変化に限定し、元の選択へ戻るための手掛かりは別に検討する。
+- 6/17の机上読み合わせでは D3 の R-354 → R-369 のときだけ “Selected route R-369” を1回とし、W3・D2 の R-354 維持には追加の発話を求めない。これは案の読み合わせで、実装・二重発話・フォーカスの結果は未確認。
+- 引継ぎ CWR-SR-20250618-DEC-01 v1.0 は同内容の Word と PDF。6/19 09:14 Jennifer → Jeremy（Cc Brian）「Dispatch sort design handoff」（新規、引継ぎ PDF と照合 XLSX の2点）。
+- 6/20 10:22 Jeremy → Jennifer・Brian「Dispatch sort prototype follow-up」（新規、添付なし）。D3 相当の通知と W3 相当の再探索を次の試作で確認する。実施日は未定。
+- 6/13の分析会で Jennifer が6/19までの引継ぎを担当。引継ぎの Word／PDF は、D3・W3・D2 を条件・期待する読み上げ・次の確認の3列で示す。

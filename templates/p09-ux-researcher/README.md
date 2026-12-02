@@ -14,6 +14,7 @@
 | 予定時間帯の現地日付照合 | Carver、Jennifer と金子。発地の出発と着地の予定帯の両端を現地日付で照合し、読み合わせの正答根拠を引く | `carver-local-date-key.xlsx` | Letter 横、Carver の共通ロゴと管理欄。3つの現地日時を左寄せで並べ、判定と根拠を右に置く |
 | 再開手掛かりの分類照合 | Carver、Brian と Jennifer。2人の初回コードと場面ごとの確定理由を照合 | `carver-field-coding.xlsx` | Letter 横。日英質問対照と同じ Carver の紙面で、場面・初回2列・確定・一致判定・行動根拠を6列で示す |
 | 読み上げ順の項目表 | Carver、Jennifer。Amanda の観察を Jeremy に渡す際、期待順・観察順・判定・修正観点を項目別に整理 | `carver-reading-order.xlsx` | Letter 横。黒鉛色の6列見出し。先頭の期待順は右寄せ、直後の項目名は1字下げ |
+| 並べ替え後の便番号照合 | Carver、Brian と Jennifer。読み上げ配車点検でフォーカス位置・選択便・初読便を別々に照合する | `carver-sort-crosscheck.xlsx` | Letter 横、共通ロゴと管理欄、黒鉛色の6列見出し。右端に折り返しの根拠欄 |
 | 募集条件照合 | Carver、Carolyn。候補を符号で扱い、3条件の回答と最初に外れた条件を週次の募集会議で照合する | `carver-participant-eligibility.xlsx` | Letter 横、共通ロゴ、黒鉛色の6列見出しと麻色の集計欄。1候補1行で根拠欄を広く取る |
 | 配車追加調査の割当 | Carver、Brian と Jennifer。直近5勤務の交代頻度別に面談枠と配置の根拠を確認する | `carver-dispatch-allocation.xlsx` | Letter 横、共通ロゴと管理欄。面談枠を1行ずつ並べ、頻度別の小計を麻色で示す |
 | 面談の録音管理 | Carver、Ayesha と金子。許可の確認時刻、音声の消去日時または保存期限を対応させる | `carver-recording-register.xlsx` | Letter 横、共通ロゴと管理欄。音声の取扱いと日時の列を離し、確認者と用途を右端に置く |
@@ -86,6 +87,13 @@
 
 - 集計を載せる場合は明細直後に24ptの行を作り、A列に件数、B〜Cの結合セルに対象のラベルを置く。合計行は `CWR Total`、結合セルの左端だけ `CWR Text` の位置揃えをコピーする。全明細数はA列を `COUNT`、未読件数はE列を `COUNTIF` で集計する。未読の判定語は式と明細で揃える。注記が必要なときは次の行のA〜Fを結合し、`CWR Note` で記載する。
 - フィルターは A6:F最終明細行、印刷範囲は A1:F最終使用行。ペインは B7、Letter 横、幅1頁・高さ自動、1〜6行繰返し。実データを入れたら `bin/recalc` と `bin/render` で全ページを確認する。
+
+### 並べ替え後の便番号照合
+
+`carver-sort-crosscheck.xlsx` のシート `Sort crosscheck` を開く。Carver 共通の管理欄を使い、案件は `SR`、用途は `ORD`。6行目は Path / sort、Selected before、Focus after sort、Selected after、First route heard、Evidence。7行目から1経路1行、A〜E列に `CWR Text`、F列に `CWR Note` を使う。明細・集計欄は成形時に追加する。
+
+- 便番号は文字列のまま保存し、集計は明細の直後に `CWR Total` で入れる。経路数は A列の `COUNTA`、元の選択便と初読便の差は B列と E列、選択便の変化は B列と D列の行ごとの比較で数える。集計の値を A列、内容が分かるラベルを B〜F の結合欄に置く。
+- 列幅は A〜F が15、18、25、18、19、46。折り返しに合わせて明細の高さを決める。フィルターは A6:F最終明細行、印刷範囲は集計を含む A1:F最終使用行、固定位置は B7。Letter 横、幅1頁・高さ自動、1〜6行を繰り返す。数式を入れたら `bin/recalc` と `bin/render` で確認する。
 
 ### 募集条件照合
 
