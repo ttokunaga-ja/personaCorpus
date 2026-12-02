@@ -495,6 +495,14 @@ fn pdf_scope_crosses_blocks(separated: &str, joined: &str, candidate: &str) -> b
     }
     crosses
 }
+fn scan_scope_cell(candidate: &str, manuscript: &str) -> bool {
+    let Some(parts) = re(r"(?i)^scope {8,}([\w-]+)$").captures(candidate) else {
+        return false;
+    };
+    re(r"(?m)(?:^|;[ \t]*)[A-Z]{1,3}[1-9][0-9]*:[ \t]*([\w-]+)")
+        .captures_iter(manuscript)
+        .any(|cell| cell[1] == parts[1])
+}
 fn ocr_pdf_pages(path: &str, pages: &[usize], language: &str, dpi: &str) -> Result<Vec<String>> {
     let work = tempfile::tempdir()?;
     pages
@@ -514,7 +522,15 @@ fn ocr_pdf_pages(path: &str, pages: &[usize], language: &str, dpi: &str) -> Resu
                 path,
                 &strpath(&prefix),
             ])?;
-            ocr(&prefix.with_extension("png"), language)
+            utf(&cmd(&[
+                "tesseract",
+                &strpath(&prefix.with_extension("png")),
+                "stdout",
+                "-l",
+                language,
+                "-c",
+                "preserve_interword_spaces=1",
+            ])?)
         })
         .collect()
 }
@@ -1141,6 +1157,36 @@ fn source_for_output(
             } else {
                 printed + "\n" + &body
             }
+        } else if rel.ends_with(".pdf")
+            && parent.ends_with(".xlsx")
+            && cfg
+                .get("kind")
+                .is_some_and(|k| k.starts_with("scan:office:"))
+        {
+            if let Some(sheet) =
+                re(r"^Print only the ([^\r\n]+?) sheet of ").captures(body.trim_start())
+            {
+                let heading = format!("# Sheet: {}", &sheet[1]);
+                if parent_body
+                    .lines()
+                    .filter(|line| line.trim() == heading)
+                    .count()
+                    == 1
+                {
+                    let mut keep = true;
+                    parent_body = parent_body
+                        .lines()
+                        .filter(|line| {
+                            if line.trim().starts_with("# Sheet: ") {
+                                keep = line.trim() == heading;
+                            }
+                            keep
+                        })
+                        .collect::<Vec<_>>()
+                        .join("\n");
+                }
+            }
+            parent_body + "\n" + &body
         } else if rel.ends_with(".pdf") && parent.ends_with(".pdf") {
             // The original scan's paper description was never printed on the copy.
             // Keep its page headings, numbers and transcript, and all changes on the copy.
@@ -1746,7 +1792,7 @@ fn source_reason(
 }
 pub(crate) fn attachment_declaration() -> Regex {
     re(
-        r"(?i)^\s*(?:[-*]\s*)?(?:添付(?:ファイル)?(?:（実ファイル）)?|attachments?(?:[ \t]+\(actual files?\))?)\s*[:：](.*)$",
+        r"(?i)^\s*(?:[-*]\s*)?(?:添付(?:ファイル)?(?:（(?:実ファイル|今回)）)?|attachments?(?:[ \t]+\(actual files?\))?)\s*[:：](.*)$",
     )
 }
 fn email_reasons(expected: &str, p: &Path) -> Result<Vec<(String, String)>> {
@@ -2493,6 +2539,7 @@ fn inspect(
                         Err(e) => fail(&mut r, "metadata", format!("Error: {e}")),
                         _ => (),
                     }
+                    let mut scan_sheet_source = None;
                     match source_for_output(source_root, &rel, &mut Vec::new(), Some(p)) {
                         Err(e) => fail(&mut r, "source", format!("Error: {e}")),
                         Ok((scfg, body)) => {
@@ -2501,6 +2548,17 @@ fn inspect(
                             } else {
                                 body
                             };
+                            if scan
+                                && ext == "pdf"
+                                && scfg
+                                    .get("kind")
+                                    .is_some_and(|k| k.starts_with("scan:office:"))
+                                && scfg
+                                    .get("derived_from")
+                                    .is_some_and(|p| p.ends_with(".xlsx"))
+                            {
+                                scan_sheet_source = Some(body.clone());
+                            }
                             if ext == "eml" {
                                 match email_reasons(&body, p) {
                                     Ok(issues) => {
@@ -2604,6 +2662,14 @@ fn inspect(
                             && let Some(units) = office_units
                             && let Some(start) = m.start().checked_sub(rel.len() + 1)
                             && units[start..start + m.as_str().len()].contains('\x1e')
+                        {
+                            continue;
+                        }
+                        // OCR preserves large horizontal gutters. The value across this gutter
+                        // must also start a separately addressed cell in the workbook manuscript.
+                        if m.start() > rel.len()
+                            && let Some(sheet) = &scan_sheet_source
+                            && scan_scope_cell(m.as_str(), sheet)
                         {
                             continue;
                         }
@@ -3496,6 +3562,32 @@ mod shortened_pdf_tests {
 #[cfg(test)]
 mod print_scope_tests {
     use super::*;
+
+    #[test]
+    fn printed_scope_field_needs_a_gutter_and_a_workbook_value() {
+        let sheet = "B5: Nov 4; E5: CE-Reader-2, Oct 21–22";
+        assert!(scan_scope_cell("Scope        CE-Reader-2", sheet));
+        assert!(!scan_scope_cell("Scope CE-Reader-2", sheet));
+        assert!(!scan_scope_cell("Scope        X17", sheet));
+        assert!(!scan_scope_cell("Scope\nCE-Reader-2", sheet));
+    }
+
+    #[test]
+    fn scan_of_selected_workbook_sheet() {
+        let dir = tempfile::tempdir().unwrap();
+        let parent = "# Sheet: Readings\nUnprinted detail.\n# Sheet: Summary\nE5: CE-Reader-2, October\nCombined mean.";
+        std::fs::write(
+            dir.path().join("proof.xlsx.md"),
+            format!("---\nkind: form.xlsx\n---\n{parent}"),
+        )
+        .unwrap();
+        for (name, contains_detail) in [("Summary", false), ("Unknown", true)] {
+            std::fs::write(dir.path().join("copy.pdf.md"), format!("---\nkind: scan:office:form.xlsx\nderived_from: proof.xlsx\n---\nPrint only the {name} sheet of TBL-017. Mark the mean.")).unwrap();
+            let (_, body) = source(dir.path(), "copy.pdf", &mut Vec::new()).unwrap();
+            assert_eq!(body.contains("Unprinted detail"), contains_detail);
+            assert!(body.contains("Combined mean.") && body.contains("Mark the mean."));
+        }
+    }
 
     #[test]
     fn derived_pdf_uses_only_the_requested_print_content() {

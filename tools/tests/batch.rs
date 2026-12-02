@@ -383,6 +383,7 @@ fn attachment_declarations_schedule_email_after_attachment_review() {
             "## 今回の添付",
             format!("- {}", FIRST.rsplit('/').next().unwrap()),
         ),
+        ("添付（今回）：記録外.csv、記録.txt", String::new()),
         ("## 添付元", format!("- {FIRST}")),
         ("## 添付", format!("- 記録.txt — `{FIRST}`")),
         (

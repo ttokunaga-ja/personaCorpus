@@ -1912,7 +1912,7 @@ impl Batch {
             for line in manuscript.lines() {
                 if let Some(c) = declaration.captures(line) {
                     in_attachment = true;
-                    lines.push(c[1].to_string());
+                    lines.extend(c[1].split('、').map(str::to_owned));
                 } else if heading.is_match(line) {
                     in_attachment = true;
                 } else if in_attachment && (bullet.is_match(line) || mime_entry.is_match(line)) {
