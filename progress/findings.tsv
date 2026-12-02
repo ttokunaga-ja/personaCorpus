@@ -7064,3 +7064,22 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-02	p12-support-success-lead	b017	draft-review	0	D3	Documents/キュー/2025/08/22日_原さんへ金曜の引継ぎ.docx	16:42の引継ぎの062行には26日の実務印刷だけがあり、15:20の発信控えでは未発信だった横山が15:43に入口の違いを伝えて26日の確認を依頼済みという更新が抜け、原が最後の発信と顧客へ依頼済みの内容を引継ぎから確認できない。
 2026-12-02	p12-support-success-lead	b017	build-review	0	V4	OneDrive - 灯枝サービス/チーム会議/0826_週次の照会持越し.pptx	3枚目「回答見込と顧客への連絡」は、067の8/25 10:47着と065の8/22 14:00未着から各顧客発信までを並べる二本の時系列が、出来事の時点と前後関係を示す図として組まれず、左右の箇条書きだけになっている。
 2026-12-02	p12-support-success-lead	b017	build-review	0	V2	Documents/キュー/2025/08/29日_照会の持越し点検.xlsx	持越し点検シートのA13「業務確認済み件数」とA14「継続件数」が印刷1ページ目で右寄せになっている。型のREADMEは集計ラベルを左寄せ・左インデント1に上書きする指定だが、両セルはTS Totalの数値用の右寄せのまま。
+2026-12-02	p14-finance-controller	b020	templates-review	0	other	README.md	「印刷配置の見本」が参照する b019/work/templates-0002 の examples/ と render/ が実在せず、記載された見本を開けない。
+2026-12-02	p14-finance-controller	b020	templates-review	1	other	aoba-order.cls	READMEの125行目は管理欄を墨322B30とするが、AobaOrderHeadingの第4引数である宛先はクラスの31行目で赤紫53394Fに固定され、紙面でも照会番号・発行日・発行担当と色が異なる。
+2026-12-02	p14-finance-controller	b020	draft-review	0	D10	Documents/予測/2024/Q2/2024-06_回収見通しの差替表.xlsx	原稿11行目は柳瀬・千田を宛先として示すだけで、cedar-reconciliation.xlsxの管理欄F3「確認」に入れる確認者または未確認の状態が示されていない。
+2026-12-02	p14-finance-controller	b020	draft-review	0	D5	Desktop/2024-06_木材と為替_試算.xlsx	10行目の単位は百万円と円/USDだけを掲げる一方、全量試算のB7（17行目）の1,000,000は円換算前のUSD相当額で、F7の「USD全量」と表頭の金額単位が食い違う。固定分を含めた当時の計算結果▲44.8百万円は再計算と一致する。
+2026-12-02	p14-finance-controller	b020	draft-review	0	D10	Documents/予測/2024/Q2/2024-06_久遠の製造原価内訳.xlsx	管理欄の宛先は千田・柳瀬だが型のF3「確認」へ入れる値がなく、「製造原価」の明細が型の管理欄B2:E3に重なる2〜4行に指定されているため、合計式=SUM(E2:E3)を型にそのまま入れられない。
+2026-12-02	p14-finance-controller	b020	draft-review	0	D10	Documents/予測/2024/Q2/2024-06_仕掛と回収月.xlsx	型のF3「確認」に対し原稿は柳瀬を宛先とするだけで確認者・確認状態の値がなく、「月別見込み」と「回収日変更」の明細・数式が型の管理欄や5行目見出しと重なる位置（例：月別見込みB2、C5、回収日変更D2）に指定されている。
+2026-12-02	p14-finance-controller	b020	draft-review	0	D10	Documents/予測/2024/Q2/2024-06_下期材料の手配区分.xlsx	日下部は宛先として記載されているが型のF3「確認」へ入れる値がなく、「手配区分」の2〜3行が型の管理欄と重なり、D2の=B2-C2は型では文書番号欄を参照する。
+2026-12-02	p14-finance-controller	b020	draft-review	0	D10	Documents/予測/2024/Q2/2024-06_木材と為替の感応度.xlsx	千田は宛先として記載されているが型のF3「確認」へ入れる値がなく、「感応度」の明細が管理欄・余白に重なる2〜4行に指定され、基本ケースのD2の=-280*B2は型では文書番号欄を参照する。
+2026-12-02	p14-finance-controller	b020	check	0	source	Documents/予測/2024/Q2/2024-06_仕掛と回収月.xlsx	missing source values: 2405
+2026-12-02	p14-finance-controller	b020	build-review	0	V3	Documents/予測/2024/Q2/2024-06_通期予測_CFO説明.pptx	5枚目の橋渡し図で為替の「▲4.8」の文字に2,280の水平目盛線が重なる。3枚目は原稿・計画指定の6〜9月の予定図を表レイアウトの一覧表で代替している（V4）。売上・粗利の数値と全6枚の発表者ノートは原稿と一致。
+2026-12-02	p14-finance-controller	b020	build-review	0	V2	Documents/予測/2024/Q2/2024-06_通期売上見通し.xlsx	「売上比較」の根拠欄E8・E11・E12が型の文字列用の左寄せ・インデント1に従わず右寄せになっており、「配布用」には型で指定されたC6固定がない。両シートの管理欄・数式・計算値は揃い、配布用の比較表と前提表は1ページに収まる。
+2026-12-02	p14-finance-controller	b020	build-review	0	V2	Documents/予測/2024/Q2/2024-06_注文別検収見通し.xlsx	「検収見通し」D6:E9の検収日は文字列で保存されており、型が求める日付の実値を使っていない。版0.2では検収予定日が日付の実値だった。両シートの管理欄と集計式・結果は一致した。
+2026-12-02	p14-finance-controller	b020	build-review	0	V2	Documents/予測/2024/Q2/2024-06_木材と為替の感応度.xlsx	「感応度」B3の基準日2024-06-21が文字列で、型の指定する日付の実値になっていない。A5:F5は型の左寄せ・インデント付き見出しが中央寄せに変わり、D6:F8には型指定のCW Amountが適用されていない。粗利差の式と結果は一致した。
+2026-12-02	p14-finance-controller	b020	build-review	1	V2	Documents/予測/2024/Q2/2024-06_通期予測_CFO説明.pptx	3枚目は予定図に直ったが、型の「表」レイアウトを使用し、月見出しが図表領域の上端2.00インチより上の1.48インチにある。2・4枚目の比較表も上端1.65インチで、4枚目は左端0.55インチが型の0.80インチより外側にある。5枚目の▲4.8と目盛線の重なりは解消し、売上・粗利と全6枚のノートは原稿と一致した。
+2026-12-02	p14-finance-controller	b020	build-review	1	V2	Documents/予測/2024/Q2/2024-06_通期売上見通し.xlsx	「売上比較」E8・E11・E12の左寄せ・インデント1と「配布用」のC6固定は修正されたが、「売上比較」の印刷設定が縦自動の型に対し縦1ページ固定（fitToHeight=1）になっている。「配布用」の比較表・前提表は指定どおり1ページで、両シートの数式・値も一致した。
+2026-12-02	p14-finance-controller	b020	build-review	2	V2	Documents/予測/2024/Q2/2024-06_通期予測_CFO説明.pptx	2・4枚目の比較表と3枚目の月見出しは型の領域内に収まったが、3枚目の予定図は引き続き「表」レイアウトを使用し、5枚目の橋渡し図の縦軸目盛は左端0.45インチ、値ラベル「2,300.0」「▲22.4」は上端1.72インチで、「図」レイアウトの左端0.80インチ・上端2.00インチを外れている。
+2026-12-02	p14-finance-controller	b020	check	0	source	Documents/予測/2024/Q2/2024-06_通期売上見通し_部内配布.pdf	body token overlap 0.425 < 0.5
+2026-12-02	p14-finance-controller	b020	check	1	source	Documents/予測/2024/Q2/2024-06_通期売上見通し_部内配布.pdf	body token overlap 0.425 < 0.5
+2026-12-02	p14-finance-controller	b020	check	2	source	Documents/予測/2024/Q2/2024-06_通期売上見通し_部内配布.pdf	body token overlap 0.425 < 0.5
