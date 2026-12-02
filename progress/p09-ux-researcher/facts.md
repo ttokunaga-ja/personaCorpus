@@ -420,3 +420,23 @@
 
 - 訪問調整の順は ①2025-07-01 09:36 CDT、Ronald → Jennifer、件名 `Quantity handoff visits`、②同日14:22、Jennifer → Ronald、件名 `Re: Quantity handoff visits` で初信を引用。両通とも添付なし。両者のアドレスは夜勤棚卸の2024年8月21日の初信と同じ。
 - 記入例送付の順は ①2025-07-17 14:10 CDT、Jennifer → Ronald、件名 `Handoff slip examples for Kenton`、`2025-07-17 Handoff slip examples.pdf` 1点添付。②2025-07-18 08:54、Ronald → Jennifer、件名 `Re: Handoff slip examples for Kenton` で初信を引用し受領、添付なし。
+
+## 配車の見通し調査 — 代車候補の机上課題と撤回控え
+
+- Oakridge の `Dispatch Relief Desk Exercise.pdf` は Christine Wright 発行、2025-08-04、ODC-DSP-20250804-REF-01 v1.0。Route／Vehicle は印刷した一覧で、候補・口頭確定・撤回の情報は別経路で提示する。
+- 2025-08-08 10:00〜10:38 CDT、Adam Morales が渡し手、Jeremy Sutton が受け手、Christine が車両係役、Jennifer Salazar が観察。順は A 候補提示、B 口頭確定、C 撤回。実車の配車記録は使わない。
+- A：R-582 の一覧は Van 21。10:05 に Christine が Adam に Van 37 を候補として知らせ、10:06 に Adam が候補として読み上げた。Jeremy は候補扱いで受取票へ車番を写さない。場面中の候補車番の最終読み手は Adam。
+- B：R-607 の一覧は Van 46。10:15 に Christine が Adam へ口頭で確定を告げ、10:16に Adam が受け手へ確定として渡した。場面中の最終読み手は10:17に R-607／Van 46 を読んだ Jeremy。
+- C：R-631 の先刷りは Van 57。Jeremy が10:25に受取票の Route に R-631、Vehicle に Van 57、Notes に10:25を書いた。古い車番が受け手の控えに残るのはこの場面だけ。
+- C：10:27 Christine の撤回通知は Adam だけに渡る。10:29に Adam が見た差し替え紙は R-631 の Vehicle が空欄。10:31に Adam は `That one's off` とだけ伝え、便も旧車番も口にしない。
+- C：10:32に Jeremy が旧票の Van 57 を引き渡す値として読み上げ、場面中の最後の車番の読み手になった。10:34に振り返りで紙を並べたが引渡しの発話には含めず、受取票に訂正は入れない。
+- 観察計画 CWR-DR-20250805-OBS-01 は8月5日 Jennifer の v0.1、6日 Patrick の赤入れ v0.2、7日 Jennifer の実施用 v1.0。v1.0 では情報の到達と読み手・判断の記録を分ける。
+
+## 配車の見通し調査 — 代車撤回の読み合わせ結果と次回課題
+
+- 8月12日11:00〜11:35に Jennifer と Brian Chen が通知・紙・読み手を照合し、C の通知先を Adam だけと確定。情報源別の表は CWR-DR-20250812-DEC-01 v1.0。
+- 8月14日11:00〜11:30、Jennifer と Patrick Delgado は顧客説明で両席を役名で示し、机上3場面の判断経過を扱うと決めた。運行実績の件数・率、画面改修の判断は範囲外。
+- 8月18日11:00〜11:30、Jennifer と Christine は次回の机上課題で、受け手が旧車番 Van 57 と対象便 R-631 を撤回の組として復唱し、片方が欠けたら聞き返して控えの更新を待つと合意。8月19日に手元に受取票を置く条件を確認し、実施日は未定。
+- Christine に渡す説明スライドは CWR-DR-20250815-BRF-01 v1.0。1頁の復唱カードは CWR-DR-20250818-OBS-01 v1.0 で、8月18日13:06の Word と同日13:31の配布 PDF は同じ版。
+- 依頼メールは2025-08-04 09:26 CDT、Christine → Jennifer、件名 `Relief vehicle desk exercise`、`Dispatch Relief Desk Exercise.pdf` を1点添付。
+- 説明後の順は ①2025-08-18 14:08 CDT、Jennifer → Christine、件名 `Relief handoff follow-up`、`2025-08-15 Relief handoff readout.pptx` と `2025-08-18 Withdrawal readback card.pdf` を各1点添付。②8月19日09:18 CDT、Christine → Jennifer、件名 `Re: Relief handoff follow-up`、初信の復唱の一文を引用、再添付なし。

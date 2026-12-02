@@ -16,6 +16,7 @@
 | 引渡し数量の単位換算 | Carver、Jennifer と Brian。夜勤の引渡し小計を単位換算し、現場観察と机上確認を区分 | `carver-count-unit-crosscheck.xlsx` | Letter 横。共通ロゴと管理欄、黒鉛色の6列見出し。箱数・封入数・ばら実数・小計は右寄せ、照合根拠は右端で折り返す |
 | 読み上げ順の項目表 | Carver、Jennifer。Amanda の観察を Jeremy に渡す際、期待順・観察順・判定・修正観点を項目別に整理 | `carver-reading-order.xlsx` | Letter 横。黒鉛色の6列見出し。先頭の期待順は右寄せ、直後の項目名は1字下げ |
 | 並べ替え後の便番号照合 | Carver、Brian と Jennifer。読み上げ配車点検でフォーカス位置・選択便・初読便を別々に照合する | `carver-sort-crosscheck.xlsx` | Letter 横、共通ロゴと管理欄、黒鉛色の6列見出し。右端に折り返しの根拠欄 |
+| 代車の情報源別タイムライン | Carver、Jennifer と Brian。配車の机上課題で、紙・口頭伝達・手元控えから誰に何が届いたかを時系列で照合する | `carver-relief-timeline.xlsx` | Letter 横、共通ロゴと管理欄。情報源、受け手または読み手、伝わった内容、確認根拠を分ける |
 | 募集条件照合 | Carver、Carolyn。候補を符号で扱い、3条件の回答と最初に外れた条件を週次の募集会議で照合する | `carver-participant-eligibility.xlsx` | Letter 横、共通ロゴ、黒鉛色の6列見出しと麻色の集計欄。1候補1行で根拠欄を広く取る |
 | 配車追加調査の割当 | Carver、Brian と Jennifer。直近5勤務の交代頻度別に面談枠と配置の根拠を確認する | `carver-dispatch-allocation.xlsx` | Letter 横、共通ロゴと管理欄。面談枠を1行ずつ並べ、頻度別の小計を麻色で示す |
 | 面談の録音管理 | Carver、Ayesha と金子。許可の確認時刻、音声の消去日時または保存期限を対応させる | `carver-recording-register.xlsx` | Letter 横、共通ロゴと管理欄。音声の取扱いと日時の列を離し、確認者と用途を右端に置く |
@@ -102,6 +103,13 @@
 
 - 便番号は文字列のまま保存し、集計は明細の直後に `CWR Total` で入れる。経路数は A列の `COUNTA`、元の選択便と初読便の差は B列と E列、選択便の変化は B列と D列の行ごとの比較で数える。集計の値を A列、内容が分かるラベルを B〜F の結合欄に置く。
 - 列幅は A〜F が15、18、25、18、19、46。折り返しに合わせて明細の高さを決める。フィルターは A6:F最終明細行、印刷範囲は集計を含む A1:F最終使用行、固定位置は B7。Letter 横、幅1頁・高さ自動、1〜6行を繰り返す。数式を入れたら `bin/recalc` と `bin/render` で確認する。
+
+### 代車の情報源別タイムライン
+
+`carver-relief-timeline.xlsx` のシート `Relief timeline` を開く。Carver の共通管理欄を使い、案件は `DR`、用途は `DEC`。6行目の列は Time (CDT)、Case / route、Source、Recipient / reader、Information conveyed、Evidence / limit。
+
+- 7行目から1つの提示・視認・発話につき1行を時刻順に入れる。A列は Excel の時刻値に `hh:mm`、A〜E列には `CWR Text`、F列には `CWR Note` を使う。E列では空欄を見た事実と通知が届かなかった事実を区別する。F列には控え、観察記録などの根拠と、読み手を確認できた範囲を書く。
+- 列幅は A〜F の順に13、16、20、23、31、38。行高は折り返しに合わせる。フィルターは A6:F最終明細行、印刷範囲は A1:F最終使用行。Letter 横、幅1頁・高さ自動、1〜6行繰返し、固定位置は B7。印刷面で時刻と右端の根拠欄まで読めることを確認する。
 
 ### 募集条件照合
 
