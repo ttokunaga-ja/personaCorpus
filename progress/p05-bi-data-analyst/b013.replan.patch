@@ -1,0 +1,9 @@
+diff --git a/progress/p05-bi-data-analyst/b013.request.md b/progress/p05-bi-data-analyst/b013.request.md
+index 556d12f36936236d0f1ba5f16dca6df69aeebc95..93434849d5283774032548fdcf91591068d9b546 100644
+--- a/progress/p05-bi-data-analyst/b013.request.md
++++ b/progress/p05-bi-data-analyst/b013.request.md
+@@ -5,3 +5,4 @@
+ - 重点：9日にStephanieと、現地通貨額は合うのに換算後の3表を横に足せない理由を確認する。吉田が表ごとの旧換算日をたどり、同じ月末レートで再計算する。以後は対象通貨・基準日・出典を英語の表にも付ける。
+ - 含めたいもの：Downloadsの原通貨別CSV、当時参照したレート表示の保存HTML、換算日対照TSV、丸め差を検算するXLSX、購買側の質問EML、差額の橋渡し図PNG、英語の説明PPTXと配布PDF
+ - 避けるもの：元の数量や原通貨実績の修正、6月の箱単位の説明、冬季の販売見込
++- 1月10日の英語版第2枚には、各費目の旧適用日を確認した受渡し控え名と換算設定を、1月8日の石井との確認メモから引用できるようにする。単価の出典と原額の出典も併記し、配布PDFの同じ表から参照できるようにする。

@@ -1,0 +1,9 @@
+diff --git a/progress/p04-ml-research-engineer/b014.request.md b/progress/p04-ml-research-engineer/b014.request.md
+index 5b8d0c3c8aeb6c0815a77c7e91dff3007d0492d4..f308c8f89eb1024f278d5553c8919d10058afe9e 100644
+--- a/progress/p04-ml-research-engineer/b014.request.md
++++ b/progress/p04-ml-research-engineer/b014.request.md
+@@ -5,3 +5,4 @@
+ - 重点：5月末に出所を確認できた92通について、6月にJoshuaとVanessaが案件ごとの受信順を復元する。58案件の初信58通と追伸34通を区別し、Fatimaと、初信にない条件を足した追伸と単なる再送を読み分ける。初信だけを残す案では後から明示された意図を落とすため、系列で読む研究用の見本に限り、モデルの順位付けには使わない。
+ - 含めたいもの：Data-descriptionsの追伸の扱いPDF、案件長・追伸の読解結果CSV、受信順と要求の変化を示す図PNG、Research-questionsの抽出案MD、研究会PPTX、出所と順序を区別した照合用XLSX
+ - 避けるもの：5月の96件の出所点検のやり直し、対象外4件の復活、7月の長文系列との混同
++- 5月23日11:42 PDTの出所照合表を渡した時点で証跡が存在する92通に限る。6月の照合表は受領控えの時刻を5月表の引渡し時刻・案件内の順序に突合し、読解CSVから位置別表、26日の処置PDFと27日の実添付へつなぐ。
