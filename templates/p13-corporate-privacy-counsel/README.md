@@ -19,7 +19,7 @@
 | 英文再委託先追加通知 | Winslow Records Services、Andrea Powellから東都へ。文書処理を支援する再委託先の追加を通知 | `winslow-subprocessor-notice.cls` | Letter縦、左上の3本のファイル背表紙と社名、青の大見出し、緑青の横罫。下部に英文社名と頁数 |
 | 英文工程説明・訂正作業明細 | Winslow Records Services、Andrea Powellから東都へ。通常の引渡しと再処理の戻し先を説明し、発注範囲の変更を明細で伝える | `winslow-work-scope.cls` | WinslowのLetter縦用紙。深青の題、緑青の横罫、番号・版と発行情報。明細は深青の白抜き見出しを続頁に繰り返す |
 | 契約論点書・条項の比較意見 | はるか契約コンサルティング合同会社、菅原美江子から高田へ。再委託先の事前承認や委託終了時の証明条項について助言 | `haruka-contract-issues.cls` | A4縦、右上に向かい合う角括弧と社名、明朝体、臙脂の題と黄土の節目印。下部に細罫と頁数 |
-| 保管箱返却明細・返却控え | 大和田文書保管株式会社、久保正之から東都へ。保管箱の引渡し・受領を確認する明細と紙の控え | `owada-return-record.cls` | A4縦、積み重ねた保管箱の線画と社名、深緑の罫線、淡緑の列見出し。続頁にも列見出し、下部に返却記録・頁数 |
+| 保管箱返却明細・返却控え・訂正報告・配送照会結果 | 大和田文書保管株式会社、久保正之から東都へ。保管箱の引渡し・受領の根拠、訂正後の返却内訳、配送照会の経過 | `owada-return-record.cls` | A4縦、積み重ねた保管箱の線画と社名、深緑の罫線と節見出し、淡緑の列見出し。続頁にも列見出し、下部に返却記録・頁数 |
 | 従業員通知の点検所見 | 高瀬労務相談室、千葉京子から東都法務へ。採用時と在職中の利用目的の説明を点検する外部所見と、同室が発行する紙の控え | `takase-notice-review.cls` | A4縦、左上に淡青の吹き出しと室名、右上に所見番号・発行日。青の見出しに細い縦線、淡青の明細見出しを続頁で繰り返し、下部に室名・取扱い・頁数 |
 | 案内配信の依頼書 | 向陽販売促進株式会社、営業課の松井孝二から東都へ。希望対象と回答を依頼 | `koyo-promotion-request.cls` | A4縦、深緑の斜帯と黄土の丸、右上の社名と右寄せの管理欄、題下の黄土罫 |
 
@@ -249,19 +249,40 @@ Fairview案件の法務共有用の合意条件要旨と、3月18日の紙の点
 - **紙票と配布物**　`\ReviewMatter{文書保全期限見直し}` を指定する。引受票はCHK番号で、対象区分、引受日・代行者・引受範囲、引継ぎを入れる。受取記録の控えもCHK番号とし、返送控えの識別、受取記録の参照箇所、藤本の照合日と結果を入れる。月末結果はRPT番号で配布先・対象・確認済みの根拠・購買の継続を記す。照会要領はINS番号で村田宛てとし、No.35の受渡し先を特定するために求める受領控えと回答方法を記す。文書番号・版・作成日・作成者は値だけを `\ReviewHeading` に渡す。
 - **照会メール**　村田への照会はJSTのEMLで保存し、No.35の受渡し先とその受領根拠を尋ねる。返信を保存する場合は先行メールのMessage-IDを参照する。
 
+## 2025年9月の大和田保管委託の返却追跡
+
+8月末の記録は受領確認10箱・未確認2箱。9月に久保が取り寄せた控えと杉山の受領記録で、OW-11の配送票の全番号を照合する。OW-07は出庫控えまで確認でき、受領側の記録を引き続き照会する。村田が受け付ける訂正報告には受領11箱・所在照会中1箱を載せ、廃棄の証明欄は「未確認」とする。
+
+| 名前 | 組織・利用者と用途 | 実際のファイル名 | 見た目 |
+|---|---|---|---|
+| 訂正報告・配送照会結果 | 大和田の久保から東都へ。訂正した内訳と照会結果を提出 | `owada-return-record.cls` | A4縦、保管箱ロゴと深緑の節見出し、発行番号・発行日・担当・お渡し先 |
+| 配送票の控えの原紙 | 大和田の久保から杉山へ。配送側から取得した控えの識別番号を照合用に渡す | `owada-return-record.cls` | 淡緑の明細見出し、照合資料欄に配送票番号を全桁表示 |
+| 受領照合票の原紙 | 東都の杉山。配送側控えを受領記録と突き合わせて購買に引き継ぐ | `toto-review-sheet.cls` | A4縦、紫灰と銅の東都の照合ロゴ、開発部と案件名のフッタ |
+| 返却経路の突合 | 東都の高田・杉山。箱ごとの出庫と受領の根拠、照会状況を追う | `toto-hold-register.xlsx` | A4横、8列、白抜き見出しと続頁に繰り返す管理欄 |
+| 訂正文への朱入れ・受領記録の聞取り | 東都の高田。訂正前後と杉山への聞取りを記録 | `toto-review.docx`、`toto-consultation.docx` | A4縦、東都の共通用紙。朱入れは旧記載に赤字と取り消し線 |
+| 月末の法務説明 | 東都の高田から河野へ。返却の内訳、廃棄の証明、購買の継続照会を説明 | `toto-legal-brief.pptx` | 16:9、紫灰の左帯と銅罫。2段で受領確認と所在照会を対照 |
+
+- **大和田のPDF**　`\OwadaReturnHeading` の各引数に値を渡し、番号は `OW-YYYYMM-RTN-連番3桁` の全体を入れる。訂正報告は `\OwadaNote` で訂正対象を示し、`\OwadaSection` で「訂正後の返却内訳」「照合した根拠と継続照会」「廃棄の証明」を置く。配送照会結果は「照会の対象」「取得した記録と未着の記録」「東都への引継ぎ」に分ける。配送票の控えは `OwadaReturns` の照合資料列で項目名と番号を `\newline` で分け、番号は `\mbox{配送票番号の値}` にまとめる。長い番号は列内に収まることを確認してから原紙を `bin/scan` に通す。
+- **東都の受領照合票**　`\ReviewMatter{大和田保管委託}` と `\fancyfoot[L]{\small 開発部\TDReviewMatter}` を指定する。CHK番号・版・作成日・作成者を `\ReviewHeading` に入れ、「照合対象と根拠」「照合結果」「購買への引継ぎ」に本文を置く。必要な行を `ReviewTable` に追加する。原紙は `bin/scan` に通し、全桁を画像で確認する。
+- **Excel**　「保管箱と受領根拠の突合表」の列構成・幅・書式を使う。C列に配送側控えと受領記録の照合結果を記し、F列の「確認済み」「所在照会中」とG列の廃棄確認を独立させる。H列には続報を求める記録を示す。箱単位の集計は最終明細の次のB・D・F列に「対象箱数」「受領確認」「所在照会中」、C・E・G列にA列の `COUNT` とF列の `COUNTIF` を置く。「Excelの成形」に従い、印刷と再計算で確認する。
+- **Word・PowerPoint**　朱入れの4節に訂正の目的、8月末と9月の根拠、差し替える報告文、村田への引継ぎを入れる。削る文言に `TD Redline` と取り消し線を当てる。聞取りの4節に日時と同席者、開いた記録、OW-11・OW-07の照合結果、次の照会を入れる。月末説明はBRF番号を表紙に入れ、配送側控えと受領記録の照合、受領・所在照会・廃棄証明の扱い、購買の受付と継続照会を示す。
+- **購買の受付返信**　村田から久保への返信はJSTのEMLに保存し、`In-Reply-To` と `References` に受領したメールの `Message-ID` を使う。訂正報告の受付と、7番について求める次の記録を本文に残す。
+
 ## 見本と検証
 
-見本の番号・日付・明細は印刷確認用。成果物の値は計画と原稿に従う。[b016の見本](../../scratch/p13-corporate-privacy-counsel/b016/work/templates-0013/examples/)・[全頁画像](../../scratch/p13-corporate-privacy-counsel/b016/work/templates-0013/render/)・[頁数とExcelの検算結果](../../scratch/p13-corporate-privacy-counsel/b016/work/templates-0013/render-results.json)
+見本の番号・日付・明細は印刷確認用。成果物の値は計画と原稿に従う。[b017の見本](../../scratch/p13-corporate-privacy-counsel/b017/work/templates-0002/examples/)・[全頁画像](../../scratch/p13-corporate-privacy-counsel/b017/work/templates-0002/render/)・[頁数とExcelの検算結果](../../scratch/p13-corporate-privacy-counsel/b017/work/templates-0002/render-results.json)
 
 | 確認した型・用途 | 見本ファイル |
 |---|---|
-| 東都のWord。旧窓口の聞取り、照会、確認条件の改訂 | `toto-consultation.docx`、`toto-instruction.docx`、`toto-review.docx` |
-| 宮坂・野田の回答、Fairviewの証明明細（少量・続頁） | `miyasaka-noda-advice.docx`、`fairview-transfer-record-3.docx`、`fairview-transfer-record.docx` |
-| Excelの台帳・比較表。4区分で集計、23行の参照明細で続頁を確認 | `toto-hold-register-4.xlsx`、`toto-hold-register-23.xlsx`、`toto-decision-comparison-4.xlsx`、`toto-decision-comparison-23.xlsx` |
-| PowerPointの5レイアウト | `toto-legal-brief.pptx` |
-| 6月末の結果、購買の照会要領、紙票の原紙とスキャン | `toto-monthly-result.pdf`、`toto-procurement-inquiry.pdf`、`toto-handoff-form.pdf`、`toto-receipt-record.pdf`、`toto-handoff-form-scan.pdf`、`toto-receipt-record-scan.pdf` |
-| 東都の確認票・棚卸し論点表、大和田の返却明細、高瀬の所見（少量・続頁） | `toto-review-sheet-3.pdf`、`toto-review-sheet.pdf`、`toto-retention-issues-3.pdf`、`toto-retention-issues.pdf`、`owada-return-record-3.pdf`、`owada-return-record.pdf`、`takase-notice-review-3.pdf`、`takase-notice-review.pdf` |
-| 向陽の依頼書、はるかの契約論点書、Winslowの英文通知・工程説明・作業明細（少量・続頁） | `koyo-promotion-request.pdf`、`haruka-contract-issues.pdf`、`winslow-subprocessor-notice.pdf`、`winslow-work-scope-flow.pdf`、`winslow-work-scope-3.pdf`、`winslow-work-scope.pdf` |
+| 東都のWord。聞取り、受付の引継ぎ、朱入れと明細の続頁 | `toto-consultation.docx`、`toto-instruction.docx`、`toto-review.docx`、`toto-review-continued.docx` |
+| 宮坂・野田の回答、Fairviewの証明明細（少量・続頁） | `miyasaka-noda-advice.docx`、`fairview-transfer-record.docx`、`fairview-transfer-record-continued.docx` |
+| 返却経路の突合（3行、12箱、23行の印刷確認）、比較表（4行・23行） | `toto-hold-register-short.xlsx`、`toto-hold-register.xlsx`、`toto-hold-register-continued.xlsx`、`toto-decision-comparison.xlsx`、`toto-decision-comparison-continued.xlsx` |
+| PowerPointの5レイアウトで組んだ月末説明 | `toto-legal-brief.pptx` |
+| 大和田の訂正報告と配送照会結果 | `owada-return-record-correction.pdf`、`owada-return-record-inquiry.pdf` |
+| 配送票の控え・東都の受領照合票。原紙とスキャン | `owada-return-record-copy.pdf`、`owada-return-record-copy-scan.pdf`、`toto-review-sheet-receipt.pdf`、`toto-review-sheet-receipt-scan.pdf` |
+| 東都の確認票の続頁、棚卸し論点表（少量・続頁） | `toto-review-sheet.pdf`、`toto-retention-issues-short.pdf`、`toto-retention-issues.pdf` |
+| 大和田の返却明細（3行、12箱、続頁）、高瀬の所見（少量・続頁） | `owada-return-record-short.pdf`、`owada-return-record.pdf`、`owada-return-record-continued.pdf`、`takase-notice-review-short.pdf`、`takase-notice-review.pdf` |
+| 向陽の依頼書、はるかの契約論点書、Winslowの英文通知・工程説明・作業明細（少量・続頁） | `koyo-promotion-request.pdf`、`haruka-contract-issues.pdf`、`winslow-subprocessor-notice.pdf`、`winslow-work-scope-flow.pdf`、`winslow-work-scope-short.pdf`、`winslow-work-scope.pdf` |
 
 OfficeとPDFの完成ファイルは、`bin/stamp --author "<原稿の作成者>" --date "<原稿の日付>" --timezone Asia/Tokyo <ファイル>` で内部属性を合わせる。更新者や初版日が異なるときは `--modified-by` と `--created` を指定する。
 

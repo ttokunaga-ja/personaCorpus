@@ -11,7 +11,7 @@
 \definecolor{OWGreen}{HTML}{284E3C}
 \definecolor{OWPale}{HTML}{E5ECE5}
 \definecolor{OWInk}{HTML}{282D2A}
-\color{OWInk}
+\AtBeginDocument{\color{OWInk}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 
@@ -39,6 +39,8 @@
   {\small 発行番号：#2\quad 発行日：#3\par
   担当：#4\quad お渡し先：#5\par}\medskip}
 \newcommand{\OwadaNote}[1]{\par\smallskip{\small #1}\par}
+\newcommand{\OwadaSection}[1]{%
+  \par\addvspace{8pt}{\large\bfseries\color{OWGreen}#1\par}\nobreak}
 
 \newcolumntype{R}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newenvironment{OwadaReturns}{%
