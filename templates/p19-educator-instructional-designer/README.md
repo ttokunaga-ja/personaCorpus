@@ -9,9 +9,9 @@
 | Lesson plan | Elmwood Adult Learning Cooperative、Heather。授業の進行と理解確認。速読中心の旧案、議題から発言を組む演習、Brookdale の講座別実施案など | `elmwood-lesson-plan.docx` | Letter 縦、表紙なし。青紫の題、金茶のヘッダ罫線。Learning aims、Teaching sequence、Check for understanding |
 | Curriculum design decision | Elmwood、Heather から David Ashcroft。5目標の確認、授業観察の講評、改訂理由と次に確認すること | `elmwood-design-decision.docx` | 同じヘッダ、表紙なし。Context、Change and rationale、Next review。判断の比較には横罫の表 |
 | Item trial review | Elmwood、Heather と Erin MacDonald。設問試行の記録、採点基準に加える答案例と注釈 | `elmwood-item-review.docx` | 同じヘッダ、表紙なし。3節の見出しと、出典や採点理由を添える注記スタイル |
-| Course outcomes report | Elmwood、Heather から Glenn Fletcher。全6回の対象、提出、条件付き提案の到達、報告できる範囲を伝える | `elmwood-course-outcomes.docx` | Letter 縦、表紙なし。共通ロゴと金茶の罫線。提出と到達を比較する表 |
+| Course outcomes report | Elmwood、Heather から依頼主。Rosedale には最終提案の提出・到達、Brookdale には受講・完了の人数と未完の理由別集計を伝える。Office から PDF にできる | `elmwood-course-outcomes.docx` | Letter 縦、表紙なし。共通ロゴと金茶の罫線。件数と集計根拠を並べる横罫の表 |
 | Item and aim alignment | Elmwood。Heather と Erin が学習目標・設問・根拠を対応付ける。Heather と Learner-support は郵送教材と対応する授業を照合する | `elmwood-item-alignment.xlsx` | Letter 横。ロゴと印刷管理欄、青紫地に白の列見出し、明細は細い横罫。7列 |
-| Outcome reconciliation | Elmwood、Heather。匿名で提出記録と評価結果を照合し、報告の分母・提出者数・到達者数を確認 | `elmwood-outcome-reconciliation.xlsx` | Letter 横。共通のロゴと管理欄、青紫の見出し。提出と条件付き提案の判定は別の列 |
+| Outcome reconciliation | Elmwood、Heather。匿名で提出記録と評価結果を照合し、報告の分母・提出者数・到達者数を確認。Brookdale では Arjun の参加記録と最終演習の受領を照合する | `elmwood-outcome-reconciliation.xlsx` | Letter 横。共通のロゴと管理欄、青紫の見出し。参加・受領の根拠と判定を別の列に置ける |
 | Independent marking comparison | Elmwood、Heather と Erin。匿名答案を突き合わせ、独立採点の点差と協議時の判断を記録 | `elmwood-score-comparison.xlsx` | Letter 横。共通の管理欄と7列の青紫見出し。両者の得点と絶対点差は右揃え、協議フラグと理由は左揃え |
 | Seat allocation | Elmwood、Arjun Deshmukh。Brookdale の受講枠を講座別に設定し、申込区分との照合に使う | `elmwood-seat-allocation.xlsx` | Letter 横。共通の管理欄、青紫の列見出し。受講枠の数は右寄せ、区分コードは左に1文字分の余白。フッタは Corporate courses / Seat allocation |
 | Classroom deck | Elmwood、Heather。一般則と例外、議題と条件によって変わる発言、説明途中の確認課題、依頼主向けの講座説明、受講者向けの課題紹介に使う | `elmwood-classroom.pptx` | 16:9、白地に3本の段形と金茶の上罫線。1マスター、5レイアウト |
@@ -34,7 +34,7 @@ Brookdale 発行の業務通知には深緑の型、Rosedale 発行の議題に�
 
 ## Word
 
-型を開き、先頭の Title と Elmwood Document Details の空段落を埋める。用意された Heading 1 の下に Normal で本文を置き、必要な小節は Heading 2。出典の補足は Elmwood Source Note。別紙の表紙を挟まず第1頁に題と管理欄を置く。ヘッダに社名、フッタに文書種別と自動ページ番号。講座成果報告では Training scope の冒頭に報告先を置き、Submission and assessment results で分母・提出数・到達数を明示する。Interpretation and follow-up には判断の範囲と次の対応を書く。
+型を開き、先頭の Title と Elmwood Document Details の空段落を埋める。用意された Heading 1 の下に Normal で本文を置き、必要な小節は Heading 2。出典の補足は Elmwood Source Note。別紙の表紙を挟まず第1頁に題と管理欄を置く。ヘッダに社名、フッタに文書種別と自動ページ番号。設計判断のフッタは Curriculum design decision、設問試行レビューは Item trial review。講座成果報告では Training scope の冒頭に報告先を置き、Submission and assessment results で原稿に定めた集計値を明示する。Interpretation and follow-up には判断の範囲と次の対応を書く。
 
 表が必要な文書は中身に合わせて行と列を作り、Elmwood Table を指定する。先頭行に繰り返し見出しを指定し、セルは Elmwood Table Heading、青紫の塗り `393967`。本文セルは Elmwood Table Text とし、列幅は文章量に合わせる。右寄せ数値の次に左寄せ文字が来る表では、左インデント 11 pt の Elmwood Table Label を文字セルに指定する。
 
@@ -97,7 +97,7 @@ Planning の外部査読対応表では E6 を Review finding、F6 を Revision 
 
 スライドのない型を開き、`Cover`（表紙）、`Heading and body`（見出しと本文）、`Two columns`（比較）、`Table`（表）、`Diagram`（図と補足）から挿入する。社名・ロゴ・上下の罫線とフッタ文言はマスターにある。表紙の副題枠に講座名と文書情報を置き、右下に通し番号を置く。
 
-表は表枠の位置と幅を使い、青紫の見出し行に白の Lato、明細に墨色の Lato を設定する。図は画像用枠に収めるか、その枠の位置に図形を組む。一般条件、例外、判断が変わる場面を順に示すときは、段階ごとにスライドを加える。
+表は表枠の位置と幅を使い、青紫の見出し行に白の Lato、明細に墨色の Lato を設定する。数値は右寄せにし、右隣が文字ならそのセルの左余白を 0.24 in にする。図は画像用枠に収めるか、その枠の位置に図形を組む。一般条件、例外、判断が変わる場面を順に示すときは、段階ごとにスライドを加える。
 
 講師協議では Two columns に匿名答案の比較箇所だけを並べ、どの根拠を両者が読んだかを続くスライドで示す。授業で根拠を一つ外すときは、比較レイアウトに3件がある場合と残り2件の場合を置く。残りの根拠から言えることと、保留する判断を問い、学習者の名前は配布用・投影用の両方から外す。
 
@@ -118,6 +118,15 @@ Brookdale の依頼主向け説明では、マスターのフッタを Corporate
 `rosedale-meeting-agenda` は `\RoseAgenda{題}{文書番号}{日付}{作成者}` と `\RoseItem{議題番号と見出し}{本文}`。議題を独立した節に分ける。`bin/tex` で組む。
 
 `fletcher-course-review` は `\FletcherReview{題}{文書番号}{日付}{査読者}{宛先}` と `\FletcherFinding{見出し}{本文}`。Sean の査読範囲、指摘、求める改訂を記載する。Elmwood の改訂記録は設計判断や目標対応表に置く。`bin/tex` で組む。
+
+## Brookdale の2024年11月〜2025年1月の完了確認
+
+- Janice の報告項目の照会は EML、受付と最終演習の出力はそれぞれの CSV として保存する。照合では匿名の参照番号で突き合わせ、同じ人の再提出があっても受講・受領・完了の集計では各1人として扱う。
+- Planning の照合表は `elmwood-outcome-reconciliation.xlsx` を開き、シート名を Completion reconciliation、フッタ左を Corporate courses / Completion reconciliation にする。管理欄には REC の文書番号、照合日、作成者、研修名を入れる。6行目を No.、Learner ref.、Attendance evidence、Final receipt date、Received、Complete、Review evidence / open reason にし、`ELM Header` と高さ32 ptを設定する。A〜G の幅は順に 8、15、30、20、12、12、42。
+- 7行目から対象者ごとに1行を作る。A・E・F は `ELM Count`、B〜D・G は `ELM Text`。C に参加記録の該当日や欠席回、D に判定に用いた受領日を日付値で入れ、表示形式を `dd mmm yyyy` に設定する。受領なしなら D は書式を付けた空欄。E は `=COUNT(D7)` を繰り下げ、F は最終演習の根拠を照合して完了1・未完0を記す。G に演習内の確認箇所、または報告締め時点の未完理由を記す。見本の明細は35 pt。
+- 集計は Reconciliation と同じ配置で、A が対象人数、E が受領した人数、F が完了人数。B:D に分母の範囲、G に集計基準日を入れる。次の行は A:G を結合して `ELM Note` で締めと集計根拠を補足する（見本は30 pt）。印刷範囲・再計算は Alignment と同じ。短い見本と全32人の見本を印刷し、管理欄、A/B と F/G の間隔、年をまたぐ日付、最終頁の受講32・完了29を確認する。
+- 訂正説明は `elmwood-classroom.pptx` の Sponsor briefing の書式を使う。速報で数えたもの、途中回の欠席後に演習を完了した事例、最終報告の集計根拠を順に示す。Corporate-courses の報告 PDF は `office:elmwood-course-outcomes.docx` で組む。2025年1月15日現在の受講32人・完了29人と、未完3人の理由別件数を記す。スライドと報告は集計と経緯の要約を共有し、氏名や答案は講師用記録の範囲に留める。Brookdale 単位の報告・訂正説明・照合には COURSE の位置に BSC を使う。
+- 講師用の演習例は `elmwood-reading.cls` で設問、無記名の答案抜粋、完了根拠を示す。講評を Word にする場合は `elmwood-item-review.docx` を開き、確認した課題、読んだ記述、次の講評で確認する項目を節ごとに書く。答案の根拠は直後の Elmwood Source Note に置く。
 
 ## 学び直し文書入門の授業と郵送教材
 
