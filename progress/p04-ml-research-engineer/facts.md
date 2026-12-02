@@ -294,3 +294,23 @@
 - 比較メモ初稿は `MDR-CA-20250314-RM-02-R01`（Issued March 14）。Fatima は3月17日10:33 PDTの赤字と10:37 PDTのコメントで、運用への外挿の削除と4帯の正答数・支持の併記を求めた。赤字控えは初稿の番号と発行日を保持し、配布版PDFは同系列の `MDR-CA-20250314-RM-02-R02`（Issued March 24）。
 - 3月20日14:00 PDTの内部研究会は Vanessa、Emily、Fatima、Michael Serrano、Brandon Romero。4帯の窓口別支持・正答数と二つの帯内集約を示し、均等抽出から実運用の正答率を推定せず、閾値も選ばないと決めた。Vanessa は24日に配布版を用意し、Brandon は運用で別途要る記録の論点を持ち帰った。
 - “March confidence findings and counts” は2025年3月25日10:14 PDT、Vanessa → Michael・Emily・Fatima・Brandon の独立連絡。March confidence band findings.pdf と March confidence band results.csv を添付する。
+
+## 6月の短文受付候補の受信順の復元（2025年）
+
+- 6月2〜6日に Vanessa Nguyen と Joshua Ramirez は5月末時点の92通（Direct 68／Alias 24）だけを照合。WF-040・SI-031・SI-032・SD-024は対象外のままで、出所区分・文書ID・証跡参照は5月の照合表から引き継ぐ。
+- 案件リンクは受領原記録と確認済み別名で確かめ、案件内の順は受領原記録の時刻で決める。分までしか表示されない控えで同じ分に見えた場合も、原記録の秒を使う。以下の時刻は PDT。
+- 58案件（INT-201〜INT-258）の長さ1／2／3／4通は36／13／6／3案件。初信58通と追伸34通で計92通。複数通は22案件、受信位置2／3／4の通数は22／9／3。
+- INT-214は5月9日、WF-014（08:42:16、訪問を依頼）→ SI-021（09:06:31、電話は14:00以降に限定）→ SD-009（09:24:10、訪問依頼と電話可能時刻を再送）→ SI-029（11:18:45、到着前に電話する条件を追加）。追伸の区分は Added condition／Resend／Added condition。
+- INT-237は5月13日、SD-017（09:48:22、点検報告書の送付を依頼）→ SI-006（10:03:12、請求窓口を写しの宛先に追加）→ SI-025（10:03:46、追加後の依頼を再送）。控えでは後二通がともに10:03と表示されるため、SI-R006／SI-R025の原記録の秒で解消した。追伸の区分は Added condition／Resend。
+- INT-251は5月20日、WF-034（08:56:14、火曜午前と木曜午後の二つの予約枠を明記）→ SD-012（09:41:08、“Please move that one to Friday”）。移す対象を確定できず追伸は Unresolved。
+- 照会の1通目 “June intake receipt order” は Vanessa → Joshua、6月2日10:18、回答希望は6月6日。2通目 “Re: June intake receipt order” は Joshua → Vanessa、6月3日09:37。第1通を引用し、両通とも添付なし。
+
+## 6月の追伸の読解と研究用見本の判断（2025年）
+
+- 独立した依頼 “Reading the June intake follow-ups” は Vanessa → Fatima、6月9日15:04 PDT。Follow-up reading instructions.pdf と June receipt order check.xlsx の2本を添付し、6月12日の読み合わせを依頼。
+- 6月12日14:00 PDTに Vanessa と Fatima Rahman が34通を照合。Added condition は初信にない条件を本文から特定できるもの、Resend はその時点で有効な要求と条件を繰り返したもの、Unresolved は対象等が特定できず決着しなかったもの。既存の正解と予測は開かない。
+- 受信位置2／3／4の Added condition・Resend・Unresolved は順に10／9／3、4／2／3、2／1／0。全体16／12／6通。追加条件16通は12案件に属し、うち4案件で2通ずつ追加があった。
+- Vanessa の6月16日の初信抽出案と、その日の Fatima コメント付き控えは同じ MDR-STI-20250616-RM-01-R01（Issued June 16）。追伸を欄外に置く案は採用しなかった。
+- 6月24日14:00 PDTに Vanessa、Michael Serrano、Fatima、Joshua、Emily Chen が研究会。Michael は初信のみの抽出を見送り、案件ごとに受信順の本文を残して読む内部研究用見本に限定した。モデルの順位付け・採点・既存区画への追加は行わない。
+- Joshua が出所と順序の照合表を保管し、Fatima は未確定の根拠を保留のまま残す。Vanessa が6月26日に扱いの説明書を発行し、27日に研究班へ回す。4月の固定評価935文書と7月の長文点検記録は別に扱う。
+- 独立した回覧 “June intake sequence notes and counts” は Vanessa → Michael・Fatima・Joshua・Emily、6月27日10:22 PDT。Handling intake follow-ups.pdf と June intake case lengths.csv の2本を添付。

@@ -269,7 +269,7 @@ p20-investigative-journalist	b012	2026-12-01	32	8	7	1	0	accepted	30154.25
 p11-account-executive	b015	2026-12-01	29	5	2	2	0	accepted	14641.94
 p03-security-grc-analyst	b014	2026-12-01	27	6	5	1	0	done	24096.05
 p02-site-reliability-engineer	b014	2026-12-01	29	3	1	1	0	accepted	5947.12
-p04-ml-research-engineer	b014	2026-12-01	26	7	1	2	0	done	20030.95
+p04-ml-research-engineer	b014	2026-12-01	26	7	1	0	0	accepted	20244.82
 p12-support-success-lead	b015	2026-12-01	34	9	5	5	0	done	24417.66
 p14-finance-controller	b018	2026-12-01	36	5	11	0	0	accepted	17570.51
 p01-software-engineer	b015	2026-12-01	34	6	4	1	0	accepted	17594.43
@@ -288,4 +288,5 @@ p11-account-executive	b016	2026-12-02	30	6	4	2	1	accepted	6773.36
 p19-educator-instructional-designer	b013	2026-12-02	31	2	4	2	0	done	6350.34
 p15-recruiter-people-ops	b016	2026-12-02	29	1	9	0	0	done	7485.67
 p07-humanities-researcher	b013	2026-12-02	33	4	8	0	0	accepted	8091.52
-p06-life-science-researcher	b015	2026-12-02	26	5	2	3	0	done	6250.47
+p06-life-science-researcher	b015	2026-12-02	26	5	2	3	0	done	6797.50
+p16-clinical-researcher	b018	2026-12-02	29	6	7	3	0	done	7512.25
