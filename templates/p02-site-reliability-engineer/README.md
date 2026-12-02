@@ -12,6 +12,7 @@
 | Change decision | BRT Operations。Anjali が通常変更の凍結・延期・限定再開の判断、根拠、次回確認の条件を記録。承認記録はこの型で編集して PDF にできる | `brt-change-decision.docx` | A4 縦、独立表紙なし。冒頭が判断欄。フッタは Operations • Internal |
 | Monthly error budget | BRT Reliability Engineering。Daniel が UTC 窓ごとの対象件数・消費量を照合し、月初来の残率を計算 | `brt-error-budget.xlsx` | A4 横。青地白抜きの見出し、橙のブランド罫線、青い上罫線の集計行 |
 | Peak capacity comparison | BRT Reliability Engineering。Daniel が混雑時間帯の同一基準需要に対し、旧上限と承認後の上限を比較 | `brt-capacity-comparison.xlsx` | A4 横。エラーバジェットと共通の段形マークと青・橙。需要・上限・符号付き差分を小数 2 桁で横に並べる |
+| Weekend demand comparison | BRT Reliability Engineering。Daniel が Palmer の予測と Fare Payments の実測を同じ UTC 枠で照合 | `brt-weekend-demand-comparison.xlsx` | A4 横。青地白字の繰返し見出しと橙罫。開始・終了、予測・実測、符号付きの差、根拠を分ける |
 | On-call duty exchanges | BRT Reliability Engineering。Daniel と Andrew が翌月の交代枠、交代前と確定後の担当者を照合 | `brt-duty-exchange.xlsx` | A4 横。青地白字の見出し、橙のブランド罫線。英国現地の開始・終了、時間帯、交代前後の担当を分ける |
 | Weekend duty leave overlap | BRT Reliability Engineering。Daniel と Andrew が夏季週末の予定の一次担当、相互代行候補、承諾済みの当番を照合 | `brt-weekend-leave-overlap.xlsx` | A4 横。青地白字の繰返し見出しと橙罫。代行可否と承諾・条件を別欄に置く |
 | Weekend duty and handover | BRT Reliability Engineering。Daniel が確定した当番枠、連絡順と交代時の読合せを部内配布 | `brt-weekend-duty-sheet.cls` | A4 縦、表紙なし。青地白字の繰返し見出し、橙罫、部門名と頁番号。開始と終了はそれぞれ日付・現地時刻・時間帯を表示 |
@@ -39,11 +40,13 @@
 | Storage recovery witness observations | RJS Data Storage Ltd、Patrick。BRT の乗車券保管復旧点検に立ち会い、時計の読み合わせ、復旧点の照合、または間隔の比較観測と追跡事項を記す直接組版 PDF | `rjs-storage-witness.cls` | A4 縦、表紙なし。左上に積層マークと社名、右上に Storage Assurance、青緑の短い太罫と薄緑灰の管理欄。頁番号は下中央 |
 | Staffed desk switch receipt record | Fairfield Ticket Services Ltd。Hannah が演習時に各有人窓口が受け取った時刻と例外を記録し、BRT に返す直接組版 PDF | `fairfield-desk-receipt.cls` | A4 縦、表紙なし。左上に社名、右上に切取線つきの切符マーク。臙脂の題と薄い桜灰の管理欄・繰返し表見出し |
 | Staffed desk shift extract | Fairfield Ticket Services Ltd。Hannah が確認対象の窓口と昼番・遅番の交代枠を抜粋する直接組版 PDF | `fairfield-desk-receipt.cls` の `\FairfieldShiftExtract` | 受付記録と同じ Fairfield の A4 縦書式。管理欄に対象期間、明細に現地の交代時刻と交代前後の担当 |
-| Guest folio and merchant card receipt | Henmere House。チェックアウトで宿泊明細と別発行のカード支払控えを渡す | `henmere-house-folio.cls` | 明細は緑のセリフ体の屋号を持つ A4 縦。控えは小型の黒字等幅レイアウト |
+| Guest folio and merchant card receipt | Henmere House。チェックアウトで宿泊明細と別発行のカード支払控えを渡す | `henmere-house-folio.cls` | 明細は緑のセリフ体の屋号を持つ A4 縦。続頁に明細番号と列見出しを再掲し、下中央に頁番号。控えは 88 × 124 mm の黒字等幅レイアウト |
 
 Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Claire が Westbury に送る PDF には BRT の型を用いる。配布物の形式と必要性はファイル計画に従う。Desktop の調査図やメモ、監視集計 CSV、メールには、それぞれの自然な形式を使う。当番の聞取り MD、判断に迷った事例の TXT、交代確認 EML、連絡順の板書写真 JPG も、各形式のまま残す。
 
 2024 年 11 月の Westbury の予約準備確認では、Stephen 発の乗務締切案内は `westbury-crew-cutoff.cls`、Claire の窓口説明案は `brt-westbury-desk-brief.docx`、Customer-updates の回答 PDF は `brt-customer-update.cls` を使う。質問案は MD、匿名の時間帯集計は CSV、日別の分布は PNG、Support 案内の保存は HTML の形式を保つ。集計表と図では、便の乗務締切までの残り時間で区切り、営業日 10 日すべてで準備が間に合ったことと、締切前 5 分に確認遅延が集中した 2 日を別々に示す。
+
+2025 年 6 月の Fare Payments 週末照合では、Louise の予測 PDF に `palmer-capacity-forecast.cls`、Daniel の比較表に `brt-weekend-demand-comparison.xlsx`、準備時刻の合意 PDF に `brt-reliability-meeting.docx` を使う。実測 CSV、時系列 PNG、Reading-notes の MD、当番向け HTML はそれぞれの原稿から成形する。CSV・表・図の時間軸と集計条件を照合する。当番向け HTML では準備を始める時刻と準備が完了した時刻を区別し、現地時刻には BST を明記する。
 
 ## 共通の書式
 
@@ -52,6 +55,7 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 - Westbury は円枠の中に橋のアーチと橋桁を描き、社名を中央に置く。緑 `#3B5239`、鈍い金色 `#987440`、本文の濃い灰緑 `#34382F`。Word の和文・欧文は Noto Serif CJK JP。TeX は和文 Noto Serif CJK JP、欧文 Liberation Serif。
 - RJS は保管層を表す三段の青緑の図形マークを社名の左に置く。青緑 `#12665E`、管理欄と表見出しの薄緑灰 `#E5EFED`、本文の濃い灰緑 `#253331`。欧文は Liberation Sans、和文は Noto Sans CJK JP。
 - Fairfield は切取線と左右の切欠きのある切符マークを右上に置く。主色は臙脂 `#762E39`、管理欄と表見出しは薄い桜灰 `#F4EAE5`、本文は墨茶 `#362E2C`。欧文は Liberation Sans、和文は Noto Sans CJK JP。
+- Henmere House の宿泊明細は Liberation Serif の屋号と罫線に深緑 `#294D3F`、列見出しと残額の背景に淡緑 `#EAF1ED`、本文に Liberation Sans の黒を使う。発行元は Henmere House Accounts。カード領収書は黒の Liberation Mono。独立した発行番号を使い、明細は `HH-48217` のように `HH-` と数字 5 桁、カード領収書は `HHR-8516` のように `HHR-` と数字 4 桁で、相互参照を記す。
 - BRT の番号は `BRT-種別-YYYYMMDD-連番3桁`。種別は `IR`（事後報告）、`MT`（打合せ）、`CD`（変更判断）、`EB`（エラーバジェット）、`CP`（容量比較）、`RB`（説明資料）、`CU`（顧客説明）、`NH`（夜間引継ぎ）、`OX`（当番交代）、`TR`（再受講記録）、`EX`（復旧演習報告）、`RP`（復旧点比較）、`TC`（窓口の切替連絡票）。Westbury は `WCC-SO-YYYYMMDD-連番3桁`、Palmer の予測・再確認は `PCS-DF-YYYYMMDD-連番3桁`、RJS の立会い所見は `RJS-WS-YYYYMMDD-連番3桁`、Fairfield の受付記録は `FTS-DR-YYYYMMDD-連番3桁`。いずれも日付部分は文書の発行日、連番は組織・種別・発行日ごとに `001` から取る。業務上の障害番号 `INC-260713` を本文で引用する場合は、文書の管理番号と別に記す。
 - 管理欄は完全な番号、発行日（例 `14 Jul 2026`）、作成者のフルネームを入れる。障害の時刻は UTC で表記する。勤務表の日時は Europe/London の現地時刻で、BST または GMT を明記する。初報と確定した内容を両方記す場合は、対象範囲と確認時点を添える。
 - 可用性の月報は `AV`、上下限の計算表は `AB`。速報と確定報告は各発行日の番号を使い、確定報告の改訂経緯で速報を引用する。
@@ -82,6 +86,8 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 
 9. Fairfield の机上確認の役割カードは `brt-desk-handover-role-card.docx` を開き、`Record metadata` で完全な `RC` 番号、発行日、作成者を入れる。Starting position に演習開始時点で誰が連絡を持ち、何が既に届いているか、Role instructions に発信役・昼番・遅番・観察役が行うこと、Close and debrief に終了条件と聞き取る項目を入れる。配布時点で分かっている内容は原稿に従う。表を使う場合は共通の Word 手順で明細を組む。
 
+10. Fare Payments の準備時刻の合意は `brt-reliability-meeting.docx` を開き、管理欄には `MT` 番号、発行日、記録者を入れる。Agenda に照合の対象と参加者、Evidence reviewed に最大値の差と土曜のピーク時刻の差、Decisions and owners に Matthew の台数据置きの判断と週末の準備開始の変更、次回確認の担当と条件を書く。翌週の実測結果はその時点の確認記録に置く。配布 PDF は `bin/office-pdf` で書き出し、`bin/render` で確認する。
+
 ## Excel
 
 ### Monthly availability bounds
@@ -105,6 +111,13 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 2. 7 行目から、A に行番号 (`BRT Count`)、B に比較案または時間帯 (`BRT Text`)、C に予測需要、D に設備の上限、E に `=D7-C7` の形式で差分を入れる。C:E は `BRT Multiple`。基準に対する倍率を小数 2 桁で右寄せし、負の差分を不足として表示する。F は根拠または判断 (`BRT Text`)。数値側と文字側のインデント 1 を保つ。明細の行高は 25 pt を目安に折返しに合わせて調整する。
 3. 同じ基準の差分を要約する場合は最後の明細の直後に集計行を作る。A:B を結合して A に `BRT Total Text` を指定し、B:D に A と同じ上罫線を設定する。E は `BRT Total Multiple` で `=MIN(E7:E<最終明細行>)`、F は `BRT Total Text` で集計の意味を書く。倍率の単純合計は行わない。次行の A:F を結合し、左上に `BRT Note` で差分の定義や基準の補足を入れる。集計と注記の行高は 25 pt を目安にする。集計がページから離れたら、行高または改ページ位置を調整する。
 4. 翌年の実測余裕は観測条件を添えて割合で記録する。比較表の差分（基準に対する倍率）とは単位が異なるため、この差分列には入れない。
+
+### Weekend demand comparison
+
+1. `Weekend demand` シートの B3 に完全な `CP` 番号、E3 に作成者、B4 に Excel の日付、E4 に対象と率の単位・集計条件を入れる。B3:C3、E3:F3、B4:C4、E4:F4 は結合済み。管理欄は折返し付きで、E4 が複数行なら 4 行目を広げる。
+2. 7 行目から重複しない UTC 枠ごとに 1 行追加する。A・B は開始と終了の Excel 日時（`BRT UTC Time`）、C・D は同じ単位にそろえた予測と実測（件数または整数の件数率なら `BRT Count`。小数の精度が必要なら原稿に合わせて表示桁を指定）、E は `BRT Variance` の符号付き百分率、F は根拠・不足データの説明（`BRT Text`）。E7 の例は `=IF(AND(ISNUMBER(C7),ISNUMBER(D7),C7>0),D7/C7-1,"")`。明細の行高は 25 pt を目安に広げる。数値は右寄せ、後続の文字欄は左寄せで双方のインデント 1 を保つ。予測と実測の区切り幅・統計量・対象が合わない場合は、比較できるように集計し直した根拠を記す。欠測は空欄とし、比較できない枠は F にその理由を記す。
+3. 完備した同じ対象期間の最大値を示す場合、末尾に集計行を追加する。A:B を結合して A に `BRT Total Text` の集計名を入れ、B に同じ上罫線を設定する。C・D はそれぞれの MAX と `BRT Total Count`、E は予測最大が正の場合に実測最大÷予測最大−1 と `BRT Total Variance`、F は `BRT Total Text` で両方のピーク枠を記す。最大値の差とピーク枠の時刻差を分け、同率の場合は該当枠を明示する。必要な注記は次行の A:F を結合して `BRT Note` を使い、行高を調整する。
+4. A4 横、横 1 ページ・縦自動、1〜6 行目を繰り返す。印刷範囲は最終使用行まで。集計が単独で次頁に出る場合は行高か改ページ位置を調整する。数式は `bin/recalc`、印刷は `bin/render` で、数枠の表と複数頁の表の全頁を確認する。管理番号・日付・作成者の末尾と、E・F の間隔を確認する。
 
 ### On-call duty exchanges
 
@@ -143,6 +156,12 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 2. 7 行目から返金予定日（UTC）ごとに A に日付、B に遅延返金件数、C にそのうち予約と突合できた件数、D に決済事業者への提出を確認した件数を入力する。E は提出待ち `=B7-D7`、F は対応する予約が見つからない件数 `=B7-C7`。差分の算出は全対象を照合済みの場合に行い、照合中の値を 0 として扱わない。A は `BRT Date`、B:F は `BRT Count`。
 3. 最終明細の直後に A を `BRT Total Text`、B:F を `BRT Total Count` として列ごとに SUM を入れる。全体にかかる注記は次行の A:F を結合し `BRT Note` を用いる。返金の提出と着金の違いを明記する。A4 横、横 1 ページ・縦自動、1〜6 行を繰り返し、実際の最終行までを印刷範囲にする。 `bin/recalc` で計算結果を保存し、 `bin/render` で全ページを確認する。
 
+### Travel claim reconciliation
+
+1. `Claim check` シートの B3 に照合表の完全な番号、E3 に作成者、B4 に発行日、E4 に申請番号を入れる。A4 横、横 1 ページ・縦自動。1〜6 行目を各ページに繰り返す。
+2. 7 行目から A に申請行 ID、B に費目と日付、F に証憑番号・扱い・理由を `BRT Text` で入れる。C に元の申請額、D に取下げ後の額、E に `=D7-C7` の形式で符号付き差額を入れ、C:E に `BRT Money` を使う。取下げ行は元の金額と証憑を残し、訂正額を 0.00 にする。
+3. 明細直後に合計行を置き、C:E は各列の SUM と `BRT Total Money`、A:B と F は `BRT Total Text` を使う。折返しに合わせて行高を確保し、注記を挿入する場合は A:F を結合して `BRT Note` を使う。印刷範囲を最終使用行まで設定し、再計算後に確認する。
+
 ## PowerPoint
 
 `brt-reliability-briefing.pptx` を開き、共通マスターから目的のレイアウトでスライドを追加する。既定の題は青、本文は青灰。図の説明文は図注の欄に置ける。全 5 レイアウトの右下にある `Document reference`（idx 9）に、完全な番号（例 `BRT-RB-20260714-001`）を入力する。表紙の管理欄と全スライドの右下に同じ番号を使う。python-pptx では `slide.placeholders[9].text = reference` で入力し、サイズ・書式は型から引き継ぐ。
@@ -162,12 +181,6 @@ Faregate の担当者向け説明では、左右の欄で Matthew の経路復�
 Fairfield の勤務前説明では、表紙に対象と管理欄、本文に演習中の判断、左右欄に昼番・遅番の担当、表に対象の引渡しケース、図に発信役と窓口席の関係を入れられる。勤務が続く窓口では従来の受領手順を示す。演習の指示と聞取り後の取決めは、説明の発行時点に合わせる。
 
 表の先頭行は青地 `#233E8B` に白の太字、明細は白地に濃い青灰。表の文字は 17 pt、左右のセル余白は約 0.19 インチを目安とする。右寄せの数値の次に左寄せの文字を置くときも、この余白を保つ。載せきれない表は後続のスライドに分け、同じ列名を表示する。間隔候補の選定では、観測条件、両候補の扱い、重複数とその母数、開始と完了の二段図、運行側に示す復旧点の扱いを入れる。
-
-### Travel claim reconciliation
-
-1. `Claim check` シートの B3 に照合表の完全な番号、E3 に作成者、B4 に発行日、E4 に申請番号を入れる。A4 横、横 1 ページ・縦自動。1〜6 行目を各ページに繰り返す。
-2. 7 行目から A に申請行 ID、B に費目と日付、F に証憑番号・扱い・理由を `BRT Text` で入れる。C に元の申請額、D に取下げ後の額、E に `=D7-C7` の形式で符号付き差額を入れ、C:E に `BRT Money` を使う。取下げ行は元の金額と証憑を残し、訂正額を 0.00 にする。
-3. 明細直後に合計行を置き、C:E は各列の SUM と `BRT Total Money`、A:B と F は `BRT Total Text` を使う。折返しに合わせて行高を確保し、注記を挿入する場合は A:F を結合して `BRT Note` を使う。印刷範囲を最終使用行まで設定し、再計算後に確認する。
 
 ## TeX
 
@@ -189,6 +202,7 @@ Fairfield の勤務前説明では、表紙に対象と管理欄、本文に演�
 - `\documentclass{palmer-capacity-forecast}` を指定し、`\PalmerReport{題}{完全な文書番号}{発行日}{作成者}{提出先}` を本文の先頭で呼ぶ。表題は 26 pt の左寄せで、管理欄と同じ幅で折り返す。発行者と提出先を別に示す。見出しは `\PalmerSection{見出し}`、注記は `\PalmerNote{注記}`。
 - 根拠の一覧は `PalmerChecks` 環境に `番号 & 前提・確認項目 & 扱いまたは制約 \\` を 1 行ずつ入れる。番号は右寄せ、次列との間は 6 mm。濃い紫の表見出しを改ページ後も繰り返す。予測倍率の基準または実測余裕の条件を、数値と一緒に記す。ビルドと確認には上記と同じ `TEXINPUTS`・`bin/tex`・`bin/render` を使う。
 - 比較の基準値など表全体にかかる注記は、最終明細を `\\*` で終え、表の中の次行に `\PalmerCheckNote{注記}` を入れる。最終明細と注記を同じページに載せる。
+- 週末の時間帯別予測は `Coverage and rate basis`、`Forecast windows`、`Comparison and limitations` に対象と率の定義、予測の明細、実測との照合条件を書く。`PalmerWindows` に `開始日時 & 終了日時 & 予測率 & 想定条件 \\` を入れる。両端は日付付き UTC、率の単位と集計方法は本文に示す。率は右寄せで、後続の想定条件欄との間に 6 mm の間隔を取る。列見出しは続頁でも繰り返す。短い表と改ページする表の両方で、管理欄と全頁を確認する。
 
 ### 引継ぎの再受講記録
 
@@ -234,7 +248,8 @@ Fairfield の勤務前説明では、表紙に対象と管理欄、本文に演�
 
 ### Henmere House の宿泊明細とカード領収書
 
-- `\documentclass{henmere-house-folio}` と `\HenmereFolio{明細番号}{発行日}{宿泊者}{到着日}{出発日}` で明細を作る。`HenmereEntries` は日付、明細または決済の参照、請求 GBP、入金 GBP の順。残額は表の後に示す。
+- `\documentclass{henmere-house-folio}` と `\HenmereFolio{明細番号}{発行日}{宿泊者}{到着日}{出発日}` で明細を作る。管理欄に型がラベルを付けるので値だけを渡す。`HenmereEntries` に `日付 & 明細または決済の参照 & 請求額 & 入金額 \\` の順で明細を入れる。金額は GBP の小数 2 桁で、該当しない請求または入金の欄は空欄にする。
+- 最終明細を `\\*` で閉じ、同じ表の直後に `\HenmereBalance{残額}` を置いてから `\end{HenmereEntries}` で閉じる。明細は自動で改ページされる。管理欄と先頭の明細を初頁に置き、続頁では明細番号と列見出しを繰り返す。残額は最終明細と同じ頁に一度だけ載る。2 明細と 43 明細の見本で、明細の日付・金額が全頁で読めることを `bin/tex` と `bin/render` で確認する。
 - カード領収書は `\documentclass[receipt]{henmere-house-folio}` と `\HenmereCardReceipt{領収書番号}{支払日}{明細番号}{GBP 金額}{決済結果}` で組む。明細書を縮小して流用せず、独立した購入控えとして出力する。手書き付きの行では印字を先にレンダリングし、原稿指定の丸と注記を足して `bin/scan` に通す。
 
 ### Finance の月末精算控え

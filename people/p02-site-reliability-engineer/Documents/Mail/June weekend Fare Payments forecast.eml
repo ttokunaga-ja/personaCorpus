@@ -1,0 +1,28 @@
+From: Daniel Jennings <daniel@brt-booking.example>
+To: Louise Turner <louise@palmer-capacity.example>
+Cc: Matthew Pickering <matthew@brt-booking.example>
+Date: Mon, 09 Jun 2025 14:12:00 +0100
+Subject: June weekend Fare Payments forecast
+Message-ID: <8969b3a7-6a12-4c71-a3fc-a8a82b99a881@brt-booking.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Louise,
+
+Could you send Matthew and me your Fare Payments forecasts for 13=E2=80=9315 =
+and 20=E2=80=9322 June by Thursday 12 June at 12:00 BST? We'd like a rate aga=
+inst each quarter-hour in the following UTC windows for each weekend: Friday =
+16:00=E2=80=9318:00, Saturday 09:00=E2=80=9315:00 and Sunday 10:00=E2=80=9312=
+:00. Please keep the dates and boundaries with the rows; we are not collectin=
+g the overnight gaps.
+
+Can Palmer use eligible attempts divided by 15 for each complete quarter, exc=
+luding duplicate retry indications and diagnostic traffic? Please confirm the=
+ basis with the forecast. We can then compare equivalent rates with our monit=
+oring figures after each Sunday and look separately at the height and timing =
+of the Saturday demand.
+
+Thanks,
+Daniel
+

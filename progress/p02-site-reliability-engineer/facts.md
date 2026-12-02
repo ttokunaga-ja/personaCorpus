@@ -317,3 +317,31 @@
 - “Fairfield relief readback decision”, standalone, 18 March 13:12 GMT, Daniel → Claire and Hannah with Fairfield March relief review.pdf. Claire holds the Support note until the replay evidence is compared.
 - Coach Yard replay on 20 March, UTC, FTS-DR-20250320-001: Ruth receives at 15:56 and stays past the 16:00 roster boundary. Tom names himself and confirms he holds the notice at 16:01, Hannah confirms that minute and Ruth leaves at 16:02.
 - Daniel closes the single replay action on 20 March. Claire posts the Fairfield relief wording for Support on 21 March, keeping continuing cover on the ordinary acknowledgement. Hannah retains the original 12 March record with blank named-readback fields.
+
+## Palmer and Fare Payments weekend demand comparison, June 2025
+
+- PCS-DF-20250612-001 is Louise Turner's 12 June issue for Daniel Jennings and Matthew Pickering; BRT-CP-20250616-001 is Daniel's 16 June first-weekend comparison. The forecast covers 13–15 and 20–22 June. Each weekend has 40 half-open UTC quarters: Friday 16:00–18:00 (8), Saturday 09:00–15:00 (24), Sunday 10:00–12:00 (8). Outside those blocks there are no comparison points.
+- Rates are mean eligible Fare Payments attempts/min for the entire quarter. Exclude duplicate retry indications and diagnostics. Both observed weekends have 15 valid minutes in every covered row; observed count equals rate × 15. Use UTC bucket starts as join keys and trace coordinates, with BST one hour ahead.
+- Shared trace points below are UTC quarter starts and rates in attempts/min, forecast/observed. For unspecified quarter starts, interpolate each series linearly between adjacent points in the same block, rounding to the nearest integer (halves up); stop at each block's exclusive end.
+- 13–15 June Friday: 16:00 1,220/1,150, 16:45 1,720/1,600, 17:45 1,430/1,380. Sunday: 10:00 1,090/1,020, 10:45 1,560/1,460, 11:45 1,290/1,200.
+- 14 June Saturday: 09:00 940/900, 10:30 1,260/1,520, 10:45 1,350/1,640, 11:45 2,020/2,200, 12:30 2,500/1,960, 14:45 1,330/1,260.
+- 20–22 June Friday: 16:00 1,260/1,210, 17:00 1,760/1,690, 17:45 1,460/1,400. Sunday: 10:00 1,140/1,080, 11:00 1,620/1,530, 11:45 1,400/1,340.
+- 21 June Saturday: 09:00 990/940, 10:30 1,360/1,560, 10:45 1,470/1,650, 12:00 2,330/2,240, 12:15 2,400/2,180, 14:45 1,390/1,320.
+- The 13–15 June maxima are 2,500 forecast and 2,200 observed; observed/forecast − 1 is −12%. On 14 June the observed peak starts at 11:45 UTC, 45 minutes ahead of the forecast peak starting at 12:30 UTC. Daniel's discarded overlay treated BST observations as UTC, placing the observed maximum at 12:45.
+- “June weekend Fare Payments forecast” thread, BST: (1) 9 June 14:12 Daniel → Louise, Cc Matthew, asks for a forecast by 12:00 BST on 12 June; (2) 12 June 10:44 Louise → Daniel, Cc Matthew, “Re: June weekend Fare Payments forecast”, quotes (1) and attaches Palmer June weekend forecast.pdf.
+- “Saturday peak readback” thread, BST: (1) 16 June 14:06 Daniel → Louise, Cc Matthew, attaches June weekend demand comparison.xlsx and asks for readback by 12:00 BST on 17 June; (2) 17 June 10:07 Louise → Daniel, Cc Matthew, “Re: Saturday peak readback”, quotes (1) with no new attachment.
+- Message-IDs in order for the forecast thread: `<8969b3a7-6a12-4c71-a3fc-a8a82b99a881@brt-booking.example>`, `<6a3e4b98-5f1d-488e-b1e6-d54a904f42a7@palmer-capacity.example>`. Use Louise's existing Palmer dispatch address.
+- Message-IDs in order for the readback thread: `<e01b0a22-d149-4b06-8f21-b8d1555e7516@brt-booking.example>`, `<9193e14a-faa6-4933-a211-0c0837e100db@palmer-capacity.example>`.
+
+## Saturday Fare Payments preparation agreement and verification
+
+- The ramp is the first run of four consecutive observed Saturday quarters at or above 1,600 eligible attempts/min. On both 14 and 21 June these start at 10:45, 11:00, 11:15 and 11:30 UTC. Count a quarter as passing only when its start is strictly after recorded readiness.
+- Ready means the queue view is open, the watch owner has acknowledged ownership and the first status check is complete. Matthew Pickering starts at 10:45 and acknowledges ready at 11:08 UTC on 14 June; only two ramp quarters pass. On 21 June he starts at 10:00 and acknowledges ready at 10:24 UTC, with Carys recording both events; all four pass with the first 21 minutes after ready.
+- Daniel, Matthew and Carys Morgan review at 10:00 UTC on 18 June. Daniel's BRT-MT-20250618-001 v0.1 and Matthew's commented copy use the draft end-of-quarter rule (three of four on 14 June); Matthew's comment corrects it to the start-of-quarter rule (two of four). Daniel's v1.0 and its unchanged PDF carry the agreed rule and the same document reference.
+- Matthew retains the worker count and advances Saturday prep by 45 minutes, from 10:45 to 10:00 UTC (11:45 to 11:00 BST) effective 21 June. Friday and Sunday arrangements continue. Carys records the two times, Matthew owns readiness and Daniel verifies the four starts on 23 June.
+- Carys publishes the duty notice on 18 June at 14:04 BST, before the ready time is known. Daniel's standalone “Saturday Fare Payments prep for 21 June” follows at 14:24 BST to Carys and Matthew, with Saturday readiness agreement.pdf attached.
+- Daniel, Matthew and Carys review both Saturdays at 10:30 UTC on 23 June. BRT-MT-20250623-001 records four of four and Matthew keeping the new Saturday start and worker count; Daniel closes the June action on 27 June.
+- Daniel's standalone “21 June readiness evidence” follows on 23 June at 13:18 BST to Matthew and Carys, with Saturday ramp review.csv attached. Carys retains the separate watch timestamp extract for the 27 June close.
+- The 20–22 June comparison matches all 40 quarters by UTC bounds. The 21 June observed maximum is 2,240/min at 12:00 UTC and the forecast maximum is 2,400/min at 12:15 UTC.
+- Matthew saves the commented v0.1 at 11:16 BST (10:16 UTC), during the 18 June review. Daniel's v1.0 is issued at 12:04 BST and exported to PDF at 12:23 BST.
+- The saved evidence email is `Documents/Mail/2025-06-23_21 June readiness evidence.eml`. Its Subject field is “21 June readiness evidence”.

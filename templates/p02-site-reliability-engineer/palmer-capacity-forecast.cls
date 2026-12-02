@@ -63,3 +63,19 @@
   \end{longtable}}
 \newcommand{\PalmerCheckNote}[1]{%
   \multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr150mm+2\tabcolsep\relax}}{\itshape #1}\\}
+
+\newcommand{\PalmerWindowHead}{%
+  \rowcolor{PalmerPlum}%
+  \color{white}\sffamily\bfseries Window start (UTC) &
+  \color{white}\sffamily\bfseries Window end (UTC) &
+  \color{white}\sffamily\bfseries Forecast rate &
+  \color{white}\sffamily\bfseries Demand assumptions\\}
+\newenvironment{PalmerWindows}{%
+  \small\setlength{\tabcolsep}{3mm}\renewcommand{\arraystretch}{1.35}%
+  \begin{longtable}{>{\raggedright\arraybackslash}p{34mm}>{\raggedright\arraybackslash}p{34mm}>{\raggedleft\arraybackslash}p{24mm}>{\raggedright\arraybackslash}p{45mm}}
+    \PalmerWindowHead\endfirsthead
+    \PalmerWindowHead\endhead
+    \arrayrulecolor{PalmerPlum}\bottomrule\endfoot
+}{%
+  \noalign{\nobreak\vskip0pt\penalty0}%
+  \end{longtable}}
