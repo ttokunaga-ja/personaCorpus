@@ -304,3 +304,23 @@
 - 3月10日13:55〜14:25 EDTに Leslie と Miguel が机上照合し、通報件数から更新件数を推定する導入を取り下げる。更新理由を示す記録と残る9票の所在は次に確認する事項とし、掲載判断は求めない。
 - Miguel の3月11日付「Renewal source check」は ACN-INV-20250311-LOG-001 v1.0。Leslie の3月12日回覧メモと同版PDFは ACN-INV-20250312-MEM-002 v1.0。
 - 件名 “Eastbrook opening for the desk” は2025-03-12 16:35 EDT Leslie → Richard、Cc Veronica・Miguel の新規便。2025-03-12 - Renewal desk memo.pdf と 2025-03-11 - Renewal source check.xlsx を別々に実添付。
+
+## Eastbrook の9月の漏水受付抄録と当番引継
+
+- 2025年9月の日時は EDT。Russell の電子受付要領は9月9日09:05発行 EWD-INT-20250909-001。同日作成の抄録は9月2日～8日の L-1501～L-1516 の16行で、通報者の氏名・住所・連絡先を除く。
+- 件名 “Reading the September intake entries” は①9月4日09:18 Leslie → Russell、②9月9日09:26 Russell → Leslie（①を引用）。②は Leak intake procedures.pdf と September Leak Intake Extract.csv を実添付し、9月10日14:00の地区窓口での読み合わせを案内。
+- 9月10日14:00、Leslie と Russell が窓口で16行と紙2面を読む。Leslie が16:02に保存した Repair duty handovers.pdf は、Engineering and operations 作成の9月5日 EWD-OPS-20250905-001 が p.1、9月8日 EWD-OPS-20250908-001 が p.2。
+- 抄録内で元の受付として扱う10行に相異なる修理票の参照があり、残る6行は受付側の参照欄が空白。L-1502（9月2日、Canal Ward）の欄には RT-25102 がある。
+- 引継票 p.1 は L-1509（9月4日、South Flats）→ L-1503 と同じ RT-25103、L-1512（9月5日、Canal Ward）→ L-1502 と同じ RT-25102。p.2 は L-1513（9月8日、North Bench）→ L-1501 と同じ RT-25101。票番号を根拠に再訪3行と判定する。
+- 引継票 p.2 で9月8日の L-1514（South Flats、出動欄を確認）、L-1515（North Bench、当番の票番号を確認）、L-1516（Canal Ward、作業への転記控えを確認）は対応先未確認。9月26日にも照合CSVの修理票欄は空白。
+- 受付行／異なる修理票／確認済み再訪行／照合先不明行は North Bench 6/4/1/1、Canal Ward 6/4/1/1、South Flats 4/2/1/1。地区横断の重複票はなく、抄録全体は16/10/3/3。
+- 件名 “What does revisit mean on the duty slip” は①9月11日15:02 Leslie → Russell、②9月12日10:24 Russell → Leslie（①を引用）。両便とも添付なし。②は RT-25102 を継続する再訪の意味と、空欄で出動や作業の有無は決められないことを確認。
+
+## Dock Lane の路面観察と Eastbrook の図の差し替え
+
+- 9月15日の略図は L-1502 と L-1512 に2つの推定点を置いた。9月16日、Leslie が Dock Lane の公道で13:46に矩形補修、13:51に舗装境、13:54に縁石の排水格子と奥の舗装境を撮った。写真と特定の修理票の対応、境目の原因や施工時期、漏水回数は確認できなかった。
+- 9月19日の修正版は L-1502 と L-1512 を RT-25102 の1箱へつなぎ、L-1516 は接続しない。9月22日に Leslie と Francesca は矩形の引きと舗装境の寄りを候補とし、排水格子の IMG_3187 は立ち位置の手元控えとした。
+- 記事の説明節 ACN-INV-20250915-DRF-001 は9月15日 Leslie の v0.1、18日 Veronica の赤字 v0.2、23日 Leslie の v0.3。Veronica が削除したのは路面の跡から帳票外の漏水を数える仮説で、Canal Ward の再訪例は残す。
+- Miguel の地区別集約は ACN-INV-20250919-LOG-001。Leslie の9月24日回覧メモと同版 PDF は ACN-INV-20250924-MEM-001 v1.0 で、欄の意味・根拠・判断の3行対照表を継承する。地区別集約は別添。
+- 件名 “Eastbrook revisit check for the desk” は9月24日15:01 Leslie → Richard、Cc Miguel・Veronica の新規便。2025-09-24 - Revisit desk memo.pdf と 2025-09-19 - Intake and ticket counts.xlsx を別々に実添付。
+- 件名 “Desk decision on the Eastbrook diagram” は9月25日13:47 Richard → Leslie、Cc Miguel・Veronica の新規便（添付なし）。修正版の図と説明例を取材用に残し、掲載は保留。

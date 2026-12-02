@@ -54,6 +54,12 @@
 \newcommand{\EastbrookWorkSummary}[4]{%
   \renewcommand{\EastbrookUnit}{Engineering and operations}%
   \EastbrookHeading{Water main work summary}{#1}{Work summary no.}{Record date}{#2}{Work segment}{#3}{Prepared by}{#4}}
+\newcommand{\EastbrookIntakeGuide}[4]{%
+  \renewcommand{\EastbrookUnit}{Records desk}%
+  \EastbrookHeading{Leak intake procedures}{#1}{Guide no.}{Issued}{#2}{Applies to}{#3}{Prepared by}{#4}}
+\newcommand{\EastbrookDutyHandover}[4]{%
+  \renewcommand{\EastbrookUnit}{Engineering and operations}%
+  \EastbrookHeading{Repair duty handover}{#1}{Handover no.}{Record date}{#2}{Duty period}{#3}{Prepared by}{#4}}
 
 \newcommand{\EastbrookTableStyle}{%
   \renewcommand{\arraystretch}{1.26}%
@@ -79,4 +85,13 @@
     >{\raggedright\arraybackslash}p{.93in}@{}}
   \hline\rowcolor{EastbrookPale}\EastbrookColumn{No.}&\EastbrookColumn{Work item}&
   \EastbrookColumn{Limits / record note}&\EastbrookColumn{Quantity}&\EastbrookColumn{Unit}\\\hline\endhead
+}{\hline\end{longtable}}
+\newenvironment{EastbrookHandoverItems}{%
+  \EastbrookTableStyle
+  \begin{longtable}{@{}>{\raggedleft\arraybackslash}p{.36in}@{\hspace{.18in}}%
+    >{\raggedright\arraybackslash}p{1.31in}%
+    >{\raggedright\arraybackslash}p{1.44in}%
+    >{\raggedright\arraybackslash}p{3.14in}@{}}
+  \hline\rowcolor{EastbrookPale}\EastbrookColumn{No.}&\EastbrookColumn{Repair ticket}&
+  \EastbrookColumn{Intake reference}&\EastbrookColumn{Status / next action}\\\hline\endhead
 }{\hline\end{longtable}}

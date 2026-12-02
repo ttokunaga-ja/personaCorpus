@@ -10,6 +10,7 @@ Allegheny Civic News Cooperative の調査報道デスク、Mapleton Falls Borou
 | Records scope memo | 同編集部、Leslie・Keith。公開請求の対象と次の対応を共有。住宅記事では Leslie が写真説明と掲載保留を回覧する | `acn-scope-memo.docx` | Letter 縦、表紙なし。編集メモの見出しと任意の対照表 |
 | Records scope workbook | 同編集部、Leslie。契約別の範囲と、年度・区画ごとの請求資料種別を対照 | `acn-records-scope.xlsx` | Letter 横。題と管理欄を上段に置き、淡い赤みの地にえんじの見出し。本文は白地と細い横罫 |
 | Story source check workbook | 同編集部、Veronica が Sources と Holds で根拠の範囲と保留を管理。Leslie と Miguel は Tax basis で税区分を照合し、Leslie は同シートを設備の見積比較にも使う | `acn-source-check.xlsx` | Letter 横。えんじの見出し。Sources と Holds は資料と頁・時刻を追える6列。Tax basis は根拠・条件、右寄せの金額3列、判定を並べる8列 |
+| Leak intake reconciliation | 同編集部、Miguel が通報抄録と引継票の照合結果を集約する | `acn-source-check.xlsx` の Tax basis を転用 | Letter 横。編集部のえんじと淡い赤みの見出し。受付行・修理票・再訪行・照合先不明の行を別々の整数欄に置く |
 | Editorial brief | 同編集部、Leslie から Richard らへ。編集会議で問い、根拠、区画を説明 | `acn-editorial-brief.pptx` | 16:9。白地、えんじの細い上下罫、左上にマストヘッド。表紙・本文・2 段・表・図の実レイアウト |
 | Public records correspondence | 同編集部、Leslie から Dorothy Hensley または Russell Thompson へ。最初の請求と、対象を絞った再請求の添付 PDF | `acn-records-letter.cls` | Letter 縦。編集部のマストヘッド、管理欄、宛先、本文と署名。必要な場合は明細を添える |
 | Public Records Office reply | Mapleton Falls Borough、Dorothy から Leslie へ。窓口が独立した PDF として出す回答、通知、開示送付状 | `mapleton-falls-records.cls` | Letter 縦。丸い庁舎章と名称の中央組み、青い帯の件名とラベル付きの管理欄。サンセリフ体 |
@@ -20,6 +21,8 @@ Allegheny Civic News Cooperative の調査報道デスク、Mapleton Falls Borou
 | Repair record | Parkview Court Tenants Association、Theresa Coleman。住所を含まない修繕記録の紙控え | `parkview-repair-record.cls` | Letter 縦。家形と名称、深緑の題、薄緑の管理欄。控えの参照番号は等幅、明細は日付・記録種別・修繕内容を横罫で整理 |
 | Records release inventory | Eastbrook Water District、Russell Thompson が Leslie に渡す交付目録。電子資料と紙の工事概要の交付範囲・単位を記録する | `eastbrook-water-records.cls` | Letter 縦。曲管のマークと地区名、右上に Records desk。青緑の上下罫、淡い水色の管理欄と繰返し見出し |
 | Water main work summary | Eastbrook Water District、Engineering and operations が作る区間単位の紙の工事概要。Russell が写しを交付する | `eastbrook-water-records.cls` | Letter 縦。地区の共通書式。区間と原記録の管理欄、工事項目・範囲・数量・単位の明細、原記録番号とページを下端に置く |
+| Leak intake procedures | Eastbrook Water District、Russell Thompson が受付抄録の記入単位と照合欄を説明する電子 PDF | `eastbrook-water-records.cls` | Letter 縦。曲管のマークと Records desk、淡い水色の管理欄、青緑の小見出し |
+| Repair duty handover | Eastbrook Water District、Engineering and operations の修理当番が再訪と引継事項を記録する紙票。Leslie は紙面をスキャンして保存する | `eastbrook-water-records.cls` | Letter 縦。曲管のマークと青緑の上下罫。当番枠の管理欄、修理票・受付参照・引継事項の繰返し見出し |
 | Staff travel claim | Allegheny Civic News Cooperative、Leslie から Wayne への旅費申請と Wayne の返却 | `acn-staff-claim.docx` | Letter 縦。社内マストヘッド、申請番号と版、走行・駐車・申請額の三節 |
 | Reporting mileage and expenses | 同組織、Leslie が Wayne に出す日別の走行・実費の検算 | `acn-staff-mileage.xlsx` | Letter 横。Summary に旅程と金額の9列、上段に番号・作成者・日付・換算率 |
 | Staff travel records | 同組織、Wayne の提出案内と精算明細、Leslie の旅程変更票 | `acn-staff-travel.cls` | Letter 縦。社内マストヘッド、Staff and grants のフッタ、用途ラベル、内訳を組める横罫の表 |
@@ -118,6 +121,14 @@ Theresa が提供する協会控えは `parkview-repair-record.cls` で組んで
 3. G は同一条件の比較に使える見積だけに入れる。同じ税・数量・保守条件の内訳が確認でき、E と F に重複がない場合は `=IF(COUNT(E7:F7)=2,SUM(E7:F7),"")`（行番号は明細に合わせる）。同じ条件の保守込み総額だけが原表で確認できる場合はその総額を G に記録し、H で根拠を示す。条件が揃わない行の G は空欄にする。
 4. 金額は見積ごとに比較し、ブック末尾の集計には見積件数を使う。税区分表と同じ要領で A に件数式、B:H に件数ラベル、必要なら A:H の注記を置く。明細だけをフィルター対象にし、集計・注記までを印刷範囲にする。9 件の本表では A7:A15 が件数式の範囲。1〜6 行の繰り返し設定と横幅 1 ページを維持し、見出し・金額と次の文字の間隔・管理番号を全ページで確認する。最後に `bin/recalc`、`bin/stamp` を適用する。
 
+### 漏水受付の集約（Leak intake reconciliation）
+
+1. `acn-source-check.xlsx` を別名保存し、Tax basis を残して Sources と Holds を削除する。Tax basis を `Intake reconciliation` に改名し、A2 を `Eastbrook | Leak intake reconciliation` に替える。C3（C:D 結合）に ACN-INV の LOG 番号、F3（F:H 結合）に Miguel Valenzuela、C4（C:D 結合）に Excel の日付値を入れる。3 行目は 28 pt、番号の折返しを維持する。
+2. A:H の幅を順に 6、19、21、18、16、18、28、32 とし、6 行目を `No.`、`Service area`、`Intake rows`、`Repair tickets`、`Revisit rows`、`Unmatched rows`、`Source / page`、`Match notes` に替える。6 行目の紙色と罫を保ち、A・C〜F は E6 の右寄せ書式、B・G・H は B6 の左寄せ書式を使う。見出し行は 30 pt。列の入力用既定と追加する各セルに、A・C〜F は `Desk Number`、B・G・H は `Desk Text` を指定する。文字は折返し・左インデント1で、A と B、F と G の境目を空ける。
+3. 7 行目から地区単位の明細を作る。C は照合 CSV の受付番号単位で一報を1行と数え、D は根拠で照合できた修理票番号の地区内の異なり数を入れる。同じ修理票に戻る行も C に含め、確認済みの再訪行として E に数え、同じ票を D で重ねて数えない。F は対応先不明の受付行数。根拠が不足する行も CSV に残し、修理票番号は空欄とする。F に計上した行には H で保留理由を記す。G には抄録・照合 CSV の対象行と引継票の頁など、照合をたどれる参照を入れる。行高は 42 pt を目安に折返しに合わせる。C・E・F の単位は受付行、D の単位は修理票で、いずれも漏水の発生回数には換算しない。
+4. 最終明細の直後に A:B を結合し、`Total in excerpt` を `Desk Total` で置く。C・E・F は各列の実明細を `SUM` し、D は全照合行の確定した修理票番号を重複排除した値を入れる。地区をまたぐ同一票の有無も CSV で確認する。C〜F は `Desk Total Number`、G:H を結合して `Desk Total` で集計範囲を記す。行高は 26 pt を目安にする。次行で A:H を結合し `Desk Note` を適用して、受付行・再訪行・照合先不明行と修理票の数え方、および写真から発生回数は確認できないことを記す。行高は注記全体が読めるよう取る。
+5. フィルターは A6:H の最終明細まで、印刷範囲は A1:H の注記まで。Letter 横、幅 1 ページ、縦は自動で、1〜6 行を繰り返す。`bin/recalc` で検算し、`bin/stamp` で作成者と日時を揃える。`bin/render` で各ページの番号全文、列見出し、数値と隣の参照の間隔、最終ページの集計・注記を確認する。
+
 ### 記事の出典点検（Story source check）
 
 1. `acn-source-check.xlsx` を別名保存し、Sources と Holds を残して Tax basis を削除する。管理欄・書体・色・ページ番号は範囲表と共通。両シートの `C3` に LOG 番号、`F3` に作成者、`C4` に Excel の日付値を入れる。1〜6 行を印刷時に繰り返し、Letter 横、幅 1 ページ、縦は自動とする。
@@ -175,11 +186,14 @@ TZ=America/New_York pdfinfo "$pdf"
 
 `bin/tex` で組んだ PDF を `bin/scan "$pdf" "$scan"` に通し、協会控えの作成者と計画上の保存日時を `bin/stamp` で設定する。`pdftotext` で抽出できる文字がないこと、`bin/render` の画像で管理欄・記録種別・日付が読めることを確かめる。
 
-### Eastbrook の交付目録と工事概要
+### Eastbrook の交付目録・工事概要・漏水受付
 
 - 交付目録では本文冒頭に `\EastbrookRelease{交付番号}{交付日}{編集部の請求番号}{発行者氏名}{受取人氏名と所属}` を置く。続いて `\EastbrookSection{Release scope}` に対象と交付範囲、`\EastbrookSection{Records supplied}` に実明細を書く。`EastbrookReleaseItems` 環境の行は `番号 & 資料名と媒体 & 収録範囲・交付上の注記 & 紙面数 \\`。行番号は目録の通番。電子データなど紙面数で数えない資料は Pages を空欄にし、媒体と交付単位を他欄に記す。注記があれば `\EastbrookSection{Release notes}` を使う。電子 PDF のまま交付し、Russell の氏名と計画の発行日時でスタンプする。
 - 工事概要では `\EastbrookWorkSummary{工事概要番号}{原記録の日付}{公共工事の区間名}{原記録の作成者}` を置く。`\EastbrookSection{Work limits}` に区間と作業範囲、`\EastbrookSection{Work recorded}` に原票の工事項目を書く。`EastbrookWorkItems` 環境の行は `番号 & 工事項目 & 範囲または原票の注記 & 数量 & 単位 \\`。数量は原票に記載された場合に入れる。原票にある補足は `\EastbrookSection{Field notes}` に置く。発行用の管理欄にはラベルを含めず値だけを渡す。原記録作成者と交付者はそれぞれ工事概要と目録に記録する。
 - 両表は実明細の行だけを組み、改ページ時に列見出しを繰り返す。通番の右と、工事概要の数量・単位の間に 0.18 in の間隔を取る。異なる単位を集計する合計行は設けない。紙の工事概要は `bin/scan "$pdf" "$scan"` で画像だけの PDF にしてから、`bin/stamp` で原記録の作成者と計画上の保存日時を設定する。`pdfinfo` で組版 PDF とスキャン PDF のページ数、`pdftotext` でスキャンに抽出可能な文字がないことを確認する。`bin/render` で全ページの番号、原票の記入値、繰返し見出し、数量と単位の間隔を確かめる。
+- 受付要領は `\EastbrookIntakeGuide{要領番号}{発行日}{適用する窓口・記録}{作成者}` で組む。地区が発行するときの番号は `EWD-INT-YYYYMMDD-連番3桁`（同日内の通番）。`\EastbrookSection` で `Logging a report`（一報ごとの受付番号と受付日時・地区）、`Linking a repair ticket`（原票で照合できるときの修理票番号、再訪の記録、不明欄の扱い）、`Scope of the extract`（抄録の範囲と除く個人識別欄）の各節に本文を入れる。電子 PDF として組版し、Russell の氏名と計画の発行日時でスタンプする。
+- 当番引継票は `\EastbrookDutyHandover{引継票番号}{原票の日付}{当番の時間帯}{原記録の作成者}` で組む。新規の原票番号には `EWD-OPS-YYYYMMDD-連番3桁`（同日内の通番）を使う。修理票番号は引継票番号と別に原票の表記で転記する。`\EastbrookSection{Open work and revisits}` の下で `EastbrookHandoverItems` に `通番 & 修理票番号 & 受付番号 & 状況・引継事項 \\` の順で実明細を組む。再訪の行には確かめた元の修理票番号を置く。請けた通報の対応先が未確認なら修理票欄は空欄にし、状況欄に記録する。`\EastbrookSection{Shift notes}` には次の当番が確認する事項を置く。通番の右に 0.18 in を空け、各ページに列見出しを繰り返す。引継票に漏水や修理の合計を作らない。紙票として組版した PDF を `bin/scan "$pdf" "$scan"` に通し、原記録の作成者と計画上の保存日時でスタンプする。
+- 両帳票とも、管理欄は印刷済みのラベルを含めず値だけを渡し、既存番号があれば全文を使う。日付は英語の月・日・年で組む。`bin/render` で短い文書と複数ページの文書を確認し、番号全文・隣接欄・各節の本文と引継票の行が読めるようにする。スキャン後は `pdfinfo` で面数、`pdftotext` でテキスト層が空であることを確認する。
 
 ## 記入見本の確認
 
