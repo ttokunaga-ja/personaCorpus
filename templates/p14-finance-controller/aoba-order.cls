@@ -28,7 +28,7 @@
 \renewcommand{\footrulewidth}{0pt}
 
 \newcommand{\AobaOrderHeading}[5]{%
-  {\small\color{aobaplum}#4\par}
+  {\small\color{aobaink}#4\par}
   {\LARGE\bfseries\color{aobaplum}#1\par}\medskip
   \begin{tabular}{@{}p{91mm}p{65mm}@{}}
     照会番号\enspace #2 & 発行日\enspace #3\\
