@@ -324,3 +324,25 @@
 - Miguel の地区別集約は ACN-INV-20250919-LOG-001。Leslie の9月24日回覧メモと同版 PDF は ACN-INV-20250924-MEM-001 v1.0 で、欄の意味・根拠・判断の3行対照表を継承する。地区別集約は別添。
 - 件名 “Eastbrook revisit check for the desk” は9月24日15:01 Leslie → Richard、Cc Miguel・Veronica の新規便。2025-09-24 - Revisit desk memo.pdf と 2025-09-19 - Intake and ticket counts.xlsx を別々に実添付。
 - 件名 “Desk decision on the Eastbrook diagram” は9月25日13:47 Richard → Leslie、Cc Miguel・Veronica の新規便（添付なし）。修正版の図と説明例を取材用に残し、掲載は保留。
+
+## Parkview の窓口受付と紙の回付
+
+- 2025-09-29 更新の協会の住人向けウェブ案内は、管理窓口への初回・緊急連絡を先とし、協会への経過連絡は任意。Leslie は10月1日に保存した。協会の窓口では口頭でも経過を聞く。
+- Theresa の当番向け説明 PCTA-RPR-20251003-001 は、口頭で聞いた日付を紙の回付欄に、その紙の内容を帳面に入れた日付を台帳の Date recorded に記す手順。管理窓口への初回申出とは別。
+- 件名 “Parkview intake desk follow-up” は①2025-10-02 09:41 EDT Leslie → Theresa（添付なし）、②10月3日10:31 EDT Theresa → Leslie（Re:、①を引用、Repair desk guide PDF を添付）。②で10月7日14:00の訪問と代表としての記名・照合用録音を了承。
+- 2025-10-07 14:00 EDT、協会窓口で Leslie が Theresa に面談。4分12秒の録音は 00:00–00:25 に記名と録音の再確認、00:25–01:18 に口頭受付と台帳当番、01:18–02:12 に R-02、02:12–03:10 に R-07、03:10–04:12 に管理受付日の限界と聞き返し。
+- Theresa が面談時に渡した PCTA-RPR-20251007-001 は識別欄を除いた回付控え1面。協会への口頭申出日は R-02（窓の留め具）が2024-04-18、R-07（室内戸の引っ掛かり）が2024-05-22。台帳への記入日は順に04-22、05-28。
+
+## Parkview の起点別試算
+
+- 2025年10月時点の集合は既存の R-01〜R-22。計算では PCTA-RPR-20240807-001 の台帳記入日と同002の完了欄を使う。完了日確認14件・日付不明8件は従前のままで、口頭起点も計算できるのは14件中 R-02・R-07 の2件。
+- 暦日数は完了日から起点日を引き、起点日を含めない。記入日起点の14件は6〜8日。R-02（完了2024-04-30）は記入日から8日・口頭から12日（差4日）、R-07（完了2024-06-04）は7日・13日（差6日）。
+- 試算 ACN-INV-20251009-LOG-001 v0.1 の口頭起点の日数は20件が空欄。2件でも分かるのは協会への申出から完了までで、管理窓口への初回連絡日や本人が実際に待った全期間は確認できない。面談日はどの起点にも使わない。
+- “Parkview chart for Tuesday check” は2025-10-10 16:18 EDT Leslie → Veronica の新規便。起点別 XLSX と “How long residents waited” の作業図 PNG を添付し、10月14日14:00の点検に回す。
+
+## 住宅の比較図の取り下げ
+
+- 段落稿 ACN-INV-20251010-DRF-001 は10月10日 Leslie の v0.1、14日 Veronica の赤字 v0.2、15日 Leslie の机上の差し替え v0.3。v0.2 で “The chart shows how long residents waited for repairs.” を削除し、確認できた二つの協会側の起点を明記する。
+- 2025-10-14 14:00–14:25 EDT、Leslie と Veronica が4日・6日の差を確認。台帳記入から完了までは記録上の区間として説明できるが、住人の待ち日数という図の扱いは取り下げる。
+- 2025-10-15 14:51 EDT、Leslie → Richard、Cc Veronica “Parkview item for Thursday”（新規便）。配布用メモ PDF（Word と同じ ACN-INV-20251015-MEM-001 v1.0）と起点別試算 XLSX を実添付。取り下げた図は配布しない。
+- 2025-10-16 14:00–14:22 EDT、Leslie・Veronica・Richard が編集会議で図を配布資料から外した状態を確認し、住宅記事の掲載は保留。Leslie は初回受付を裏付ける記録を同意のもとで確認する方法を準備し、Veronica は記録の欄と記事での表現を照合する。
