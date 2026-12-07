@@ -34,7 +34,8 @@
 \newcommand{\MERRequestHeader}{\rowcolor{MERPaper}\textbf{Service requested} &
   \textbf{Hours} & \textbf{Preferred window and purpose}\\}
 \newenvironment{MERRequests}{%
-  \begin{longtable}{@{}M{1.62in}N{.6in}M{4.38in}@{}}
+  % Allow for the padding on both sides of all three columns.
+  \begin{longtable}{M{1.62in}N{.6in}M{\dimexpr\linewidth-1.62in-.6in-6\tabcolsep\relax}}
   \MERRequestHeader\endfirsthead
   \MERRequestHeader\endhead
 }{\end{longtable}}

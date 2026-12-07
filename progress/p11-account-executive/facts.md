@@ -310,6 +310,28 @@
 - 06-11 10:00、MichelleとTracyが120席・年額USD 54,000を据え置くと合意。HBC-WAV-20260611-REN-01は2026-07-01〜2027-06-30の1年。Tracyが06-19までにOfficeの非稼働席を聞き取り、MichelleがDarrenへの引継ぎを確認する。
 - 06-11 14:18 Michelle → Tracy「Waverley - July renewal and June usage counts」（独立）。同日の更新条件PDFと06-08出力の3組別CSVを別々の実ファイルとして添付。
 
+## Officeの勤務別操作練習と振替
+
+- 以下の日時は2026年のDenver MDT。Chicago CDTは1時間先。06-19のHBC-WAV-20260619-WRK-01でOffice非稼働14席を担当変更候補6・練習希望5・理由未確認3に分け、練習希望5席の日程をDarrenに渡した。
+- 06-25 11:15にTracy・Darren・Michelleが枠と分担を確認。窓口を離れられないChicago正午の一括案を外し、Tracyが勤務側の調整、Darrenが操作練習、Michelleが後日の利用照合を持つ。
+- 交代枠表HBC-WAV-20260622-WRK-01はv0.1が07-07 11:00一括案、v1.0が同日09:30〜10:00早番2席と13:30〜14:00遅番3席、07-09 10:30〜10:50振替容量1席。振替は5席の内数。
+- 手順草稿はHBC-WAV-20260629-WRK-01 v0.1 → Divya添削v0.2。06-30 14:00の読み合わせでは広いOffice宛先が候補に残り送信前に中止。指定相手の照合、配信ログによる送信の確認、現場の折返しによる受領の確認を区別する。
+- 07-07の当日PPTXと投影面の配布PDFはHBC-WAV-20260702-BRF-01 v1.0。通常枠はO-01・O-02が早番出席、O-03・O-04が遅番出席、O-05が窓口対応で遅番欠席。
+- 07-09はDarrenがTracy同席でO-05に振替練習を実施。出欠CSVは欠席と振替出席を両方残す6レコードで、通常出席4・振替出席1・一意の出席5席。
+- 「Waverley Office practice times」①06-22 09:12 Darren → Tracy（Cc Michelle、一括枠を打診、回答希望06-25）②06-23 10:18 Tracy → Darren（Re:、Cc Michelle、①の一括案を引用）。添付なし。
+- 06-29 10:14 Darren → Tracy（Cc Michelle）「Waverley Office practice rota」（独立、Office practice shift slots.xlsxを実添付）。振替対象の連絡期限は07-08正午CDT。
+- 07-02 13:19 Darren → Tracy（Cc Michelle）「Waverley Office practice materials」（独立、Waverley Office practice guide.htmlとWaverley Office practice briefing.pdfを別々に実添付）。
+- 「Waverley Office makeup slot」①07-07 15:08 Tracy → Darren（Cc Michelle、O-05の振替依頼）②07-08 09:06 Darren → Tracy（Re:、Cc Michelle、①の調整箇所を引用して確定）。添付なし。
+
+## Office操作練習後の業務利用確認
+
+- Chicago現地07-10〜07-24の15暦日に練習希望の5席だけを観測。業務の送信または根拠のある受領確認を席単位で一意に数え、練習・ログインを除く。送信ログ単独から受領や業務用件を推定しない。
+- Tracyの照合でO-01は07-13の来客受付場所、O-03は07-16の書類引取時刻、O-04は07-24の窓口交代引継ぎを業務送信と確認。O-02はログインのみ、O-05は該当操作未確認。
+- 照合表HBC-WAV-20260724-ADP-01は締め前v0.1で2席確認・O-04用途待ち・O-05照会中、07-28のv1.0で業務利用確認3席。出席5席と業務利用3席は別集計。05-07〜06-05の89/120は過去基準値として扱う。
+- 「Waverley Office use check - July 24」①07-10 10:16 Michelle → Tracy（Cc Darren、期限07-27正午CDT、添付なし）②07-27 09:36 Tracy → Michelle（Re:、Cc Darren、①の提出項目を引用、Waverley Office use evidence.csvを実添付）。
+- 「Waverley Office practice results」①07-29 11:14 Michelle → Tracy（Cc Darren、結果PDF HBC-WAV-20260729-ADP-01 v1.0とOffice practice totals.csvを別々に実添付）②07-30 10:21 Tracy → Michelle（Re:、Cc Darren、①のフォロー依頼を引用、添付なし）。
+- 07-31 11:00にMichelle・Tracy・Darrenが振替予約を閉じる。08-05までにTracyがO-02と使う業務連絡を選び、O-05に連絡を出す機会があったかを窓口責任者に聞く。手順相談はDarren。
+
 # Merritt Equipment Repair Inc
 
 ## 繁忙期の支援要望と年40時間での更新

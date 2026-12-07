@@ -52,6 +52,10 @@ Hollis の訪問用 PPTX は Adoption Workshop / Proposal Briefing を用いる�
 
 Waverley Commercial Storage Inc の導入では、Divya が Department Adoption を下記の Implementation Load に組み替え、120席・USD 54,000 の導入を6週で進められるかを確認する。導入説明と2026年6月11日の更新面談は、それぞれ Adoption Workshop / Proposal Briefing で作る。更新面談では利用率74%を根拠として、120席・USD 54,000 の据え置きを示す。利用内訳の CSV は集計日と列の意味を保ち、会議室の JPG は撮影の許可範囲に合わせる。
 
+Waverley の Office 操作練習の当日説明は Adoption Workshop / Proposal Briefing を使う。交代枠表は Department Adoption の管理欄と印刷設定を使い、8行目を No.、Shift、Scheduled start、Seats、Session、Follow-up に替える。列幅は A:F の順に 8、25、26、10、19、45。A・D は HB Integer、その他は HB Text を使う。開始時刻は実日時で入力し、見出しにタイムゾーンを添える。通常枠と欠席者用の振替枠を Session 欄で区別し、枠ごとの予定席数と出席した一意の席数を別に記録する。操作説明 HTML は Halstead の配色を使い、出欠 CSV は席の識別子と枠・出欠状態を持たせる。
+
+Tracy 向けの結果 PDF は適用範囲と根拠を記した支援報告として、`halstead-renewal.cls` のヘッダを `PRACTICE RESULTS`、列見出しを Measure / Seats / Basis or next step に替える。用途番号は `ADP`。練習の出席とその後の業務利用は根拠とともに別行に載せる。2026年5月7日〜6月5日の89/120席は過去の基準値として欄外に示す。
+
 Merritt Equipment Repair Inc の2025年11月の更新では、Scope of Services に支援の範囲と年40時間の取扱いを記し、顧客向けの Renewal Terms に年額 USD 72,000 と支援範囲の参照先を載せる。Nasrin の追加支援の要望、期限付き旧案、Donald が無償追加10時間を却下した経緯は Pricing-approvals の社内記録と EML に残す。旧案を PDF にする場合は Renewal Terms を開き、題に社内案と分かる表示を置き、発行日とは別に有効期限を記す。Waverley と Merritt の文書は顧客別に作る。
 
 - Merritt の予約変更票は Workshop Record の管理欄と表を使い、変更前・変更後と影響を受けない予約を記録する。月次報告の Word 原本は Adoption Review の節を対象月・用途別実績・残高に合わせ、配布用 PDF は同じ原本から出力する。
@@ -191,6 +195,8 @@ Aldridge Restart の顧客向け商用提案は `\documentclass{halstead-commerc
 Hollis IT の報告は `\documentclass{hollis-pilot-result}` と `\HMSPilotResult{題}{報告番号}{発行日}{作成者}{宛先}` を使う。対象、結果、審査での扱いを `\section` で分ける。`HMSResults` 環境に `\HMSResult{指標}{席数}{集計の根拠}` を必要な数だけ置く。数値は右寄せ、次の説明列まで15 pt。続きページにも列見出しを繰り返す。
 
 Merritt の支援依頼は `\documentclass{merritt-support-request}` と `\MERSupportRequest{題}{依頼番号}{発行日}{作成者}{宛先}` を使う。依頼番号は `MER-OPS-YYYYMMDD-NN`。`MERRequests` 環境に `\MERRequest{用途}{希望時間}{候補日と希望理由}` を必要な数だけ入れ、回答希望や立会条件は本文に書く。
+
+希望時間は右寄せで、次の列との間に12 ptの余白を設ける。表の幅は外側と列間の余白を含めて本文幅に収め、続きページにも砂色の列見出しを繰り返す。画像では見出し帯の左右端とページ上部の黄土色の罫の左右端がそろうことを確かめる。
 
 ## 見本とレンダリング
 
