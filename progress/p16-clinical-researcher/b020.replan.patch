@@ -1,0 +1,10 @@
+diff --git a/progress/p16-clinical-researcher/b020.request.md b/progress/p16-clinical-researcher/b020.request.md
+index 5430c4b132b170c5df453e0f054f0089b62d1d67..1af9b597885bc12c768f2dac52341ff4ccde8e3c 100644
+--- a/progress/p16-clinical-researcher/b020.request.md
++++ b/progress/p16-clinical-researcher/b020.request.md
+@@ -7 +7,5 @@
+ - 避けるもの：b017の予約検討、予定を支出とする精算、財団からの交付決定や入金額。
++
++- 再制作の担当：gpt-6.2-sol
++- 所内差替え稿は藤田のコメント版を開いて改版する。原稿の derived_from に Desktop/0326_研究補助活動報告_藤田さんコメント.docx を指定し、4コメントそれぞれの対象箇所・訂正文・解消を書き、初稿の作成日時3月25日14:36 JSTを保持する。最終更新は鈴木、3月27日13:14 JST。
++- 原稿レビューでv0.1→v0.2→v0.3の全パスをたどる。成形後はコメント解消、文書番号、内部日時、58→54時間・最終週16→12時間の訂正、翌月予定4時間と所内保管先を確認する。対外PDFは確定値から作り、送信控えのPDF・CSVを保存版とバイト照合する。
