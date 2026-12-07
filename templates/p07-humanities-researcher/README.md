@@ -5,7 +5,7 @@
 | 型 | 組織・用途 | ファイル | 見た目 |
 |---|---|---|---|
 | Working outline | Langley Historical Trust。Judith が章順を整理し Roger Hewitt に回覧する草稿 | [langley-outline.docx](langley-outline.docx) | A4縦。題の下に回覧情報、章順に小見出し。レビューコメントは Word の校閲欄 |
-| Evidence note / Translation draft / Citation exercise | Langley Historical Trust。Judith が史料の所在と推論の限界を記し、Julie と仏語書簡の訳、Florian と引用の参照先を確認する | [langley-evidence-note.docx](langley-evidence-note.docx) | A4縦。本文、参照表または対訳表。淡い葡萄色の見出しと細い横罫 |
+| Evidence note / Translation draft / Citation exercise | Langley Historical Trust。Judith が史料の所在と推論の限界を記し、Julie と訳、Florian と引用、Susan と貸本台帳の記入欄を照合する | [langley-evidence-note.docx](langley-evidence-note.docx) | A4縦。本文、参照表または対訳表。淡い葡萄色の見出しと細い横罫 |
 | Chapter manuscript | Langley Historical Trust。Judith が Roger Hewitt と照合する章稿、Edward Fairclough への提出稿、阿部 由紀子に回覧する英語草稿 | [langley-chapter-manuscript.docx](langley-chapter-manuscript.docx) | A4縦。表紙なし。広めの行間と節・小節、典拠注、連続頁番号 |
 | Interim grant report | Langley Historical Trust。Judith が章の進捗・残作業・助成費・刊行見通しを Roger Hewitt に報告する | [langley-interim-grant-report.docx](langley-interim-grant-report.docx) | A4縦。表紙なし。5節、題の下に提出管理欄。典拠注と連続頁番号 |
 | Grant research plan | Langley Historical Trust。Judith が Henderson Humanities Fund に研究方法・閲覧日程・予算根拠を提出する | [langley-grant-research-plan.docx](langley-grant-research-plan.docx) | A4縦、表紙なし。菱形と葡萄色の大題、青銅色の細罫、5節と通し頁。同じ Word から提出用 PDF を出す |
@@ -16,7 +16,7 @@
 | Chapter progress | Langley Historical Trust。Judith と Roger が章単位の進捗、確認残、次の作業を照合する | [langley-chapter-progress.xlsx](langley-chapter-progress.xlsx) | A4横。組織名・管理欄と7列の見出しを各頁に反復。章番号と確認残は右揃え |
 | Grant budget | Langley Historical Trust。Frances Dixon と Judith が見積根拠、申請額、採否と短縮後の対応を照合する | [langley-grant-budget.xlsx](langley-grant-budget.xlsx) | A4横、淡い葡萄色の7列。番号・助成先・列見出しを各頁に反復し、申請額と採択額を右寄せで並べる |
 | Research paper | Langley Historical Trust。Judith が章の論点、仏英対訳、編集者への著者回答、比較研究会の配布稿や引用の相互点検手順を直接PDFに組む | [langley-research-paper.cls](langley-research-paper.cls) | A4縦。セリフ体、番号付きの節、典拠注、自動頁番号。対訳は出典と注を添えた左右2列 |
-| Person index | Langley Historical Trust。Judith と Stefan が付録の人物同定を整理し、同じ表記の候補を典拠から引けるようにする | [langley-person-index.cls](langley-person-index.cls) | A4縦のテキストPDF。淡い葡萄色の帯、索引語・典拠・同定注の3列。列見出しを各頁に繰り返す |
+| Person index | Langley Historical Trust。Judith と Stefan が付録の人物同定を整理し、Judith と Susan が貸本台帳の利用者の記入を原欄から引く | [langley-person-index.cls](langley-person-index.cls) | A4縦のテキストPDF。淡い葡萄色の帯、索引語・典拠・同定注の3列。列見出しを各頁に繰り返す |
 
 ## 社外の組織と史料の型
 
@@ -185,19 +185,9 @@
 - **Devis de reproduction** は `\QuoteHeading{件名}{ASR-YYYYMMDD-DEV-連番3桁}{発行日}{作成者}{宛先}`、見積の条件、`QuoteEntries`、必要に応じて `\ArchiveNote{発注・取扱いの補足}` の順。日付は仏語。表の行は `行番号 & 作業と請求記号 & 数量 & 単位 & 金額 \\`。行番号と数量を右寄せにし、後続の文字列まで5 mm離す。複数頁では列見出しとフッタ中央の見積番号を繰り返す。単位は `face` など原稿の表記を使う。金額列は EUR。最終明細の行末を `\\*` とし、必要な場合に `\midrule` と `\QuoteTotal{合計ラベル}{金額}` を続ける。テキスト原紙を組んでから `bin/scan --gray --quality 78` を通す。
 - 書き込みのある旧日程の原紙には **Access brief** を使う。申請時に予定した日付・史料・順番を入れ、変更を書き込める余白を残す。追加渡航取り止め後の手書き追記と、閲覧順の手描き予定表 JPG は imagegen skill の手順に従う。綴じ目をその場で確かめる順番と、紙で読めるため York へ持ち帰る箇所を区別する。旧日程は追記を置いた紙面をスキャンし、予定と変更の両方を判読できるようにする。
 
-## 見本と画像
+## 2025年8月の貸本台帳の週次読解会
 
-b013 の組版確認用。見本の日付・番号・見積の内訳などは紙面検証用の値を含む。制作では計画・事実の台帳・原稿を参照する。旧日程の見本は追記を載せる前の紙面。
-
-| 型と確認内容 | 見本 | レンダリング画像 |
-|---|---|---|
-| Grant research plan（Word の管理欄・5節・通し頁） | [langley-grant-research-plan.docx](../../scratch/p07-humanities-researcher/b013/work/templates-0004/examples/langley-grant-research-plan.docx) | [1頁](../../scratch/p07-humanities-researcher/b013/work/templates-0004/render/langley-grant-research-plan.docx/langley-grant-research-plan-1.png)、[2頁](../../scratch/p07-humanities-researcher/b013/work/templates-0004/render/langley-grant-research-plan.docx/langley-grant-research-plan-2.png) |
-| Grant research plan（同じ版の提出用テキスト PDF） | [langley-grant-research-plan.pdf](../../scratch/p07-humanities-researcher/b013/work/templates-0004/examples/langley-grant-research-plan.pdf) | [1頁](../../scratch/p07-humanities-researcher/b013/work/templates-0004/render/langley-grant-research-plan.pdf/langley-grant-research-plan-1.png)、[2頁](../../scratch/p07-humanities-researcher/b013/work/templates-0004/render/langley-grant-research-plan.pdf/langley-grant-research-plan-2.png) |
-| Grant budget（3明細・合計） | [langley-grant-budget-short.xlsx](../../scratch/p07-humanities-researcher/b013/work/templates-0004/examples/langley-grant-budget-short.xlsx) | [1頁](../../scratch/p07-humanities-researcher/b013/work/templates-0004/render/langley-grant-budget-short.xlsx/langley-grant-budget-short-1.png) |
-| Grant budget（21明細・見出しの反復・最終頁の合計） | [langley-grant-budget-multipage.xlsx](../../scratch/p07-humanities-researcher/b013/work/templates-0004/examples/langley-grant-budget-multipage.xlsx) | [1頁](../../scratch/p07-humanities-researcher/b013/work/templates-0004/render/langley-grant-budget-multipage.xlsx/langley-grant-budget-multipage-1.png)、[2頁](../../scratch/p07-humanities-researcher/b013/work/templates-0004/render/langley-grant-budget-multipage.xlsx/langley-grant-budget-multipage-2.png) |
-| Funding decision（通知番号・宛名・採否） | [henderson-award-letter.pdf](../../scratch/p07-humanities-researcher/b013/work/templates-0004/examples/henderson-award-letter.pdf) | [1頁](../../scratch/p07-humanities-researcher/b013/work/templates-0004/render/henderson-award-letter.pdf/henderson-award-letter-1.png) |
-| Devis de reproduction（3明細のスキャン） | [saint-aubin-copy-quote-scan.pdf](../../scratch/p07-humanities-researcher/b013/work/templates-0004/examples/saint-aubin-copy-quote-scan.pdf) | [1頁](../../scratch/p07-humanities-researcher/b013/work/templates-0004/render/saint-aubin-copy-quote-scan.pdf/saint-aubin-copy-quote-scan-1.png) |
-| Devis de reproduction（複数頁での見出し・合計） | [saint-aubin-copy-quote-multipage.pdf](../../scratch/p07-humanities-researcher/b013/work/templates-0004/examples/saint-aubin-copy-quote-multipage.pdf) | [1頁](../../scratch/p07-humanities-researcher/b013/work/templates-0004/render/saint-aubin-copy-quote-multipage.pdf/saint-aubin-copy-quote-multipage-1.png)、[2頁](../../scratch/p07-humanities-researcher/b013/work/templates-0004/render/saint-aubin-copy-quote-multipage.pdf/saint-aubin-copy-quote-multipage-2.png) |
-| Access brief（旧日程の印刷・スキャンと追記用の余白） | [langley-visit-schedule-scan.pdf](../../scratch/p07-humanities-researcher/b013/work/templates-0004/examples/langley-visit-schedule-scan.pdf) | [1頁](../../scratch/p07-humanities-researcher/b013/work/templates-0004/render/langley-visit-schedule-scan.pdf/langley-visit-schedule-scan-1.png) |
-| Peer review report（少数の指摘と管理欄） | [ainsworth-peer-review-short.pdf](../../scratch/p07-humanities-researcher/b013/work/templates-0004/examples/ainsworth-peer-review-short.pdf) | [1頁](../../scratch/p07-humanities-researcher/b013/work/templates-0004/render/ainsworth-peer-review-short.pdf/ainsworth-peer-review-short-1.png) |
-| Peer review report（節見出しと最初の指摘の改頁） | [ainsworth-peer-review-page-break.pdf](../../scratch/p07-humanities-researcher/b013/work/templates-0004/examples/ainsworth-peer-review-page-break.pdf) | [1頁](../../scratch/p07-humanities-researcher/b013/work/templates-0004/render/ainsworth-peer-review-page-break.pdf/ainsworth-peer-review-page-break-1.png)、[2頁](../../scratch/p07-humanities-researcher/b013/work/templates-0004/render/ainsworth-peer-review-page-break.pdf/ainsworth-peer-review-page-break-2.png) |
+- **Evidence note** は Judith の内部回覧稿。Word の成形手順に従い、題、EVD の発行番号、英国式の日付、Judith Morris、確認者 Susan Atkinson、版を置く。Purpose に読解の目的と54行を数える単位、Source register に同姓各組の原綴り・冊・葉の表裏・行・原欄の読み、Limits of inference に統合案を取り下げた判断と Isabelle に照会する筆線の位置を置く。参照表を使う場合は左から行順、索引語、所在、読解注とし、文書内の行順と原紙の行番号を区別する。Susan の指摘は該当語句の run に付ける。作成者は `Susan Atkinson`、イニシャルは `SA`。コメント XML の `w:date` に原稿の時刻を UTC の ISO 8601 で保存し、本文の著者は Judith のままにする。
+- **Person index** で内部用の検索可能な PDF を組む。`\IndexHeading{題}{発行番号}{日付}{作成者}{確認者}` に IDX の番号と回覧情報を入れ、冒頭で索引から冊・葉・面・行へ戻る方法を説明する。`PersonIndex` の3列は索引語・典拠と行・同定注。同姓3組はそれぞれ別項で印刷し、職業の原語、本人署名と代記の別、判断保留の理由を各所在に結び付ける。末尾の `\SourceNote` に Isabelle に照会する欄と筆線を記す。CSV と同じ所在を使い、複数頁では2頁目以降の列見出しと頁番号を確認する。
+- **Extrait du registre de circulation** は Isabelle が交付する仏語の閲覧用複写。各頁の `\MontclairHeading` に、複写番号、仏語の日付、担当者、掲載箇所の請求記号と葉を入れる。見開きは両葉を一つの原紙画像として `\MontclairFacsimile` に渡し、綴じ目・左右の葉・原欄の見出しを残す。署名の拡大は頁を分け、管理欄に同じ複写番号と該当する葉・行・余白を示す。右寄せの行番号と隣の欄の字が接していないこと、筆線と関係する記入欄が同じ画像で読めることを確かめてから `bin/scan --gray --quality 78` に通す。手書き原紙は imagegen skill の手順に従う。
+- CSV は UTF-8。54行を1明細1行とし、冊・葉・面・行、原綴り、記載欄、職業の原記載、署名または代記の観察、対応する別項と照会状況を追えるようにする。手書き索引カード JPG は同じ所在と読解時の判断を残す。代記と本人署名を並べる PNG ではそれぞれに所在と欄名を添え、観察した筆線を対応させる。筆者の判断を保留した箇所はその旨を記す。これらの作業資料は Office の型を使わず、読解会の原稿に従って作る。

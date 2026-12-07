@@ -308,3 +308,19 @@
 - 閲覧スレッド① 2025-05-28 12:04 BST（13:04 CEST）、Judith → Camille、件名「Consultation et commande」。新規で Saint-Aubin - Order of examination.pdf を実添付し、見積に基づき紙複写を発注。
 - 閲覧スレッド② 2025-05-29 11:07 BST（12:07 CEST）、Camille → Judith、件名「Re: Consultation et commande」。①の枠と数量を引用し、16・17日の枠と注文を確認、23・24日の仮枠を解放。添付なし。
 - 採否スレッド② 2025-05-29 14:38 BST、Judith → Margaret、件名「Re: Henderson funding decision」。①の返答期限を引用し、受諾と Henderson - Revised work timetable.pdf を送付。
+
+## Montclair の貸本台帳利用者と同姓の別項
+
+- 2025-08-04、Isabelle Chevalier が Judith Morris に閲覧用複写2点を交付。MRA-20250804-COP-001 は貸し手側 MRC/01 « Cahier des prêts » f.8v（14行）・f.9r（13行）。-002 は受取側 MRC/08 « Accusés de réception » f.6v（13行）・f.7r（14行）と f.7r l.4 外余白の拡大。
+- 所在表は原紙の明細54行。拡大頁を重複計上せず、冊・葉・面・面内の行を鍵に使う。7日に検討した同姓3組は、索引では原欄ごとの6項として所在を索引語に併記する。
+- Lefèvre の2項。MRC/01 f.8v l.6 は « J. Lefèvre, relieur »、f.9r l.9 は « J. Lefèvre, instituteur »。両方とも貸し手が書いた « Remis à » に職業が付く。職業の違いを別項の根拠に残し、本人の筆跡としては扱わない。
+- Besson の2項。MRC/08 f.6v l.3 は « Reçu par » の « L. Besson » に対応する左外余白に « signé de ma main, L. Besson »。f.7r l.8 は « Reçu par » に « Besson »、自署を示す文言なし。右葉 l.8 の終筆の書き手は保留。
+- Garnier の2項。MRC/08 f.6v l.11 は « Reçu par » に « P. Garnier »、対応する左外余白に « p. p. »。f.7r l.4 は欄内に « Mme Garnier »、対応する右外余白に « pour Mme Garnier » とその下の署名様筆線。受取名義と代記者を分け、両葉の筆者の一致は保留する。
+- 8月7日10:00〜10:55 BST、York で Judith と Susan Atkinson が4面を読み、Lefèvre の職業、Besson の自署文言、Garnier の名義と代記の順に確認。当初の同姓3項への結合案を取り下げ、6箇所を別項にする。
+- LHT-20250806-EVD-001 は Judith の6日の v0.1（3行の所在表）、7日の Susan のコメント入り回覧コピー v0.1a、15日の Judith の v0.2（6行の原欄別表）。Word の指摘は Lefèvre 13:48、Besson 13:54、Garnier 14:02 BST、いずれも7日。
+- 8月14日10:00〜10:35 BST、Judith と Susan が6箇所を原欄から引き直し、葉面・行・欄または余白を表示することにした。内部索引は LHT-20250821-IDX-001 v1.0。54行の所在表を別添し、索引の6項と所在表の対応を保つ。
+- 8月28日10:00〜10:25 BST、Judith と Susan が Isabelle への次回照会を確認。MRC/08 f.7r l.4 の右外余白の句と直下の筆線、f.6v l.11 の左外余白の略記の点と払い、f.7r l.8 の欄内の姓の終筆の順。8月中は照会草稿を未送付とする。
+- 複写送付 2025-08-04 09:32 BST（10:32 CEST）、Isabelle Chevalier <isabelle@montclair-reading.example> → Judith Morris <judith@langley-history.example>、件名「Deux ouvertures pour jeudi」。閲覧用複写 -001 と -002 を添付。
+- 読解会① 2025-08-06 14:08 BST、Judith → Susan Atkinson <susan@langley-history.example>、件名「Ledger notes for Thursday」。EVD-001 の v0.1 の DOCX を添付。
+- 読解会② 2025-08-07 14:24 BST、Susan → Judith、件名「Re: Ledger notes for Thursday」。①を引用し、コメント入り v0.1a の DOCX を添付。
+- 索引回覧 2025-08-21 14:06 BST、Judith → Susan、件名「Reader index and line register」。新規メールで内部索引 PDF と54行の所在表 CSV を2点別添。
