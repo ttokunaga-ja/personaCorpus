@@ -1,0 +1,11 @@
+6月親会社報告　保管確認　7/12
+
+7/8 Dana宛の送付：Outlook 保存/親会社/2024-06_June 2024 Japan close package.eml
+実添付の Operating Results.pdf と Closing Balances.pdf はどちらも開ける。保存版は Documents/親会社報告/2024/2024-06_Operating Results.pdf と 2024-06_Closing Balances.pdf。
+
+7/10 Danaへの回答：Outlook 保存/親会社/2024-06_Re_Japan H1 revenue check.eml
+実添付の H1 Revenue Comparison.pdf と H1 Revenue Bridge.xlsx はどちらも開ける。保存版は Documents/親会社報告/2024/2024-06_H1 Revenue Comparison.pdf と 2024-06_H1 Revenue Bridge.xlsx。
+
+照会元の Downloads/Japan H1 revenue check.png と、円帳簿の期間累計 Downloads/revenue_ytd_by_account_2024-06.csv は翌月も根拠として残す。
+
+Desktop/2024-06_上期売上の期間試算.xlsx は4〜6月だけの試算（2,355百万円）。Danaへの回答には使っていない。
