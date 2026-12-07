@@ -1651,6 +1651,12 @@ fn revision_text(text: &str) -> &str {
     let text = text.trim();
     text.strip_prefix('“')
         .and_then(|text| text.strip_suffix('”'))
+        .or_else(|| {
+            let quoted = text.strip_prefix('「')?;
+            quoted
+                .strip_suffix("」。")
+                .or_else(|| quoted.strip_suffix('」'))
+        })
         .unwrap_or(text)
 }
 
@@ -1661,7 +1667,7 @@ fn word_revision_source(body: &str, path: &Path, zone: chrono_tz::Tz) -> Result<
     );
     // Pipe-delimited rows put kind, author and local time in positional fields.
     let labeled = re(concat!(
-        r"(?m)^[-*][ \t]+(?:種類[:：][ \t]*)?(削除|挿入|コメント)[ \t]*",
+        r"(?m)^[-*][ \t]+(?:種類[:：][ \t]*)?(削除（取消線）|挿入（赤字）|削除|挿入|コメント)[ \t]*",
         r"(?:(?:[;／|][ \t]*|\r?\n(?:[ \t]+|[-*][ \t]+))人物[:：]|[｜|])[ \t]*([^\r\n]+?)[ \t]*",
         r"(?:(?:[;／|][ \t]*|\r?\n(?:[ \t]+|[-*][ \t]+))日時[:：]|[｜|])[ \t]*(\d{4}-\d\d-\d\d \d\d:\d\d)(?: ([A-Z]{2,6}|[+-]\d{4}))?[ \t]*",
         r"(?:[;／|｜][ \t]*|\r?\n(?:[ \t]+|[-*][ \t]+))対象(?:の文)?[:：][ \t]*([^\r\n]+?)[ \t]*",
@@ -1720,7 +1726,12 @@ fn word_revision_source(body: &str, path: &Path, zone: chrono_tz::Tz) -> Result<
     // A tracked edit stores its payload once in OOXML. Keep the target in the
     // manuscript comparison after verifying the actual revision or comment.
     let result = labeled.replace_all(&result, |row: &regex::Captures<'_>| {
-        let deleted = &row[1] == "削除";
+        let kind = match &row[1] {
+            "削除（取消線）" => "削除",
+            "挿入（赤字）" => "挿入",
+            kind => kind,
+        };
+        let deleted = kind == "削除";
         let target = revision_text(&row[5]);
         if matches!(&row[6], "コメント" | "新しい文（コメント本文）") && &row[1] != "コメント"
         {
@@ -1742,8 +1753,8 @@ fn word_revision_source(body: &str, path: &Path, zone: chrono_tz::Tz) -> Result<
         let matched = labeled_records
             .iter()
             .enumerate()
-            .filter(|(_, (kind, author, date, text))| {
-                *kind == &row[1]
+            .filter(|(_, (record_kind, author, date, text))| {
+                *record_kind == kind
                     && author == &row[2]
                     && date.format("%Y-%m-%d %H:%M").to_string() == row[3]
                     && row.get(4).is_none_or(|zone| {
@@ -1755,7 +1766,9 @@ fn word_revision_source(body: &str, path: &Path, zone: chrono_tz::Tz) -> Result<
                         };
                         date.format(format).to_string() == label
                     })
-                    && (text == payload || text == unwrapped)
+                    && (text == payload || text == unwrapped
+                        // A tracked insertion can include the space joining it to the preceding sentence.
+                        || (kind == "挿入" && text.trim_start_matches(' ') == unwrapped))
             })
             .min_by_key(|(_, (_, _, _, text))| text != payload)
             .map(|(index, _)| index);
@@ -3985,6 +3998,7 @@ mod handout_and_revision_tests {
         zip.start_file("word/document.xml", options).unwrap();
         zip.write_all(r#"<document>
             <del author="Editor Name" date="2025-03-18T19:17:00Z"><r><delText>Remove this sentence.</delText></r></del>
+            <ins author="Editor Name" date="2025-03-18T19:17:00Z"><r><t xml:space="preserve"> One more sentence.</t></r></ins>
             <ins author="Editor Name" date="2025-03-18T19:17:00Z"><r><t>Send the roster; request a reply.</t></r></ins>
             <del author="Editor Name" date="2025-03-18T19:17:00Z"><r><delText>“Filing held.”</delText></r></del>
         </document>"#.as_bytes()).unwrap();
@@ -3997,6 +4011,39 @@ mod handout_and_revision_tests {
         let delete = "- 種類: 削除; 人物: Editor Name; 日時: 2025-03-18 13:17 MDT; 対象の文: “Remove this sentence.”; 新しい文: なし。";
         let insert = "- 種類: 挿入; 人物: Editor Name; 日時: 2025-03-18 13:17 MDT; 対象の文: Activation; 新しい文: “Send the roster; request a reply.”";
         let comment = "- 種類: コメント; 人物: Editor Name; 日時: 2025-03-18 13:17; 対象の文: “reply”; 新しい文: “Add the reply date.”";
+        let quoted = insert.replace("Activation;", "「Activation」;").replace(
+            "“Send the roster; request a reply.”",
+            "「Send the roster; request a reply.」。",
+        );
+        assert_eq!(
+            word_revision_source(&quoted, file.path(), zone).unwrap(),
+            "Activation"
+        );
+        let annotated = delete.replace("削除;", "削除（取消線）;");
+        assert_eq!(
+            word_revision_source(&annotated, file.path(), zone).unwrap(),
+            "Remove this sentence."
+        );
+        let annotated = insert.replace("挿入;", "挿入（赤字）;");
+        assert_eq!(
+            word_revision_source(&annotated, file.path(), zone).unwrap(),
+            "Activation"
+        );
+        let spaced = annotated.replace("“Send the roster; request a reply.”", "One more sentence.");
+        assert_eq!(
+            word_revision_source(&spaced, file.path(), zone).unwrap(),
+            "Activation"
+        );
+        for wrong in [
+            spaced.replace("more sentence", "moresentence"),
+            quoted.replace("reply.", "refusal."),
+            annotated.replace("13:17", "13:18"),
+        ] {
+            assert_eq!(
+                word_revision_source(&wrong, file.path(), zone).unwrap(),
+                wrong
+            );
+        }
         let comment_label = comment
             .replace("; ", "\n  ")
             .replace("新しい文:", "コメント:");
