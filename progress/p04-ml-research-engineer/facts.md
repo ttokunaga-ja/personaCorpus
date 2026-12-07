@@ -333,3 +333,25 @@
 - 9月18日14:00 PDTに Vanessa と Michael が担当範囲を決めた。9月18日発行の確定版は `MDR-LDI-20250916-LR-01-R02`。Chloe は根拠句・所在・競合句・疑問点を単独で集め、署名時の処置と分類は Vanessa と Chloe が共同で確定する。単独作業から回す時点では処置確定欄を空ける。
 - 独立した連絡 “Monday evidence handoff” は9月19日11:03 PDTに Vanessa → Chloe。 `Evidence handoff desk card.pdf` を添付し、22日の14:00 PDTまでに根拠をそろえるよう依頼する。
 - 9月22日に練習外の開発記録6件（H01〜H06）で引渡しを開始し、14:00 PDTに Vanessa と Chloe が共同確認。4件は届いた所在で足り、H04（取消しの機器の特定）と H06（追記が指す欄）だけ別の箇所を開いた。6件とも二人で処置を確定し、練習32件の集計や単独担当の範囲は変えない。
+
+## Dawsonとの点検記録用途評価の費目突合（2025年11月）
+
+- Vanessa Nguyen（Mercer Document Research Inc）と Scott Marquez（Dawson Industrial Documents Inc）の共同研究費申請準備。日付・メール時刻は PST。Scott のアドレスは `scott@dawson-industrial.example`、Mercer は `vanessa@mercer-document.example`、`michael@mercer-document.example`、`imran@mercer-document.example`。
+- 11月4日付の現場案 `MDR-LDI-20251104-RP-01-R01` は W1 端末手配・現場接続、W2 振分け・再確認、W3 工数突合・報告。W1 は USD 9,000 の別建てで未承認。11月18日の手書き控えも元の番号と印刷面を保持する。
+- Scott の11月5日付費目説明では、Scott 5日×USD 1,400＝7,000、読解担当の合計10日×1,100＝11,000、進行・記録照合3日×1,000＝3,000。労務18人日・21,000、別建ての機器・接続準備9,000を含む Dawson の旧小計は30,000。
+- Mercer の11月6日の積算は、Vanessa（準備・振分け・報告）10日×USD 1,200＝12,000、Fatima（参照読解・裁定）6日×1,000＝6,000、Brandon（計時手順・集計）2日×1,500＝3,000。計18人日・21,000。両社とも延べ人日であり、工程の営業日数ではない。
+- “Dawson inspection evaluation estimate” は11月5日09:42 Scott → Vanessa、`Dawson research cost notes.pdf` を添付。2通目 “Re: Dawson inspection evaluation estimate” は11月7日13:16 Vanessa → Scott、1通目を引用し新規添付なし。元メールの Message-ID は `<9cb6d0c5-fc1a-4821-8f45-ae360001bed7@dawson-industrial.example>`。
+- 独立した連絡 “Dawson reading days and bench scope” は11月12日09:51 Scott → Vanessa。端末なしでも Dawson の労務18人日を維持すると確認。引用・添付なし。
+- 11月18日14:00の協議は Vanessa、Michael Serrano、Scott、Brandon Romero。現場付きの両社概算 USD 51,000 から導入費9,000だけを除外し、Mercer 21,000＋Dawson 21,000＝42,000（36人日）を用途評価の依頼額とする。予算表は `MDR-LDI-20251119-AW-01-R01`。
+- 分担案は11月12日発行 `MDR-LDI-20251112-RM-01-R01` が現場選択肢付き、11月19日発行の同系列 `MDR-LDI-20251112-RM-01-R02` が機器なしの案。
+
+## 点検記録の机上評価の分担と申請準備（2025年11月）
+
+- 既存比較の参照先は「10月の見落とし比較と費用の確認」。11月13日の開発8記録は計時欄の書き込み試行だけに使用し、用途評価の効果を測らない。
+- 計画対象は研究室の別系列の120原記録（10月の固定480と試行の開発8は含めない）。A・B各60件を二経路で読み、担当1は A の手作業と B の支援、担当2は逆。両担当とも A から始め、同じ担当に同じ原記録を繰り返し読ませない。予定は120組・240読解行。
+- Vanessa が入力と振分け出力を用意し、Dawson の担当者が有効な処置・根拠・時間を原記録ごとに返す。Scott は進行を管理。Fatima は独立参照を管理して読解の確定後に不一致を裁定し、Brandon と Vanessa が工数を照合する。
+- 人の実作業秒には読解と必要な修正、支援側の振分け確認を含める。中断・待機と機械処理時間は同じ工数に混ぜない。両経路完了の原記録で支援あり秒−手作業秒の中央値と対象件数を示し、A・B別の内訳と経路別の欠測理由を残す。
+- Michael が11月18日に、設備購入なしで計時表・処置不一致の根拠事例・比較集計を成果にできると確認。机上用途評価には現場の接続、受付からの応答時間、稼働計測、効果保証を含めない。用途評価計画は11月21日付 `MDR-LDI-20251121-RP-01-R01`。
+- “Inspection use evaluation for review” は11月21日14:33 Vanessa → Michael、確認希望は24日15:00。`Use evaluation plan.pdf` と `Dawson budget reconciliation.xlsx` を添付。元メールの Message-ID は `<f39b2a5a-e85c-4f28-8b96-2d5fae6bb2e1@mercer-document.example>`。
+- 2通目 “Re: Inspection use evaluation for review” は11月24日11:07 Michael → Vanessa、11月21日メールを引用し新規添付なし。計時表・不一致事例・工数比較の記載で申請準備を続けることを認めた。
+- 独立した連絡 “Dawson application working papers” は11月26日10:21 Vanessa → Scott。`Use evaluation plan.pdf`、`Inspection evaluation roles.docx`、別添の `Dawson budget reconciliation.xlsx` を送付。Scott の担当確認待ちで、外部資金の採択や支払の記録はない。

@@ -12,6 +12,7 @@
 | Research Brief | Mercer、Vanessa Nguyen。研究計画、コレクション説明、再評価報告、誤分類の対例を直接 PDF に組む | `mercer-research-brief.cls` | US Letter 縦、独立表紙なし。Mercer の社名、二重罫線、番号・発行日・作成者、薄紫の表見出し |
 | Independent Methods Review | Hartwell Evaluation Institute、Nicole Foster。独立した方法レビューの所見と対応の依頼。受領した PDF はこの Word 型から `bin/office-pdf` で出力 | `hartwell-methods-review.docx` | US Letter 縦、独立表紙なし。短くなる3本の水平線と機関名を中央に置き、青緑の単線とセリフ体を使う |
 | Abstract Submission Guide | Applied Document Research Forum、Charlotte Pearson。投稿欄・語数・締切を案内する企画委員会の PDF | `adrf-submission-guide.cls` | US Letter 縦。左にフォーラム名、右に委員会名、銅色の細罫。紺のサンセリフ見出しとセリフ体の本文 |
+| Research Cost Note | Dawson Industrial Documents Inc、Scott Marquez。共同研究の費目、見積の前提、別建て費用を説明する受領 PDF | `dawson-cost-note.cls` | US Letter 縦、表紙なし。左に社名、右に Research、青灰色の細罫、サンセリフの本文 |
 
 ## 2025年の短文評価の撤回と再評価
 
@@ -75,6 +76,8 @@
 | `Figure` | 題、画像プレースホルダ（idx 1）、右のキャプション（idx 2）。画像は `insert_picture`。16:9 の図版を用意し、図が切れないことを確認する |
 
 ## TeX
+
+Dawson の費目説明は `\documentclass{dawson-cost-note}` とし、冒頭を `\DawsonCostNote{題}{発行日}{作成者}{宛先}` で組む。費目表は `longtable` と `booktabs` の横罫を使い、日数、日額、金額は右寄せにする。見積の前提と除外条件を表の後に置く。Mercer の文書番号は付けない。
 
 フォーラムの案内は `\documentclass{adrf-submission-guide}` とし、冒頭を `\ForumGuide{題}{発行日}{発行担当}` で組む。本文は段落と `\section` を使い、投稿欄と受付条件を記す。Mercer のロゴ・文書番号は使わない。作業フォルダから型を参照して `bin/tex` で組む。
 
