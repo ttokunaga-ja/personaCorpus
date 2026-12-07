@@ -1671,7 +1671,7 @@ fn word_revision_source(body: &str, path: &Path, zone: chrono_tz::Tz) -> Result<
         r"(?:(?:[;／|][ \t]*|\r?\n(?:[ \t]+|[-*][ \t]+))人物[:：]|[｜|])[ \t]*([^\r\n]+?)[ \t]*",
         r"(?:(?:[;／|][ \t]*|\r?\n(?:[ \t]+|[-*][ \t]+))日時[:：]|[｜|])[ \t]*(\d{4}-\d\d-\d\d \d\d:\d\d)(?: ([A-Z]{2,6}|[+-]\d{4}))?[ \t]*",
         r"(?:[;／|｜][ \t]*|\r?\n(?:[ \t]+|[-*][ \t]+))対象(?:の文)?[:：][ \t]*([^\r\n]+?)[ \t]*",
-        r"(?:[;／|｜][ \t]*|\r?\n(?:[ \t]+|[-*][ \t]+))(新しい文（コメント本文）|新しい文|コメント)[:：][ \t]*([^\r\n]+)\r?$",
+        r"(?:[;／|｜][ \t]*|\r?\n(?:[ \t]+|[-*][ \t]+))(新しい文（コメント本文）|新しい文|コメント|内容)[:：][ \t]*([^\r\n]+)\r?$",
     ));
     let comment = re(concat!(
         r"(?m)^[-*] 種類：コメント。人物：([^。\n]+)。日時：(\d{4}-\d\d-\d\d \d\d:\d\d [A-Z]{2,6})。",
@@ -1733,8 +1733,8 @@ fn word_revision_source(body: &str, path: &Path, zone: chrono_tz::Tz) -> Result<
         };
         let deleted = kind == "削除";
         let target = revision_text(&row[5]);
-        if matches!(&row[6], "コメント" | "新しい文（コメント本文）") && &row[1] != "コメント"
-        {
+        let comment_body = matches!(&row[6], "コメント" | "新しい文（コメント本文）" | "内容");
+        if comment_body && kind != "コメント" {
             return row[0].to_owned();
         }
         // Some deletion instructions also identify the cell. Compare that
@@ -1778,7 +1778,7 @@ fn word_revision_source(body: &str, path: &Path, zone: chrono_tz::Tz) -> Result<
             let (_, _, _, text) = labeled_records.swap_remove(index);
             if let Some(location) = location {
                 format!("{text} {location}")
-            } else if matches!(&row[6], "コメント" | "新しい文（コメント本文）") {
+            } else if comment_body {
                 format!("{target} {text}")
             } else if text == payload {
                 row[5].to_owned()
@@ -4051,6 +4051,21 @@ mod handout_and_revision_tests {
             word_revision_source(&comment_label, file.path(), zone).unwrap(),
             "reply Add the reply date."
         );
+        let slash_comment = "- 種類：コメント／人物：Editor Name／日時：2025-03-18 13:17 -0600／対象：「reply」／内容：Add the reply date.";
+        assert_eq!(
+            word_revision_source(slash_comment, file.path(), zone).unwrap(),
+            "reply Add the reply date."
+        );
+        for invalid in [
+            slash_comment.replace("-0600", "-0700"),
+            slash_comment.replace("reply date.", "other date."),
+            insert.replace("新しい文:", "内容:"),
+        ] {
+            assert_eq!(
+                word_revision_source(&invalid, file.path(), zone).unwrap(),
+                invalid
+            );
+        }
         let bullets = "- 種類：コメント\n- 人物：Editor Name\n- 日時：2025-03-18 13:17 -0600\n- 対象の文：reply\n- 新しい文（コメント本文）：Add the reply date.";
         assert_eq!(
             word_revision_source(bullets, file.path(), zone).unwrap(),
