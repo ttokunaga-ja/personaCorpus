@@ -872,6 +872,148 @@ fn accepted_word_history(parent: &str, changes: &str) -> String {
     retained.join("\n")
 }
 
+// Resolve a single-paragraph rewrite only when the child accounts for every
+// part of the parent, including the obsolete editor's note and review history.
+fn rewritten_paragraph(parent: &str, changes: &str) -> Option<String> {
+    let directive = re(concat!(
+        r"(?s)^元の (\S+) から次の箇所を変更する。それ以外の表題、文書番号と作成者はそのままにする。\s+",
+        r"- 管理欄の Date を `([^`\n]+)`、Version を `([^`\n]+)` に差し替える。\s+",
+        r"- (\S+) の挿入・削除を反映し、元の本文の段落全体を次の段落に置き換える。元の「[^」\n]+」は戻さない。\s+",
+        r"([^#\-\s][^\n]*)\s+- 元の `([^`\n]+)` の見出しと本文、および[^\n。]+に付いた (\S+) のコメントを取り除き、",
+        r"本文の欄外に \S+ の次のコメントを付ける。\s+(## 変更履歴\s+- 種類: コメント\s+人物: [^\n]+.*)$",
+    )).captures(changes.trim())?;
+    let draft = re(concat!(
+        r"(?s)^(# [^\n]+)\s+(Document no\.: [^\n]+)\nDate: [^\n]+\n",
+        r"(Prepared by: [^\n]+)\nVersion: (\S+)\s+[^#\s][^\n]*\s+",
+        r"## ([^\n]+)\s+[^#\s][^\n]*\s+## 変更履歴\s+(.+)$",
+    ))
+    .captures(parent.trim())?;
+    if draft[4] != directive[1] || draft[5] != directive[6] || directive[4] != directive[7] {
+        return None;
+    }
+    let history = draft[6].strip_prefix("- 種類: ")?;
+    let mut reviewer = None;
+    for record in history.split("\n- 種類: ") {
+        let mut lines = record.lines().map(str::trim);
+        if !matches!(lines.next(), Some("削除" | "挿入" | "コメント")) {
+            return None;
+        }
+        let author = lines.next()?.strip_prefix("人物: ")?;
+        if (author != &directive[4] && author.split_whitespace().next()? != &directive[4])
+            || reviewer
+                .replace(author)
+                .is_some_and(|previous| previous != author)
+            || lines.any(|line| {
+                !line.is_empty()
+                    && !["日時: ", "対象の文: ", "新しい文: "]
+                        .iter()
+                        .any(|prefix| line.starts_with(prefix))
+            })
+        {
+            return None;
+        }
+    }
+    Some(format!(
+        "{}\n{}\nDate: {}\n{}\nVersion: {}\n\n{}\n\n{}",
+        &draft[1],
+        draft[2].trim(),
+        &directive[2],
+        draft[3].trim(),
+        &directive[3],
+        directive[5].trim(),
+        &directive[8]
+    ))
+}
+
+// This rewrite retires the entire previous paragraph and its comments. Before
+// excluding them from the comparison, verify the new visible text and annotation.
+fn check_rewritten_paragraph(file: &Path, source: &str, zone: chrono_tz::Tz) -> Result<()> {
+    let (visible, history) = source
+        .split_once("\n\n## 変更履歴\n")
+        .context("missing replacement comment")?;
+    let parts = zip_parts(file)?;
+    let document = xml(parts
+        .get("word/document.xml")
+        .context("missing Word document")?)?;
+    let mut paragraphs = Vec::new();
+    office_units(&document, false, &mut paragraphs);
+    let compact = |line: &str| line.split_whitespace().collect::<Vec<_>>().join(" ");
+    let mut printed = visible.lines().filter(|line| !line.is_empty());
+    let title = printed
+        .next()
+        .and_then(|line| line.strip_prefix("# "))
+        .context("missing replacement title")?;
+    let mut expected = vec![compact(title)];
+    for label in ["Document no.", "Date", "Prepared by", "Version"] {
+        let value = printed
+            .next()
+            .and_then(|line| line.strip_prefix(label))
+            .and_then(|line| line.strip_prefix(": "))
+            .context("missing replacement control field")?;
+        expected.push(compact(&format!("{label} {value}")));
+    }
+    expected.extend(printed.map(compact));
+    let actual: Vec<_> = paragraphs
+        .iter()
+        .filter(|p| !p.trim().is_empty())
+        .map(|p| compact(p))
+        .collect();
+    // The template can prepend its unnumbered document type to the title.
+    if actual != expected && actual.get(1..) != Some(expected.as_slice()) {
+        bail!("rewritten Word body or control fields differ from the manuscript");
+    }
+    let comment = re(concat!(
+        r"^- 種類: コメント\s+人物: ([^\n]+?)\s+日時: (\d{4}-\d\d-\d\d \d\d:\d\d [A-Z]+)\s+",
+        r"対象の文: ([^\n]+?)\s+新しい文: ([^\n]+)$",
+    ))
+    .captures(history.trim())
+    .context("incomplete replacement comment")?;
+    let comments = xml(parts
+        .get("word/comments.xml")
+        .context("missing replacement comment")?)?;
+    let mut entries = comments
+        .children
+        .iter()
+        .filter_map(|n| n.as_element())
+        .filter(|e| e.name == "comment");
+    let entry = entries.next().context("missing replacement comment")?;
+    let id = entry.attributes.get("id").context("missing comment id")?;
+    let stamp = DateTime::parse_from_rfc3339(
+        entry
+            .attributes
+            .get("date")
+            .context("missing comment date")?,
+    )?;
+    if entries.next().is_some()
+        || entry.attributes.get("author").map(String::as_str) != Some(comment[1].trim())
+        || stamp
+            .with_timezone(&zone)
+            .format("%Y-%m-%d %H:%M %Z")
+            .to_string()
+            != comment[2]
+        || units(entry) != comment[4].trim()
+    {
+        bail!("rewritten Word comment differs from the manuscript");
+    }
+    let mut markers = Vec::new();
+    let mut anchor = String::new();
+    let mut open = false;
+    visit(&document, &mut |node| match node.name.as_str() {
+        "commentRangeStart" | "commentRangeEnd" | "commentReference" | "del" | "ins" => {
+            markers.push((node.name.clone(), node.attributes.get("id").cloned()));
+            open = node.name == "commentRangeStart";
+        }
+        "t" if open => anchor.push_str(&xml_text(node)),
+        _ => (),
+    });
+    let required = ["commentRangeStart", "commentRangeEnd", "commentReference"]
+        .map(|name| (name.to_owned(), Some(id.clone())));
+    if markers != required || anchor != comment[3].trim() {
+        bail!("rewritten Word comment anchor or tracked changes differ from the manuscript");
+    }
+    Ok(())
+}
+
 fn revised_word_source(parent: &str, changes: &str) -> String {
     // A revised external copy can explicitly replace both the caption and all body prose.
     let full_copy = re(concat!(
@@ -1184,7 +1326,7 @@ fn source_for_output(
     root: &Path,
     rel: &str,
     chain: &mut Vec<String>,
-    output: Option<&Path>,
+    output: Option<(&Path, &BTreeMap<String, String>)>,
 ) -> Result<(BTreeMap<String, String>, String)> {
     let rp = Path::new(rel);
     if rp.is_absolute()
@@ -1288,11 +1430,19 @@ fn source_for_output(
         {
             body
         } else if rel.ends_with(".docx") && parent.ends_with(".docx") {
-            if body.contains("の変更履歴をすべて承諾") && output.is_some_and(|file| !reviewed(file))
+            if body.contains("の変更履歴をすべて承諾")
+                && output.is_some_and(|(file, _)| !reviewed(file))
             {
                 parent_body = accepted_word_history(&parent_body, &body);
             }
-            revised_word_source(&parent_body, &body)
+            if let Some(rewrite) = rewritten_paragraph(&parent_body, &body) {
+                if let Some((file, persona)) = output {
+                    check_rewritten_paragraph(file, &rewrite, persona_timezone(persona)?)?;
+                }
+                rewrite
+            } else {
+                revised_word_source(&parent_body, &body)
+            }
         } else {
             parent_body + "\n" + &body
         };
@@ -2615,7 +2765,7 @@ fn inspect(
                         _ => (),
                     }
                     let mut scan_sheet_source = None;
-                    match source_for_output(source_root, &rel, &mut Vec::new(), Some(p)) {
+                    match source_for_output(source_root, &rel, &mut Vec::new(), Some((p, cfg))) {
                         Err(e) => fail(&mut r, "source", format!("Error: {e}")),
                         Ok((scfg, body)) => {
                             let body = if ext == "xlsx" {
@@ -4075,6 +4225,72 @@ mod derived_word_tests {
             revised_word_source(parent, "「対象」の本文を次の内容に差し替える。")
                 .contains("旧本文。")
         );
+    }
+
+    #[test]
+    fn revised_paragraph_keeps_control_fields_and_new_comment() {
+        let parent = "# Repair dates\n\nDocument no.: R-01  \nDate: October 14, 2025  \nPrepared by: A. Writer  \nVersion: v0.2\n\nEarlier conclusion.\n\n## Editor's note\n\nEarlier question.\n\n## 変更履歴\n\n- 種類: 削除\n  人物: Editor\n";
+        let changes = "元の v0.2 から次の箇所を変更する。それ以外の表題、文書番号と作成者はそのままにする。\n\n- 管理欄の Date を `October 15, 2025`、Version を `v0.3` に差し替える。\n- Editor の挿入・削除を反映し、元の本文の段落全体を次の段落に置き換える。元の「Earlier claim.」は戻さない。\n\nTwo dates are documented.\n\n- 元の `Editor's note` の見出しと本文、および日数比較に付いた Editor のコメントを取り除き、本文の欄外に Writer の次のコメントを付ける。\n\n## 変更履歴\n\n- 種類: コメント\n  人物: A. Writer\n";
+        let resolved = rewritten_paragraph(parent, changes).unwrap();
+        for kept in [
+            "Repair dates",
+            "R-01",
+            "A. Writer",
+            "October 15, 2025",
+            "v0.3",
+            "Two dates are documented.",
+            "- 種類: コメント",
+        ] {
+            assert!(resolved.contains(kept));
+        }
+        for old in [
+            "Earlier conclusion.",
+            "Earlier question.",
+            "- 種類: 削除",
+            "v0.2",
+        ] {
+            assert!(!resolved.contains(old), "{old}");
+        }
+        // An unspecified section, wrong version, or a different reviewer's records
+        // cannot be discarded by a single-paragraph replacement.
+        for other in [
+            parent.replace("## Editor's note", "## Other section"),
+            parent.replace("v0.2", "v0.1"),
+            parent.replace("人物: Editor", "人物: Another Reviewer"),
+            parent.replace(
+                "Earlier conclusion.",
+                "Earlier conclusion.\n\nStill required.",
+            ),
+        ] {
+            assert!(rewritten_paragraph(&other, changes).is_none());
+        }
+    }
+
+    #[test]
+    fn rewritten_word_requires_the_new_paragraph_and_anchored_comment() {
+        use std::io::Write;
+        let file = tempfile::NamedTempFile::new().unwrap();
+        let mut zip = zip::ZipWriter::new(file.reopen().unwrap());
+        let options = zip::write::SimpleFileOptions::default();
+        zip.start_file("word/document.xml", options).unwrap();
+        zip.write_all(br#"<document><body><p><t>Draft: spring</t></p><p><t>Document no. A1</t></p><p><t>Date October 15</t></p><p><t>Prepared by Writer</t></p><p><t>Version v0.3</t></p><p><t>Finding: </t><commentRangeStart id="1"/><t>two cases.</t><commentRangeEnd id="1"/><commentReference id="1"/></p></body></document>"#).unwrap();
+        zip.start_file("word/comments.xml", options).unwrap();
+        zip.write_all(br#"<comments><comment id="1" author="Writer" date="2025-10-15T13:38:00Z"><p><t>Check the dates.</t></p></comment></comments>"#).unwrap();
+        zip.finish().unwrap();
+        let source = "# Draft: spring\nDocument no.: A1\nDate: October 15\nPrepared by: Writer\nVersion: v0.3\n\nFinding: two cases.\n\n## 変更履歴\n\n- 種類: コメント\n  人物: Writer\n  日時: 2025-10-15 09:38 EDT\n  対象の文: two cases.\n  新しい文: Check the dates.";
+        let check =
+            |s: &str| check_rewritten_paragraph(file.path(), s, chrono_tz::America::New_York);
+        check(source).unwrap();
+        for (from, to) in [
+            ("A1", "A2"),
+            ("Finding:", "Guess:"),
+            ("09:38", "09:39"),
+            ("人物: Writer", "人物: Editor"),
+            ("対象の文: two cases.", "対象の文: Finding: two cases."),
+            ("Check the dates.", "Publish."),
+        ] {
+            assert!(check(&source.replace(from, to)).is_err(), "{from}");
+        }
     }
 
     #[test]
