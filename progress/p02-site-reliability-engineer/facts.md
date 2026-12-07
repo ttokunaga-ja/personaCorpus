@@ -386,3 +386,19 @@
 - Message-IDs for the cover-dates thread, in order: `<1b84daf3-f3a8-4466-a8c6-f2a73f1bd62a@brt-booking.example>`, `<35a67168-a5a7-466c-88c4-a1652520970e@palmer-capacity.example>`.
 - “December reserve forecast confirmed”: standalone, 19 December 10:42 GMT, Richard → Daniel, Cc Anjali and Matthew, confirming the forecast treatment and the continuing holiday cover.
 - “Year-end reserve review papers”: standalone, 19 December 13:06 GMT, Daniel → Richard, Anjali and Matthew, with Year-end reserve decision.pdf and December reserve reconciliation.xlsx attached.
+
+## March 2026 clock change rota and desk readback
+
+- On 29 March at 01:00 UTC, Bristol jumps from 00:59 GMT to 02:00 BST. The local times 01:00–01:59 do not occur. Use dated GMT/BST on the rota and dated UTC for operational records and reports.
+- Daniel Jennings covers 28 March 18:00–22:00 GMT, Andrew Cartwright covers 28 March 22:00 GMT to 29 March 07:00 BST, and Daniel returns for 29 March 07:00–11:00 BST. Andrew's dated UTC endpoints are 28 March 22:00 and 29 March 06:00, 8 hours apart. Matthew Pickering is Andrew's agreed relief only; escalation is current primary, named relief if agreed, then Anjali Shah if unanswered.
+- The unissued rota draft pencils in one 29 March 01:15 local Fare Payments watch receipt check. At the 27 March 12:30 GMT readback Daniel, Andrew and Carys Morgan confirm 02:15 BST (01:15 UTC) for that check, Andrew retaining the watch and Carys to name herself and acknowledge in UTC. Daniel issues BRT-OW-20260327-001 after the readback.
+- “Clock change weekend cover” thread, GMT: (1) 16 March 10:18 Andrew → Daniel, Cc Carys; (2) 19 March 11:06 Daniel → Andrew, Cc Carys, subject “Re: Clock change weekend cover”, quoting (1). Neither has attachments.
+- “March clock change sheet for the desk”, standalone 27 March 14:38 GMT, Daniel → Andrew, Carys and Matthew, Cc Anjali; attaches March clock change duty.pdf only.
+
+## March clock change watch and Monday evidence check
+
+- Andrew opens the overnight watch on 28 March at 22:00 UTC. Carys reads back the Fare Payments check cutoff and gives named receipt on 29 March at 01:15 UTC (02:15 BST); her receipt does not transfer watch ownership. Daniel accepts the watch at 06:00 UTC (07:00 BST) on 29 March.
+- The retained Fare Payments monitoring CSV has three completed five-minute windows on 29 March UTC: 00:40–00:45, 01:10–01:15 and 05:40–05:45, each 5 successful of 5 scheduled probes. Andrew records those dated cutoff times in the duty notes; Carys's receipt is separately recorded only for the middle check.
+- On Monday 30 March Daniel matches all three by service and dated UTC cutoff (the export's window end and the duty line's cutoff), zero minutes apart with no time conversion. The 06:00 UTC change of watch is a rota boundary and has no corresponding cutoff in this extract.
+- At 13:00 BST on 30 March Daniel, Andrew and Carys close the moved check. Daniel issues BRT-MT-20260330-001 v1.0 and its unchanged PDF and keeps the unedited UTC export with the duty records and paired labels in desk guidance.
+- “March duty review and cutoff evidence”, standalone 30 March 14:36 BST, Daniel → Anjali, Cc Andrew and Carys; attaches March duty review.pdf and the separate March watch reconciliation.csv.
