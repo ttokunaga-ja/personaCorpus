@@ -325,9 +325,10 @@ p14-finance-controller	b020	2026-12-02	31	6	6	0	0	accepted	12200.29
 p06-life-science-researcher	b017	2026-12-02	25	4	6	0	0	accepted	9109.03
 p20-investigative-journalist	b015	2026-12-02	28	4	4	2	1	accepted	10902.82
 p05-bi-data-analyst	b015	2026-12-02	28	3	3	0	0	accepted	7771.28
-p01-software-engineer	b019	2026-12-07	31	4	7	1	0	done	11021.22
-p03-security-grc-analyst	b016	2026-12-07	30	7	5	4	0	done	10385.22
-p13-corporate-privacy-counsel	b019	2026-12-07	32	5	9	4	0	done	15258.47
-p08-product-manager	b016	2026-12-07	30	4	3	1	0	done	13459.05
-p11-account-executive	b020	2026-12-07	30	3	4	1	0	done	12162.28
+p01-software-engineer	b019	2026-12-07	31	4	7	0	0	accepted	14767.27
+p03-security-grc-analyst	b016	2026-12-07	30	7	5	4	0	done	14761.32
+p13-corporate-privacy-counsel	b019	2026-12-07	32	5	9	4	0	done	15781.97
+p08-product-manager	b016	2026-12-07	30	4	3	0	0	done	15145.11
+p11-account-executive	b020	2026-12-07	30	3	4	0	0	done	13295.22
 p02-site-reliability-engineer	b019	2026-12-07	28	2	1	2	1	accepted	12948.55
+p07-humanities-researcher	b015	2026-12-07	34	15	8	6	0	done	15905.60
