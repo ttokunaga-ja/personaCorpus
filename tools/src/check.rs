@@ -796,7 +796,9 @@ fn print_source(parent: &str, body: &str, request: &str) -> String {
             .join("\n");
     }
     if parent.ends_with(".xlsx") {
-        let selector = re(r"^「([^「」\n]+)」シートの印刷範囲のみ");
+        let selector = re(
+            r"^(?:元の)?「([^「」\n]+)」シート(?:の印刷範囲のみ|だけを[0-9]+ページで出力する(?:。|$))",
+        );
         if let Some(name) = selector.captures(request.trim_start()) {
             let wanted = format!("## シート「{}」", &name[1]);
             if body.lines().filter(|line| line.trim() == wanted).count() == 1 {
@@ -3721,7 +3723,16 @@ mod print_scope_tests {
             ),
             "共通欄\n## シート「配布用」\n売上高"
         );
+        assert_eq!(
+            print_source(
+                "a.xlsx",
+                sheets,
+                "元の「配布用」シートだけを1ページで出力する。"
+            ),
+            "共通欄\n## シート「配布用」\n売上高"
+        );
         for request in [
+            "元の「配布用」シートだけを確認し、全シートを出力する。",
             "全シートを配布",
             "「不存在」シートの印刷範囲のみをPDF出力する。",
         ] {
