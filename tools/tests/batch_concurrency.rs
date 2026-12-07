@@ -485,3 +485,27 @@ fn a_pause_holds_new_codex_sessions_until_it_is_lifted() {
     completed(child);
     assert!(f.lines("contexts.jsonl").len() > before);
 }
+#[test]
+fn an_older_batch_waiting_for_a_codex_slot_goes_first() {
+    let f = Fixture::new();
+    f.planned();
+    let before = f.lines("contexts.jsonl").len();
+    // An older batch (started at time 0) of a live process waits for a slot.
+    let mut older = std::process::Command::new("sleep").arg("30").spawn().unwrap();
+    let wait = f.root.join("scratch/.slots/wait");
+    fs::create_dir_all(&wait).unwrap();
+    let ticket = wait.join(format!("{}-0", older.id()));
+    write(&ticket, "0");
+    let mut c = f.command(&["run", "p01", "b001"], "ok");
+    c.stdout(Stdio::piped()).stderr(Stdio::piped());
+    let mut child = c.spawn().unwrap();
+    thread::sleep(Duration::from_millis(1500));
+    assert!(child.try_wait().unwrap().is_none(), "the newer batch went first");
+    assert_eq!(f.lines("contexts.jsonl").len(), before, "the newer batch took a slot");
+    older.kill().unwrap();
+    older.wait().unwrap();
+    // A ticket left by a process that is gone no longer holds anyone back.
+    completed(child);
+    assert!(f.lines("contexts.jsonl").len() > before);
+    let _ = fs::remove_file(ticket);
+}

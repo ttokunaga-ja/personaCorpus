@@ -88,7 +88,7 @@ agent-alert wait --repo personaCorpus      # Bash の background で実行し、
 
 全体の上限：
 
-- 同時に動く Codex の実行は、repo 全体で `config/limits.json` の `max_codex`（32）までである。上限に達している間、後の組は空くのを待つ。`bin/batch status` が使用中の数を出す。
+- 同時に動く Codex の実行は、repo 全体で `config/limits.json` の `max_codex`（32）までである。上限に達している間、後の組は空くのを待つ。空いた枠は、待っている中でいちばん前に始まった batch（中断・やり直しの分を含む）が先に取り、新しい batch は古い batch の待ちがなくなってから進む（2026-12-08 ユーザー決定）。監査などの補助ジョブは batch より先に取る。`bin/batch status` が使用中の数を出す。
 - repo の直下に、Codex の実行が置いたファイルが見つかったら、`bin/batch` がその実行の作業フォルダ（`work/<段階>-<連番>/stray/`）へ移し、報告に載せる。くり返すものは、改善のジョブで指示に足す。
 - 上限は統括が変えてよい。`config/limits.json` を書き換えて、資料・スクリプトの変更として commit する。次に起動する batch から効く。メモリは上限の理由にならない（Codex の実行 1 つは約 240 MB）。目安：Codex の利用上限のエラーが続くなら下げる。利用上限に当たらず、負荷平均（`uptime`）がコア数（`nproc`）を下回っているなら上げてよい。
 - Codex の利用上限に当たった batch は、`failed`（利用上限）で止まる。上限が戻ってから `bin/batch resume` する。

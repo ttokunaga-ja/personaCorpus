@@ -598,10 +598,57 @@ fn write_tsv(p: &Path, rows: &[Vec<String>]) -> Result<()> {
     write(p, w.into_inner()?)?;
     Ok(())
 }
-fn slot(root: &Path) -> Result<File> {
+/// Removes a slot ticket when its waiter leaves, however it leaves.
+struct Ticket(PathBuf);
+impl Drop for Ticket {
+    fn drop(&mut self) {
+        let _ = fs::remove_file(&self.0);
+    }
+}
+static TICKETS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+/// Whether a live waiter of an older batch is ahead of `mine`. A ticket is
+/// `<pid>-<n>` holding the batch's start time; one whose process is gone is dropped.
+fn older_waiting(wait: &Path, order: i64, mine: &str) -> bool {
+    let Ok(entries) = fs::read_dir(wait) else {
+        return false;
+    };
+    for e in entries.flatten() {
+        let name = e.file_name().to_string_lossy().into_owned();
+        if name == mine {
+            continue;
+        }
+        let pid = name.split('-').next().unwrap_or("");
+        if pid.is_empty() || !Path::new("/proc").join(pid).exists() {
+            let _ = fs::remove_file(e.path());
+            continue;
+        }
+        let Some(theirs) = fs::read_to_string(e.path())
+            .ok()
+            .and_then(|t| t.trim().parse::<i64>().ok())
+        else {
+            continue;
+        };
+        if (theirs, name.as_str()) < (order, mine) {
+            return true;
+        }
+    }
+    false
+}
+/// A Codex slot. `order` is when the batch started (0 for helper jobs): the
+/// oldest waiting batch goes first, so interrupted and redone work finishes
+/// before new batches take the slots.
+fn slot(root: &Path, order: i64) -> Result<File> {
     let n = limit(root, "max_codex", "CORPUS_MAX_CODEX", 32)?;
     let folder = root.join("scratch/.slots");
-    fs::create_dir_all(&folder)?;
+    let wait = folder.join("wait");
+    fs::create_dir_all(&wait)?;
+    let mine = format!(
+        "{}-{}",
+        std::process::id(),
+        TICKETS.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
+    );
+    let ticket = Ticket(wait.join(&mine));
+    write(&ticket.0, order.to_string())?;
     let handles: Vec<File> = (0..n)
         .map(|i| {
             OpenOptions::new()
@@ -615,6 +662,10 @@ fn slot(root: &Path) -> Result<File> {
     loop {
         if pause.exists() {
             thread::sleep(Duration::from_secs(1));
+            continue;
+        }
+        if older_waiting(&wait, order, &mine) {
+            thread::sleep(Duration::from_millis(200));
             continue;
         }
         for (i, f) in handles.iter().enumerate() {
@@ -951,6 +1002,14 @@ struct Batch {
     planning: bool,
 }
 impl Batch {
+    /// When the batch started: its request was written then and is not rewritten.
+    fn started(&self) -> i64 {
+        fs::metadata(&self.request)
+            .and_then(|m| m.modified())
+            .ok()
+            .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+            .map_or_else(|| Utc::now().timestamp(), |d| d.as_secs() as i64)
+    }
     fn new(root: &Path, args: Args) -> Result<Self> {
         let persona = persona_name(root, &args.persona)?;
         if !re(r"^b\d{3,}$").is_match(&args.batch) {
@@ -1286,7 +1345,7 @@ impl Batch {
             } else {
                 "gpt-6.2-sol"
             };
-            let slot = slot(&self.root)?;
+            let slot = slot(&self.root, self.started())?;
             let watcher = Watch::begin(&self.root, &execution_work, stage, attempt)?;
             let mut command = Command::new(std::env::var("CODEX_BIN").unwrap_or("codex".into()));
             command
@@ -4931,7 +4990,7 @@ fn main_inner(args: &[String]) -> Result<i32> {
             bail!("補助ジョブの入出力は scratch 内に限る");
         }
         fs::create_dir_all(output.parent().unwrap())?;
-        let _slot = slot(&root)?;
+        let _slot = slot(&root, 0)?;
         let watcher = Watch::begin(&root, output.parent().unwrap(), "auxiliary", 0)?;
         let mut command = Command::new(std::env::var("CODEX_BIN").unwrap_or("codex".into()));
         command
