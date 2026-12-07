@@ -1,0 +1,25 @@
+diff --git a/progress/p07-humanities-researcher/b015.request.md b/progress/p07-humanities-researcher/b015.request.md
+index b225fa325008db013d7ca0b01e2106394ecf4f3f..4d224e2d540608643a5633bb3d57a5356d4ffb90 100644
+--- a/progress/p07-humanities-researcher/b015.request.md
++++ b/progress/p07-humanities-researcher/b015.request.md
+@@ -7 +7,5 @@
+ - 避けるもの：10月の再撮影12葉、推定した採決日、後年の第5章全体の典拠照合
++
++- 再制作の担当：gpt-6.2-sol
++- 箱14の6葉は各面の筆記を順番どおりに転記する。転記の原稿では各面を「## Page 1 — CR/14/B f.217r」等の連番の見出しで区切り、紙や折り目の指示は末尾の「## Papier et numérisation」にまとめる。読める文字の大きさ・筆画の分離・コントラストを両面のスキャンで確認する。横書きの裏書は向きを保持する。f.225v の見積指示は “Prendre d’abord un devis.”。写真・論点稿の直接引用を同じ葉と照合する。
++- Working extract の典拠注1は “Decision date: blank.” までを保存する。本文の意図的な誤読は残す。10日の送付版の注1、Julieのコメント対象全文と返送版、Rogerの改稿で受領と決議を区別した箇所を続けて開く。整理メモが指定するコメント版は返送メールの実添付と同一のファイルとする。
+diff --git a/progress/p07-humanities-researcher/b015.md b/progress/p07-humanities-researcher/b015.md
+index c9d1299fd3ca9713ce1f6f43d41eae215fdfd49b..037502e594bb9d6dc88515d8214cc1630bfed6ae 100644
+--- a/progress/p07-humanities-researcher/b015.md
++++ b/progress/p07-humanities-researcher/b015.md
+@@ -27,3 +27,3 @@
+ | Desktop/Committee dates - Sort trial.txt | 2025-09-12 09:43 | text | Judith が自分用に、紙の並びを1列の日付で並べ替えようとして止めた試みを残す。木曜では10月28日が到達、保護枠では12月4日が採決なので、紙の順と出来事の種類を別々に引くことにする。 | Documents/Book/Other-chapters/Committee agenda concordance.csv | |
+-| Pictures/Reading-diagrams/IMG_0644.jpg | 2025-09-12 10:28 | photo | Judith が Julie に見せるため、f.225 の表裏コピーを机にずらして置き、表の日付行と裏の受取欄に別々の紙片を添えて撮る。表の12月5日と裏の12月7日が違う面にあり、議決日の12月4日は表の日付行より下の本文にあることを紙片の位置で示す。 | Documents/Archive/Box-14/Réponse sur les garde-lampes f225.pdf | |
++| Pictures/Reading-diagrams/IMG_0644.jpg | 2025-09-12 10:28 | photo | Judith が Julie に見せるため、f.225 の表裏コピーを机にずらして置き、表の日付行と裏の受取欄に別々の紙片を添えて撮る。表の12月5日と裏の12月7日が違う面にあり、議決日の12月4日は表の日付行より下の本文にあることを紙片の位置で示す。 | Documents/Archive/Box-14/Réponse sur les garde-lampes f225.pdf | Documents/Archive/Box-14/Réponse sur les garde-lampes f225.pdf |
+ | Pictures/Reading-diagrams/Committee letter routes.png | 2025-09-15 14:39 | diagram | Judith が Roger に4議題の伝達先を説明する図を作る。f.217 の書記から委員長への依頼と受領を実線、委員への配布指示を点線とし、返却控えと保護枠では f.223・225 の決議通知をそれぞれ貸出係と会計係まで、招待客別紙では f.226 の当番から委員会への提案だけを描く。凡例で発信・受領・指示の線を区別し、決定日は1868年11月6日と12月4日の箇所に表示する。 | Documents/Book/Other-chapters/Committee agenda concordance.csv | |
+@@ -38,3 +38,3 @@
+ | Documents/Book/Other-chapters/25 September - Roger chapter notes.md | 2025-09-25 15:12 | text | Judith が Roger と14:00–14:45に行った確認の手控え。返却控えと保護枠の2節だけに決定日を残し、木曜を「延長案の回付を依頼」、招待客別紙を本文の問いとして扱うことで合意する。Roger は保護枠の許可と購入の実績を別の典拠で扱い、独立した典拠注から返書へ戻れる順序を希望する。 | Documents/Book/Other-chapters/Committee agenda - Source notes.pdf | |
+-| Documents/Book/Other-chapters/Committee notices - Dates and receipt.pdf | 2025-09-26 14:34 | tex:langley-research-paper.cls | Judith が次に同じ束を開くときの短い論点稿 LHT-20250926-PAP-001 v1.0。f.223 と f.225 の採決・通知・到達を並べ、後者では裏書の見積が購入の領収にならない理由を説明する。f.217 を受領だけ確認できる対照例にし、日付を引くときに見る本文と面を示す。 | Documents/Book/Other-chapters/25 September - Roger chapter notes.md, Documents/Archive/Box-14/Réponse sur les billets f223.pdf, Documents/Archive/Box-14/Réponse sur les garde-lampes f225.pdf | |
+-| Desktop/Chapter 5 - Papers to file.txt | 2025-09-29 16:06 | text | Judith が自分用に机上を片付ける手控えを残す。紙複写の6葉は箱14の所在順に戻し、Julie のコメント入り版は改稿履歴として残し、Roger に送った典拠注とCSVは同じメールの控えから引く。木曜の議題は採決記録の所在が分かるまで元の10月試行と分けておく。 | Documents/Book/Other-chapters/Committee letters - Julie marks.docx, Documents/Letters/24 September - Chapter 5 committee papers.eml | |
++| Documents/Book/Other-chapters/Committee notices - Dates and receipt.pdf | 2025-09-26 14:34 | tex:langley-research-paper.cls | Judith が次に同じ束を開くときの短い論点稿 LHT-20250926-PAP-001 v1.0。f.223 と f.225 の採決・通知・到達を並べ、後者では裏書の見積が購入の領収にならない理由を説明する。f.217 を受領だけ確認できる対照例にし、日付を引くときに見る本文と面を示す。 | Documents/Book/Other-chapters/25 September - Roger chapter notes.md, Documents/Archive/Box-14/Réponse sur les billets f223.pdf, Documents/Archive/Box-14/Réponse sur les garde-lampes f225.pdf | Documents/Archive/Box-14/Réponse sur les garde-lampes f225.pdf |
++| Desktop/Chapter 5 - Papers to file.txt | 2025-09-29 16:06 | text | Judith が自分用に机上を片付ける手控えを残す。紙複写の6葉は箱14の所在順に戻し、Julie のコメント入り版は改稿履歴として残し、Roger に送った典拠注とCSVは同じメールの控えから引く。木曜の議題は採決記録の所在が分かるまで元の10月試行と分けておく。 | Documents/Book/Other-chapters/Committee letters - Julie marks.docx, Documents/Letters/24 September - Chapter 5 committee papers.eml | Documents/Letters/11 September - Re Four committee letters.eml, Documents/Letters/24 September - Chapter 5 committee papers.eml |
