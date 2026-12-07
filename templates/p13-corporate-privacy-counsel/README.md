@@ -22,6 +22,7 @@
 | 保管箱返却明細・返却控え・訂正報告・配送照会結果 | 大和田文書保管株式会社、久保正之から東都へ。保管箱の引渡し・受領の根拠、訂正後の返却内訳、配送照会の経過 | `owada-return-record.cls` | A4縦、積み重ねた保管箱の線画と社名、深緑の罫線と節見出し、淡緑の列見出し。続頁にも列見出し、下部に返却記録・頁数 |
 | 従業員通知の点検所見 | 高瀬労務相談室、千葉京子から東都法務へ。採用時と在職中の利用目的の説明を点検する外部所見と、同室が発行する紙の控え | `takase-notice-review.cls` | A4縦、左上に淡青の吹き出しと室名、右上に所見番号・発行日。青の見出しに細い縦線、淡青の明細見出しを続頁で繰り返し、下部に室名・取扱い・頁数 |
 | 案内配信の依頼書 | 向陽販売促進株式会社、営業課の松井孝二から東都へ。希望対象と回答を依頼 | `koyo-promotion-request.cls` | A4縦、深緑の斜帯と黄土の丸、右上の社名と右寄せの管理欄、題下の黄土罫 |
+| 年末案内の文面見本 | 向陽販売促進株式会社、営業課の松井孝二から東都営業企画へ。確定した案内の文面を確認用に渡す | `koyo-year-end-notice.cls` | A4縦、向陽の斜帯ロゴと黄土罫。案内番号・版・発行日・発行担当は右寄せ、宛先は左。末尾に停止窓口欄 |
 
 2024年4月の棚卸しでは、高田と藤本が4月10日に整理した28種について、原記録を参照する業務、必要な時点・終期の条件、部署の説明と裏付けを突き合わせる。目的が不明の5種は恒久保存を認めず、照会案に期限を判断するための質問を残す。5種の期限欄は回答と根拠が得られるまで未確定とする。2026年の保全区分台帳とは別の文書番号で管理する。
 
@@ -286,21 +287,34 @@ Fairview案件の法務共有用の合意条件要旨と、3月18日の紙の点
 - **PDF・スキャンPDF**　東都の用紙に `\ReviewMatter{文書処理委託審査}` を指定する。回答抜粋は東都が作る照合控えとしてREV番号を使い、「依頼で確認した範囲」「受領回答の抜粋」「差戻しの理由と再照会」を置く。引用元と依頼番号は原稿に従う。取引先自身が発行する別文書が計画にある場合は発行元の既存の型を使う。決裁回覧はCHK番号で回覧先、009・016の資料と決裁日、河野の判断、平野への引継ぎを置き、原紙PDFを `bin/scan` に通す。記入例はINS番号と平野宛てで、受付日と照合日、範囲違いの処理、決裁の転記条件を節にする。`\ReviewHeading` の管理欄には値を渡す。
 - **保存HTML**　発行部署・掲載日・題・本文と原稿の参照先を静的HTMLで保存する。到着の記録、依頼範囲の照合、決裁控えの確認、月末の引継ぎを読み取れるようにする。
 
+## 2025年12月の向陽年末案内と配信停止
+
+松井が案内原稿を確定した後、武田が当初の送付予定に入っていた3件の停止申出を受け付ける。向陽への初回連絡後に受け付けた1件については、予定を差し替え、松井の受領返信を照合する。小山は案内末尾の停止窓口を直す。高田の回答範囲は、3件を今回の送付予定から外したことの確認まで。
+
+| 名前 | 組織・利用者と用途 | 実際のファイル名 | 見た目 |
+|---|---|---|---|
+| 年末案内の受領見本 | 向陽の松井から東都営業企画へ。案内本文と末尾の窓口を文面確認に回す | `koyo-year-end-notice.cls` | A4縦、深緑の向陽ロゴ、黄土罫、右寄せの発行情報。末尾の停止窓口は細い黄土罫で区切る |
+| 受付順と差替え時刻の集計 | 東都の武田。申出、向陽への初回連絡、予定更新、差替え受領を時刻順に照合 | `toto-hold-register.xlsx` | A4横、紫灰色の白抜き見出し。JSTの日時欄と営業企画部の管理欄を続頁にも表示 |
+| 案内末尾の赤字と営業向け応答例 | 東都の小山。停止窓口を改訂し、受付時と確認後の応答を営業へ伝える | `toto-review.docx`、`toto-consultation.docx` | 東都のA4縦用紙。赤字用の段落と取り消し線、問い別の紫灰色見出し |
+| 営業説明会の投影 | 東都の武田・高田。初回連絡の前後で変わる照合手順と、回答できる範囲を説明 | `toto-legal-brief.pptx` | 東都の16:9。紫灰の帯と銅罫。2段で受付時点を対照し、図で手順を示す |
+
+- **向陽のPDF**　「TeXの成形」のコマンドで `\documentclass{koyo-year-end-notice}` を使う。`\KoyoNotice{題}{案内番号}{版}{和文発行日}{部署・作成者}{宛先組織・部署}` に値だけを渡す。番号は `KYP-YYYYMM-NTC-連番3桁`。宛先の「御中」は型で付ける。`\KoyoSection` で「年末のご挨拶」と「年明けのご相談」を区切り、末尾の `\KoyoStopContact{窓口案内の本文}` に受領した版の文面を入れる。窓口の見出しは型で付ける。2月の依頼書と同じ Noto Sans CJK JP／Liberation Sans、深緑 `14645F`・黄土 `CA9B42`・墨 `273936` を使う。続頁では区切りのよい節から再開し、全頁のヘッダと頁番号、末尾の窓口欄を確認する。
+- **Excel**　「Excelの成形」に従ってREG番号を入れ、B1と印刷フッタ左の部門を営業企画部に変更する。A6:H6は「No.／受付符号／受付日時／向陽へ初回連絡／予定更新日時／差替え受領日時／予定での扱い／照合根拠・留保」、列幅は順に `11, 15, 23, 23, 23, 23, 17, 34`。6行目は34pt、明細は42ptを起点に内容に合わせる。Aは `TD Number`、B・Gは `TD Text`、C〜Fは `TD Date` を当てた上で `yyyy-mm-dd hh:mm` に変更、Hは `TD Note`。B列の左インデント1を保つ。JSTの日時はExcelの日付時刻値で入れる。1申出1行とし、初回連絡前に除外した行のFは空欄。確かめた予定の版や受領返信の参照はHに記す。直後の集計行はB・D・Fに「受付件数」「除外確認」「差替え受領確認」、C・E・GにAの `COUNT`、Gの「除外確認」を数える `COUNTIF`、Fの `COUNT` を置く。ラベルと数式に `TD Total` を当て、ラベルは左、数値は右、両方ともインデント1。集計行までを印刷範囲に入れ、明細だけをフィルタに含めて再計算する。表の集計単位は停止申出。
+- **Word**　赤字のREV文書は「改訂する箇所」「照合した窓口」「旧文と差替え文」「営業企画への引継ぎ」に分ける。旧文段落に段落スタイル `TD Redline` を設定し、削る文字列に取り消し線を付ける。CON番号の応答例は「停止の申出を受けたら」「向陽への連絡後に受けたら」「除外を確認できたら」「差替えの受領が分からなければ」の各節に、話す文面と担当への引継ぎを入れる。題と管理欄は「Wordの成形」に従う。
+- **PowerPoint**　BRF番号・版・日付・作成者を表紙に入れる。本文は受付時の記録、2段は初回連絡前後の対応、表は3件の取扱い、図は受付から予定更新と除外確認までの順を示す。初回連絡後の行では更新した版と松井の返信を照合する段階を示す。
+- **メール・図・板書・保存HTML**　松井の差替え受領は、差替え版と受領の事実が追えるJSTのEMLで保存し、先行連絡のMessage-IDを返信ヘッダに使う。PNGは受付、連絡時刻との照合、予定の更新を結び、連絡後の分岐に差替え受領確認を置く。JPGは説明時に残した手書き板書の写真とし、時刻照合と分岐が読めるようにする。HTMLは法務部の保存ページとして、題・発行部署・掲載日と「受付で控えること」「向陽への連絡後に受けたとき」「確認結果の戻し先」を載せる。記載には受付符号を使用し、個別の連絡先は載せない。
+
 ## 見本と検証
 
-見本の番号・日付・明細は印刷確認用。成果物の値は計画と原稿に従う。今回の作業フォルダに置いた[見本](../../scratch/p13-corporate-privacy-counsel/b018/work/templates-0002/examples/)・[全頁画像](../../scratch/p13-corporate-privacy-counsel/b018/work/templates-0002/render/)・[頁数とExcelの検算結果](../../scratch/p13-corporate-privacy-counsel/b018/work/templates-0002/render-results.json)を参照。
+見本の番号・日付・時刻は印刷確認用。成果物の値は計画と原稿に従う。今回の作業フォルダの[見本](../../scratch/p13-corporate-privacy-counsel/b019/work/templates-0002/examples/)、[全頁画像](../../scratch/p13-corporate-privacy-counsel/b019/work/templates-0002/render/)、[頁数とExcelの検算結果](../../scratch/p13-corporate-privacy-counsel/b019/work/templates-0002/render-results.json)を参照。
 
 | 確認した型・用途 | 見本ファイル |
 |---|---|
-| 東都のWord。想定問答、記入手順、審査判断資料の少量・続頁 | `toto-consultation.docx`、`toto-instruction.docx`、`toto-review-short.docx`、`toto-review.docx` |
-| 購買の受付簿と週次の異動内訳。少量・続頁 | `toto-hold-register.xlsx`、`toto-hold-register-continued.xlsx`、`toto-decision-comparison.xlsx`、`toto-decision-comparison-continued.xlsx` |
-| 前月差説明の5レイアウト | `toto-legal-brief.pptx` |
-| 東都の回答抜粋・記入例・決裁回覧原紙とスキャン・確認票の続頁 | `response-excerpt.pdf`、`register-entry-guide.pdf`、`decision-circulation.pdf`、`decision-circulation-scan.pdf`、`toto-review-sheet-continued.pdf` |
-| 棚卸し論点表。少量・続頁 | `toto-retention-issues.pdf`、`toto-retention-issues-continued.pdf` |
-| 部内説明ページ | `purchasing-explainer.html` |
-| 宮坂・野田の回答、Fairviewの証明明細（少量・続頁） | `miyasaka-noda-advice.docx`、`fairview-transfer-record.docx`、`fairview-transfer-record-continued.docx` |
-| 大和田の返却明細、高瀬の所見。少量・続頁 | `owada-return-record.pdf`、`owada-return-record-continued.pdf`、`takase-notice-review.pdf`、`takase-notice-review-continued.pdf` |
-| 向陽の依頼書、はるかの契約論点書、Winslowの英文通知・工程説明・作業明細（少量・続頁） | `koyo-promotion-request.pdf`、`haruka-contract-issues.pdf`、`winslow-subprocessor-notice.pdf`、`winslow-work-scope-flow.pdf`、`winslow-work-scope.pdf`、`winslow-work-scope-continued.pdf` |
+| 向陽の年末案内。1頁と続頁 | `koyo-year-end-notice.pdf`、`koyo-year-end-notice-continued.pdf` |
+| 向陽の既存依頼書 | `koyo-promotion-request.pdf` |
+| 東都の広報赤字と営業向け応答例 | `koyama-redline.docx`、`sales-reply-examples.docx` |
+| 東都の受付集計。短い照合根拠と、根拠欄の折返しで続頁になる場合 | `stop-request-register.xlsx`、`stop-request-register-continued.xlsx` |
+| 東都の営業説明会。表紙・本文・2段・表・図 | `sales-brief.pptx` |
 
 OfficeとPDFの完成ファイルは、`bin/stamp --author "<原稿の作成者>" --date "<原稿の日付>" --timezone Asia/Tokyo <ファイル>` で内部属性を合わせる。更新者や初版日が異なるときは `--modified-by` と `--created` を指定する。
 
