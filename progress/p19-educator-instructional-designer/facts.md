@@ -347,3 +347,28 @@
 
 - 5月22日は HO-006 v1.0 の2頁目を初見で6分独読してからペア照合。6月7日の掲示づくり、pencil and ruler、Room 2 outside the lift、Reply by は6月4日12:00。返答は練習で送らない。
 - 17枚の初記入は3項目がそろった14枚、Room 2 で止めた2枚、返答期限に6月7日を記した1枚。場所の2枚のうち1枚は本人が “outside the lift” を追記した無記名作業例として保存。
+
+## Ashford の欠席回の根拠と修了照合
+
+- 2025-05-23〜06-20（全時刻 EDT）、Heather と Arjun は第1〜8回を1回ずつ照合。教室出席、または欠席回に対応する取り組みを Kathleen が記録で確認した場合に1回とする。郵送・受領・練習用 Reply slip は根拠にせず、8回確認で修了。
+- 内部の匿名履修照合符号は A01〜A18。欠席は第1回 A02、第2回 A04・A17、第3回 A05、第4回 A06・A18、第5回 A08、第6回 A11・A16・A17、第7回 A12・A18、第8回 A14。他の枠は教室出席。
+- 5月23日の作業表では欠席13人回の発送欄に印がある。6月2日の初回照合では7人回の取り組みを確認済み。A11の第6回は5月12日の受領電話でなく、5月15日11:10の再読と自力訂正を記した IR-004 v1.0 を採る。
+- 初回照合で未確認の6人回のうち、A17の第6回は5月19日の電話控えを6月4日に回と照合（本人が変更通知の対象を説明）。A12の第7回は6月6日に本人が遅刻時の行き先を問い合わせる理由を説明。A14の第8回は6月10日に本人が持参物・場所・返答期限を案内の行に戻って確認した。
+- 6月20日16:00の締めで、A16の第6回は受領のみ、A17の第2回は確認の連絡につながらず、A18の第7回は確認日時が未調整。3人とも他の7回は確認済み。理由は内部の照合に使い、Ashfordには符号や個別状態を渡さない。
+- 終講時の18人×8回＝144人回は教室131・追補確認10・未確認3。15人が8回を満たし、ほかの3人は各7回。5月の出席記録は131人回のまま。
+- 照合の番号は ELM-EDB-2025-REC-001（5月23日の発送欄を起点にした作業表 v0.1、6月20日の18人分の照合表 v1.0）。修了条件の説明は ELM-EDB-2025-DD-003（5月30日草案 v0.1、6月3日Kathleen書込み v0.2、6月12日説明紙 v1.0）。
+
+## Ashford の振返りと相談デスクへの引継ぎ
+
+- 2025-06-23 13:30〜14:00 EDT、Heather・Kathleen Roy・Bernadette McLean の振返りで15人の修了と3人の相談継続を確認。Bernadetteは「封筒は届いたけれど話せていない場合は」「今は選びたくない人にいつ聞き直せばよいか」を尋ねた。
+- Bernadetteが面談を始め、紙を一緒に見る・短い電話・今日は決めない、から本人の希望を先に聞く。本人が望むときだけKathleenと方法を調整し、再連絡の要否・時期は本人と決める。個人別の紹介状は作らない。
+- 紙を選んだ場合はBernadetteが手元の資料の有無を聞き、本人が望めば不足をKathleenに照会する。電話はKathleenに本人の希望時間を伝え、保留はBernadetteが再連絡の希望を聞く。
+- ELM-EDB-2025-SLD-009 は6月23日の会議用 v0.2 と6月25日のAshford共有版 v1.0。人数の15／3と人回の131／10／3を別図にし、共有版では「今日は決めない」を面談の選択肢に足す。
+- 6月25日に共有、26日に受領。6月30日11:00 EDT にKathleenとBernadetteが連絡手順を確認し、KathleenがElmwood側窓口を継続。本人の選択、相談実施、次の受講は月末報告の結果に含めない。内部締め報告は ELM-EDB-2025-RPT-001 v1.0（6月27日、DOCX・同版PDF）。
+
+## Ashford の修了照合と相談引継ぎの保存メール
+
+- 「Ashford packet checks after the last class」① 2025-05-23 13:14 EDT Arjun → Kathleen、Cc Heather、添付なし。② 05-26 09:43 EDT Kathleen → Arjun、Cc Heather。「Re: Ashford packet checks after the last class」で①を引用、添付なし。
+- 「Ashford review on 23 June」2025-06-16 10:24 EDT Heather → Bernadette・Kathleen、単独メール。添付は DD-003 v1.0 の `Ashford completion guide.pdf`。
+- 「Ashford review and adviser materials」① 2025-06-25 10:42 EDT Heather → Bernadette、Cc Kathleen。添付は `Ashford course review.pptx`、`2025-06-24_Ashford contact routes.xlsx`（MAP-003 v1.0）、`Ashford interview choices.png`、`Ashford adviser desk card.pdf`（HO-011 v1.0）。
+- 同スレッド② 2025-06-26 11:11 EDT Bernadette → Heather、Cc Kathleen。「Re: Ashford review and adviser materials」で①の本文を引用。新規添付なし。
