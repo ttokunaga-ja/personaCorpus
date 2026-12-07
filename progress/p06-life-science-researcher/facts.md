@@ -332,3 +332,19 @@
 - March 14 at 14:20 EDT, Melissa and Benjamin Ortiz record collection of one H-3 carton under RMA-0313-274 / RT-274 in BCE-CE-2025-LAB-016-R00. Fairmont physically receives it on March 18 at 15:40 EDT and issues receipt FM-RCV-0318-274 on March 19 with both references and the count of one.
 - Receipt thread, EDT: March 18 15:29, Melissa → Deborah, “Receiving copy for RMA-0313-274,” requests dated confirmation. March 19 09:06, Deborah → Melissa, “Re: Receiving copy for RMA-0313-274,” replies with the actual receipt PDF.
 - March 21 at 10:45 EDT, Anthony checks the stock posting and the supplier receipt with Melissa. Final custody balance for the original two-carton hold is one added to research stock, one received by Fairmont and zero remaining in local hold. The return records preserve the incomplete number at H-3.
+
+## Forum abstract — scope, sources and editorial check
+
+- All April–May 2025 Forum times are Philadelphia EDT (UTC−04:00). Use “Reading repeatability across culture dates and sites” as the title and Melissa Watkins, Bennett Cell Evaluation Inc, as presenting author; identify Caldwell Assay Services in the body.
+- The abstract uses the July 11 first run (BCE-CE-2024-TBL-003-R00 and REV-001-R01) and the Jan 16 comparison decision (BCE-CE-2025-TBL-003-R00 and MIN-001-R00). Keep the July per-sample CV cutoff distinct from the January limit for the aggregate; the culture-date grouping is observational.
+- The source register is BCE-CE-2025-TBL-012-R00. The May 1 R00 review copy (BCE-CE-2025-REV-008-R00) has 487 English body words; Anthony marks the two missing denominators on May 5. R01 is the 420-word May 13 short copy with the same title; the May 14 PDF is a text-only export of R01. Title and affiliation are outside both body counts.
+- Caldwell wording thread: (1) Apr 24 10:12 Melissa → Angela Price, “Forum wording for Caldwell”; (2) Apr 28 09:36 Angela → Melissa, “Re: Forum wording for Caldwell”, quoting the proposed wording. No attachments. Angela allows the site name and January aggregate with its 18-pair denominator; no accession IDs are submitted.
+- May 1 15:22 Melissa → Anthony Mendoza, Cc Lauren Brooks, “Forum abstract for a numbers check”, attaches the actual R00 DOCX and separate TBL-012-R00 XLSX and asks for the check by noon May 5.
+- May 9 10:00–10:25: Robert Nguyen, Melissa, Lauren and Anthony choose a text-only submission and the oral outline (July date grouping first, January mean and decision second). The pooled-condition plot is set aside; Lauren keeps the date-split candidate for later preparation. Melissa saves BRF-004-R00 and MIN-009-R00.
+
+## Forum program office — call, oral slot and receipt
+
+- Justin Serrano (justin@cell-measurement-forum.example) issues the April 21 call for the 2026 methods program. Due May 14 at 16:00 EDT: one PDF with title, affiliation and up to 420 English body words; figures optional. Justin holds oral slot reference CMRF-26-041 subject to confirmation with the submission.
+- Apr 21 09:15 Justin → Melissa, “Forum abstract call”, starts a thread with the actual call PDF attached.
+- Slot thread: (1) May 7 11:26 Justin → Melissa, “Provisional Forum oral slot”, no attachment; (2) May 14 10:22 Melissa → Justin, “Re: Provisional Forum oral slot”, quotes the offer, accepts it and attaches only the actual 420-word R01 PDF.
+- May 14 14:48 Justin → Melissa, “Forum receipt CMRF-26-041”, is a separate acknowledgment of PDF receipt and oral acceptance with no attachment. May 16 10:06 Melissa → Robert and Lauren, Cc Anthony, “Forum oral slot confirmed”, is a new internal notice without attachments. The program schedule and projection details remain pending.

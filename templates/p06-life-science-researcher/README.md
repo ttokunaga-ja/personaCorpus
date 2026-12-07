@@ -29,10 +29,13 @@ Bennett Cell Evaluation Inc の Cell Evaluation Laboratory が、非臨床の測
 | Medium preparation certificate | Fairmont Culture Materials Inc、Deborah Sanders が供給側の培地証明書を発行 | `fairmont-medium-certificate.cls` | US Letter 縦。Liberation Sans、墨色 `#282D29`、赤錆色 `#923C24`、淡い砂色 `#F5E7D7`。高さの違う3本の矩形と社名を左上に置き、赤錆色の横罫・節見出し、砂色の証明書管理欄を使う |
 | Supply record | Fairmont Culture Materials Inc、Deborah Sanders が調製原簿の写し・対象出荷行・返品承認・受領控えを提出 | `fairmont-supply-record.cls` | US Letter 縦。証明書と同じ社章・赤錆色と砂色を使い、SUPPLY RECORDS の行と文書ごとの表題、参照番号・記録日・発行者欄を置く |
 | Applicant budget guidance | Whitmore Science Fund、Monica Robinson が費目の説明と改訂提出物を申請者に案内する | `whitmore-budget-guidance.cls` | US Letter 縦。右上に二重のアーチと社名、金色の横罫、左に大きなセリフ体の表題。本文は Liberation Serif、社名・管理欄・フッタは Liberation Sans。深緑 `#1D5748`、墨緑 `#293A31`、金 `#AD843F` |
+| Forum program notice | Cell Measurement Research Forum の事務局 Justin Serrano が募集・提出・口頭枠の扱いを案内する | `forum-program-office.cls` | US Letter 縦。Liberation Sans、濃青の事務局名と見出し、その下の赤橙の横罫。表題の下に発行日と担当者、フッタに団体名と頁番号 |
 
 Mason は `MLM-YYYY-MMDD-SV-NNN`、Caldwell は `CAS-YYYY-MMDD-CMP-NNN`、Whitmore の費目説明は `WSF-YYYY-MMDD-BUD-NNN`。年月日には発行日、連番には発行側の番号を使う。Caldwell の宛先は管理欄の直後に置く。
 
 Fairmont の型の標準採番は `FCM-YYYY-MMDD-COC-NNN`。発行済みの証明書は原記録の番号が優先する。2025年2月4日発行の4通には `FM-250204-17`、`FM-250204-18`、`FM-250204-19`、`FM-250204-20` を使う。PDF の Certificate no.、Bennett の照合表、差戻しのメールでも同じ番号を転記する。発行日と調製日はそれぞれの欄に入れる。CSV や写真は取得元の形式と対応する日付を保つ。
+
+Forum の募集要領は `\ForumNotice{title}{issued date}{program contact}` の後、`\ForumSection{heading}` で募集内容、提出方法、口頭枠の連絡を組む。連絡先が原稿にある場合は提出方法の節に記す。
 
 ## Bennett の共通書式
 
