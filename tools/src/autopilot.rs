@@ -2682,7 +2682,7 @@ impl Pilot {
         }
         let mut used = 0;
         for path in list(&self.root.join("scratch/.slots")) {
-            if locked(&path)? {
+            if path.is_file() && locked(&path)? {
                 used += 1
             }
         }

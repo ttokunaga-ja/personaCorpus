@@ -616,6 +616,16 @@ fn start_deduplication_and_stop_now_preserves_batches() {
     assert_eq!(f.called("batch", "start"), 0);
 }
 #[test]
+fn status_counts_slots_with_a_wait_queue() {
+    let f = Fixture::new();
+    let slots = f.r.join("scratch/.slots");
+    fs::create_dir_all(slots.join("wait")).unwrap();
+    let slot = fs::File::create(slots.join("0")).unwrap();
+    fs2::FileExt::lock_exclusive(&slot).unwrap();
+    assert!(f.cli(&["status"]).contains("Codex 使用中: 1 /"));
+}
+
+#[test]
 fn corrupt_state_is_isolated_and_status_keeps_configuration() {
     let f = Fixture::new();
     fs::create_dir_all(f.r.join("scratch/p01-test/b001")).unwrap();

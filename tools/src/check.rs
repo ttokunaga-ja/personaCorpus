@@ -872,6 +872,27 @@ fn accepted_word_history(parent: &str, changes: &str) -> String {
 }
 
 fn revised_word_source(parent: &str, changes: &str) -> String {
+    // A revised external copy can explicitly replace both the caption and all body prose.
+    let full_copy = re(concat!(
+        r"(?s)^Replace the internal review caption with the presenting author and affiliation below\. ",
+        r"Replace the entire body of R[0-9]+ with the following revised body; omit figures and tables\.",
+        r"\n\s*?(# [^\n]+)\n\s*?\n([^#\n][^#]*?)\n## Replacement body\n(.+)$",
+    ));
+    if let Some(parts) = full_copy.captures(changes.trim()) {
+        let title = parts[1].trim();
+        let caption = parts[2].trim();
+        let body = parts[3].trim();
+        if parent
+            .lines()
+            .find(|line| !line.trim().is_empty())
+            .map(str::trim)
+            == Some(title)
+            && !caption.is_empty()
+            && !body.is_empty()
+        {
+            return format!("{title}\n\n{caption}\n\n{body}");
+        }
+    }
     let mut headings = HashSet::new();
     let mut replacements = false;
     let mut current = None;
@@ -4052,6 +4073,22 @@ mod derived_word_tests {
             revised_word_source(parent, "「対象」の本文を次の内容に差し替える。")
                 .contains("旧本文。")
         );
+    }
+
+    #[test]
+    fn complete_word_body_replacement_keeps_the_supplied_title_and_caption() {
+        let parent = "# Findings\n\nOld caption\n\nRetired paragraph.";
+        let revision = "Replace the internal review caption with the presenting author and affiliation below. Replace the entire body of R00 with the following revised body; omit figures and tables.\n\n# Findings\n\nNew author and affiliation\n\n## Replacement body\n\nRevised paragraph.";
+        let expected = "# Findings\n\nNew author and affiliation\n\nRevised paragraph.";
+        assert_eq!(revised_word_source(parent, revision), expected);
+        for incomplete in [
+            revision.replace("entire body", "first paragraph"),
+            revision.replace("New author and affiliation", ""),
+            revision.replace("Revised paragraph.", ""),
+            revision.replace("# Findings", "# Other"),
+        ] {
+            assert!(revised_word_source(parent, &incomplete).contains("Retired paragraph."));
+        }
     }
 
     #[test]
