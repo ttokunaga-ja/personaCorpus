@@ -7709,3 +7709,4 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-08	p20-investigative-journalist	b016	build-review	2	other	Music/Interviews/2025-12-05 - Quote readback.m4a	音声入力を利用できず実聴未了（Music/Interviews/2025-12-05 - Quote readback.m4a）。
 2026-12-08	p11-account-executive	b021	draft-review	0	D3	Documents/Accounts/JDH/Adoption/2026-08-26_Roster reconciliation.docx	「Roster and destination check」冒頭の「I found no duplicate seats.」は、前回判定で照合した5宛先の候補席キー範囲が現行原稿の表に無く、Janetの名簿も特定できないため、8月11日の部門別CSVと13日の集計で席数は確認できても40席の一意性を追検証できない。
 2026-12-08	p13-corporate-privacy-counsel	b020	build-review	2	V2	Documents/契約検討/Winslow/1月30日_Winslow保存起算日の引継ぎ結果.docx	第1頁の表題下にあるTDS-LG-202601-RPT-002版1.0の管理行に、型の成形手順と記入済み見本で求める確認者欄がない。河野は宛先に記載され、本文中での確認は1月23日の紙票CHK-001に関するもので、この報告書の確認者は原稿にも指定されていない。
+2026-12-08	p20-investigative-journalist	b016	coordinator	0	other	Documents/Desk-notes/Quote readback - filing notes.txt	統括の抜き取りで不合格

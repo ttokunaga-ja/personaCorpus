@@ -346,3 +346,17 @@
 - 2025-10-14 14:00–14:25 EDT、Leslie と Veronica が4日・6日の差を確認。台帳記入から完了までは記録上の区間として説明できるが、住人の待ち日数という図の扱いは取り下げる。
 - 2025-10-15 14:51 EDT、Leslie → Richard、Cc Veronica “Parkview item for Thursday”（新規便）。配布用メモ PDF（Word と同じ ACN-INV-20251015-MEM-001 v1.0）と起点別試算 XLSX を実添付。取り下げた図は配布しない。
 - 2025-10-16 14:00–14:22 EDT、Leslie・Veronica・Richard が編集会議で図を配布資料から外した状態を確認し、住宅記事の掲載は保留。Leslie は初回受付を裏付ける記録を同意のもとで確認する方法を準備し、Veronica は記録の欄と記事での表現を照合する。
+
+## 12月の記名引用の読み合わせ
+
+- 2025-12-05 14:00 EST、小ブースで Leslie Crawford が編集者役、Alicia Dawson が記者役。冒頭で二人が録音・作業用保管を了承。原音は4分36秒の一本で、逐語録の時刻は録音冒頭からの経過。
+- 6組の開始は機材棚 00:19、脇扉の台車 00:56、控えの用紙 01:36、掲示と当番表 02:18、箱の個数 03:00、引渡し時刻 03:46。いずれも編集部内の演習用に作った場面で、実際の取材・実在の情報源との対応はない。
+- 台車は Leslie “What did you see by the side door?”、Alicia “I saw two carts by the side door.”、Leslie “So they were clearing the hall for the inspection?”、Alicia “I don't know why the carts were there.” の順。質問と観察を記名引用例にし、後続の用途推測は編集者役、留保は記者役の発話として別に示す。
+- 掲示は Leslie “What happened after you saw the notice and the shift roster?”、Alicia “They moved it after lunch.”、Leslie “Who moved which one?”、Alicia “I couldn't tell from where I was.” の順。行為者・対象のどちらも特定できず、午後の変化に気づいたことと未特定の範囲だけを要約にする。
+- 12月8日の印刷用逐語録と書き込みスキャンは ACN-INV-20251208-MEM-001 v1.0。聞き手用メモ ACN-INV-20251209-MEM-001 は Leslie の12月9日 v0.1 と Alicia の12月10日赤字 v0.2。
+- 12月10日15:00の机上読みは Leslie、Alicia、Veronica。台車は質問と役名を戻すと帰属を追えたが、掲示は質問を戻しても読み手が別の対象を思い浮かべた。2組だけを Danielle に12日送付し、15日中に助言を求めた。
+- 12月16日14:30の読み合わせは Leslie、Alicia、Veronica、Richard。Richard が2例だけの編集部内配布を認め、17日に Alicia が語句と利用範囲、Veronica が紙面の帰属を確認。共有 Word と PDF は ACN-INV-20251217-MEM-001 v1.0。
+- 二人の了承は原音・逐語録の作業用保管、Danielle への2組の文字での照会、二人が確認した共有版の編集部内利用まで。音声・逐語録の転送、記事や外部向けの転用、相談の往復の共有は行わない。
+- 件名 “A December quote readback” は①12月1日09:24 Leslie → Alicia、②12月2日10:12 Alicia → Leslie（①を引用）。②は12月5日の録音と利用範囲の了承。
+- 件名 “Two readback exchanges for your review” は①12月12日09:16 Leslie → Danielle、②12月15日13:08 Danielle → Leslie（①を引用）。①は Two exchanges for Danielle.docx（ACN-INV-20251211-MEM-001 v1.0）を実添付し、②は添付なし。
+- 件名 “Quote readback handout and use” は12月17日15:12 Leslie → Richard、Veronica、Alicia、Keith。2025-12-17 - Quote readback handout.pdf を実添付する。

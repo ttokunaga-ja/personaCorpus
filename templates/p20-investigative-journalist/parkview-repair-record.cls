@@ -36,6 +36,8 @@
     \rowcolor{ParkviewTint} \textcolor{ParkviewGreen}{\textbf{Prepared by}} & \multicolumn{3}{l@{}}{#4}\\
   \end{tabularx}}\par\medskip}
 
+% Use the longtable row terminator so its rules follow the rows across pages.
+\newcommand{\ParkviewEndEntry}{\tabularnewline\hline}
 \newenvironment{ParkviewEntries}{%
   \renewcommand{\arraystretch}{1.35}%
   \setlength{\LTleft}{0pt}%
@@ -44,7 +46,7 @@
   \begin{longtable}{@{\hspace{.06in}}>{\raggedleft\arraybackslash}p{.35in}@{\hspace{.18in}}%
     >{\raggedright\arraybackslash}p{1.35in}%
     >{\raggedright\arraybackslash}p{1.2in}%
-    >{\raggedright\arraybackslash}p{3.12in}@{\hspace{.06in}}}
-    \rowcolor{ParkviewTint}\textbf{No.}&\textbf{Entry date}&\textbf{Entry type}&\textbf{Repair record}\\
+    >{\raggedright\let\\\ParkviewEndEntry}p{3.12in}@{\hspace{.06in}}}
+    \rowcolor{ParkviewTint}\textbf{No.}&\textbf{Entry date}&\textbf{Entry type}&\textbf{Repair record}\tabularnewline
     \hline\endhead
-}{\hline\end{longtable}}
+}{\end{longtable}}
