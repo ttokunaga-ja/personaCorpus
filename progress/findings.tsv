@@ -7669,3 +7669,17 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-08	p11-account-executive	b021	build-review	2	V2	Desktop/JDH callback timing trial.pptx	2枚目の表上に「Card before the callback:」が復元されたが、3枚目の「Conclusion:」段落はTable型のキャプション欄を使わず、左端位置と文字サイズが異なる独立した18 ptのテキスト枠に置かれている。
 2026-12-08	p04-ml-research-engineer	b017	build-review	0	V1	Documents/長文点検記録分類/Cost-discussions/Matched input timing conditions.xlsx	Pass reconciliation の E6:H17 は整数表示（#,##0）で、原稿の「秒を丸めずに記録」に反する。検証用コピーの実行順2（7行目）に 4.2、6.2、41.9 秒を入れると、合計の計算値は 52.3 秒だが印刷2ページ目には 4、6、42、52 と表示される。前回指摘の Scope の値 F4 は型と同じ Record Value になり、余白と縦中央揃えは解消を確認。
 2026-12-08	p11-account-executive	b021	build-review	0	V2	Desktop/JDH callback timing trial.pptx	2枚目の「Card before the callback:」は表示され、3枚目の「Conclusion:」はTableのキャプション欄に入ったが、欄の上端と高さを型の6.22・0.44インチから4.90・1.55インチに変更し、文字も型の14 ptから16 ptに上書きしている。
+2026-12-08	p08-product-manager	b017	draft-review	0	D3	Documents/オルタ拠点ボード/依存と延期/2026-01-08_拠点ボードの締め合わせ.xlsx	「初回突合」の10:05と10:12は「対象行も一致」とするが、前回の合格根拠だった画面側・元表側の行キー控えが現稿に無く、10:16の締め後追加行M06も特定されず、参照先の10月の机上確認は比較手順のみで1月8日の実際の行の対応を裏づけられない。
+2026-12-08	p08-product-manager	b017	check	0	duplicate	Pictures/Flows/2026-01-13_拠点ボード再読込後の一覧.png	identical normalized shingles: Pictures/Flows/2026-01-13_拠点ボード常設範囲の一覧.png
+2026-12-08	p08-product-manager	b017	check	0	duplicate	Pictures/Flows/2026-01-13_拠点ボード常設範囲の一覧.png	identical normalized shingles: Pictures/Flows/2026-01-13_拠点ボード再読込後の一覧.png
+2026-12-08	p08-product-manager	b017	check	0	duplicate	Pictures/Flows/2026-01-13_拠点ボード解除直後の一覧.png	identical normalized shingles: Pictures/Flows/2026-01-13_拠点ボード常設範囲の一覧.png
+2026-12-08	p08-product-manager	b017	build-review	0	V2	Documents/オルタ拠点ボード/依存と延期/拠点ボード閲覧試験条件.docx	v1.0の1頁目、第2節「役割を替えた試験手順」の表で、前回はOF Table Headerの9pt太字およびOF Table Bodyの9ptだったが、現版は見出し3セル・明細全セルともNormalの10.5ptとなり、見出しの太字も消えている。
+2026-12-08	p08-product-manager	b017	build-review	0	V2	Desktop/2026-01-07_拠点ボードの役割切替_打合せ.pptx	全4枚の右下にある実ページ番号が、型の手順と前回の青緑（#006D77）から墨色（#263B40）に変わっている。
+2026-12-08	p08-product-manager	b017	build-review	0	V2	Library/CloudStorage/オルタ現場/2026-01-16_拠点ボードの営業回答範囲.pdf	1ページ目右上の用途ヘッダが、olta-extract.clsの営業配付指定および前回レンダリングの「営業向け配付資料」から「営業窓口向け社内配付」に変わっている。
+2026-12-08	p08-product-manager	b017	check	1	duplicate	Pictures/Flows/2026-01-13_拠点ボード再読込後の一覧.png	identical normalized shingles: Pictures/Flows/2026-01-13_拠点ボード常設範囲の一覧.png
+2026-12-08	p08-product-manager	b017	check	1	duplicate	Pictures/Flows/2026-01-13_拠点ボード常設範囲の一覧.png	identical normalized shingles: Pictures/Flows/2026-01-13_拠点ボード再読込後の一覧.png
+2026-12-08	p08-product-manager	b017	check	1	duplicate	Pictures/Flows/2026-01-13_拠点ボード解除直後の一覧.png	identical normalized shingles: Pictures/Flows/2026-01-13_拠点ボード常設範囲の一覧.png
+2026-12-08	p08-product-manager	b017	check	2	duplicate	Pictures/Flows/2026-01-13_拠点ボード再読込後の一覧.png	identical normalized shingles: Pictures/Flows/2026-01-13_拠点ボード常設範囲の一覧.png
+2026-12-08	p08-product-manager	b017	check	2	duplicate	Pictures/Flows/2026-01-13_拠点ボード常設範囲の一覧.png	identical normalized shingles: Pictures/Flows/2026-01-13_拠点ボード再読込後の一覧.png
+2026-12-08	p08-product-manager	b017	check	2	duplicate	Pictures/Flows/2026-01-13_拠点ボード解除直後の一覧.png	identical normalized shingles: Pictures/Flows/2026-01-13_拠点ボード常設範囲の一覧.png
+2026-12-08	p05-bi-data-analyst	b016	draft-review	0	D10	Documents/包装/雪輪切替/2025-05-07_雪輪切替_協議記録.docx	表題直下が「作成」「判断者：岡田 美代」「配布先：出席者」で終わり、Word型の管理欄に必要な記録の確認者・確認状況が欠けているため、前回判定で確認した「出席者へ確認依頼」を原稿から転記できない。
