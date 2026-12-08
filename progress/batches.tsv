@@ -340,9 +340,13 @@ p10-management-consultant	b016	2026-12-07	35	12	4	0	0	done	23852.66
 p16-clinical-researcher	b020	2026-12-07	28	6	4	0	0	done	21402.46
 p14-finance-controller	b021	2026-12-07	32	1	5	1	0	accepted	21965.74
 p18-manufacturing-quality-engineer	b018	2026-12-07	29	11	4	6	0	done	25654.10
-p05-bi-data-analyst	b016	2026-12-07	34	4	4	0	0	done	23721.86
+p05-bi-data-analyst	b016	2026-12-07	34	4	4	3	0	done	35373.08
 p06-life-science-researcher	b018	2026-12-07	29	4	8	2	2	accepted	27084.35
 p17-construction-project-manager	b016	2026-12-08	33	7	2	2	0	done	21405.03
 p15-recruiter-people-ops	b018	2026-12-08	32	4	13	0	0	accepted	22210.12
 p02-site-reliability-engineer	b020	2026-12-08	31	1	4	1	0	accepted	18479.22
 p01-software-engineer	b020	2026-12-08	26	5	4	2	0	accepted	19124.71
+p08-product-manager	b017	2026-12-08	31	3	7	0	0	done	20895.35
+p20-investigative-journalist	b016	2026-12-08	25	4	7	2	0	done	21458.12
+p04-ml-research-engineer	b017	2026-12-08	29	2	4	0	0	accepted	24389.97
+p11-account-executive	b021	2026-12-08	32	6	10	0	0	done	24704.26

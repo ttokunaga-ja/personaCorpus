@@ -1,0 +1,4 @@
+body_length_band,evaluation_records,reference_action_required,first_2048_misses,first_1536_last_512_misses,first_2560_misses,first_1536_last_1024_misses,miss_denominator
+<=2048,136,50,2,2,2,2,50
+2049-2560,92,34,7,3,1,1,34
+>=2561,252,96,28,14,23,8,96
