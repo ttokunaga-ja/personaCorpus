@@ -402,3 +402,26 @@
 - On Monday 30 March Daniel matches all three by service and dated UTC cutoff (the export's window end and the duty line's cutoff), zero minutes apart with no time conversion. The 06:00 UTC change of watch is a rota boundary and has no corresponding cutoff in this extract.
 - At 13:00 BST on 30 March Daniel, Andrew and Carys close the moved check. Daniel issues BRT-MT-20260330-001 v1.0 and its unchanged PDF and keeps the unedited UTC export with the duty records and paired labels in desk guidance.
 - “March duty review and cutoff evidence”, standalone 30 March 14:36 BST, Daniel → Anjali, Cc Andrew and Carys; attaches March duty review.pdf and the separate March watch reconciliation.csv.
+
+## March–May post-incident report checkpoint
+
+- Daniel Jennings and Anjali Shah meet privately on 1 June 2026 at 10:00 BST (09:00 UTC) under the objective agreed in BRT-MT-20260223-001. Count Daniel's required first reports once by Europe/London closure date, 1 March–31 May inclusive; use first formal issue UTC and the inclusive next-working-day cutoff at 17:00 UK local.
+- Bristol uses England and Wales bank holidays. The workbook calendar covers 1 March–1 June and includes 3 April Good Friday, 6 April Easter Monday, 4 May Early May bank holiday and 25 May Spring bank holiday. Source: GOV.UK, UK bank holidays (England and Wales).
+- Shared anonymous register values below are closure date → due date (17:00 UK local) → first formal issue UTC, all in 2026. The due-time offset is GMT through 28 March and BST from 29 March; all rows are on time except PR-K74.
+  - PR-F18: 6 March → 9 March → 9 March 11:42 UTC. PR-M53: 13 March → 16 March → 16 March 16:56 UTC. PR-Q26: 27 March → 30 March → 30 March 15:54 UTC.
+  - PR-L81: 2 April → 7 April → 7 April 15:10 UTC. PR-D42: 14 April → 15 April → 15 April 14:32 UTC. PR-V67: 24 April → 27 April → 27 April 15:58 UTC.
+  - PR-A35: 1 May → 5 May → 5 May 12:23 UTC. PR-T60: 12 May → 13 May → 13 May 16:00 UTC (exactly on time). PR-K74: 22 May → 26 May → 26 May 16:25 UTC. PR-N29: 28 May → 29 May → 29 May 12:52 UTC.
+- The 1 June morning cut has no qualifying closures on 29–31 May and no pending issues. March is 3/3, April 3/3 and May 3/4 on time; total 9/10 (90%), 5 percentage points below the March–August objective of at least 95%. The objective is assessed after August closes and the last applicable next-working-day deadline has passed.
+- BRT-PD-20260601-001 is Daniel's deadline workbook. BRT-MT-20260601-001 is Anjali's issued meeting record and its unchanged PDF. Daniel owns checking the named publisher's timed, explicit acceptance before leave, including when the remaining evidence is owned separately; if still unclaimed he raises it with Anjali before signing off.
+- Standalone “June checkpoint preparation”, 18 May 09:14 BST, Anjali → Daniel, no attachments. Standalone “June checkpoint figures”, 1 June 09:25 BST, Daniel → Anjali, attaches March to May report timings.csv only. Standalone “June checkpoint note for your file”, 1 June 11:24 BST, Anjali → Daniel, attaches June checkpoint record.pdf only.
+
+## Spring bank holiday report handover
+
+- The report represented privately as PR-K74 closed Friday 22 May at 13:55 UTC. Daniel saved a draft at 14:40 UTC and left BRT-NH-20260522-001 at 16:42 BST for Andrew as Tuesday 26 May duty recipient while Daniel was on leave. It gave the due time, the outstanding impact-evidence wording check and a suggested 26 May 15:00 BST check, with no named publisher or timed acceptance.
+- Andrew had received the duty note without committing to publish before Daniel went away. On 26 May he found publication unclaimed, took it on and made the first formal issue at 17:25 BST (16:25 UTC), 25 minutes after the 17:00 BST (16:00 UTC) deadline. Daniel returned 27 May and checked the distinction with Andrew.
+- “Tuesday report issue time” thread on 27 May BST: (1) Daniel → Andrew, 09:19, asks about first formal issue and ownership; (2) Andrew → Daniel, 10:06, “Re: Tuesday report issue time”, quotes (1) and confirms both points. Neither has attachments.
+
+## Duty read-through for report publication cover
+
+- Daniel leads a 1 June 14:30 BST practice with Andrew Cartwright and Carys Morgan using BRT-RB-20260601-001. The practice starts with one outstanding impact-evidence check on Friday and a Tuesday deadline of 17:00 BST (16:00 UTC); in the first pass Andrew offers the evidence check only and Carys spots the missing publisher, then Andrew explicitly accepts publication with the deadline and Daniel checks the reply.
+- Standalone “Report handover slides for duty”, 1 June 15:18 BST, Daniel → Andrew and Carys, attaches Report publication handover.pptx only. The exercise material omits the appraisal figures and report identifiers.

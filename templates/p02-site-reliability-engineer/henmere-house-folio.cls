@@ -21,14 +21,16 @@
 \else
   \pagestyle{plain}
 \fi
+\newcommand{\HenmereFolioIssuer}{Henmere House Accounts}
 \newcommand{\HenmereReference}{}
 \newcommand{\HenmereFolio}[5]{%
   \renewcommand{\HenmereReference}{#1}%
-  \hypersetup{pdftitle={Guest folio #1},pdfauthor={Henmere House Accounts}}%
+  \hypersetup{pdftitle={Guest folio #1},pdfauthor={\HenmereFolioIssuer}}%
   {\color{HenmereForest}\fontspec{Liberation Serif}\fontsize{32}{37}\selectfont Henmere House\par}%
   {\color{HenmereForest}\rule{\linewidth}{1pt}}\par
   {\Large Guest folio\par}%
   \textbf{Folio} #1\hfill\textbf{Issued} #2\par
+  \textbf{Issued by} \HenmereFolioIssuer\par
   \textbf{Guest} #3\par
   \textbf{Check-in} #4\hfill\textbf{Check-out} #5\par\medskip}
 \newcommand{\HenmereEntryHead}{%
