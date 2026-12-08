@@ -348,3 +348,22 @@
 - Apr 21 09:15 Justin → Melissa, “Forum abstract call”, starts a thread with the actual call PDF attached.
 - Slot thread: (1) May 7 11:26 Justin → Melissa, “Provisional Forum oral slot”, no attachment; (2) May 14 10:22 Melissa → Justin, “Re: Provisional Forum oral slot”, quotes the offer, accepts it and attaches only the actual 420-word R01 PDF.
 - May 14 14:48 Justin → Melissa, “Forum receipt CMRF-26-041”, is a separate acknowledgment of PDF receipt and oral acceptance with no attachment. May 16 10:06 Melissa → Robert and Lauren, Cc Anthony, “Forum oral slot confirmed”, is a new internal notice without attachments. The program schedule and projection details remain pending.
+
+## June exchange — booking, split preparation and repeat authorization
+
+- All June 2025 times are Philadelphia EDT (UTC−04:00). The June 2 booking sheet BCE-CE-2025-TBL-021-R00 sets June 16 at 15:00 for the paper check and June 17 at 09:00–11:00 for Lauren Brooks's initial reader block.
+- June 16, 15:00–15:20, Melissa Watkins, Patricia Jensen and Lauren check the separate prep date, sample label and source-row fields (BCE-CE-2025-MIN-021-R00). Lauren adds the round to the observation-sheet cover and retains separate planned and actual times.
+- Patricia's initial prep scans are BCE-CE-2025-LAB-021-R00 (June 12, J12-01–15) and BCE-CE-2025-LAB-022-R00 (June 13, J13-01–15). Within each date, the row blocks follow 24, 48, 72 h in order, five labels per block in ascending suffix order.
+- Lauren's initial observation sheet is BCE-CE-2025-LAB-023-R00, MX-250617; planned group times in interval order 09:00/09:40/10:20 and observed times 09:06/09:43/10:24. The June 17 review workbook is BCE-CE-2025-TBL-022-R00.
+- Melissa's June 18 scope draft BCE-CE-2025-REV-021-R00 proposes 72 h alone as an option. Robert's marked copy retains R00 and asks about all three groups; June 19 at 10:15–10:45 Robert, Melissa, Patricia and Lauren agree to all three groups, 10 labels each (BCE-CE-2025-MIN-022-R00).
+- Robert authorizes the one repeat in BCE-CE-2025-DEC-021-R00, issued by Melissa June 19 at 13:18: June 23 preparation, June 26 reader block 09:00–11:00, original records retained. This authorization settles the scope of the repeat.
+- Independent messages: June 3 09:28 Melissa → Lauren and Patricia, “June 17 reader booking” (booking XLSX attached); June 19 13:42 Melissa → Patricia and Lauren, Cc Robert, “June 26 repeat authorization” (approval PDF attached).
+
+## June exchange — source handoff and measured findings
+
+- Patricia's June 23 prep scan BCE-CE-2025-LAB-024-R00 holds J23-01–30 in 24/48/72 h blocks of ten, ascending sample suffix within each block. Lauren's June 26 observation scan BCE-CE-2025-LAB-025-R00 is MX-250626; planned group times 09:00/09:40/10:20, observed 09:03/09:42/10:21.
+- Each June reader CSV has one header then 24 h at rows 2–11, 48 h at 12–21, 72 h at 22–31, ascending suffix within each block. Carry measurement round, measurement date, interval (h), sample ID and concentration (ng/mL). June 2025 records retain all 30 readings from each round.
+- For authoring the June source CSVs, the existing `sources/p06-life-science-researcher/Documents/Medium-exchange/June exchange readings extract.csv.md` fixes 10 initial 72 h values and all 30 repeat values by round and Original_output_row. The extract is a September 2026 record; keep only June source references in the June documents.
+- Lauren's source index BCE-CE-2025-TBL-023-R00 has 60 round–label rows for 30 reused labels. MX72-06 is output row 27 in each CSV: MX-250617 → June 13 / J13-11 / LAB-022-R00; MX-250626 → June 23 / J23-26 / LAB-024-R00.
+- June 26 13:39 Lauren → Melissa, Cc Patricia, “June exchange source records”, starts a new handoff thread with both original reader CSVs, the TBL-023-R00 XLSX and the two observation-sheet PDFs attached.
+- The repeat review is BCE-CE-2025-TBL-024-R00. June 27 at 10:30–11:00 Melissa, Patricia and Lauren verify the two source routes and record both 72 h CVs of 21.0% (BCE-CE-2025-MIN-023-R00). The June findings BCE-CE-2025-REV-022-R00 have the same content in Word and PDF; the cause of the spread and next-cycle scope remain open.
