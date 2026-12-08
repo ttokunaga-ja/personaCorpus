@@ -500,3 +500,30 @@
 - 「年末案内の停止3件について」12日10:51 高田→武田（Cc平野）、新規、回答書PDFと受付順集計XLSXを添付。
 - 「年末案内の末尾差替え」15日10:17 武田→松井（Cc小山・高田）、新規、差替え文DOCXを添付。期限は16日12:00。
 - 「本日の年末案内の停止受付説明」16日11:22 武田→営業の案内担当・小山・高田・平野、新規、受付手元票PDFを添付。
+
+## 2026年1月のWinslow保存起算日の照合と合意
+
+- 対象はWinslow Records Servicesと東都（Toto Document Data Services）の通常保存の起算条件。2025年7月の第18条の削除証明・終了報告、Fairviewの照合完了通知に基づく起算、2024年11月の取込工程の適用範囲はこの合意の対象外。
+- 契約本文は13.1 取込作業控え（業務終了・30暦日）、13.2 契約単位の品質集計（契約終了・90暦日）、13.3 再処理照合控え（業務終了・60暦日）の3箇所。
+- 別紙Annex AはA.2 作業用画像（業務終了・30暦日）、A.3 契約期間中の月次受領集計（契約終了・90暦日）、A.4 差戻し票の控え（業務終了・60暦日）の3箇所。
+- 作業説明Work DescriptionはWD 4.1 取込の一時出力（業務終了・30暦日）、WD 4.2 再取込結果の照合票（業務終了・60暦日）、WD 4.3 月次品質集計（契約終了・90暦日）の3箇所。
+- 英文は業務終了を “the date the relevant services end”、契約終了を “the date this Agreement expires or is terminated” とする。起算日はそれぞれの終了の当日、翌日を第1日とし、末日は起算日＋所定の暦日数。
+- Andreaの文書WR-202601-CL-001 Rev A（1月7日）は英語の条件を提示。Rev B（19日）は9箇所と日数を維持し、A.2とWD 4.3の起算事由と日数の数え方を明記した通話用の案。A.2のRev Bは “Retain working images for 30 calendar days after the date the relevant services end.” とする。
+- WD 4.3のRev Bは “Retain monthly quality summaries for 90 calendar days after the date this Agreement expires or is terminated.” とする。両箇所の旧和文はA.2が契約終了、WD 4.3が業務終了と逆。訂正したのはこの2箇所の和文で、残る7箇所と全9箇所の日数は据置き。
+- 途中終了例は業務終了1月9日／契約満了1月23日、満了継続例は両方1月23日（いずれも2026年の適用例）。業務終了は責任者の終了記録、契約側は終了・満了を示す契約記録で確かめ、根拠が欠ける側の起算日は空欄とする。
+- A.2／WD 4.2／WD 4.3の正しい末日は、途中終了例で2月8日／3月10日／4月23日、満了継続例で2月22日／3月24日／4月23日。途中終了例に旧訳を当てるとA.2は2月22日（14日遅い）、WD 4.3は4月9日（14日早い）。満了継続例では旧訳でも日付は一致する。
+- TDS-LG-202601-REV-001は6日の草稿版0.1、14日の高田赤字版0.2、22日の購買用対応和文版1.0。1月13日の法務試算はCMP-001版1.0（9箇所×2例、日付差が出たのは2行）、23日の購買用適用例はCMP-002版1.0（代表3箇所×2例）。
+- 1月21日15:00〜15:35、高田・AndreaがRev Bの9箇所と二例を通話で読み合わせ、英文の起算事由と期間を合意した。同日16:39の英文返信で確認。22日の英文合意控えはTDS-LG-202601-RPT-001版1.0で、署名済み契約の記録とは分ける。
+- 1月23日11:00〜11:20、河野・高田が訂正2箇所と二例を紙票TDS-LG-202601-CHK-001版1.0で確認し、購買への共有を確認。26日に高田が村田へ対応和文・読み方・適用例を送り、村田は29日に参照先の差替えと旧訳の転記先が残っていないことを連絡した。
+
+### Winslow保存起算日の照会・確認メール
+
+- 時刻はすべてJST。高田は minako.takada@toto-document.example、Andreaは andrea@winslow-records.example、村田は koichi.murata@toto-document.example。
+- 1月7日15:16「Retention wording for review」Andrea→高田、新規、WR-202601-CL-001 Rev A DOCX添付、14日までの照合を依頼。1月19日15:21「Retention wording for the readback」Andrea→高田、新規、同番号のRev B DOCX添付。
+- 「Two retention triggers」①1月14日15:10 高田→Andrea、②1月15日16:12 Andrea→高田（Re:、①の質問を引用）。いずれも添付なし。
+- ①のMessage-IDは <144e0660-2b00-4be9-a288-dc41975f870e@toto-document.example>、②は <4f9fda58-9219-43ba-b470-6689e7fa7feb@winslow-records.example>。②のIn-Reply-ToとReferencesは①の値。
+- 「Retention wording readback」①1月21日16:03 高田→Andrea、②同日16:39 Andrea→高田（Re:、①の起算条件を引用して同意）。いずれも添付なし。
+- ①のMessage-IDは <5598fc90-514f-49a4-8af8-5008b80a0a8f@toto-document.example>、②は <08f28fc5-fdc0-48b9-a93e-d1f2c222a7ac@winslow-records.example>。②のIn-Reply-ToとReferencesは①の値。
+- 1月26日10:36「Winslow保存条項の対応和文と適用例」高田→村田、新規。REV-001版1.0 DOCX、INS-001版1.0 購買用PDF、CMP-002版1.0 適用例XLSXを添付。旧訳の転記先があれば29日までに連絡を依頼。
+- 「Winslow手配控えの業務終了欄について」①1月28日10:23 村田→高田、②同日14:12 高田→村田（Re:、①の照会を引用）。いずれも添付なし。
+- ①のMessage-IDは <b510c532-cada-4e30-a5ed-bea1eccce568@toto-document.example>、②は <cc2a1eab-3593-4d8f-a6db-a49d3e0d98db@toto-document.example>。②のIn-Reply-ToとReferencesは①の値。

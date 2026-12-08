@@ -16,6 +16,8 @@
 | 英文移管条項案・削除報告書 | Fairview Document Transfer Ltd、Catherine Simmonsから東都へ。移管後の保存条項案と、削除報告・証明範囲の提出 | `fairview-transfer-record.docx` | A4縦、表紙なし。段違いの転送マークと英文社名、紺の題、琥珀色の上罫、証明明細の罫線表、英文頁番号 |
 | 方針説明・確認手順・紙の確認票 | 東都文書データサービス、高田から河野・関係部署へ。方針説明と手順の配布、担当引受けや再審査の原紙 | `toto-review-sheet.cls` | A4縦、文書照合ロゴ・紫灰色の見出し、銅色のヘッダ罫線。表を使うときは続頁にも列見出しと頁番号 |
 | 保存目的の棚卸し 会議論点表 | 同社、高田から藤本・関係部署へ。原記録を参照する業務と時点、期限判断に必要な根拠、照会先の確認事項を配布 | `toto-retention-issues.cls` | A4縦、共通ロゴと罫線。4列の表見出しを繰り返し、フッタに法務部・保存目的の棚卸し・頁数 |
+| 英文保存条項案 | Winslow Records Services、Andrea Powellから東都へ。本文・別紙・作業説明に対応する保存起算日の英文を提示 | `winslow-contract-draft.docx` | Letter縦、表紙なし。深青と緑青の背表紙ロゴと緑青罫、深青の題、英文フッタと自動頁数 |
+| 英文合意控え | 東都文書データサービス、高田がAndreaと確認した対象と英文・適用条件を保存 | `toto-agreement-record.cls` | 東都のA4縦、文書照合ロゴと銅罫。英文社名・管理欄・法務部名・頁数 |
 | 英文再委託先追加通知 | Winslow Records Services、Andrea Powellから東都へ。文書処理を支援する再委託先の追加を通知 | `winslow-subprocessor-notice.cls` | Letter縦、左上の3本のファイル背表紙と社名、青の大見出し、緑青の横罫。下部に英文社名と頁数 |
 | 英文工程説明・訂正作業明細 | Winslow Records Services、Andrea Powellから東都へ。通常の引渡しと再処理の戻し先を説明し、発注範囲の変更を明細で伝える | `winslow-work-scope.cls` | WinslowのLetter縦用紙。深青の題、緑青の横罫、番号・版と発行情報。明細は深青の白抜き見出しを続頁に繰り返す |
 | 契約論点書・条項の比較意見 | はるか契約コンサルティング合同会社、菅原美江子から高田へ。再委託先の事前承認や委託終了時の証明条項について助言 | `haruka-contract-issues.cls` | A4縦、右上に向かい合う角括弧と社名、明朝体、臙脂の題と黄土の節目印。下部に細罫と頁数 |
@@ -30,7 +32,7 @@
 
 - 自社：重ねた2枚の文書枠と照合のチェック、社名の文字。主色は紫灰色 `563F58`、補助は銅色 `B28B65`、本文は墨 `302F33`。集計の淡色 `EEE8EE` は主色の濃淡。白い業務用紙に小さいロゴを置き、法律事務所風の装飾表紙は付けない。
 - 宮坂・野田：円内の天秤と事務所名。青灰色 `40566E` と本文の墨 `302F33`。天秤は抽象図形であり、実在の資格章ではない。自社とロゴ・書体・主色を分ける。
-- Winslow：3本の背表紙と英文社名。深青 `234B69`、緑青 `16736C`、本文 `252E35`。欧文は `Liberation Sans`。
+- Winslow：3本の背表紙と英文社名。深青 `234B69`、緑青 `16736C`、本文 `252E35`。欧文は `Liberation Sans`。Wordの和文は `Noto Sans CJK JP`。
 - はるか契約コンサルティング：向かい合う角括弧と社名。臙脂 `713539`、黄土 `AE7849`、本文 `342D29`。日本語は `Noto Serif CJK JP`、欧文は `Liberation Serif`。
 - 大和田文書保管：積み重ねた保管箱の線画と社名。深緑 `284E3C`、淡緑 `E5ECE5`、本文 `282D2A`。日本語は `Noto Sans CJK JP`、欧文は `Liberation Sans`。
 - 高瀬労務相談室：小さな吹き出しと室名。青 `29586E` をロゴの線・題・見出し・フッタに、淡青 `E8F1F5` をロゴの地と表見出しに、墨 `253239` を本文と発行情報の値に使う。日本語は `Noto Sans CJK JP`、欧文は `Liberation Sans`。所見番号は `TKR-YYYYMM-ADV-連番3桁`。発行月と実番号は計画に従う。
@@ -38,7 +40,7 @@
 - 自社Officeは日本語・欧文とも `Noto Sans CJK JP`、宮坂・野田のWordは日本語・欧文とも `Noto Serif CJK JP`。TeXは日本語 `Noto Sans CJK JP`、欧文 `Liberation Sans`。既定Normal、見出し、表、入力用管理セルにも実設定し、Officeテーマのフォントと主色も設定した。
 - Wordは社名ヘッダと組織・部門／用途・自動頁番号のフッタ。Excelは社名上段と社名・法務部・頁数の印刷フッタ。PPTXはマスター上のロゴ・社名・罫線・部門表記。東都のTeXは社名ヘッダと部門・現在頁／総頁のフッタ、案件名は文書ごとに指定できる。
 - 自社文書番号は `TDS-LG-YYYYMM-用途-連番3桁`。用途は `REV` 判断資料、`CON` 相談記録、`INS` 指示・配布手順、`RPT` 報告、`REQ` 申出、`REG` 台帳、`CMP` 比較表、`BRF` 会議資料、`CHK` 紙の確認・承認票。外部回答は `MN-YYYYMM-ADV-連番3桁`。実番号は計画で割り当て、草稿・確定版・Officeから保存したPDFは同番号と版で追跡する。メール・個人メモに無理に番号を付けない。
-- 外部通知・論点書・返却帳票は発行元の番号を使う。Winslowは `WR-YYYYMM-用途-連番3桁`（`SPN` 追加通知、`FLW` 工程説明、`SCH` 作業明細）、菅原の論点書は `HCC-YYYYMM-ISS-連番3桁`、大和田の返却帳票は `OW-YYYYMM-RTN-連番3桁`。
+- 外部通知・論点書・返却帳票は発行元の番号を使う。Winslowは `WR-YYYYMM-用途-連番3桁`（`SPN` 追加通知、`FLW` 工程説明、`SCH` 作業明細、`CL` 条項案）、菅原の論点書は `HCC-YYYYMM-ISS-連番3桁`、大和田の返却帳票は `OW-YYYYMM-RTN-連番3桁`。
 - 紫灰色と銅色の文書照合ロゴを使う。p14の深緑の木材ロゴ、p03の赤茶の配送矢印、p18の青緑の寸法枠とは配色と形が異なる。
 
 ## Wordの成形
@@ -304,17 +306,28 @@ Fairview案件の法務共有用の合意条件要旨と、3月18日の紙の点
 - **PowerPoint**　BRF番号・版・日付・作成者を表紙に入れる。本文は受付時の記録、2段は初回連絡前後の対応、表は3件の取扱い、図は受付から予定更新と除外確認までの順を示す。初回連絡後の行では更新した版と松井の返信を照合する段階を示す。
 - **メール・図・板書・保存HTML**　松井の差替え受領は、差替え版と受領の事実が追えるJSTのEMLで保存し、先行連絡のMessage-IDを返信ヘッダに使う。PNGは受付、連絡時刻との照合、予定の更新を結び、連絡後の分岐に差替え受領確認を置く。JPGは説明時に残した手書き板書の写真とし、時刻照合と分岐が読めるようにする。HTMLは法務部の保存ページとして、題・発行部署・掲載日と「受付で控えること」「向陽への連絡後に受けたとき」「確認結果の戻し先」を載せる。記載には受付符号を使用し、個別の連絡先は載せない。
 
+## 2026年1月のWinslow保存起算日の照合
+
+契約本文・別紙・作業説明の9箇所をまとめて照合し、途中終了と契約満了まで継続した2例で起算日を検算する。1月21日にAndreaと確認した英文、訂正した2箇所、村田に渡す対応和文と適用例は、計画と原稿で指定された版を参照する。2025年7月に扱った第18条の証明条件とFairviewの書面通知日は別案件の記録にとどめる。
+
+- **東都の和英対照赤字**　`toto-review.docx` の4節を「照合の対象」「終了日の定義と試算前提」「和英対照と訂正箇所」「購買への引継ぎ」に変更する。「Wordの成形」の題・REV管理欄を入れ、`TD Table` の「参照箇所／英文／対応する和文」の3列を35／64／65mmで組む。原稿で取り消した語句に `TD Redline` の赤と取り消し線を適用し、差替え語句を同じセルに別段落で示す。訂正対象外の対応も残す。見出しは続頁に繰り返し、長い行は割付に合わせて高さを伸ばす。
+- **Winslowの英文案**　`winslow-contract-draft.docx` を開き、`Title` 25ptと `Winslow Record` 10ptで「Reference／Revision」「Issued／Prepared by」「Prepared for」を先頭の節の前へ入れる。番号は `WR-YYYYMM-CL-連番3桁`、英文日付は `21 January 2026` の形式。既存の3節「Draft wording」「Retention start dates」「Points for confirmation」に適用範囲、対応する条文、相手に確認を求める内容を原稿に従って記す。Normal 11pt、Heading 1は14pt、Heading 2は11pt。テーマと既定にもWinslowの青・緑青・墨、欧文Liberation Sans、和文Noto Sans CJK JPを設定した。表が要るときは `Winslow Schedule` を選択し、見出しを `Winslow Table Header`、明細を `Winslow Table Text` にする。Letterの本文幅165.9mmに対し3列なら30／58／76mmを起点に、先頭列の数字は右、次列の文字は左に揃える。左右各6ptのセル余白を保ち、見出しの繰返しと明細行単位の改頁を設定する。参照箇所は文字列として扱う。全頁に発行組織と現在頁／総頁が出る。
+- **起算日試算**　`toto-decision-comparison.xlsx` を「Excelの成形」に従って別名保存し、表題を「Winslow 保存起算日試算」にする。A6:H6は「No.／参照箇所・例／適用する起算条件／業務終了日／契約終了日／起算日／和英照合／照合根拠」、列幅は `11, 27, 22, 17, 17, 17, 16, 40`。Aに `TD Number`、B・C・Gに `TD Text`、D〜Fに `TD Date`、Hに `TD Note`。両終了日は実日付を入力し、Cの指定に対応するDかEの日付をFで参照する。例えば7行目は `=IF(AND(C7="業務終了",ISNUMBER(D7)),D7,IF(AND(C7="契約終了",ISNUMBER(E7)),E7,""))`。未確定の入力は空欄を維持する。Gに訂正の要否を原稿に従って記す。集計が必要なら明細直後にB/Cの「試算行数」とAの `COUNT`、E/Fの「訂正行数」とGの「要訂正」の `COUNTIF` を置き、`TD Total` のラベル左寄せ・数値右寄せ・インデント1を適用する。複数の例を同じ箇所に試した場合、この集計が数えるのは行。印刷範囲を集計まで延ばし、フィルタは明細まで、行高42ptを起点に根拠欄が折り返せる高さに調整する。短い見本と続頁見本を再計算して、二つの終了日を入れ替えると起算結果が変わる箇所を確かめる。
+- **英文合意控え**　`toto-agreement-record.cls` を使う。プリアンブルで `\ReviewMatter{Winslow retention terms}`、本文先頭で `\AgreementHeading{題}{RPT文書番号}{版}{英文日付}{作成者}{相手先}` に値だけを渡す。`\ReviewSection` の「Scope reviewed」「Agreed wording」「Application examples」に1月21日の確認範囲、確認した英文、2例を入れる。東都の用紙に記録する英文控えで、発行・署名の扱いは原稿に従う。
+- **購買用の読み方・持出し用抜粋・紙票**　`toto-review-sheet.cls` に `\ReviewMatter{Winslow保存起算日}` を指定する。購買用はINS番号で「参照する版」「二つの適用例」「判断が分かれたときの戻し先」、持出し用は原稿の番号・版に従い抜粋元と読む順を明記する。河野の紙票はCHK番号で「確認する範囲」「訂正した箇所と適用例」「回覧確認」の各節を組み、内容のある原紙を `bin/scan` に渡す。回覧結果は原稿にある事実だけを載せる。
+- **MD・英文EML**　高田の用語メモは終了日ごとの英語・和訳と、契約本文等のどこを見るかをMarkdownに整理する。英文メールには実際に照合した範囲、送受信者・時刻・添付、返信時のMessage-ID参照を原稿に従って入れる。
+
 ## 見本と検証
 
-見本の番号・日付・時刻は印刷確認用。成果物の値は計画と原稿に従う。今回の作業フォルダの[見本](../../scratch/p13-corporate-privacy-counsel/b019/work/templates-0002/examples/)、[全頁画像](../../scratch/p13-corporate-privacy-counsel/b019/work/templates-0002/render/)、[頁数とExcelの検算結果](../../scratch/p13-corporate-privacy-counsel/b019/work/templates-0002/render-results.json)を参照。
+見本の番号・日付・試算値は印刷確認用。成果物の値は計画と原稿に従う。今回の作業フォルダの[見本](../../scratch/p13-corporate-privacy-counsel/b020/work/templates-0002/examples/)、[全頁画像](../../scratch/p13-corporate-privacy-counsel/b020/work/templates-0002/render/)、[頁数とExcelの検算結果](../../scratch/p13-corporate-privacy-counsel/b020/work/templates-0002/render-results.json)を参照。
 
 | 確認した型・用途 | 見本ファイル |
 |---|---|
-| 向陽の年末案内。1頁と続頁 | `koyo-year-end-notice.pdf`、`koyo-year-end-notice-continued.pdf` |
-| 向陽の既存依頼書 | `koyo-promotion-request.pdf` |
-| 東都の広報赤字と営業向け応答例 | `koyama-redline.docx`、`sales-reply-examples.docx` |
-| 東都の受付集計。短い照合根拠と、根拠欄の折返しで続頁になる場合 | `stop-request-register.xlsx`、`stop-request-register-continued.xlsx` |
-| 東都の営業説明会。表紙・本文・2段・表・図 | `sales-brief.pptx` |
+| 東都の和英対照赤字と続頁 | `winslow-bilingual-redline.docx`、`winslow-bilingual-redline-continued.docx` |
+| Winslowの英文案と続頁 | `winslow-contract-draft.docx`、`winslow-contract-draft-continued.docx` |
+| 起算日試算。2例と続頁の明細 | `winslow-retention-dates.xlsx`、`winslow-retention-dates-continued.xlsx` |
+| 東都の英文合意控えと続頁 | `toto-agreement-record.pdf`、`toto-agreement-record-continued.pdf` |
+| 東都の購買向け説明・持出し用抜粋・確認票の原紙とスキャン | `winslow-procurement-guide.pdf`、`winslow-readback-extract.pdf`、`winslow-kono-check.pdf`、`winslow-kono-check-scan.pdf` |
 
 OfficeとPDFの完成ファイルは、`bin/stamp --author "<原稿の作成者>" --date "<原稿の日付>" --timezone Asia/Tokyo <ファイル>` で内部属性を合わせる。更新者や初版日が異なるときは `--modified-by` と `--created` を指定する。
 
