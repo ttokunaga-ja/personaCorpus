@@ -122,6 +122,29 @@
 - 独立メールの順：①07-17 11:30 Michelle → Janet「JDH August renewal - terms for written acceptance」（`JDH annual renewal - August 2026.pdf`と`August renewal support plan.docx`を実添付）。
 - ②07-17 14:44 Janet → Michelle「JDH purchasing acceptance - August annual term」（`JDH August purchasing confirmation.docx`を実添付）。
 
+## 追加40席の部門申請と夜間組の差戻し
+
+- 2026年8〜9月の記録はDenverのMDT（Chicago側はCDTで1時間先）。追加候補40席は第1組の日中24席（Dispatch 14、Customer Care 10）と第2組の夜間16席（Field Operations 12、Billing 4）。既存480席は継続する。
+- Janetの08-11提出分は4部門4行。日中の候補宛先はDispatch HandoffとCallback Desk。Divyaは08-13に24席を照合可、夜間承認者が空欄の2部門行16席を1組として差戻し。申請／照合可／差戻し集計は HBC-JDH-20260813-ADP-01 v1.0。
+- 回答期限は08-24正午。Janetの購買確認 JDH-PO-20260824-01 v1.0 でCalebが夜間16席の責任と切替承認判断を引き受け、NoraはBillingの業務確認を担当。指名の確認で16席の照合は再開し、正式な切替判断は後日。
+- Divyaは08-26に重複なしの40席を練習前の名簿照合済みとした。Field Operations 12席は通常の夜間引継ぎ6と代理側候補 Night Relief 6。Billing 4席は Billing Exceptions。
+- 「JDH August seat requests」①08-11 09:12 Janet → Michelle・Divya（`JDH August seat requests.csv`を実添付）、②08-13 13:42 Michelle → Janet、Cc Divya（Re:、①の日中先行の質問を引用、`2026-08-13_Seat request tally.xlsx`を実添付）。
+- 08-24 10:04 Janet → Michelle・Divya「JDH night approver confirmation」は独立、`JDH night approver confirmation.docx`を実添付。
+
+## 昼夜別の現場練習と宛先の承認待ち
+
+- 同じJDH拠点で09-08 10:00に日中枠（Morgan・Renee・Janet・Divya・Michelle）、09-10 16:00に夜間枠（Caleb・Nora・Janet・Divya・Michelle）。日中2場面は宛先指摘なし。既存業務では現当番が案件を持ち、名前と時刻のある引受けの折返しで次当番に渡す。
+- 夜間場面は通常の引継ぎ・代理側への引継ぎ・交代直前の請求差戻し。通常6席は受領確認、Night Relief 6席は次当番の引受け人が不明で送信前停止、Billing Exceptions 4席は練習の送信ログはあるが受領折返し未確認。
+- 09-11にNight Relief・Billing Exceptionsの計10席を切替候補から除外。残る候補30席は日中24＋通常の夜間6。例外表 HBC-JDH-20260911-ADP-01 v1.0 の確認担当はNight ReliefがCaleb、Billing ExceptionsがNora。
+- 09-16 10:00にJanet・Caleb・Nora・Divya・Michelleが振返り。09-24正午までにCalebは次当番本人の引受け、Noraは請求側の名前と時刻のある折返しを確認し、Janetを通してDivyaに渡す。
+- 09-24 09:20のNoraの受領折返し1件をBilling Exceptions 4席の現場根拠にして候補へ戻す。Night Relief 6席は次当番の指名のみで本人の引受けが未着のため除外継続。
+- 09-25の承認待ちは日中組24＋夜間組10＝34席、追加割当0。承認待ち表は HBC-JDH-20260925-ADP-01 v1.0。
+- 日中組はJDHの書面承認と引渡しを先に行い、夜間組はその後にCalebが別に判断する。09-29時点で承認の返送・Night Reliefの引受けは未着。追加割当・切替日は未確定。
+- 現場説明 HBC-JDH-20260903-BRF-01 v1.0 と審査説明 HBC-JDH-20260928-BRF-01 v1.0 は、それぞれ投影版と配布PDFが同版。観察票 HBC-JDH-20260909-WRK-01 v1.0 は印刷原紙と書き込み済みの紙控え。
+- 09-03 14:18 Michelle → Caleb・Nora・Morgan・Renee、Cc Janet・Divya「JDH September shift rehearsals」は独立、`JDH night field briefing.pdf`を実添付。
+- 「JDH two destinations to check」①09-11 10:16 Michelle → Janet・Caleb・Nora、Cc Divya（例外表XLSXを実添付）、②09-24 10:18 Janet → Michelle・Divya、Cc Caleb・Nora（Re:、①の照会を引用、`JDH billing callback check.csv`を実添付）。
+- 09-28 13:12 Michelle → Janet・Caleb、Cc Divya「JDH September approval packet」は独立、`JDH release review.pdf`と`2026-09-25_Approval queue.xlsx`を別々に実添付。
+
 # Aldridge Service Group
 
 時刻は Denver 現地時刻（America/Denver。2024-11-03の切替前は MDT、切替後は MST）。Ahmed Farouk は Aldridge Service Group の事業企画責任者（`ahmed@aldridge-service.example`）。Halstead の Allison Kim、Marisol Torres、Jonathan Salgado はそれぞれ `allison`、`marisol`、`jonathan` @ `halstead-branch.example`。

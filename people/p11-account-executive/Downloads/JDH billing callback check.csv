@@ -1,0 +1,5 @@
+candidate_seat_key,destination,receipt_callback_id,receiving_person,callback_date,callback_time_MDT,destination_check,note
+BE-01,Billing Exceptions,BC-0924-01,Nora Webb,2026-09-24,09:20,Pass,Same callback applies to all four seats; one event
+BE-02,Billing Exceptions,BC-0924-01,Nora Webb,2026-09-24,09:20,Pass,Same callback applies to all four seats; one event
+BE-03,Billing Exceptions,BC-0924-01,Nora Webb,2026-09-24,09:20,Pass,Same callback applies to all four seats; one event
+BE-04,Billing Exceptions,BC-0924-01,Nora Webb,2026-09-24,09:20,Pass,Same callback applies to all four seats; one event
