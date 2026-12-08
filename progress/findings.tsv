@@ -7514,3 +7514,47 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-07	p06-life-science-researcher	b018	build-review	1	V2	Desktop/Exchange repeat scope - draft.docx	1頁目のEvidence for the scope discussion表はBennett Evidence、白字、横罫、数値右揃え、行分割禁止に修正されたが、見出し5セルに直接指定された背景色が型・見本のアイリス #765387 と異なる #70527F で、レンダリングでもこの色で出ている。
 2026-12-08	p06-life-science-researcher	b018	coordinator	0	other	Documents/Correspondence/2025-06-10_Shared binder clips.eml	統括の抜き取りで不合格
 2026-12-08	p06-life-science-researcher	b018	coordinator	0	other	Pictures/Cultures/2025-06-17_Exchange observation.jpg	統括の抜き取りで不合格
+2026-12-07	p05-bi-data-analyst	b016	build-review	0	V3	Documents/営業会議/2025/05/2025-05-07_雪輪包材切替の採否.pptx	4枚目の費用感度図で、縦軸2,000円／箱の水平グリッド線が「100箱・1,200円」ラベルの文字上部に重なっている。前回指摘した3点のラベルと対応する引出線はすべて確認できた。
+2026-12-07	p17-construction-project-manager	b016	draft-review	0	D4	Pictures/汐葛休憩棟改修/2025-05-09/X3-Y2_休憩室3の戸口.jpg	ファイル名のX3-Y2が示す室3の通行用戸口は5月の計画・台帳に合うが、2月6日現況図ZP-001 Rev0の撮影位置③は同じ廊下側の通行用出入口をX3-Y1と記しており、両記録の位置の差を説明する記載がない。
+2026-12-07	p17-construction-project-manager	b016	draft-review	0	D4	Documents/汐葛休憩棟改修/設備試験/0519_停止影響_ZP-004 Rev0.pdf	模式平面と掲示候補欄が室3の通行用戸口をX3-Y2側とする一方、2月6日現況図ZP-001 Rev0の撮影位置③は廊下側の通行用出入口をX3-Y1と記しており、位置の差を解消する根拠が原稿にない。
+2026-12-07	p17-construction-project-manager	b016	draft-review	0	D10	Documents/汐葛休憩棟改修/設備試験/0528_立会い割付.xlsx	原稿10〜12行は坂本・和田を配布先とするだけで、工程表の管理欄G3に入れる帳票の確認者が特定できない。
+2026-12-07	p17-construction-project-manager	b016	draft-review	0	D10	Documents/汐葛休憩棟改修/設備試験/0530_試験日程の受領控え.xlsx	原稿10〜11行の管理情報には宛先の坂本・西村までしか示されず、明細E列は各書類の受領・確認先のため、書類照合表の管理欄G3に入れる受領控え自体の確認者が特定できない。
+2026-12-07	p17-construction-project-manager	b016	draft-review	0	D10	Desktop/0519_汐葛_午前枠の検討.xlsx	シート「午前枠」の管理欄に型が必須とするG3の確認者がない。本文の西村は検討相手としてのみ記載されている。F5・F6の重複は10分・0分と一致するが、根拠として挙げた5月16日の和田返信の原稿もなく、回答の文面を照合できない。
+2026-12-07	p17-construction-project-manager	b016	draft-review	0	D3	Documents/汐葛休憩棟改修/設備試験/0523_事前照合の担当整理.xlsx	明細番号4の「結果の置き場所」は「RF-001 Rev1 E06の負荷先欄」を指定するが、参照先E06には「回答・根拠」等の列しかなく、指定された負荷先欄が存在しないため結果の転記先を特定できない。
+2026-12-07	p17-construction-project-manager	b016	draft-review	0	D3	Documents/汐葛休憩棟改修/設備試験/0527_周知時刻の照合.xlsx	5〜8行目B列が時刻の直接の根拠とする田村の工程MS-SK-2025-SC-001 Rev1の原稿が所定パスになく、16:30の試験終了・復旧確認開始と17:00の停止終了予定を原稿までさかのぼって照合できない。C7の16:30は文面控えと一致し、D7の式は30分となる。
+2026-12-07	p17-construction-project-manager	b016	draft-check	1	source	Documents/汐葛休憩棟改修/設備試験/0519_停止影響_ZP-004 Rev0.pdf	/home/ttokunaga-ja/dev/github.com/ttokunaga-ja/personaCorpus/sources/p17-construction-project-manager/Documents/汐葛休憩棟改修/設備試験/0519_停止影響_ZP-004 Rev0.pdf.md: No such file or directory (os error 2)
+2026-12-07	p17-construction-project-manager	b016	draft-check	1	source	Pictures/汐葛休憩棟改修/2025-05-09/X3-Y2_休憩室3の戸口.jpg	/home/ttokunaga-ja/dev/github.com/ttokunaga-ja/personaCorpus/sources/p17-construction-project-manager/Pictures/汐葛休憩棟改修/2025-05-09/X3-Y2_休憩室3の戸口.jpg.md: No such file or directory (os error 2)
+2026-12-07	p17-construction-project-manager	b016	draft-review	1	other	Desktop/0519_汐葛_午前枠の検討.xlsx	判定なし
+2026-12-07	p17-construction-project-manager	b016	draft-review	1	other	Documents/汐葛休憩棟改修/設備試験/0523_事前照合の担当整理.xlsx	判定なし
+2026-12-07	p17-construction-project-manager	b016	draft-review	1	other	Documents/汐葛休憩棟改修/設備試験/0527_周知時刻の照合.xlsx	判定なし
+2026-12-07	p17-construction-project-manager	b016	draft-review	1	other	Documents/汐葛休憩棟改修/設備試験/0528_立会い割付.xlsx	判定なし
+2026-12-07	p17-construction-project-manager	b016	draft-review	1	other	Documents/汐葛休憩棟改修/設備試験/0530_試験日程の受領控え.xlsx	判定なし
+2026-12-07	p17-construction-project-manager	b016	draft-review	2	D4	Pictures/汐葛休憩棟改修/2025-05-09/X3-Y2_休憩室3の戸口.jpg	5月9日原稿とファイル名は廊下側の通行用戸口をX3-Y2とするが、2月6日現況図ZP-001 Rev0の撮影位置③は同じ通行用出入口をX3-Y1と記し、同日の写真原稿も通行口と室内の収納戸を別に描いており、通り芯の差を説明する記録がない。
+2026-12-07	p17-construction-project-manager	b016	draft-review	2	D4	Documents/汐葛休憩棟改修/設備試験/0519_停止影響_ZP-004 Rev0.pdf	「模式平面」のX3-Y2の室3通行用戸口と戸口脇の掲示候補は、2月6日現況図ZP-001 Rev0の撮影位置③で同じ廊下側通行口がX3-Y1とされている点と一致せず、参照先ZP-003 Rev0も戸口の交点を特定していない。
+2026-12-07	p17-construction-project-manager	b016	build-review	0	V2	Documents/汐葛休憩棟改修/設備試験/0513_既設表示と資料の照合欄.xlsx	「照合欄」シートの列見出しと4明細（A4:G8）に型の手順で指定されたオートフィルタがなく、印刷倍率も型の高さ自動から高さ1ページ固定に変わっている。
+2026-12-07	p17-construction-project-manager	b016	build-review	0	V2	Documents/汐葛休憩棟改修/設備試験/0527_周知時刻の照合.xlsx	「読み合わせ」の基準日G2は型の管理欄で実日付を入れる指定だが、2025-05-27が文字列で保存されている。
+2026-12-07	p18-manufacturing-quality-engineer	b018	build-review	0	V2	Desktop/BR-2410_工程不良率中間報告_宮崎さん赤字.docx	1ページ目の表題直下の管理欄に、工程検討（REV）の型と見本が求める「対象：BR-2410量産」がない。元草案の原稿・現物にも同欄がなく、返却版は原稿どおり元の管理欄・本文・仮の比較表を保持し、宮崎のWordコメント2件は指定箇所にある。
+2026-12-08	p18-manufacturing-quality-engineer	b018	build-review	2	V2	Desktop/BR-2410_工程不良率中間報告_宮崎さん赤字.docx	1ページ目の表題直下の管理欄に、工程検討（REV）の型の説明と見本が求める「対象」欄（この文書ではBR-2410量産）がなく、前回指摘は未解消。元草案の原稿と現物にも同欄がなく、返却版は原稿指定どおり元の管理欄・本文・仮の比較表を保持し、比較表と「工程別原因と次の確認」に宮崎のWordコメント2件が付いている。
+2026-12-08	p18-manufacturing-quality-engineer	b018	check	2	plan	Desktop/BR-2410_加工実績の突合_途中.xlsx	plan: planned file missing。成形の最終出力：対象の「BR-2410_加工実績の突合_途中.xlsx」は未作成です。 原稿は基準計を12行目、比較期の明細を13〜17行目に指定しています。一方、[型の指示](</home/ttokunaga-ja/dev/github.com/ttokunaga-ja/personaCorpus/templates/p18-manufacturing-quality-engineer/README.md:90>)は全明細をオートフィルタに含め、合計行を除くよう求めています。1つの連続したフィルタ範囲では、間にある12行目の合計を除外できません。原稿の行配置か型のフィルタ指示の調整が必要です。 成果物を作成していないため、再計算と見た目の確認も未実施です。
+2026-12-07	p15-recruiter-people-ops	b018	templates-review	0	other	README.md	「今回の見本と確認先」の基点 scratch/p15-recruiter-people-ops/b017/work/templates-0002/ が存在せず、表に記載の見本・画像への52参照を開けない。
+2026-12-07	p15-recruiter-people-ops	b018	draft-review	0	D3	Documents/組織調査/2025-11-25_当番演習の講師用進行.pptx	スライド3は前半左を聞く役、後半右も聞く役とし、二人が相手の席へ移ると同じ人が同じ役を続けるため、図の左右指定が「席と役を替える」という指示と両立しない。
+2026-12-07	p15-recruiter-people-ops	b018	draft-review	0	D3	Documents/組織調査/2025-11-26_組替え前後の当番照合.xlsx	冒頭の出典「無記名票と講師メモ」はA組の当番・相談先・返答予定やB・C組の引受け状況の一部を裏づけるが、明細2・4・6の変更後の日程は両記録にも11月21日の演習表にもなく、値は台帳と一致するものの表からその出典をたどれない。
+2026-12-07	p15-recruiter-people-ops	b018	draft-review	0	D4	Documents/組織調査/2025-11-17_負担相談の試行条件の確認.eml	To欄の渡辺正紀のアドレスが masanori.watanabe@mirai-workplace.example で、台帳の4月25日メール記録および同案件の10月22日の事前配布メールに記された masaki.watanabe@mirai-workplace.example と一致しない。
+2026-12-07	p15-recruiter-people-ops	b018	draft-review	0	D4	Documents/メール控え/2025-12-04_試行報告と全社展開の扱い.eml	To欄の渡辺正紀のアドレスが masanori.watanabe@mirai-workplace.example で、台帳の4月25日メール記録および同案件の10月22日の事前配布メールに記された masaki.watanabe@mirai-workplace.example と一致しない。
+2026-12-08	p15-recruiter-people-ops	b018	check	0	source	Documents/組織調査/2025-11-26_当番演習の無記名票.pdf	body token overlap 0.144 < 0.3
+2026-12-08	p15-recruiter-people-ops	b018	build-review	0	V2	Documents/組織調査/2025-11-25_当番演習の講師用進行.pptx	スライド2「今日の45分」とスライド4「翌朝の持ち場と翌週の準備を分けて考える」の表見出しの背景が694358で、型のREADMEと見本の組織色963A65と異なる。
+2026-12-08	p15-recruiter-people-ops	b018	build-review	0	V2	Documents/組織調査/2025-11-26_組替え前後の当番照合.xlsx	「組替え前後」シートの1表目A7:F12に型のMW Number／MW Textが適用されず、印刷で明細の縦罫が消えている。管理欄B4の作成日も型指定の実日付ではなく文字列になっている。
+2026-12-08	p15-recruiter-people-ops	b018	build-review	0	V2	Documents/組織調査/2025-11-27_翌朝の当番の振り返り.docx	「確認したこと」のA〜C組の表で、見出し行「組／相談先／翌朝の持ち場の状態／空いた理由」の背景が765468で、型のREADMEと見本の組織色963A65と異なる。
+2026-12-08	p15-recruiter-people-ops	b018	build-review	0	V2	Documents/組織調査/当番交代の教材追記_下書き.docx	「追記案」のA組の例の表で、見出し行「確認する項目／A組の例」の背景が765468で、型のREADMEと見本の組織色963A65と異なる。
+2026-12-08	p15-recruiter-people-ops	b018	build-review	0	V2	Documents/組織調査/当番交代の教材追記_高橋さん赤字.docx	「追記案」のA組の例の表で、見出し行「確認する項目／A組の例」の背景が765468で、型のREADMEと見本の組織色963A65と異なる。
+2026-12-08	p15-recruiter-people-ops	b018	build-review	0	V2	Documents/組織調査/2025-11-17_渡辺さんの試行了承控え.docx	1ページ目「進行と記録」の表見出し「担当」「対応」のセルが #704A60 で、型の指定および短い見本の桑実色 #963A65 と異なる。
+2026-12-08	p15-recruiter-people-ops	b018	build-review	0	V2	Desktop/2025-11-18_負担相談の進行_読み合わせ.pptx	2枚目「45分の進め方」の見出し3セルが #795568 で、型の指定および見本の桑実色 #963A65 と異なり、1枚目の管理欄では原稿・見本にある版・日付・作成者のラベルも省かれている。
+2026-12-08	p15-recruiter-people-ops	b018	build-review	0	V3	Documents/組織調査/2025-11-19_相談役の進行.pptx	3枚目「席と役を一緒に交代する」の前半・後半とも、灰緑の双方向矢印が中央の「机」枠の上辺に重なり、右側の役の枠より手前で途切れて左右の役を結べていない。
+2026-12-08	p15-recruiter-people-ops	b018	build-review	0	V1	Documents/組織調査/2025-12-02_当番演習の講師用進行_改訂.pptx	1枚目の表紙で原稿の「文書番号」「版」「報告日」「作成者」のラベルが省かれている（値は表示）。V2として、2・4枚目の表見出しの塗りも指定・見本の963A65に対し実物は694358。
+2026-12-08	p15-recruiter-people-ops	b018	build-review	0	V2	Documents/組織調査/2025-12-02_代役確認の読み合わせ記録.docx	1頁「確認したやり取り」の表が、見本の桑実色の帯に白太字・明細の横罫線という書式に対して、淡色帯に墨色文字で明細に横罫線がなく、MW Tableと繰り返し見出しの指定もない。
+2026-12-08	p15-recruiter-people-ops	b018	build-review	0	V2	Documents/組織調査/2025-12-04_渡辺さんへの試行報告.docx	1頁「二回目に見えたこと」のA〜C組の表が、見本の桑実色の帯に白太字・明細の横罫線という書式に対して、淡色帯に墨色文字で明細に横罫線がなく、MW Tableと繰り返し見出しの指定もない。
+2026-12-08	p15-recruiter-people-ops	b018	build-review	0	V2	Documents/組織調査/2025-12-05_試行資料の保管と引継ぎ.docx	1頁「試行の記録」の資料表と「引継ぎ事項」の担当表で、見本の桑実色の帯に白太字の見出しが、背景塗りなしの桑実系文字に変わっており、両表にMW Tableと繰り返し見出しの指定がない。
+2026-12-08	p15-recruiter-people-ops	b018	build-review	1	V2	Desktop/2025-11-18_負担相談の進行_読み合わせ.pptx	1枚目の管理ラベルと2枚目の表見出し色は修正済みだが、3枚目「2人で役を交代する」の双方向矢印と左右端の帯が #795568 で、型指定の桑実色 #963A65・灰緑 #7B8270 と異なる。
+2026-12-08	p15-recruiter-people-ops	b018	build-review	1	V2	Documents/組織調査/2025-11-25_当番演習の講師用進行.pptx	2・4枚目の表見出しは #963A65 に修正済みだが、1枚目に報告日・作成者のラベルがなく、2枚目「今日の45分」の明細は型指定18pt以上に対して17pt。3枚目の図には原稿が指定する「左と右は部屋から見た席の位置」の注記もない（V1）。
+2026-12-08	p15-recruiter-people-ops	b018	build-review	1	V3	Documents/組織調査/2025-11-26_組替え前後の当番照合.xlsx	A7:F12の名前付き書式と縦罫、B4の実日付は修正済みだが、第2表の節見出し「相談先と翌朝の持ち場」（A15）が1ページ目の末尾に取り残され、対応する列見出し・明細（A16:F19）は2ページ目に分断されている。
+2026-12-08	p15-recruiter-people-ops	b018	build-review	1	V2	Documents/組織調査/2025-12-02_当番演習の講師用進行_改訂.pptx	1枚目の管理ラベルと2・4枚目の表見出し色は修正済みだが、2枚目の明細は17pt、最終行「取り上げること」は16ptで型指定18pt以上を下回り、3枚目の双方向矢印2本も型指定の桑実色・灰緑と異なる #694358。

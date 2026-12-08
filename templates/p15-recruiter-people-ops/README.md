@@ -148,6 +148,14 @@ b001は2026-08-10〜09-30の研修設計リード採用3枠を扱う。8観点�
 - Desktopの引留め文案は `mirai-notice.docx` を開き、原稿の宛先表記と文案を入れる。番号は原稿にある場合に記載し、ファイル名の末尾は `_未送信` とする。加藤との当番調整はEMLで保存する。
 - 「規程と手順」の案内例は `mirai-recruiting-note.cls` を使う。ヘッダの用途は「候補者連絡の手順」、用途コードは `REC`。「候補者へ伝える内容」「案内例」「当番が確認する事項」に分ける。案内例では確認中の事情と次に状況を連絡する日を示す。他社への回答延期を求めず、状況連絡への返信を条件承諾として扱わない。
 
+### 2025年11月17日〜12月5日の管理者向け負担相談の試行（b018）
+
+- 試行条件と了承の控えには `mirai-approval.docx` を使う。ヘッダのロゴを保持し、用途を「負担相談の試行」に替える。「試行の目的」「対象と日程」「承認と条件」「進行と記録」に、11月17日の渡辺の了承、6人、11月19日・26日の各45分、全社展開の保留を、時点に応じて記す。用途コードは `APR`。渡辺の返答はEMLで保存する。
+- 組替え前後の当番演習には `mirai-evaluation.xlsx` を使う。A〜F列は「番号／対象業務／組替え前／組替え後／翌朝の代役／引受け・返答の確認」、列幅は12・24・24・24・24・37。A列に `MW Number`、B〜F列に左インデント2の `MW Text` を適用する。用途コードは `MAP`。相談先が決まっていても代役が未定または引受けを確認できていないときは、原稿の状態をそのまま示す。行番号や演習の担当に合計は付けない。見本は明細40ptとし、18明細では15行目の後で改ページする。
+- 高橋の進行資料には `mirai-recruiting.pptx` を使う。用途コードは `BRF`。回ごとの45分の配分、相談を聞く役と翌週の仕事を組み替える役の交代、組替え前後の比較、翌朝の当番の照合を置く。代役の引受け確認は、26日の演習で3組中2組の翌朝の当番が空いた後の教材改訂に反映する。
+- 管理者への配布資料と無記名演習票の版下には `mirai-recruiting-note.cls` を使う。用途コードは `REC`。配布資料のヘッダ用途は「管理者向け配布資料」とし、「最初に確かめること」「担当を外す前の確認」「引受けが確定しないとき」に手順を入れる。演習票の用途は「負担相談の演習確認票」。相談先と翌朝の当番を別に記し、空いた当番は解消前の状態で残す。管理欄に載せる作成者は版下の発行担当。受講者の氏名欄を設けず、記入済みの版下を `bin/scan` で画像のみのPDFにする。
+- 研修室のJPGには、ペアで席を移して当番を相談できる配置を写す。撮影用の書式は使わない。
+
 ## 共通の意匠と管理
 
 - 178人の研修会社として、小さな「開いた本」の図形と社名を使う。本の左ページは桑実色 `963A65`、右ページは灰緑 `7B8270`。本文は墨 `34383C`、白地、合計の淡色は桑実色の濃淡 `F5EDF1`。Word・Excelの図形は埋込みPNG、PowerPointはネイティブ図形、TeXはTikZ。外部画像リンクはない。
@@ -234,25 +242,26 @@ Miltonの研修提案書は同じ `TEXINPUTS` で `\documentclass{milton-trainin
 
 ## 今回の見本と確認先
 
-作業フォルダは `scratch/p15-recruiter-people-ops/b017/work/templates-0002/`。表のパスはこのフォルダからの相対パス。見本の文書番号・個別の連絡日・継続表の反復明細は書式確認用。成果物の実値は計画・事実台帳・原稿に従う。
+作業フォルダは `scratch/p15-recruiter-people-ops/b018/work/templates-0002/`。表のパスは作業フォルダからの相対パス。見本の文書番号・日時・演習上の業務や明細は書式確認用で、成果物の実値は計画・事実台帳・原稿に従う。費用照合の見本は明細34pt、合計・注記25ptとし、18明細版は15行目の後で改ページする。
 
 | 型／確認内容 | 見本 | 全ページの画像 |
 |---|---|---|
-| 採用枠と報酬帯の承認 | `examples/mirai-approval.docx` | `render/mirai-approval/` |
-| 候補者連絡の当番申し送り（3明細） | `examples/mirai-handoff.docx` | `render/mirai-handoff/` |
-| 候補者連絡の当番申し送り（継続表） | `examples/mirai-handoff-long.docx` | `render/mirai-handoff-long/` |
+| 試行条件と渡辺の了承（3明細） | `examples/mirai-approval.docx` | `render/mirai-approval/` |
+| 試行条件と渡辺の了承（継続表） | `examples/mirai-approval-long.docx` | `render/mirai-approval-long/` |
 | 面接の追加確認 | `examples/mirai-interview.docx` | `render/mirai-interview/` |
-| 候補者への状況連絡の文案 | `examples/mirai-notice.docx` | `render/mirai-notice/` |
-| 候補者連絡の期限照合（超過3件） | `examples/mirai-evaluation.xlsx` | `render/mirai-evaluation/` |
-| 候補者連絡の期限照合（18明細） | `examples/mirai-evaluation-long.xlsx` | `render/mirai-evaluation-long/` |
-| 春受付分の経路別訂正（4経路の集計） | `examples/mirai-expenses.xlsx` | `render/mirai-expenses/` |
-| 春受付分の経路別訂正（12明細と合計） | `examples/mirai-expenses-long.xlsx` | `render/mirai-expenses-long/` |
-| 候補者連絡の期限点検（全5レイアウト） | `examples/mirai-recruiting.pptx` | `render/mirai-recruiting/` |
+| 候補者への案内 | `examples/mirai-notice.docx` | `render/mirai-notice/` |
+| 当番の組替え演習（3明細） | `examples/mirai-evaluation.xlsx` | `render/mirai-evaluation/` |
+| 当番の組替え演習（18明細） | `examples/mirai-evaluation-long.xlsx` | `render/mirai-evaluation-long/` |
+| 配布準備の費用照合（3明細と合計） | `examples/mirai-expenses.xlsx` | `render/mirai-expenses/` |
+| 配布準備の費用照合（18明細と合計） | `examples/mirai-expenses-long.xlsx` | `render/mirai-expenses-long/` |
+| 負担相談の進行（全5レイアウト） | `examples/mirai-recruiting.pptx` | `render/mirai-recruiting/` |
 | 青山の採用支援の連絡 | `examples/aoyama-recruiting-note.docx` | `render/aoyama-recruiting-note/` |
 | 青山の紹介計上条件（短い表） | `examples/aoyama-channel-handout.tex`、`examples/aoyama-channel-handout.pdf` | `render/aoyama-channel-handout/` |
 | 青山の紹介計上条件（継続表） | `examples/aoyama-channel-handout-long.tex`、`examples/aoyama-channel-handout-long.pdf` | `render/aoyama-channel-handout-long/` |
-| 人事の回答時期が決まっていないときの案内例（短い表） | `examples/mirai-recruiting-note.tex`、`examples/mirai-recruiting-note.pdf` | `render/mirai-recruiting-note/` |
-| 人事の回答時期が決まっていないときの案内例（継続表） | `examples/mirai-recruiting-note-long.tex`、`examples/mirai-recruiting-note-long.pdf` | `render/mirai-recruiting-note-long/` |
+| 負担相談の無記名演習票（版下） | `examples/mirai-recruiting-note.tex`、`examples/mirai-recruiting-note.pdf` | `render/mirai-recruiting-note/` |
+| 負担相談の無記名演習票（スキャン） | `examples/mirai-exercise-scan.pdf` | `render/mirai-exercise-scan/` |
+| 負担相談の演習票（継続表の確認） | `examples/mirai-recruiting-note-long.tex`、`examples/mirai-recruiting-note-long.pdf` | `render/mirai-recruiting-note-long/` |
+| 翌朝の当番を確かめる管理者向け配布資料 | `examples/mirai-manager-handout.tex`、`examples/mirai-manager-handout.pdf` | `render/mirai-manager-handout/` |
 | 明星の掲載原稿（短い表） | `examples/myojo-ad-proof.tex`、`examples/myojo-ad-proof.pdf` | `render/myojo-ad-proof/` |
 | 明星の掲載原稿（継続表） | `examples/myojo-ad-proof-long.tex`、`examples/myojo-ad-proof-long.pdf` | `render/myojo-ad-proof-long/` |
 | 岡部の演習資料（短い表） | `examples/okabe-interviewer-exercise.tex`、`examples/okabe-interviewer-exercise.pdf` | `render/okabe-interviewer-exercise/` |
