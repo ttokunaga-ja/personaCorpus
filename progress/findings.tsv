@@ -7581,3 +7581,9 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-08	p01-software-engineer	b020	build-review	0	V2	Documents/申請デスク/受付業務/0424_大島の折返し照合_v1.0.xlsx	「照合結果」のA7「合計」が型の指定（左寄せ・インデント1）に反して右寄せ・インデント0で、印刷でもA列の右端に出る。G3には空の見出しセルも残る。両シートの管理欄、8明細、残数8・6・3と合計17（原票待ち2、折返しなし15）の式と値は原稿どおり。
 2026-12-08	p01-software-engineer	b020	check	1	source	Documents/レビュー控え/2026/0408_大島の折返し順.pdf	body token overlap 0.041 < 0.3
 2026-12-08	p01-software-engineer	b020	check	2	source	Documents/レビュー控え/2026/0408_大島の折返し順.pdf	body token overlap 0.036 < 0.3
+2026-12-08	p01-software-engineer	b020	check	0	source	Documents/レビュー控え/2026/0408_大島の折返し順.pdf	body token overlap 0.053 < 0.3
+2026-12-08	p01-software-engineer	b020	check	1	source	Documents/レビュー控え/2026/0408_大島の折返し順.pdf	body token overlap 0.030 < 0.3
+2026-12-08	p01-software-engineer	b020	check	2	source	Documents/レビュー控え/2026/0408_大島の折返し順.pdf	body token overlap 0.089 < 0.3
+2026-12-08	p01-software-engineer	b020	check	0	source	Documents/レビュー控え/2026/0408_大島の折返し順.pdf	body token overlap 0.000 < 0.3
+2026-12-08	p01-software-engineer	b020	check	1	source	Documents/レビュー控え/2026/0408_大島の折返し順.pdf	body token overlap 0.059 < 0.3
+2026-12-08	p01-software-engineer	b020	check	2	source	Documents/レビュー控え/2026/0408_大島の折返し順.pdf	body token overlap 0.095 < 0.3
