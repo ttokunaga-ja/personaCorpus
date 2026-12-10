@@ -7782,3 +7782,5 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-10	p07-humanities-researcher	b015	coordinator	0	other	Documents/Book/Other-chapters/Chapter 5 - Evidence queries.docx	統括の抜き取りで不合格
 2026-12-10	p07-humanities-researcher	b015	coordinator	0	other	Pictures/Reading-diagrams/IMG_0641.jpg	統括の抜き取りで不合格
 2026-12-10	p07-humanities-researcher	b015	coordinator	0	other	Pictures/Reading-diagrams/IMG_0644.jpg	統括の抜き取りで不合格
+2026-12-10	p18-manufacturing-quality-engineer	b018	draft-review	0	D10	Documents/是正と効果/BR-2410_中間集計の控え一覧.xlsx	「10月の控え」シートの必須欄D4（確認者）が「確認前」のみで、前回の判定理由で確認されていた宮崎の確認待ちが管理欄から消えているため、別行の宛先からは確認担当者を確定できない。
+2026-12-10	p18-manufacturing-quality-engineer	b018	build-review	0	V2	Documents/是正と効果/BR-2410_加工数と不良の照合.xlsx	「直別照合」に測定型のC7ウィンドウ枠固定がなく、20明細をスクロールすると管理欄・列見出しが追従しない。両シートの印刷管理欄、直別明細、期間計の2.8%・1.6%は確認した。
