@@ -1197,7 +1197,9 @@ fn revised_word_source(parent: &str, changes: &str) -> String {
     let mut replacements = false;
     let mut current = None;
     for line in changes.lines().map(str::trim) {
-        if line.contains("それぞれの本文を以下で差し替える。") {
+        if line.contains("それぞれの本文を以下で差し替える。")
+            || line.ends_with("Replace the material beneath each heading as follows.")
+        {
             replacements = true;
         } else if line.starts_with('#') {
             current = replacements
@@ -1486,6 +1488,122 @@ fn shortened_pdf_source(
     Some(expected)
 }
 
+// Only resolve numbered, complete slide maps. An ambiguous selection keeps the
+// full source in scope, just like an unrecognized manuscript directive.
+fn slide_sections<'a>(body: &'a str, pattern: &str) -> Option<Vec<(&'a str, &'a str)>> {
+    let mut sections = Vec::new();
+    for chunk in body.split("\n## ").skip(1) {
+        let (heading, content) = chunk.split_once('\n')?;
+        let captures = re(pattern).captures(heading)?;
+        if captures[1].parse::<usize>().ok()? != sections.len() + 1 || content.trim().is_empty() {
+            return None;
+        }
+        sections.push((heading, content.trim()));
+    }
+    (!sections.is_empty()).then_some(sections)
+}
+
+fn slide_face(body: &str) -> String {
+    body.lines()
+        .filter(|line| !line.starts_with("Speaker notes:"))
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+fn verify_pdf_length(output: Option<&Path>, expected: usize) -> Result<()> {
+    if let Some(path) = output {
+        let actual = lopdf::Document::load(path)?.get_pages().len();
+        if actual != expected {
+            bail!("slide handout has {actual} pages; expected {expected}");
+        }
+    }
+    Ok(())
+}
+
+fn selected_slide_scan(parent: &str, changes: &str) -> Option<String> {
+    let selection = re(r"^Print only R[0-9]+ slides ([1-9][0-9]*) and ([1-9][0-9]*), one slide per sheet, in that order\.").captures(changes.trim_start())?;
+    let normalized = format!("\n{}", parent.trim_start());
+    if !normalized.starts_with("\n## Slide ") {
+        return None;
+    }
+    let slides = slide_sections(&normalized, r"^Slide ([0-9]+) — .+$")?;
+    let face = |index: usize| {
+        let number = selection[index].parse::<usize>().ok()?;
+        Some(slide_face(slides.get(number - 1)?.1))
+    };
+    Some(format!("{}\n{}\n{}", face(1)?, face(2)?, changes))
+}
+
+fn reordered_slide_source(parent: &str, changes: &str) -> Option<String> {
+    let normalized = format!("\n{}", parent.trim_start());
+    if !normalized.starts_with("\n## Slide ") {
+        return None;
+    }
+    let old = slide_sections(&normalized, r"^Slide ([0-9]+) — .+$")?;
+    let map = slide_sections(
+        changes,
+        r"^(?:Visible|Hidden reserve) slide ([0-9]+) — original slide [1-9][0-9]*, .+$",
+    )?;
+    if old.len() != map.len() {
+        return None;
+    }
+    let mut seen = HashSet::new();
+    let mut result = changes.split_once("\n## ")?.0.to_owned();
+    for (heading, instruction) in map {
+        let (_, origin) = heading.split_once(" — original slide ")?;
+        let (index, _) = origin.split_once(", ")?;
+        let index = index.parse::<usize>().ok()?;
+        if !seen.insert(index) {
+            return None;
+        }
+        let (_, original) = old.get(index.checked_sub(1)?)?;
+        result.push_str(&format!("\n## {heading}\n"));
+        if let Some((face, notes)) = instruction
+            .split_once("Replace notes: ")
+            .or_else(|| instruction.split_once("Replace the speaker notes: "))
+        {
+            let notes = notes.trim().strip_prefix('“')?.strip_suffix('”')?;
+            if notes.is_empty() {
+                return None;
+            }
+            result.push_str(&format!(
+                "{}\n{face}\nSpeaker notes: {notes}\n",
+                slide_face(original)
+            ));
+        } else {
+            result.push_str(&format!("{original}\n{instruction}\n"));
+        }
+    }
+    Some(result)
+}
+
+fn declared_slide_count(word: &str) -> Option<usize> {
+    [
+        "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+    ]
+    .iter()
+    .position(|&n| n == word)
+    .or_else(|| word.parse().ok())
+}
+
+fn visible_slide_export(parent: &str, request: &str) -> Option<(usize, String)> {
+    let count = re(r"^Export the ([a-z0-9]+) visible slides of [^\n]+? in their existing order, one 16:9 slide per PDF page\.").captures(request.trim_start())?;
+    if !request.contains("Exclude presenter notes, markup and hidden reserve slides") {
+        return None;
+    }
+    let expected = declared_slide_count(&count[1])?;
+    let slides = slide_sections(
+        parent,
+        r"^(?:Visible|Hidden reserve) slide ([0-9]+) — original slide [1-9][0-9]*, .+$",
+    )?;
+    let faces: Vec<_> = slides
+        .iter()
+        .filter(|(heading, _)| heading.starts_with("Visible slide "))
+        .map(|(_, body)| slide_face(body))
+        .collect();
+    (expected > 0 && expected == faces.len()).then(|| (expected, faces.join("\n") + "\n" + request))
+}
+
 // An explicitly rewritten deck supplies the complete new slides and notes.
 fn full_slide_replacement(parent: &str, changes: &str) -> bool {
     let instruction = re(
@@ -1494,19 +1612,11 @@ fn full_slide_replacement(parent: &str, changes: &str) -> bool {
     let Some(counts) = instruction.captures(changes) else {
         return false;
     };
-    let count = |word: &str| {
-        [
-            "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
-        ]
-        .iter()
-        .position(|&n| n == word)
-        .or_else(|| word.parse::<usize>().ok())
-    };
     let heading = re(r"(?m)^## Slide ([0-9]+) — [^\n]+$");
     let numbered = |body: &str, declared: &str, check_content: bool| {
         let headings: Vec<_> = heading.captures_iter(body).collect();
         !headings.is_empty()
-            && count(declared) == Some(headings.len())
+            && declared_slide_count(declared) == Some(headings.len())
             && headings.iter().enumerate().all(|(i, h)| {
                 let end = headings
                     .get(i + 1)
@@ -1575,12 +1685,28 @@ fn source_for_output(
                 .get("kind")
                 .is_some_and(|kind| kind.starts_with("office:"))
         {
-            let printed = print_source(parent, &parent_body, &body);
-            if slides_without_notes(parent, &body) {
-                append_handout_lines(printed, &body)
+            if parent.ends_with(".pptx")
+                && let Some((pages, export)) = visible_slide_export(&parent_body, &body)
+            {
+                verify_pdf_length(output.map(|(path, _)| path), pages)?;
+                export
             } else {
-                printed + "\n" + &body
+                let printed = print_source(parent, &parent_body, &body);
+                if slides_without_notes(parent, &body) {
+                    append_handout_lines(printed, &body)
+                } else {
+                    printed + "\n" + &body
+                }
             }
+        } else if rel.ends_with(".pdf")
+            && parent.ends_with(".pptx")
+            && cfg
+                .get("kind")
+                .is_some_and(|k| k.starts_with("scan:office:"))
+            && let Some(scan) = selected_slide_scan(&parent_body, &body)
+        {
+            verify_pdf_length(output.map(|(path, _)| path), 2)?;
+            scan
         } else if rel.ends_with(".pdf")
             && parent.ends_with(".xlsx")
             && cfg
@@ -1636,6 +1762,11 @@ fn source_for_output(
                 .is_some_and(|path| path.ends_with(".pptx"))
         {
             slide_pdf_excerpt(&parent_body, &body).unwrap_or_else(|| parent_body + "\n" + &body)
+        } else if rel.ends_with(".pptx")
+            && parent.ends_with(".pptx")
+            && let Some(slides) = reordered_slide_source(&parent_body, &body)
+        {
+            slides
         } else if rel.ends_with(".pptx")
             && parent.ends_with(".pptx")
             && full_slide_replacement(&parent_body, &body)
@@ -3959,6 +4090,85 @@ mod shortened_pdf_tests {
         source(root.path(), "January packet.pdf", &mut Vec::new())
             .unwrap()
             .1
+    }
+
+    #[test]
+    fn reordered_rehearsal_keeps_only_current_notes_and_visible_export_faces() {
+        let dir = tempfile::tempdir().unwrap();
+        let write = |name: &str, kind: &str, parent: &str, body: &str| {
+            fs::write(dir.path().join(format!("{name}.md")), format!("---\npath: {name}\nkind: {kind}\nauthor: Author\nderived_from: {parent}\n---\n{body}")).unwrap();
+        };
+        write(
+            "draft.pptx",
+            "base.pptx",
+            "",
+            "## Slide 1 — Example\nReserve data\nSpeaker notes: example notes\n## Slide 2 — Decision\nContinuation approved\nSpeaker notes: old remarks",
+        );
+        let changes = "Rehearsal changes\n## Visible slide 1 — original slide 2, Decision\nKeep the decision. Replace notes: “short closing”\n## Hidden reserve slide 2 — original slide 1, Example\nKeep the example and its notes.";
+        let resolve = |name: &str| source(dir.path(), name, &mut Vec::new()).unwrap().1;
+        write("short.pptx", "base.pptx", "draft.pptx", changes);
+        let short = resolve("short.pptx");
+        assert!(!short.contains("old remarks"));
+        for text in [
+            "Continuation approved",
+            "short closing",
+            "Reserve data",
+            "example notes",
+        ] {
+            assert!(short.contains(text));
+        }
+        write(
+            "out.pdf",
+            "office:base.pptx",
+            "short.pptx",
+            "Export the 1 visible slides of R01 in their existing order, one 16:9 slide per PDF page. Exclude presenter notes, markup and hidden reserve slides.",
+        );
+        let pdf = resolve("out.pdf");
+        assert!(pdf.contains("Continuation approved"));
+        for text in ["short closing", "Reserve data", "example notes"] {
+            assert!(!pdf.contains(text));
+        }
+        write(
+            "short.pptx",
+            "base.pptx",
+            "draft.pptx",
+            &changes.replace("original slide 1,", "original slide 2,"),
+        );
+        assert!(resolve("short.pptx").contains("old remarks"));
+    }
+
+    #[test]
+    fn named_answer_replacements_keep_other_material() {
+        let old =
+            "For Melissa\n## First question\nSuperseded answer\n## Other question\nUnchanged reply";
+        let changes = "Keep the question headings. Replace the material beneath each heading as follows.\n## First question\nRevised answer";
+        let result = revised_word_source(old, changes);
+        assert!(!result.contains("Superseded answer"));
+        for text in ["For Melissa", "Unchanged reply", "Revised answer"] {
+            assert!(result.contains(text));
+        }
+        assert!(
+            revised_word_source(old, &changes.replace("Revised answer", ""))
+                .contains("Superseded answer")
+        );
+    }
+
+    #[test]
+    fn selected_slide_scan_excludes_unprinted_faces_and_notes() {
+        let dir = tempfile::tempdir().unwrap();
+        fs::write(dir.path().join("talk.pptx.md"), "---\npath: talk.pptx\nkind: base.pptx\nauthor: Author\n---\n## Slide 1 — Chart\nFirst figure\nSpeaker notes: private remarks\n## Slide 2 — Text\nOmitted evidence\n## Slide 3 — Table\nFinal table").unwrap();
+        let resolve = |numbers: &str| {
+            fs::write(dir.path().join("paper.pdf.md"), format!("---\npath: paper.pdf\nkind: scan:office:base.pptx\nauthor: Author\nderived_from: talk.pptx\n---\nPrint only R00 slides {numbers}, one slide per sheet, in that order.\nMark the label.")).unwrap();
+            source(dir.path(), "paper.pdf", &mut Vec::new()).unwrap().1
+        };
+        let subset = resolve("1 and 3");
+        for text in ["First figure", "Final table", "Mark the label"] {
+            assert!(subset.contains(text));
+        }
+        for text in ["private remarks", "Omitted evidence"] {
+            assert!(!subset.contains(text));
+        }
+        assert!(resolve("1 and 4").contains("Omitted evidence"));
     }
 
     #[test]
