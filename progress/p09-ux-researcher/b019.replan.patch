@@ -1,0 +1,43 @@
+diff --git a/progress/p09-ux-researcher/b019.md b/progress/p09-ux-researcher/b019.md
+index defcf7d0d4c506ec54d1f2ab59454492a38e3e57..aee502a19e54159ab889794ed3db5082ec46548e 100644
+--- a/progress/p09-ux-researcher/b019.md
++++ b/progress/p09-ux-researcher/b019.md
+@@ -1,6 +1,6 @@
+ # 読み上げ配車点検 — 往復便の同名停車
+ 
+-日時は Chicago の CST、文書とメールは英語。12月5日は番号を省いた別紙での初読と、NVDA・Firefox で選択便の Stops を通して読んだ照合を分ける。12月12日は Jeremy と Jennifer の紙上の読み合わせで、結果の母数はどちらも確認用の4便。5月の行内読み上げ案と6月の選択変化通知案は提案として参照し、画面控えは従来の便一覧と Stops の構成で作る。
++引用メール、添付、発表者ノートを含め、使用環境は一般名で記す。日時は Chicago の CST、文書とメールは英語。12月5日は番号を省いた別紙での初読と、読み上げソフトとブラウザ で選択便の Stops を通して読んだ照合を分ける。12月12日は Jeremy と Jennifer の紙上の読み合わせで、結果の母数はどちらも確認用の4便。5月の行内読み上げ案と6月の選択変化通知案は提案として参照し、画面控えは従来の便一覧と Stops の構成で作る。
+ 
+ | パス | 日付 | 作り方 | 内容 | 関連 | 先に要るもの |
+ |---|---|---|---|---|---|
+@@ -8,7 +8,7 @@
+ | Documents/Client-mail/2025-12-02 Round trip check clearance.eml | 2025-12-02 10:12 | text | Christine が Jennifer に、件名 “Round trip rows for Fuller” で R-684・R-697・R-712・R-726 を Carver と Fuller の間で扱ってよいと知らせる。共有範囲を点検用4便の停車と Note の文字記録・紙面控えに限り、運行記録や担当者名を除く。添付はない。 | | |
+ | Documents/Screen-reader/2025-12-02 Re Round trip stop check.eml | 2025-12-02 14:06 | text | Amanda が Jennifer の12月1日の打診と二つの聞き方を引用し、12月5日10:00から35分を確保する。判断がつかない場合は Jennifer が画面で答えを示す前に、絞れなかった範囲を記録するよう頼む。 | | Documents/Screen-reader/2025-12-01 Round trip stop check.eml |
+ | Desktop/2025-12-03 Stop prompt scratch.txt | 2025-12-03 09:42 | text | Jennifer が進行票を作る前に、手元の問い “Which return stop gets it?” だと復路が答えと先に分かると書き留める。代わりに “Who needs this instruction, and at which stop?” を試し、停車を指せない答えもそのまま控えることにする。 | Documents/Screen-reader/2025-12-03 Paired stop protocol.docx | |
+-| Documents/Screen-reader/2025-12-03 Paired stop protocol.docx | 2025-12-03 15:08 | carver-observation-plan.docx | Jennifer が Amanda と Brian に CWR-SR-20251203-OBS-01 v1.0 を作り、12月5日10:00〜10:35に R-684、R-697、R-712、R-726 をその順で確認する手順を渡す。便ごとに番号のない別紙で初回の渡し先を聞いた後、NVDA・Firefox で選択便の Stops の Stop・Note を順にたどる。観察欄は最初の判断・通しで確かめた所属行・回答の手掛かりに分け、保存するのは文字と画面の控えに限る。 | Documents/Screen-reader/2025-06-05 Dispatch sort protocol.docx | |
++| Documents/Screen-reader/2025-12-03 Paired stop protocol.docx | 2025-12-03 15:08 | carver-observation-plan.docx | Jennifer が Amanda と Brian に CWR-SR-20251203-OBS-01 v1.0 を作り、12月5日10:00〜10:35に R-684、R-697、R-712、R-726 をその順で確認する手順を渡す。便ごとに番号のない別紙で初回の渡し先を聞いた後、読み上げソフトとブラウザ で選択便の Stops の Stop・Note を順にたどる。観察欄は最初の判断・通しで確かめた所属行・回答の手掛かりに分け、両社で共有するのは4便の停車・注意の文字記録とその紙面控えに限る。 | Documents/Screen-reader/2025-06-05 Dispatch sort protocol.docx | |
+ | Documents/Screen-reader/2025-12-04 Paired stop check instructions.eml | 2025-12-04 09:26 | text | Jennifer が Amanda に、Brian を Cc に入れて Paired stop protocol の DOCX 1点を添付する。4便とも番号なしの別紙を先に読み、答えを控えたところで選択便の Stops に移るよう、翌朝の段取りを確認する。 | | Documents/Screen-reader/2025-12-03 Paired stop protocol.docx |
+ | Documents/Team-and-expenses/2025-12-04 Spare adapters in the supply drawer.eml | 2025-12-04 13:24 | text | Carolyn が Jennifer と Ayesha に、貸出用 USB-C アダプタ2個を文具棚の上段へ移したと知らせる。夕方まで借りるときは備品の貸出票に氏名と返却予定日を書くよう頼む。 | | |
+ | Documents/Screen-reader/2025-12-04 First listen excerpts.txt | 2025-12-04 15:36 | text | Jennifer が Amanda と使う4便分の短い読み札を作る。見出しは便番号と停車名にし、停車番号と方向ラベルを外す一方、Canal Depot の “On the return leg” と Mason Yard の “after the last delivery” は Note の一部として残す。各札の後で渡す相手と停車を聞き、一度答えを控えるまで通し読みを始めない。 | Documents/Screen-reader/2025-12-03 Paired stop protocol.docx | |
+@@ -16,7 +16,7 @@
+ | Desktop/2025-12-05 Harbor Gate debrief.txt | 2025-12-05 10:49 | text | Jennifer が自分用に、R-684 の初読で Amanda が門衛への電話を往路にも渡すと答えた場面を控える。自分は詳細欄を見て07と知っていたため、Amanda が通し読みで07を見つける以前の判断に、その画面情報を混ぜないよう余白に記す。 | Documents/Screen-reader/2025-12-05 Stop attribution checks.csv | |
+ | Documents/Screen-reader/2025-12-05 Stop attribution checks.csv | 2025-12-05 11:22 | text | Jennifer が Brian に、4便それぞれの開始時刻、最初に聞こえた適用範囲、根拠の語、通しで確かめた所属番号を1便1行で残す。R-684・R-726 は両方向、R-697・R-712 は Note 中の語で復路とした初回の回答を記し、照合後の番号07・08・06・09でその欄を上書きしない。 | | |
+ | Documents/Screen-reader/2025-12-05 Listening notes draft.docx | 2025-12-05 15:16 | carver-observation-plan.docx | Jennifer が Brian の確認用に CWR-SR-20251205-OBS-01 v0.1 を用意する。実表で4便の初回回答と通しで確認した所属行を対照し、復路を示す語があった Canal Depot と Mason Yard を別々に記す。R-726 について「09まで聞ければ用件も分かるだろう」という自分の仮説を観察表の外に残す。 | Documents/Screen-reader/2025-12-05 Stop attribution checks.csv | |
+-| Downloads/Round Trip Stop Observations.pdf | 2025-12-08 11:42 | tex:fuller-accessibility-observations.cls | Amanda Shah が Fuller の観察記録 FAL-20251208-OBS-01 を Jennifer に発行する。12月5日の別紙での初読と NVDA・Firefox の Stops の通し読みを説明し、4便の初回の帰属、根拠にした語、通しで見つけた復路番号を実表にする。2/4で往路にも掛かるように聞こえ、通しでは4便とも復路に所属すると照合できたところまでを報告する。 | | |
++| Downloads/Round Trip Stop Observations.pdf | 2025-12-08 11:42 | tex:fuller-accessibility-observations.cls | Amanda Shah が Fuller の観察記録 FAL-20251208-OBS-01 を Jennifer に発行する。12月5日の別紙での初読と 読み上げソフトとブラウザ の Stops の通し読みを説明し、4便の初回の帰属、根拠にした語、通しで見つけた復路番号を実表にする。2/4で往路にも掛かるように聞こえ、通しでは4便とも復路に所属すると照合できたところまでを報告する。 | | |
+ | Documents/Screen-reader/2025-12-08 Round trip stop observations.eml | 2025-12-08 12:03 | text | Amanda が Jennifer に Round Trip Stop Observations.pdf を1点添付して送る。同名だけでは指示を限定できなかった Harbor Gate と Quarry Annex を先に見てほしいと伝え、Canal Depot と Mason Yard では注意文そのものに方向を絞る語があったと補う。 | | Downloads/Round Trip Stop Observations.pdf |
+ | Documents/Screen-reader/2025-12-09 Listening notes Brian edit.docx | 2025-12-09 10:38 | carver-observation-plan.docx | Brian が Jennifer に CWR-SR-20251205-OBS-01 v0.2 を返し、v0.1 の本文と4便の表に Word の変更履歴とコメントを入れる。「09と聞けば用件も分かる」という推測を、確認できたのは所属行までという記述に差し替える。R-712 の “after the last delivery” は元の文に含まれていた手掛かりなので対照例として残すようコメントする。 | Downloads/Round Trip Stop Observations.pdf | Documents/Screen-reader/2025-12-05 Listening notes draft.docx |
+ | Documents/Screen-reader/2025-12-09 Round trip route map.png | 2025-12-09 14:21 | diagram | Jennifer が Jeremy に、4便を1段ずつ、折返しを挟む往路と復路の模式図で示す。Harbor Gate 02→07、Canal Depot 03→08、Mason Yard 02→06、Quarry Annex 04→09 の対を描き、復路番号だけに注意の引出しを付ける。R-684 と R-726 では初読で往路にも掛かったことを点線で示し、矢印と点線の意味を凡例で区別する。 | Documents/Screen-reader/2025-12-05 Stop attribution checks.csv | |
+diff --git a/progress/p09-ux-researcher/facts.md b/progress/p09-ux-researcher/facts.md
+index 5226e293e93847490ff8a8c7d5adf544c79c0975..b91f5c9f1eb042d0460d2e43efabfb5152e5bc45 100644
+--- a/progress/p09-ux-researcher/facts.md
++++ b/progress/p09-ux-researcher/facts.md
+@@ -500,7 +500,7 @@
+ - 2025年12月の時刻はすべて CST。Christine は Carver／Fuller に点検用の4便の停車・注意の文字記録と紙面控えを認める。確認環境は従来の Route・Plan status・Window・Vehicle と選択便の Stops（Stop・Note）。5月・6月の修正案を入れず、便一覧の順は変えない。音声は保存しない。
+ - R-684 Harbor Gate は往02／復07、Note は “Call the gatehouse before entry”。R-697 Canal Depot は往03／復08、Note は “On the return leg, notify the dock lead before unloading.”
+ - R-712 Mason Yard は往02／復06、Note は “Hand in the signed manifest after the last delivery.”。R-726 Quarry Annex は往04／復09、Note は “Use bay 2”。4便の Note は復路行だけにあり、往路の Note は空。R-726 の用件は往路が積荷の引取り、復路が空容器の返却。
+-- 12月5日10:00〜10:35、Amanda が Fuller の NVDA・Firefox で読み、Jennifer は表示と初回の答えを別々に控える。実施順と開始は R-684 10:04、R-697 10:11、R-712 10:18、R-726 10:26。便ごとに番号を省いた別紙の抜粋で初読、続いて選択便の Stops の通しで所属行を照合。
++- 12月5日10:00〜10:35、Amanda が Fuller の検証端末の読み上げソフトとブラウザで読み、Jennifer は表示と初回の答えを別々に控える。実施順と開始は R-684 10:04、R-697 10:11、R-712 10:18、R-726 10:26。便ごとに番号を省いた別紙の抜粋で初読、続いて選択便の Stops の通しで所属行を照合。
+ - 初読で往路にも注意が掛かるように聞こえたのは R-684 と R-726（2/4）。R-697 は “On the return leg”、R-712 は “after the last delivery” で復路を指した。通しでは4便とも Note の所属を復路行で照合。母数は便。
+ - 12/1 09:18 Jennifer → Amanda「Round trip stop check」（新規、添付なし）→ 12/2 14:06 Amanda → Jennifer「Re: Round trip stop check」（引用返信、添付なし）。12/2 10:12 Christine → Jennifer「Round trip rows for Fuller」（別件、添付なし）。
+ - 手順票 CWR-SR-20251203-OBS-01 v1.0。12/4 09:26 Jennifer → Amanda（Cc Brian）「Paired stop check instructions」（新規、手順票 DOCX 1点）。Fuller の FAL-20251208-OBS-01 は12/8 11:42発行、12:03 Amanda → Jennifer「Round trip stop observations」（新規、Round Trip Stop Observations.pdf 1点）。

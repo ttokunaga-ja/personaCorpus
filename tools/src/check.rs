@@ -752,6 +752,11 @@ fn slides_without_notes(parent: &str, request: &str) -> bool {
                 || re(r"(?i)^All [a-z0-9]+ slides in the same order and with the same slide content as v[0-9]+(?:\.[0-9]+)*\.\s+Speaker notes are omitted from the distributed PDF\.$").is_match(request.trim()) {
                 return true;
             }
+            if request.trim_end().ends_with(
+                ". Speaker notes remain in the PPTX and are not part of the PDF pages.",
+            ) {
+                return true;
+            }
             first.split_inclusive('。').any(|sentence| {
                 matches!(
                     sentence.trim(),
@@ -3949,6 +3954,7 @@ mod handout_and_revision_tests {
             "投影順のスライド面を書き出し、発表者ノートは配布面に含めない。その他の違いなし。",
             "投影面は違いなし。MW-HR-202509-BRF-002 v1.0 のスライド1〜5を同じ順で1枚ずつ収録し、発表者ノートは出力しない。",
             "The eight slide faces are unchanged and in the same order. Export the slide faces only; omit speaker notes. No post-meeting additions.",
+            "違いなし。Export the slide surfaces of CWR-SR-20251217-BRF-01 v1.0, including the four-route comparison, 04/09 reading-order diagram and proposed handoff arrow. Speaker notes remain in the PPTX and are not part of the PDF pages.",
         ] {
             assert_eq!(print_source("deck.pptx", body, request), "Sales\nCosts");
         }
