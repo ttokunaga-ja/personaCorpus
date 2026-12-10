@@ -15,6 +15,8 @@ Desktop/Jul 18 - Agreement reread questions.md	29f9bb259e6a84f692e14ed3876d30d69
 Desktop/Jun 23 - Intake discussion notes.txt	cc8a33647e2bad71a4d929ba2bcbe1fe33cf943122dc3c1e291ce68888291ab8	705	2025-06-23T23:19:00Z
 Desktop/Jun 8 - Released case prep.txt	1bec025e4fd170d92e3f491c32b73259740a7424f1d242a5521e0c13ce71e70e	628	2026-06-08T20:24:00Z
 Desktop/Mar 12 - Band edge spot check.txt	6dc7e21eda664d5768baab1e9612a8add6fca86abe7e13df8f184eac5759754d	259	2025-03-12T17:36:00Z
+Desktop/Mar 20 - Page break questions.md	305a81f390849cc59d43d37649b6a8bf3287f7fcbc16d764300799ba22613d79	782	2026-03-20T17:30:00Z
+Desktop/Mar 6 - Reading room reminder.txt	b31f4341bc6287515bca86d67c5c10919b98302c35f453a0123619faaca77254	257	2026-03-06T17:10:00Z
 Desktop/March bands - Rates only.png	ae855d3802044088995b676296b4ec78b51e59aeb9a8dc5ce23eb9d3dee2fed6	79726	2025-03-14T20:12:00Z
 Desktop/Nov 18 - Questions for Fatima.txt	13ce1bccb3609396db5995135d963209322e2c1c9b6d1feb48e75a8808dfd16d	648	2024-11-18T19:48:00Z
 Desktop/Nov 18 - Questions for Michael.txt	c99162d18d47f86da338f38177a7c99e5baaa18dd907d12241ca8a937ccc81d8	1105	2025-11-18T18:16:00Z
@@ -129,6 +131,8 @@ Documents/Correspondence/June intake sequence notes and counts.eml	e7cf6c1957ff5
 Documents/Correspondence/June routing review - measures and movement.eml	72e9ab852b7e271d8221906f26e4366ca52c4126f29212dbda6ed239136633ac	45249	2026-06-12T16:26:00Z
 Documents/Correspondence/March confidence draw for review.eml	4df4e99a493a053f531926acede3ddffc8c92a2c22673fe06299cbbb879d10bd	45448	2025-03-05T22:19:00Z
 Documents/Correspondence/March confidence findings and counts.eml	c5cce82184e630247dc4f4e1c42fe2656c50067b9204e8aaa5eb8dc6b12b7774	52902	2025-03-25T17:14:00Z
+Documents/Correspondence/March inspection source check.eml	13e172586df26ec5b747285501914d9008a8d367870ff8fb3af5c4518eb0b18d	993	2026-03-02T17:24:00Z
+Documents/Correspondence/March page break findings.eml	ab4dcf6d4a607dc4c19fe68600e9736d3eeed7f2b78834ed2c014104fea55fef	91117	2026-03-23T17:36:00Z
 Documents/Correspondence/Methods abstract for Wednesday.eml	9ec8d282116bbef2d0551f62eb3870834939c62cd5223a27d9f1a5d582950fcc	57536	2025-02-11T00:04:00Z
 Documents/Correspondence/Monday - read what comes off hold.eml	4c47479b4595c24f312531f50751cbdb615b835203fc0331bc50b3d8425c90d7	44141	2026-06-05T17:22:00Z
 Documents/Correspondence/Moving the short intake draft to May 15.eml	95950902e4464419d31c7096010d94f3b0c8a5225780438b60584f629e1f46c1	866	2026-04-23T22:12:00Z
@@ -146,6 +150,7 @@ Documents/Correspondence/Re Friday - check the replay queue.eml	ec8310072528e893
 Documents/Correspondence/Re Inspection routing stays on hold.eml	dc821184b21e8a2d5ed2f9a1c320cc539f6df1bbbbc5a59407c1ac27b08a3f4f	926	2026-08-13T16:42:00Z
 Documents/Correspondence/Re Inspection use evaluation for review.eml	c4b538f33d1799f687d12f5e631a0cf5fdeb46265412314b37838c44ec0db2e9	2261	2025-11-24T19:07:00Z
 Documents/Correspondence/Re June intake receipt order.eml	7817880710be855e15e9363b51062678e8ec7d16f8013f73d01670a18e8e87c0	2129	2025-06-03T16:37:00Z
+Documents/Correspondence/Re March inspection source check.eml	8e13b3a44fc7b43c3ec4128988a8599c8f24b39cb3bd8f42f952f4d26cf71d84	1745	2026-03-03T18:12:00Z
 Documents/Correspondence/Re Monday - read what comes off hold.eml	f578eb5ae3818978f0436d602bcb9c9ce1c1722a10fbca68e76aedadd9bb510a	1642	2026-06-05T18:08:00Z
 Documents/Correspondence/Re Moving the short intake draft to May 15.eml	c8b94e05999fc1f06dc20ea2189c3f332014ad70d8d4a596b4cf2ae31846783f	1325	2026-04-24T16:34:00Z
 Documents/Correspondence/Re Plain text in the methods abstract.eml	29955a6d9e10addf9ac2f16ac57e5c5415ecd9806fc399282c724ed051dca723	1765	2025-02-05T17:38:00Z
@@ -173,19 +178,31 @@ Documents/Correspondence/Which inspection records count.eml	22bbbc76bb4a0f57915c
 Documents/Data-descriptions/Annotation guide version notes.md	9e2bd09ef854ee56742fc969a7204cdee1b6375b22cf96a022bf9e35480bd081	1407	2024-07-24T17:28:00Z
 Documents/Data-descriptions/April intake inventory by channel.csv	94f0154b3dc069d7a5495d3a237ac8dc60ca8c3100103d1377cf21c4f605b6bd	132	2024-05-02T16:31:00Z
 Documents/Data-descriptions/Case key provenance guide.pdf	3d8c70b78828741f456c50591d27405c0b016f30dda2edeaf688a8b755457a48	33461	2025-02-20T23:26:00Z
+Documents/Data-descriptions/Extraction results by layout.csv	eec1d394de8b876d5d7df9fc30f2eb67f30d0b5efeebe9228248b9267fb83a8b	291	2026-03-13T22:22:00Z
 Documents/Data-descriptions/Handling intake follow-ups.pdf	c8f75bb2d1f1bb7a895747311b95b70a8af2596a019a0ff7a1e4fcfa477c64a8	47901	2025-06-26T21:20:00Z
 Documents/Data-descriptions/July intake collection scope.pdf	46b7e599bdd129994c1cfad65316ba7f99f003cf94a2c49b9f4573a53759ef54	33588	2026-07-06T17:21:00Z
 Documents/Data-descriptions/July intake coverage by channel.csv	dfd612f018b3314535edb14859f37c2373b7c1a512d027eb7afcf3bf5836afc2	206	2026-07-06T18:07:00Z
+Documents/Data-descriptions/Mar 10 - Lost disposition readings.md	50227a6472c737b113ae1e4c3051e749b51a7b2660704846dfaf47b60e7e14cc	2310	2026-03-10T22:12:00Z
+Documents/Data-descriptions/Mar 11 - Table continuation note.md	9180aefd9700c8859364443c43be8833d83ef1fd01868f1eafb8feac85ae509b	618	2026-03-11T22:28:00Z
+Documents/Data-descriptions/Mar 25 - Source file notes.md	2267de7f7869103b37c8961f1c292fc1ae264ef267c9b67144e62e1cab47b0bc	2055	2026-03-25T20:26:00Z
+Documents/Data-descriptions/Mar 5 - Split paragraph checks.md	5f152e9eb88fd7c495973f0bd598a3ffb5cc6b41b8476d9c64aeb38ff8c76397	1196	2026-03-05T18:34:00Z
+Documents/Data-descriptions/Mar 9 - Page match desk sheet.xlsx	1c0e6cfe03d9f0d32a818a05ce4cd1e16041204044db71eba516ffb267cc84a2	8201	2026-03-09T16:35:00Z
+Documents/Data-descriptions/March inspection layout inventory.csv	81cb53ba003bd2feb5220a2b5739a1d71af0912689b6a7d9da2c54993ad05da0	10145	2026-03-03T22:16:00Z
 Documents/Data-descriptions/May 30 - Open receipt links.md	26460c9d4e000f7dbd5d507108faff1536c4476cc20dd0a606c57e3863cdb508	2011	2025-05-30T18:19:00Z
 Documents/Data-descriptions/May ledger evidence checklist.pdf	794db53805f00c6e0fd19087ad0bd365c2a57c277c304771b6a412dc01869cc1	30550	2025-05-15T21:33:00Z
+Documents/Data-descriptions/PR-074 marked inspection form.pdf	a5236073b53b71f9c743d25190e1ea1b975759d60fa4983cf21f22272814e7ca	257664	2026-03-09T20:47:00Z
 Documents/Data-descriptions/Read view and inventory fields.pdf	a159a738c45a0ef5784bec506173bc0b82939e29c7cca5776913f122aa7a03b2	32512	2024-05-07T20:47:00Z
 Documents/Data-descriptions/Reading copy fields.pdf	08d8d28ce978889d5bcc76c2c2b3e3ad6e074772d532341b89772d9c798e12e2	46551	2025-06-27T21:46:00Z
+Documents/Data-descriptions/Reading paginated inspection forms.pdf	e2ba80de8176e90dc93aa907858af4fa28d0c4e3baea591a0ed980c212354f51	32392	2026-03-04T19:06:00Z
 Documents/Data-descriptions/Receipt order evidence.pdf	982c078366edc1602022143515d41d44e341620adfabd281fdcf406043cd68e5	44840	2025-06-06T17:16:00Z
+Documents/Data-descriptions/Repeated heading candidate locators.csv	73bef45546e6c955ce10c454ce7606e165474a8dce342811ebbaf8ff68d38afb	2642	2026-03-06T22:38:00Z
 Documents/Data-descriptions/Short intake annotation guide July.docx	da2b7c061b6bc54c29c943e1e32b63927c9e2d31a52f3efe2d5087fa6b12c0bc	41916	2024-07-19T00:06:00Z
 Documents/Data-descriptions/Short intake annotation guide May.docx	e614e796227da05d15f6c39f4d30a7d02420149ea709f916b967b7aa32e54b2a	40855	2024-05-13T22:06:00Z
 Documents/Data-descriptions/Short intake collection notes.pdf	492d40903df04e3a880cbcdd63531e9a28b21044400bb87e018015b1048b3d6d	33500	2024-05-02T22:22:00Z
 Documents/Data-descriptions/Short intake guide Fatima markup.docx	4e10dcde73bf5a5b27204fba4e87f6049a8e4ae81647e77648f696b0bb2f56ac	41746	2024-07-18T23:03:00Z
 Documents/Data-descriptions/Signed disposition reading guide.pdf	e8b28b484cb5d8a85e755b750035d451f4574569021c89516ee8ab20911962cb	32938	2025-08-05T21:44:00Z
+Documents/Data-descriptions/Table carryover review.csv	51fc1a8aa5a1546b9b9bde1f9b846e2743fe01b067a9e3fb2ed3ba14579b10e9	2001	2026-03-13T18:02:00Z
+Documents/Data-descriptions/Table heading review desk card.pdf	3cf8b344e7f4f210c0d6ebf54db104db3d59afa08e7e2669f537bc94c7679211	33309	2026-03-23T16:15:00Z
 Documents/Lab-meetings/2024/Apr 15 - Intake scope decisions.docx	91e5a2fb26a1fa878d40b154994b3483bfa71c842df209dc70803467a1563e36	40008	2024-04-15T22:06:00Z
 Documents/Lab-meetings/2024/Dec 16 - Review workload.pptx	af7e32060ada19be4f4fe6a7bd2e3b76f8c230c745a230dc343b9b4a20e2defe	37618	2024-12-16T22:43:00Z
 Documents/Lab-meetings/2024/Dec 18 - Intake queue review.docx	59b2e7bf3868dd4326abb8b4a88a30420885eace26df2bd2c23c2444ad5c1c2e	40328	2024-12-19T00:17:00Z
@@ -223,6 +240,7 @@ Documents/Lab-meetings/2026/Jul 16 - R184 talk slides.pptx	df89b33f927a101a5d846
 Documents/Lab-meetings/2026/Jul 21 - Rehearsal notes.docx	74c1dfa3543f3fd83e34794e67553d2135cab68ae9415a5cf8c2474842f754c1	40096	2026-07-21T21:37:00Z
 Documents/Lab-meetings/2026/Jun 11 - Routing cutoff review.pptx	6046ae6e2e849086653a2c09d34f404472c0bc75b4938d4a5b2441693078a094	106795	2026-06-11T18:18:00Z
 Documents/Lab-meetings/2026/Jun 11 - Routing decision minutes.docx	428a2b81fd716803235d2e1f9ded5099f2f6cddbd8d94578fc181c6c50c91dac	40018	2026-06-11T22:31:00Z
+Documents/Lab-meetings/2026/Mar 20 - Extraction review minutes.docx	f9e83f9d5984f6a0cc8fa8882f3424ba497e4eebd2ef949000c0f18e154355dc	40614	2026-03-20T22:24:00Z
 Documents/Lab-meetings/2026/Sep 14 - Ellis revision scope.docx	fefc2076d246d2c67eb26a23a2b572e00fbc02322e6b2a6bdfb7ffdbc4283f99	40154	2026-09-14T22:02:00Z
 Documents/Publications/Revision/Apr 30 - Manuscript handoff checks.md	02b2227a75fed8111e9cbf44d00cfaa1a2d256be7446adbafc54a0ec8bf577b5	1180	2026-04-30T22:42:00Z
 Documents/Publications/Revision/April comparison - Broken axis trial.png	065c500d822c1532426fd34b9ffbd3bc8342b10cf9bed08b9cbdaf756585e9a6	82554	2026-09-11T18:46:00Z
@@ -271,6 +289,7 @@ Documents/Review-notes/Jun 2 - Saved predictions for replay.md	bd72c1b3836b888e8
 Documents/Review-notes/Jun 30 - Intake sequence filing.md	75b03e2cd2803ab001068464215f1ecdffb744723eab42e3fec067b480510e20	978	2025-06-30T22:53:00Z
 Documents/Review-notes/Jun 5 - Receipt sort trial.md	2b223989eec160318f1a0b5d309472694ce484dddc78394694ac68c725dcc57e	749	2025-06-05T18:12:00Z
 Documents/Review-notes/Mar 11 - Manuscript outline.md	4c4e1bb2efb926e5b594d0844aa2eaae6aad3930bc5c101b4e0233ce292df1d1	768	2026-03-11T23:17:00Z
+Documents/Review-notes/Mar 16 - Position rule failure modes.md	84b8a7fcf907731050a2dc6b2ea7b16881cd34627f20987078f05da433102914	1116	2026-03-16T18:38:00Z
 Documents/Review-notes/Mar 19 - Case split size tradeoffs.md	3ba3c00cbdbdd7bba23196c38deb0b45718dd9a969126ad278d34743a09d0ec6	815	2025-03-19T22:46:00Z
 Documents/Review-notes/Mar 19 - Channel mix assumptions.md	9551f896aecc90360748c940238de1afc1bc12045d72259bc534f8930614a0d4	1209	2025-03-19T23:18:00Z
 Documents/Review-notes/Mar 3 - Reading reliability diagrams.md	3b42a585657a65c8e6378ce1acf387a34074e873f9e9b9ba1f0bf1f56a742a80	1004	2025-03-03T23:37:00Z
@@ -441,17 +460,24 @@ Documents/長文点検記録分類/Long-documents/December matched window compar
 Documents/長文点検記録分類/Long-documents/December prediction switches.csv	7977af8d3b43e52d99ed4cc5cecb84274d9e8c38faebfe23f0cc499271c34234	952	2025-12-08T18:11:00Z
 Documents/長文点検記録分類/Long-documents/Decisive spans in the missed records.csv	32dfb26f20a8605af83c6c3781955ce7c821234c8383c2c35a09efc3d2c685ab	559	2025-10-09T16:48:00Z
 Documents/長文点検記録分類/Long-documents/Evidence positions in switched calls.tsv	20ece71da8b0efc4e0040370406248814d4afc8d6abec9cfb5977a925b7d869b	697	2025-12-10T17:31:00Z
+Documents/長文点検記録分類/Long-documents/Field position trial conditions.pdf	744f4dc262da83f632ff69c4c1c3222e9464432625ec23081697d0c7a7b1e623	30425	2026-03-12T17:40:00Z
 Documents/長文点検記録分類/Long-documents/Head-tail window miss examples.md	498af60985b39f19fc46c3621e00e0e6c649a43faef0863b32b18159a59f11cd	1194	2025-10-09T23:02:00Z
 Documents/長文点検記録分類/Long-documents/Input window specifications.pdf	f2254cb77d7cf7886032613c0e9478f57cf06d7973d8bceb98da353785cd7288	33764	2025-09-18T18:47:00Z
 Documents/長文点検記録分類/Long-documents/Inspection evidence reading brief.pdf	198fbabb4bf81555c17bef34e561cd09eef61047477ec4f1a909780f9d8ca836	33686	2025-12-10T22:15:00Z
+Documents/長文点検記録分類/Long-documents/Inspection page breaks.pptx	195c37dd2f235a5d5d1e0b19ea65099641536f1749af635c9bf7049fc1e91a92	35118	2026-03-19T21:26:00Z
 Documents/長文点検記録分類/Long-documents/Inspection record collection.pdf	a8c3886b22ab94b4af3d93d92438b01b155d7ae1335a9b007296ed535234420a	32511	2025-07-31T18:22:00Z
 Documents/長文点検記録分類/Long-documents/Inspection series across partitions.xlsx	a293679e56db20c8663f0b43d6b4ccde2e49983452fc618573f76dc331a1e270	8526	2025-08-07T17:12:00Z
 Documents/長文点検記録分類/Long-documents/Jul 28 - Inspection scope proposal.pdf	4cb61857ce2b2d1c9c9c9afa86469f0911310f37cec020a89cd37f4f56aa9361	33259	2025-07-25T17:18:00Z
 Documents/長文点検記録分類/Long-documents/Misses by body length.csv	391716263c6d508cfa8e87a5a732b28fbaefc992be46ff1218f0c3083af9c99c	250	2025-12-08T19:02:00Z
 Documents/長文点検記録分類/Long-documents/Nov 20 - Record eligibility.md	3098093eb7e7a4c900c659a7744a21c75015a9a874412ff275dc1866b9f540f7	1797	2025-11-20T17:26:00Z
 Documents/長文点検記録分類/Long-documents/October findings for Michael.pdf	82b6f1f2a4b06fa37b36d262ce34c170d4fe5d38e3f423aaae7d5792a7f3c922	32615	2025-10-23T18:42:00Z
+Documents/長文点検記録分類/Long-documents/Page break comparison - Emily.docx	0d9e57a467d44d51656a68f85af53e9ecb05345bb9f9bd9ca46585a4929927a9	41943	2026-03-17T17:25:00Z
+Documents/長文点検記録分類/Long-documents/Page break extraction comparison R02.docx	074e2eb7fccf3a2dc8b4c23511c3a4aa2aa03241cfe2f7aed393bf7ec1cabdf3	41445	2026-03-18T21:44:00Z
+Documents/長文点検記録分類/Long-documents/Page break extraction comparison.docx	fa0da0a0136b2d1cb04183f5f9c3306ae13d049af444b82d3778d678359fb6d8	41021	2026-03-16T22:34:00Z
+Documents/長文点検記録分類/Long-documents/Page break extraction comparison.pdf	6bdf792c73d0d7c926f7828e8c039d481232e2c02b69da10baaaf4911b5a1dfb	64888	2026-03-18T22:13:00Z
 Documents/長文点検記録分類/Long-documents/Paired misses in the inspection holdout.csv	24a0402da0ca9b6feb8ee9583487d2dc52ee134f85750fc7bc1b00b2f78a79e5	178	2025-10-08T17:17:00Z
 Documents/長文点検記録分類/Long-documents/Paired scoring for the October read.pdf	9b35117e217aed5fc05c614b350b730ded2a07128d8c468423a1a19cff834a96	40051	2025-09-24T21:28:00Z
+Documents/長文点検記録分類/Long-documents/Repeated heading trial v0.1.docx	bb66ef1cd51583f96e86faa48d99de1af9865dadffb8c195b68db5539860e9b5	39780	2026-03-05T23:20:00Z
 Documents/長文点検記録分類/Long-documents/Second-read evaluation plan.pdf	227c0ef361a78f9799eb64a0d78328658c5442bb2bd58ce5e9748890dc19f67d	30785	2026-08-04T17:25:00Z
 Documents/長文点検記録分類/Long-documents/Second-read new miss notes.md	ee3e0b621c9fb434f4b1365e09dc96ab06a744a1dab2b078761a75c0d2fc5c7d	1179	2026-08-07T22:18:00Z
 Documents/長文点検記録分類/Long-documents/Second-read refinement plan.pdf	b4c729c6f8e9b293efa50036c125e1a529ffb7e0bb737157c837c7702dd4ce4c	42794	2026-08-18T18:36:00Z
@@ -484,6 +510,7 @@ Pictures/Charts/Cutoff rates by denominator.png	42d1fbd26f6b89546609393324c8d285
 Pictures/Charts/Cutoff routing flows.png	1cf183addbd24c80ad22ec5665b9890bdb3db47d14f4fb7779273778955063b5	101667	2026-06-09T22:14:00Z
 Pictures/Charts/Dec 9 - Review minutes by day.png	b912022c760b55186c6d9b1e01b8b464cae8e79a2e2bf9383b5109a541d1d9e1	95043	2024-12-09T23:12:00Z
 Pictures/Charts/December review queue by time.png	843c459b9e4e1ba3156f52fce5e9ce4d7f4da86f5dc4480a52c4ae467d1ba31b	147381	2024-12-12T22:06:00Z
+Pictures/Charts/Heading outcomes by layout.png	8b2d98d5279a5ff8c40277907d54d6b3af7c1c9edc942a91a5ea3befad5fede1	99507	2026-03-16T17:08:00Z
 Pictures/Charts/Initial scope flag agreement.png	bb932f17a065174d5cee107d0c2985cfbd8f849d112b62d0916e03c15d58ae55	84084	2026-01-20T18:54:00Z
 Pictures/Charts/Inspection bodies beyond 2048.png	6b9f8089c320607b777537e414c304b4e2d3356285cb512129e0ad4154d70f85	89841	2025-08-08T17:31:00Z
 Pictures/Charts/Inspection misses at equal budgets.png	3c9a314dc4f2ae4d45041111b66bdddadeea1eb6a3d8a0e91c82ef20fb9947d9	112708	2025-12-12T22:04:00Z

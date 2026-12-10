@@ -10,6 +10,7 @@
 | Lab Meeting Deck | Mercer、Vanessa Nguyen。研究会で境界例、評価の母数、論点を説明 | `mercer-lab-meeting.pptx` | 16:9、白地にプラム色の題、細い上罫線と黄土色の下部マーク。1マスター・5レイアウト |
 | Adjudication Worksheet | Mercer、Vanessa Nguyen・Fatima Rahman・Joshua Ramirez。判定結果、分割、比較条件の照合。Vanessa は旅費の手配比較と証憑突合にも使う | `mercer-adjudication.xlsx` | US Letter 横。白地、プラム色の列見出し、適用範囲・発行情報を印刷時に各頁に再掲 |
 | Research Brief | Mercer、Vanessa Nguyen。研究計画、コレクション説明、再評価報告、誤分類の対例を直接 PDF に組む | `mercer-research-brief.cls` | US Letter 縦、独立表紙なし。Mercer の社名、二重罫線、番号・発行日・作成者、薄紫の表見出し |
+| Inspection Record | Mercer、Joshua Ramirez・Emily Chen。原票と研究室で書き込んだ控えを照合する | `mercer-inspection-form.cls` | US Letter 縦。各頁に3つの正方形と社名、点検票番号・点検日・機器・場所、頁番号。欄見出しはプラム、本文は墨。最終頁に署名欄 |
 | Independent Methods Review | Hartwell Evaluation Institute、Nicole Foster。独立した方法レビューの所見と対応の依頼。受領した PDF はこの Word 型から `bin/office-pdf` で出力 | `hartwell-methods-review.docx` | US Letter 縦、独立表紙なし。短くなる3本の水平線と機関名を中央に置き、青緑の単線とセリフ体を使う |
 | Forum Circular | Applied Document Research Forum、Charlotte Pearson。企画委員会の投稿・参加登録案内と登録デスクの参加費領収書 | `adrf-submission-guide.cls` | US Letter 縦。左にフォーラム名、右に委員会名、銅色の細罫。紺のサンセリフ見出しとセリフ体の本文 |
 | Research Cost Note | Dawson Industrial Documents Inc、Scott Marquez。共同研究の費目、見積の前提、別建て費用を説明する受領 PDF | `dawson-cost-note.cls` | US Letter 縦、表紙なし。左に社名、右に Research、青灰色の細罫、サンセリフの本文 |
@@ -56,7 +57,7 @@
 - **Hartwell**。幅の違う水平線3本と機関名。青緑 `#245E65`、本文の濃紺 `#233746`、青緑の淡色 `#E6F0EF`。英字は Liberation Serif、日本語が必要な箇所は Noto Serif CJK JP。
 - Mercer の短文受付意図分類は `MDR-STI-YYYYMMDD-TT-NN-RNN`。日付は系列の初版発行日、`TT` は文書種別、`NN` は同日・同種内の枝番。改版では末尾の版を進め、Issued 欄はその版の発行日にする。種別は研究計画 `RP`、文書集説明 `DD`、判定基準 `GD`、研究メモ `RM`、研究会記録 `LR`、研究会スライド `LM`、照合表 `AW`。例 `MDR-STI-20240513-GD-01-R02`（初版 May 13, 2024、改訂版の Issued は July 18, 2024）。
 - 長文点検記録分類は `MDR-LDI`、低信頼度分類の保留判定（Confidence abstention）は `MDR-CA` を使う。日付、種別、枝番、版の付け方は共通。例 `MDR-CA-20260608-RM-01-R01`。
-- Hartwell は同じ日付・枝番・改版の考え方で `HEI-YYYYMMDD-MR-NN-RNN`。例 `HEI-20250123-MR-01-R01`。どの型でも欄は Document ID、Issued、Author。本文の日付は英語の月名、時刻を併記する文書では America/Los_Angeles を使う。
+- Hartwell は同じ日付・枝番・改版の考え方で `HEI-YYYYMMDD-MR-NN-RNN`。例 `HEI-20250123-MR-01-R01`。研究文書の管理欄は Document ID、Issued、Author。Inspection Record は原票に記載する `PR-074` のような票番号で識別する。本文の日付は英語の月名、時刻を併記する文書では America/Los_Angeles を使う。
 
 ## Word
 
@@ -88,6 +89,10 @@
 | `Figure` | 題、画像プレースホルダ（idx 1）、右のキャプション（idx 2）。画像は `insert_picture`。16:9 の図版を用意し、図が切れないことを確認する |
 
 ## TeX
+
+点検票は `\documentclass{mercer-inspection-form}` を使う。各頁を `\InspectionRecord{点検票番号}{点検日}{機器}{場所}` で始め、4つの引数に値だけを入れる。`Record`、`Inspection date`、`Equipment`、`Location` のラベルは型が印刷する。点検日は `March 9, 2026` の形式で入れる。各欄を `\InspectionSection{欄名}` で開き、その下に本文を組む。原稿の指定位置で `\newpage` を入れ、次頁も `\InspectionRecord` で始める。旧処置を再掲する文は本文段落として組む。最終頁の `\InspectionSignature{署名者}{時刻}` に署名者と現地時刻を入れる。
+
+点検票は `bin/tex` で組み、`bin/render` で全頁の3つの正方形と社名、プラム `#593875` の欄見出し、墨 `#242331` の本文・管理欄・頁番号、最終頁の署名欄を確認する。書き込み入りの控えでは手書きの照合印と書き込みを作業フォルダ内の画像に重ね、`bin/scan` に通す。
 
 Dawson の費目説明は `\documentclass{dawson-cost-note}` とし、冒頭を `\DawsonCostNote{題}{発行日}{作成者}{宛先}` で組む。費目表は `longtable` と `booktabs` の横罫を使い、日数、日額、金額は右寄せにする。見積の前提と除外条件を表の後に置く。Mercer の文書番号は付けない。
 

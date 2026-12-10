@@ -397,3 +397,24 @@
 - 2月16日 PST のスレッドは “ADRF travel claim for review” 09:12 Vanessa → Imran（初回 Word 添付）、続いて “Re: ADRF travel claim for review” 09:56 Imran → Vanessa（初信を引用、コメント付き Word 添付）。
 - 同日11:19 “ADRF travel claim submission” は Vanessa → Imran の独立メール。R02 の Word、証憑照合 XLSX、参加費・航空・宿泊の各 PDF、タクシー2頁のスキャン PDF を添付。Vanessa と Imran は `vanessa@mercer-document.example`、`imran@mercer-document.example`。
 - 同日15:38 “TR-268 received” は Imran → Vanessa の独立した受付通知（添付なし）。5明細・4証憑ファイルで受付、事務処理待ち。17日に Vanessa は支給記録なしのまま手元控えを整理し、Dawson との共同研究費申請 USD 42,000 から分けた。
+
+## 3月の点検票の受け取りと改頁照合（2026年）
+
+- Joshua Ramirez と Emily Chen は研究室の別系列300票を照合。Joshua が3月3日に2025年8月7日固定の学習・開発・評価との系列重複0を確認し、票番号と頁番号で原票を照合する。固定評価480件・区画・参照ラベル・既存出力を維持し、予測採点は行わない。
+- 版面の順は単欄（Single column）／継続欄付き（Continuation panel）／図表併載（With exhibits）。票番号帯 PR-001〜120／PR-121〜220／PR-221〜300、母数120／100／80。一般の頁ヘッダ・頁番号は今回の欄ラベル候補の範囲外。
+- 1通目 “March inspection source check” は3月2日09:24 PST、Vanessa → Joshua・Emily。2通目 “Re: March inspection source check” は3月3日10:12 PST、Joshua → Vanessa・Emily。2通目は1通目を引用し、いずれも添付なし。
+- 3月6日の文字一致候補は1票につき1箇所で20／16／12、計48票。9〜11日の原票照合で反復見出し16／13／10、本文での旧処置再掲4／3／2と確認した。残る252票に候補はない。
+
+## 3月の見出し除去で読んだ原票と欄位置条件（2026年）
+
+- 単欄の PR-068 は頁1と頁2の固定欄 “Disposition note” が反復し、後出を除去できる。単欄の PR-074 は頁1の固定欄 “Disposition note” に仮の使用停止があり、頁2では同じ語句で始まる本文中に旧停止を再掲する。頁2末で停止を解除して次のシフト前の再点検を指示する。
+- PR-074 の頁2頭の文は “Disposition note: The previous shift placed the return damper out of service.”、署名前は “Lift the hold. Repeat the inspection before the next shift.”。欄のラベルと同じ語句で始まるため、行ごとの一律除去では旧処置の主語と範囲が落ちる。
+- 継続欄付き PR-186 は旧再点検の条件を本文で再掲して Engineering review に替える。図表併載 PR-264 の “Follow-up” は前頁から続く表の列見出しで、手確認対象。Joshua の PR-074 の控えでは本文再掲に “history — keep” と書き、署名前の処置にも別の照合印を付けた。
+- 比較は無削除／文字一致で候補全除去／欄位置照合の3条件。欄位置は隣接頁で同じラベルが確認済みの同じ固定欄にあり、頁内位置が欄の基準線から2 mm以内で、本文・図表枠の外にある場合だけ後出を除く。図表枠を優先して除去対象から外す。
+- 本文損失は順に0／9／0票、反復見出しの除去は0／39／31票。欄位置条件の版面別の除去14／11／6、本文再掲の保持4／3／2、図表を手確認に残す2／2／4。手確認8票は原票照合で反復と確認した39票の内数だが、条件の出力では除去せずに保持する。
+
+## 3月の抽出比較報告と研究会の判断（2026年）
+
+- 比較報告は3月16日発行 `MDR-LDI-20260316-RM-01-R01`、17日10:25 PDTの Emily コメント控えも同じ発行情報を保持。指摘は手確認8票を独立欄にし、比較母数300票と候補48票を区別すること。18日発行の改訂は `MDR-LDI-20260316-RM-01-R02`、PDFも同じ版と発行情報。
+- 3月20日14:00 PDT、Vanessa Nguyen・Michael Serrano・Joshua Ramirez・Emily Chen・Fatima Rahman。文字一致での全除去は不採用、欄位置条件は別系列300票での研究手順の候補。Joshua は照合位置を保管、Emily は図表8票の手確認を担当し、Fatima は固定評価の扱いを維持する。
+- 回覧 “March page break findings” は3月23日10:36 PDT、Vanessa → Michael・Emily・Joshua（Cc Fatima）。Page break extraction comparison.pdf と Extraction results by layout.csv を添付。3月2〜3日の照合依頼とは別便で、同じ Mercer の既出アドレスを使う。
