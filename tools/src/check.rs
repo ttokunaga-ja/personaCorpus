@@ -1934,6 +1934,20 @@ mod source_image_tests {
     }
 
     #[test]
+    fn email_build_notes_are_not_sender_text() {
+        let sender = "From: reviewer@example.test\n\nPlease reconcile receipt 4815 with the May report and send the signed copy to the accounts team before Friday. We will review it at the next meeting.";
+        let expected = format!(
+            "{sender}\n\n## 今回の添付\n- report.pdf\n\n## 成形時の確認\n\n保存後に添付を復号し、指定したファイルと一致することを確認する。"
+        );
+        let actual = format!("{sender}\nreport.pdf");
+        let reason = |source: &str| source_reason(source, &actual, false, "eml", false, false);
+        assert_eq!(reason(&expected), None);
+        assert!(reason(&expected.replace("4815", "9876")).is_some());
+        assert!(reason(&format!("{expected}\n## 追伸\nReference 9327")).is_some());
+        assert!(source_reason(&expected, &actual, false, "md", false, false).is_some());
+    }
+
+    #[test]
     fn retains_literal_paths_and_non_image_links() {
         let source = "Store `../../Pictures/0224_distribution.png` and see [record](https://example.test/7340).";
         assert_eq!(source_body(source), source);
@@ -2359,6 +2373,20 @@ fn source_reason(
     // Locate Markdown table rows before source_body removes their outer pipes.
     let mut expected = if delimited {
         source_body(&data_lines(expected, ext))
+    } else if ext == "eml" {
+        // Attachment handling notes follow the manuscript's attachment list.
+        // Keep the list, message headers, quoted text and any subsequent sections.
+        let mut attachments = false;
+        let mut build_notes = false;
+        let lines = expected.lines().filter(|line| {
+            let heading = line.trim_end();
+            if heading.starts_with('#') {
+                build_notes = attachments && heading == "## 成形時の確認";
+                attachments = matches!(heading, "## 今回の添付" | "## 添付元");
+            }
+            !build_notes
+        });
+        source_body(&lines.collect::<Vec<_>>().join("\n"))
     } else if ext == "xlsx" {
         source_body(&workbook_source(expected))
     } else {
