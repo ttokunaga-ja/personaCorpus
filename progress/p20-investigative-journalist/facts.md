@@ -360,3 +360,19 @@
 - 件名 “A December quote readback” は①12月1日09:24 Leslie → Alicia、②12月2日10:12 Alicia → Leslie（①を引用）。②は12月5日の録音と利用範囲の了承。
 - 件名 “Two readback exchanges for your review” は①12月12日09:16 Leslie → Danielle、②12月15日13:08 Danielle → Leslie（①を引用）。①は Two exchanges for Danielle.docx（ACN-INV-20251211-MEM-001 v1.0）を実添付し、②は添付なし。
 - 件名 “Quote readback handout and use” は12月17日15:12 Leslie → Richard、Veronica、Alicia、Keith。2025-12-17 - Quote readback handout.pdf を実添付する。
+
+## 2月10日の図書室の返却・閲覧動線
+
+- Mapleton Falls Borough Library は2月2日付利用案内 MFB-LIB-20260202-001 と同日付のウェブ掲示で、2月10日の開室10:00 EST、入口左の館内返却口と右手の閲覧区画を案内した。
+- 件名 “February library floor walk” は①2026-02-03 09:46 EST Leslie Crawford → Gerald Scott、②02-04 11:17 Gerald → Leslie（Re:、①を引用）。両方添付なし。2月10日09:35合流、二巡の案内、図書室責任者としての記名・録音と利用者や利用記録を入れない撮影を了承した。
+- 南入口から見て西壁が固定返却口、北が固定職員カウンター、東が閲覧区画。台は薄い木目天板・黒い折り畳み脚で “Returns” の自立札が載る。09:42（IMG_2861）は入口左寄り、10:24（IMG_2870）は東の閲覧区画手前のくぼみ。移動の瞬間・担当・理由は未確認。
+- 09:42時点では返却口へ台の室内側を回り、閲覧区画へ右に抜けられる。10:24時点は返却口へ左に直接、閲覧区画へは台の入口側を回って進める。10:26（IMG_2872）は入口左の床面と返却口の補助カット。常設説明の候補は09:44の西壁返却口と09:47の北固定職員カウンターの2枚。
+- 09:50開始の記名録音は3分20秒。冒頭に記名・録音承諾、00:30頃に固定部、01:15頃に台・閲覧区画の用途、02:10頃に端末を最低1台使える状態にする推薦理由とその説明範囲。Gerald の手渡し略図は開室前の用途説明。
+- 推薦の出典は2025年3月13日付評価の通し64頁（LP-25-04）。通し67頁の調整・検収欄は空欄。2月の観察でも採決・決定主体、供給元、施工順、検収は確認できていない。
+
+## 2月の図書室写真の選定と机上読み
+
+- ACN-INV-20260213-MEM-001 は2月13日 Leslie の v0.1（固定部2枚＋09:42の台を3行の候補表）、17日 Francesca Johnson の赤字 v0.2、18日 Leslie の v0.3（固定部2枚の2行3列の表）。机上用PDFは v0.3 の管理欄・本文・表を継承。
+- 件名 “Two fixed details for the library page” は①02-13 10:46 EST Leslie → Francesca（固定部の JPG 2枚と v0.1 DOCX）、②02-17 10:19 Francesca → Leslie（Re:、①を引用、赤字 v0.2 DOCX のみ添付）。
+- 件名 “Library floor notes for Thursday” は02-18 11:34 EST Leslie → Richard Espinoza、Cc Francesca・Veronica Huang。開室前・開室中の図 PNG 2点を添付し、v0.3 の校正用PDFは会議で紙を渡す。
+- 02-19 14:00–14:25 EST、Leslie・Richard・Francesca・Veronica の机上読みで固定部2枚を常設説明候補、図2点を観察時刻付き資料にする。Richard は掲載判断を留保し、Leslie と Keith Sandoval は決定・据付・検収を示す記録の所在を次に追う。
