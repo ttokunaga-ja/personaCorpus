@@ -1096,6 +1096,61 @@ fn revised_word_source(parent: &str, changes: &str) -> String {
             prose_sections.insert(heading);
         }
     }
+    // A heading may name an entire paragraph or a counted list of rows to replace.
+    let named = re(r"^「([^」]+)」(?:の([1-9][0-9]*)行)?を差替え$");
+    let changes_with_boundary = format!("\n{}", changes.trim_start());
+    for section in changes_with_boundary.split("\n## ").skip(1) {
+        let Some((title, body)) = section.split_once('\n') else {
+            continue;
+        };
+        let Some(directive) = named.captures(title) else {
+            continue;
+        };
+        let heading = format!("## {}", &directive[1]);
+        let mut matches = parent
+            .lines()
+            .enumerate()
+            .filter(|(_, l)| l.trim() == heading);
+        let Some((offset, _)) = matches.next() else {
+            continue;
+        };
+        if matches.next().is_some() {
+            continue;
+        }
+        let previous: Vec<_> = parent
+            .lines()
+            .skip(offset + 1)
+            .take_while(|l| !l.starts_with('#'))
+            .map(str::trim)
+            .filter(|l| !l.is_empty())
+            .collect();
+        let next: Vec<_> = body
+            .lines()
+            .map(str::trim)
+            .filter(|l| !l.is_empty())
+            .collect();
+        let complete = if let Some(count) = directive.get(2) {
+            let Ok(n) = count.as_str().parse::<usize>() else {
+                continue;
+            };
+            previous.len() == n
+                && previous.iter().all(|l| l.starts_with("- "))
+                && next.len().checked_sub(2) == Some(n)
+                && next.iter().all(|l| l.starts_with('|') && l.ends_with('|'))
+                && !cells(next[0]).is_empty()
+                && separator(&cells(next[1]))
+                && next.iter().all(|l| cells(l).len() == cells(next[0]).len())
+        } else {
+            previous.len() == 1
+                && next.len() == 1
+                && [previous[0], next[0]]
+                    .iter()
+                    .all(|l| !l.starts_with(['#', '|', '-']))
+        };
+        if complete {
+            table_sections.insert(heading);
+        }
+    }
     let mut replace_prose = false;
     let mut replaced = false;
     let retained = parent
@@ -3944,6 +3999,23 @@ mod print_scope_tests {
 #[cfg(test)]
 mod handout_and_revision_tests {
     use super::*;
+
+    #[test]
+    fn named_revision_replaces_only_the_specified_rows_and_paragraph() {
+        let parent = "## 対象\n維持する段落\n## 対応\n- A 旧回答\n- B 旧回答\n## 記録\n旧手順\n## 別紙\n維持する別紙";
+        let changes = "## 「対応」の2行を差替え\n\n| 案件 | 対応 |\n|---|---|\n| A | 確定 |\n| B | 保留 |\n\n## 「記録」を差替え\n\n回答日を記録する。";
+        let revised = revised_word_source(parent, changes);
+        assert!(!revised.contains("旧回答") && !revised.contains("旧手順"));
+        assert!(revised.contains("維持する段落") && revised.contains("維持する別紙"));
+        assert!(revised.contains(changes));
+        for invalid in [
+            changes.replace("2行", "3行"),
+            changes.replace("| B | 保留 |", "| B |"),
+        ] {
+            assert!(revised_word_source(parent, &invalid).contains("旧回答"));
+        }
+        assert!(revised_word_source(parent, "## 「記録」を差替え\n\n## 次").contains("旧手順"));
+    }
 
     #[test]
     fn slide_face_exports_exclude_only_marked_note_lines() {
