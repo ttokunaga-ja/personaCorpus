@@ -10,3 +10,4 @@
 | p05-bi-data-analyst | b017 | 監査 hold: progress/p05-bi-data-analyst/b017.audit.md | 2026-12-10T12:06:03.359852+00:00 |
 | p09-ux-researcher | b019 | 監査 hold: progress/p09-ux-researcher/b019.audit.md | 2026-12-10T12:06:07.102769+00:00 |
 | p20-investigative-journalist | b017 | 監査 hold: progress/p20-investigative-journalist/b017.audit.md | 2026-12-10T12:06:17.629738+00:00 |
+| p11-account-executive | b023 | 監査 hold: progress/p11-account-executive/b023.audit.md | 2026-12-10T12:16:29.414330+00:00 |
