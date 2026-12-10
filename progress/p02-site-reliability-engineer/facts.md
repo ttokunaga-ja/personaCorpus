@@ -481,3 +481,23 @@
 - On 10 September at 10:00 UTC Emma, Andrew, Carys and Daniel agree to close the exercise handover at the named holiday holder's timed receipt. PI-COVER-18 meets that condition at 10:15 UTC on 9 September. The automatic route remains open for follow-up, separate from sole ownership of the decision.
 - Daniel reserves BRT-MT-20260910-001 for his draft v0.1 and issues v1.0 on 10 September; the unchanged PDF keeps the reference, version and evidence table. Standalone “Quarterly Identity access review pack”, 10 September 13:18 BST, Daniel → Anjali and Emma, Cc Andrew and Carys, attaches Quarterly access review.pdf and Identity access and recipients.xlsx.
 - Emma publishes the holiday duty desk guidance on 11 September. At her 14:00 UTC follow-up the automatic route is still open, pending witnessed automatic receipt by named cover after an exercise role change.
+
+## Passenger Identity November availability close, 2–10 December 2024
+
+- One scheduled end-to-end sign-in outcome per UTC minute. November is [1 Nov 00:00, 1 Dec 00:00) UTC, with 43,200 eligible minutes and a 99.9% target. Interval starts are inclusive and ends exclusive.
+- The recovery-in-November export has two outages: 31 Oct 23:54–1 Nov 00:08 UTC (14 minutes) and 18 Nov 07:42–08:13 UTC (31 minutes). October's issued table already carries the first six minutes of the overnight event, up to 1 Nov 00:00 UTC.
+- BRT-AV-20241202-001 is Daniel's 2 Dec flash: 45 provisionally charged minutes (14 + 31), giving 99.895833…% (99.90% at two decimals). Emma's marked copy on 3 Dec preserves that issue and its values, with her review comments dated separately.
+- Daniel's BRT-AB-20241204-001 bridges the flash to November's 39 failed minutes (45 − 6 = 8 + 31). Matched sign-in outcomes cover all 30 days at 1,440 minutes each; failures fall on 1 Nov (8) and 18 Nov (31). November has 43,161 successful and zero unobserved minutes.
+- November's exact calculation is 1 − 39/43,200, or 99.909722…% (99.91% at two decimals). Compare before rounding: 99.9% allows exactly 43.2 failed minutes; 39 passes with 4.2 minutes of arithmetic headroom.
+- Anjali Shah, Emma Wilkinson and Daniel Jennings meet 9 Dec at 10:00 UTC. In BRT-MT-20241209-001 Anjali confirms the pass, authorises publication of 99.91% and retains the issued October table. Daniel issues BRT-AV-20241210-001 on 10 Dec, superseding the November flash.
+- Standalone “November Identity close review”: 2 Dec 09:08 GMT, Anjali → Daniel and Emma, no attachment. The review is booked for 9 Dec at 10:00 UTC.
+- Flash thread, GMT: (1) 2 Dec 11:24 “Identity November flash for review”, Daniel → Emma and Anjali, attaches November Identity - Flash.pdf; (2) 3 Dec 13:41 “Re: Identity November flash for review”, Emma → Daniel and Anjali, quotes (1) and attaches November Identity - Emma marks.pdf.
+- Standalone “November Identity figures for Monday”: 5 Dec 14:17 GMT, Daniel → Emma and Anjali, attaches November Identity reconciliation.xlsx for the review.
+- Standalone “November Identity report and daily figures”: 10 Dec 10:31 GMT, Daniel → Anjali and Emma, Cc Claire Hutchinson, attaches November Identity availability.pdf and the separate November Identity daily figures.csv.
+- Support thread, GMT: (1) 11 Dec 09:06 “Identity figure for the Support brief”, Claire → Daniel and Emma; (2) 11 Dec 10:14 “Re: Identity figure for the Support brief”, Daniel → Claire, Cc Emma, quotes (1). No attachments.
+
+## Passenger Identity checks before month-end publication, from December 2024
+
+- Anjali agrees the check at the 9 Dec review; Emma publishes the procedure on 12 Dec after an 11 Dec read-through. Begin with the December reporting window, whose next cutoff is 1 Jan 2025 00:00 UTC. The actual check remains ahead as of 13 Dec.
+- The duty team saves the previous month's still-open sign-in outages at the UTC cutoff; incoming duty saves early recoveries. Emma matches the entries and verifies the cut with Daniel, who checks both postings, keeps unobserved minutes visible and refers any unresolved crossing to Anjali before circulation.
+- Standalone “January Identity close cover”: 13 Dec 09:44 GMT, Andrew Cartwright → Daniel and Emma, no attachment. Andrew confirms both capture responsibilities are in the duty handover.
