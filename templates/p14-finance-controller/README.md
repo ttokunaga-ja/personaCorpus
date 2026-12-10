@@ -204,3 +204,12 @@
 - 北斗の改定条件・覚書は `\documentclass{hokuto-price}`、`\PriceHeading{題}{文書番号}{日付}{宛先または当事者}`、必要に応じて `\PriceClause{条項の見出し}`。締結原紙だけに `\PriceSignatures{Cedar Works側の欄}{北斗合板側の欄}` を使い、署名・日付は原稿にあるものを入れる。条件書はテキストPDF、覚書は原紙PDFを `bin/scan` に渡す。
 - サンラインの紙請求は `\documentclass{sunline-invoice}`、`\FreightHeading{請求書番号}{発行日}{宛先}{対象期間}{支払期日}`、`FreightTable`、`\FreightSummary{税抜小計}{税率}{消費税}{税込額}` の順で組み、`bin/scan` に渡す。数量は便など原稿の単位を付ける。登録番号や口座は型で補わない。
 - 振込照会は `\documentclass{minato-transfer}`、`\TransferHeading{照会番号}{出力日時}{契約者名}{振込指定日}`、`TransferTable`、`\TransferSummary{実行日時}{実行件数}{返却件数}{合計}` で組む。照会番号と明細の受付番号を区別する。表の各行は原稿の順、TeXの改行は明細行の間だけに置く。
+
+## サンライン物流の運送票
+
+| 名前 | 組織・利用者と用途 | 実際のファイル名 | 見た目 |
+|---|---|---|---|
+| 運送票の荷主控え | サンライン物流の配車担当が発行。工場での荷渡しと請求照合に使う紙 | `sunline-waybill.cls` | A4縦、サンライン物流の黄土色の二本山形。右上に運送票番号と運行日、右下に頁番号。運行・荷役・引渡しを項目ごとに読む横罫の2列表 |
+
+- `\documentclass{sunline-waybill}`、`\WaybillHeading{運送票番号}{運行日}{荷主}`、`WaybillTable`、必要な場合だけ `\WaybillNote{注記}` の順で組む。集荷・引渡しの時刻、荷種、区間、運賃、受領記録は票ごとの原稿から入れる。運送票と請求書に同じ番号を使わない。
+- 1枚の票につき1ページ。複数枚の控えを綴じる場合は各票の前に改ページして見出しから組む。作った中間PDFを `bin/scan` に通す。

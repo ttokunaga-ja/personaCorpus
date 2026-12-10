@@ -361,7 +361,7 @@ p11-account-executive	b022	2026-12-10	27	3	11	0	0	accepted	8130.24
 p01-software-engineer	b021	2026-12-10	32	7	4	4	0	done	20237.99
 p04-ml-research-engineer	b018	2026-12-10	24	3	2	3	0	done	20849.57
 p15-recruiter-people-ops	b019	2026-12-10	34	1	5	0	0	accepted	7520.02
-p14-finance-controller	b022	2026-12-10	31	8	9	1	0	done	21361.82
+p14-finance-controller	b022	2026-12-10	31	8	9	0	0	accepted	22904.83
 p13-corporate-privacy-counsel	b021	2026-12-10	39	13	3	10	0	done	19628.58
 p05-bi-data-analyst	b017	2026-12-10	36	10	3	1	0	done	23144.39
 p06-life-science-researcher	b019	2026-12-10	24	7	6	1	0	accepted	16104.40
