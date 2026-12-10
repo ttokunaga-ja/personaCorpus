@@ -442,3 +442,31 @@
 - 「Intake examples for the site desks」は9月29日14:18 BST、Meera → 両拠点の受付窓口（Cc Nicholas、Neha）、`26 Sep - Site intake examples.pdf` と `18 Sep - Demand entry fields.png` を実添付した独立した送付。受付例は HRA-PIO-BUY-NTE-2025-003 v1.0。
 - 「Pilot evidence and record ownership」は10月3日13:08 BST、Nicholas → Meera（Cc Neha、Connor）、`02 Oct - Pilot record and custody.pdf` と別添 `16 Sep - Demand revision comparison.xlsx` を実添付した独立した送付。
 - 10月3日14:00 BST に Meera・Nicholas・Neha・Connor が引渡しを確認。対象は2拠点のまま。入力元が原控えと変更行を残し、Meera が Buying の例外判断と時刻を保管して DSR-233 の照会を引き取る。Holt は確定対照表を共有控えとする。
+
+## Whitfield 追加3部門の担当申告と受領の照合
+
+- 2025-10-13 までに07の正副を3部門とも申告。席符号は Tooling が T07-P／T07-D、Maintenance が M07-P／M07-D、Facilities が F07-P／F07-D。P は正担当、D は代行。
+- Japan Finance の07権限台帳を10月15日に照会。Tooling・Facilities は正副とも承認処理可、Maintenance は正担当だけ処理可で M07-D は閲覧のみ。Siobhan が15日の書面 HRA-WHI-DIAG-NTE-2025-006 v1.0 で回答し、17日に同じ範囲を再確認。
+- Facilities の F-R41 は10月14日16:10 JST の送付控え。08の F-R14（同日16:18 JST）は別の束で、日付だけの照合を撤回。F-R41 の受取側の担当と時刻は10月17日時点で不明。
+- Maintenance の M-R08 は10月15日16:52 JST に07の正担当から08が受領し、16:56 JST に両資料を開いたことを08担当が確認。正担当からの実受領は M07-D の権限の確認に流用しない。
+- 10月16日08:30 BST、Neha・Siobhan と3部門の07担当席および Japan Finance の08当番が代行への机上引渡しを確認。Tooling の T-R26 は 17:42 JST に T07-D から08が受領、17:46 JST に08当番が同じ束の07判断と例外解消控えを開いた。
+- T-R26 は机上引渡しの記録。Japan Finance が Holt に持出しを認めたのは席符号・束参照・欄名・時刻の抜き書き。Neha の HRA-WHI-DIAG-NTE-2025-007 v1.0 がこの受領例、原記録は Japan Finance の VDI。
+- 「Records for the three desks」10月10日09:18 BST、Kenneth → Nicholas・Siobhan。3部門の確認依頼、添付なし。
+- 「Approval rights for 07 cover」10月15日10:34 BST、Siobhan → Kenneth（Cc Nicholas）。権限確認の回答 PDF（NTE-2025-006）を実添付。
+- 「Receipt example for Friday」10月16日11:46 BST、Neha → Kenneth・Siobhan（Cc Nicholas・Connor）。許可済み受領例 PDF（NTE-2025-007）を実添付。
+
+## Whitfield の部門別開始判断と Tooling の入口確認
+
+- 2025-10-17 09:00〜09:35 BST、Kenneth・Nicholas・Siobhan・Neha・Connor と Japan Finance の担当が確認。Siobhan が正副の権限・08の受領を照合し、Kenneth は両方を満たす Tooling のみ20日から適用、Maintenance は代行権限、Facilities は08の引取確認が未達で従来経路を継続と確認。
+- HRA-WHI-DIAG-BRF-2025-012 は10月13日 Nicholas の v0.1、14日 Siobhan の赤字 v0.2、17日 Nicholas の v1.0。配布PDFは v1.0 の4枚の表示面。申告対受領 XLSX は別添。
+- 「Monday routing for the three desks」10月17日11:52 BST、Nicholas → Kenneth（Cc Siobhan・Neha・Connor）。部門別開始判断の配布 PDF と申告対受領 XLSX を実添付し、Maintenance の権限は Kenneth、Facilities の受領は Neha が照会と伝える。
+- Tooling は20日以降 JST の初回適格06から WCL-JP-FIN-PAY-2025-002 v1.0 の該当経路を適用。進行中は元の経路で完了し、12の Treasury 二重確認は存続する。
+- 入口確認の2例は JST。T-P48 は10月17日15:50 が初回適格06、20日10:10 は再回付で旧経路。T-P52 は10月20日09:12 が初回適格06で新経路。両方とも経路の確認例。
+
+## Whitfield Maintenance の権限と Facilities の受領の再照会
+
+- Maintenance は Kenneth が Japan Finance の権限台帳担当に照会。必要なのは M07-D または代替席の07承認処理権限と有効日・確認者。Facilities は Neha が Japan Finance の08受領当番に照会し、F-R41 の受領者と07判断・該当する例外証跡を開いた時刻を求める。
+- Japan Finance の業務宛先は権限台帳担当 `finance.authority@whitfield-components.example`、08受領当番 `finance.receiving@whitfield-components.example`。
+- 「Maintenance deputy authority」1. 10月22日09:34 BST、Siobhan → Kenneth・Japan Finance 権限台帳担当（Cc Nicholas）、再照会PDF HRA-WHI-DIAG-NTE-2025-009 v1.0 を実添付、27日回答希望。2. 10月27日09:12 GMT、Kenneth → Siobhan・同台帳担当（Cc Nicholas）、「Re: Maintenance deputy authority」で1の確認項目を引用し閲覧のみ・有効日と別の代行未定と回答。新規添付なし。
+- 「Facilities receiving record」1. 10月24日09:16 BST、Neha → Japan Finance 08受領当番（Cc Kenneth・Siobhan）、F-R41 を29日までに照会、添付なし。2. 10月29日09:23 GMT、08受領当番 → Neha（同Cc）、「Re: Facilities receiving record」で1を引用し受領・開封記録が見つからず F-R14 は別件と回答。新規添付なし。
+- HRA-WHI-DIAG-BRF-2025-014 は11月5日 Nicholas の v0.1、7日 v1.0。7日09:00〜09:25 GMT、Kenneth・Nicholas・Siobhan・Neha・Connor が再確認。両部門は未達のまま従来経路を継続し、Siobhan は根拠がそろった部門だけを Kenneth に再提示。次の適用日は未定。
