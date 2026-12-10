@@ -741,7 +741,8 @@ fn slides_without_notes(parent: &str, request: &str) -> bool {
             }
             if matches!(
                 request.trim(),
-                "通常のスライド表示で出力。スライドの順序と内容は元と同じ。話者ノートは出力しない。"
+                "違いなし。通常スライド表示で書き出し、発表者ノートは含めない。"
+                    | "通常のスライド表示で出力。スライドの順序と内容は元と同じ。話者ノートは出力しない。"
                     | "スライドを同じ順序で出力し、発表者ノートは印刷しない。スライドの内容に違いなし。"
                     | "投影順のスライド面を書き出し、発表者ノートは配布面に含めない。その他の違いなし。"
             ) {
@@ -1773,7 +1774,7 @@ fn word_revision_source(body: &str, path: &Path, zone: chrono_tz::Tz) -> Result<
             .min_by_key(|(_, (_, _, _, text))| text != payload)
             .map(|(index, _)| index);
         if let Some(index) =
-            matched.filter(|_| !deleted || matches!(replacement, "なし" | "なし。"))
+            matched.filter(|_| !deleted || matches!(replacement, "なし" | "なし。" | "（削除）"))
         {
             let (_, _, _, text) = labeled_records.swap_remove(index);
             if let Some(location) = location {
@@ -3938,6 +3939,7 @@ mod handout_and_revision_tests {
     fn slide_face_exports_exclude_only_marked_note_lines() {
         let body = "Sales\nSpeaker notes: private\n発表者メモ：補足\nCosts";
         for request in [
+            "違いなし。通常スライド表示で書き出し、発表者ノートは含めない。",
             "投影面の違いなし。5頁を役員配布用PDFに収める。発表者メモは配布面に出さない。",
             "元の投影資料を同じ順序で書き出す。発表者ノートは収録しない。スライド面の内容に違いなし。",
             "違いなし",
@@ -4018,6 +4020,11 @@ mod handout_and_revision_tests {
         assert_eq!(
             word_revision_source(&quoted, file.path(), zone).unwrap(),
             "Activation"
+        );
+        let deletion = delete.replace("なし。", "（削除）");
+        assert_eq!(
+            word_revision_source(&deletion, file.path(), zone).unwrap(),
+            "Remove this sentence."
         );
         let annotated = delete.replace("削除;", "削除（取消線）;");
         assert_eq!(
