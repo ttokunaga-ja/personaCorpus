@@ -748,6 +748,11 @@ fn slides_without_notes(parent: &str, request: &str) -> bool {
             ) {
                 return true;
             }
+            if re(r"(?i)^The [a-z0-9]+ slide faces are unchanged\.\s+Speaker notes are not included in the PDF\.$")
+                .is_match(request.trim())
+            {
+                return true;
+            }
             if matches!(request.trim(), "違いなし" | "スライド面に違いなし。発表者メモは含めない。") || re(r"(?i)^(?:The [a-z0-9]+ slide faces are unchanged and in the same order\.\s*)?Export the slide faces only; omit speaker notes\.(?:\s*No post-meeting additions\.)?$").is_match(request.trim())
                 || re(r"(?i)^All [a-z0-9]+ slides in the same order and with the same slide content as v[0-9]+(?:\.[0-9]+)*\.\s+Speaker notes are omitted from the distributed PDF\.$").is_match(request.trim()) {
                 return true;
@@ -3953,6 +3958,7 @@ mod handout_and_revision_tests {
             "スライドを同じ順序で出力し、発表者ノートは印刷しない。スライドの内容に違いなし。",
             "投影順のスライド面を書き出し、発表者ノートは配布面に含めない。その他の違いなし。",
             "投影面は違いなし。MW-HR-202509-BRF-002 v1.0 のスライド1〜5を同じ順で1枚ずつ収録し、発表者ノートは出力しない。",
+            "The four slide faces are unchanged. Speaker notes are not included in the PDF.",
             "The eight slide faces are unchanged and in the same order. Export the slide faces only; omit speaker notes. No post-meeting additions.",
             "違いなし。Export the slide surfaces of CWR-SR-20251217-BRF-01 v1.0, including the four-route comparison, 04/09 reading-order diagram and proposed handoff arrow. Speaker notes remain in the PPTX and are not part of the PDF pages.",
         ] {
