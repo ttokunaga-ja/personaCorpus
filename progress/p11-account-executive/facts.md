@@ -405,6 +405,25 @@
 - 独立メール：01-06 10:20「Merritt - hold the December statement」Michelle → Darren（指摘版XLSXを添付、01-07正午までに確認）。
 - 独立メール：01-09 10:10「Merritt - December support statement」Michelle → Nasrin、Cc Darren（HBC-MER-20260109-ADP-01 v1.0のPDFと訂正済み12月CSVを添付）。02-04 10:06「Merritt - January support statement」同じ宛先（HBC-MER-20260204-ADP-01のPDFを添付）。
 
+## 2拠点の時間外連絡と現場代行の境界
+
+- 2026-03-10のMER-OPS-20260310-01でNasrinが修理受付2拠点について、遠隔説明60分（05-11の週）と現地代行各半日（05-18の週）を希望。03-20までに対応と条件を確認したいとした。各半日は希望値で、工数見積・仮予約ではない。以下の時刻はDenver（MDT）。
+- Halsteadの現地代行は連絡先確認、本番連絡先の更新、各窓口での受信確認。遠隔は架空の連絡先で管理者へ判断順を説明する既存枠の相談で、実設定と受信確認はMerritt側。Jonathanは03-18に別見積とMerrittの書面承認が現地着手の前提と確認した。
+- 依頼範囲の社内案HBC-MER-20260312-SVC-01は03-12のMichelle初稿v0.1から03-16のDarren赤入れv0.2へ。これは依頼の仕分けで、契約の参照先はHBC-MER-20251121-SVC-01 v1.0。
+- 顧客メールの同一スレッドは①03-10 09:18「Merritt - help with after-hours routing」Nasrin → Darren（依頼書PDF）、②03-11 10:26「Re: Merritt - help with after-hours routing」Darren → Nasrin（①の依頼段落を引用）。両方Cc Michelle。
+- 社内の独立メールは03-16 13:05「Merritt counter scope for contract review」Michelle → Jonathan、Cc Darren（v0.2の赤入れDOCX、確認期限03-19正午）。03-18 09:46「Jonathan - Merritt work before approval」Jonathan → Michelle・Darren（添付なし）。
+- 03-20 10:12「Merritt - March scope response」Michelle → Nasrin、Cc Darren（独立、添付なし）。05-11の週の遠隔説明は候補、05-18の週の現場枠は確保せず、04-14に役割分担を確認する。
+- 04-14 10:00〜10:30の範囲確認はNasrin・Michelle・Darren。HBC-MER-20260413-BRF-01（PPTXと同内容のPDF）を使い、当日は予約せずNasrinの返答期限を04-20とした。この面談で支援実績は計上しない。
+- 04-14 14:11「Merritt - April routing discussion」Michelle → Nasrin、Cc Darren（独立、面談PDFを実添付）。04-20 09:33「Nasrin - May administrator session」Nasrin → Darren、Cc Michelle（独立、遠隔説明60分だけ選択、添付なし）。
+
+## 遠隔説明の予約と現場代行の書面照会
+
+- 遠隔説明はMER-2486、2026-05-12 10:00〜11:00 MDT、Nasrin・Merritt管理者・Darren。04-21 10:08「Merritt - booking MER-2486」Darren → Nasrin、Cc Michelle（独立、添付なし）でこの1枠のみ確認。
+- 1月末の年枠残高35.75時間から2〜4月に実績控除はなく、04-21の予約時点および04-30の残高は35.75時間。05-12の実施60分のみ1.00時間を控除し34.75時間、年枠の累計実績は5.25時間。現場代行は予約・実施なし、控除0.00時間。
+- 書面照会の同一スレッドは①05-05 09:46「Merritt - details before any site work」Michelle → Nasrin（05-07までに拠点別の範囲・立会者・時間・切戻しと受入の窓口・見積承認者を照会）、②05-07 13:42「Re: Merritt - details before any site work」Nasrin → Michelle（①の質問を引用）。両方Cc Darren、添付なし。
+- 05-07にNasrinは一方の拠点の立会者と見積承認者が未定で、今回は見積作成を求めないと回答。05-28の整理でも代行は保留、見積発行・発注・訪問・本番作業・追加売上なし。
+- 05-12の遠隔説明は架空の連絡先で、旧当番が応答した場合と無応答の場合の2ケースを扱う。05-12 14:03「Merritt - worksheet and May session recap」Darren → Nasrin、Cc Michelle（独立、記入用紙PDF HBC-MER-20260508-WRK-01を実添付）。
+
 # Redfield Site Services LLC
 
 - 2025年2月の時刻はDenver（MST）。購買部長 Rebecca Cruz は `rebecca@redfield-site.example`。Michelle、Divya、Allison は Halstead の既存アドレスを使用。
