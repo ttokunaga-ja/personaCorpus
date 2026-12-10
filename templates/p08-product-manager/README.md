@@ -127,6 +127,20 @@
 
 営業配付には、広い公開範囲・公開日・導入枠の確約を載せない。旧日程案内済みの相手への訂正は藤原が個別に扱い、公開日への照会は石田へつなぐ。紙幅を超える照会一覧が原稿にある場合は「照会の受け渡し」節にし、TeXの共通手順で続頁に表見出しを再掲する。10月の延期承認と7工程表は既発行の資料を参照する。1月の試験結果は社内月次報告の算入には使わない。
 
+### 2026年1月の問い合わせ月次比較と取次ぎ
+
+1月19日の報告では従来月58件、案内改善後の月39件。西村・三浦が受付期間・対象・再連絡の数え方を照合する。石田は専用機能の追加を見送り、福田への説明では減少幅19件と原因が未確定であることを併記する。
+
+| 用途 | 型・形式 | 成形時に入れる内容 |
+|---|---|---|
+| 問い合わせの月次比較 | `olta-requests.xlsx` | `RQ`。下記の列と共通印刷手順を使う |
+| 案内で解決しなかった例 | `olta-report.docx` | `RP`。「対象と受付条件」「案内と実際の応答」「判断と不足事項」「取次ぎと次の対応」の4節。開始画面と役割、操作順、発生時刻、期待した表示、実際の応答、再試行の結果を原稿から入れる。未取得の項目と確認先も残す |
+| 月次レビュー・福田への判断説明 | `olta-review.pptx`、EML | `BR`。表紙に対象月と管理情報、本文に集計条件、比較表に両期間の件数と差、2段または図に窓口終了と取次ぎの条件を置く。決定連絡には暦年2026年Q1／FY2025 Q4と見送り理由を記す |
+| 窓口用の取次ぎ早見 | `olta-extract.cls` | `NT`。`\OFGuideRecord[利用支援窓口用]{題}{文書番号}{版}{発行日}{作成者}{配布先}` の引数は値だけを渡す。「受付条件を確認する」「窓口で対応を終える」「開発に取次ぐ」を `\OFSection` で組む。添付する確認事項が多い場合は続頁に表見出しを再掲する |
+| 匿名集計と応対の分岐 | CSV、PNG | CSVは各期間の受付件数と集計区分を照合できる列にし、元の受付番号・氏名などは載せない。図は案内後の応答を確かめ、窓口で終了、条件の聞き直し、開発へ取次ぎのどれに進むか示す |
+
+比較表ではA2とシート名を用途に合わせ、A6:G6を「照合順／確認項目／従来（件）／改善後（件）／減少幅（件）／比較条件／根拠・照会先」に変更する。列幅は10・20・14・14・15・30・39、見出し行高は32pt。管理欄は共通手順に従い、基準日と受付期間を別に示す。A・C〜Eは `OF Number`、B・F・Gは `OF Text`。A→BとE→Fに左インデント1を保つ。7行目から確認項目ごとに1行を作り、行高は40ptを目安に折返しに合わせる。比較可能な行の減少幅は `=C7-D7` のように同行を参照する。件数のない照合項目はC〜Eを空ける。両期間の件数を足す合計行は設けない。注記・フィルタ・印刷範囲は共通手順に従い、再計算して全ページを確認する。
+
 ## 組織の識別と管理項目
 
 - 自社ロゴは、下を回って右へ上がる青緑の巡回経路と、右上の黄土の矢印、その右の社名。青緑 `006D77`、黄土 `D69E36`、本文の墨 `283C40` の3色。Officeのテーマにも同じ配色を登録している。淡青緑 `EAF3F3` は主色の背景用濃淡。Word・Excelは図形部分を内部に埋め込み、社名は編集可能な文字。PowerPointのマスターとTeXは図形で持つ。外部画像依存はない。
@@ -294,11 +308,11 @@ CSVは原稿の素の列と値だけを出し、ロゴ・管理行を混入さ�
 
 ## 組版見本
 
-拠点ボードの再判定に使う4型を、`scratch/p08-product-manager/b017/work/templates-0002/examples/` の見本で確認した。全ページの画像は `scratch/p08-product-manager/b017/work/templates-0002/render/` にある。表内の名前はそれぞれのフォルダからの相対パス。見本の番号・版・観測値は組版確認用。成形時は計画・台帳・原稿の値を使う。
+問い合わせ比較と取次ぎに使う4型の見本は `scratch/p08-product-manager/b018/work/templates-0002/examples/`、全ページの画像は `scratch/p08-product-manager/b018/work/templates-0002/render/` にある。表内の名前はそれぞれのフォルダからの相対パス。見本の番号・版・事例は組版確認用。成形時は計画・台帳・原稿の値を使う。
 
 | 用途 | `examples/` 内の見本 | `render/` 内のページ画像フォルダ |
 |---|---|---|
-| 役割を替えた試験条件（3明細・36明細） | `olta-board-conditions-3.docx`、`olta-board-conditions-36.docx` | `olta-board-conditions-3/`、`olta-board-conditions-36/` |
-| 時刻別突合（3明細・36明細） | `olta-board-reconciliation-3.xlsx`、`olta-board-reconciliation-36.xlsx` | `olta-board-reconciliation-3/`、`olta-board-reconciliation-36/` |
-| 福田向け再判定（5レイアウト） | `olta-board-decision.pptx` | `olta-board-decision/` |
-| 営業配付（本文のみ・照会一覧付き） | `olta-board-sales.tex`、`olta-board-sales.pdf`、`olta-board-sales-long.tex`、`olta-board-sales-long.pdf` | `olta-board-sales/`、`olta-board-sales-long/` |
+| 案内で解決しなかった例（3明細・24明細） | `olta-intake-case.docx`、`olta-intake-case-long.docx` | `olta-intake-case/`、`olta-intake-case-long/` |
+| 月次比較（3明細・21明細） | `olta-intake-comparison.xlsx`、`olta-intake-comparison-long.xlsx` | `olta-intake-comparison/`、`olta-intake-comparison-long/` |
+| 月次レビュー（5レイアウト） | `olta-intake-review.pptx` | `olta-intake-review/` |
+| 取次ぎ早見（本文のみ・確認項目付き） | `olta-intake-guide.tex`、`olta-intake-guide.pdf`、`olta-intake-guide-long.tex`、`olta-intake-guide-long.pdf` | `olta-intake-guide/`、`olta-intake-guide-long/` |
