@@ -8238,3 +8238,78 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-10	p07-humanities-researcher	b016	build-review	0	V1	Desktop/Hours draft - Margin copy.pdf	1頁の「f.229r: 3. Januar — period begins」と「f.230r: 6. Januar — first Thursday」は、原稿指定の比較表の訂正行脇に並ぶ余白書き込みだが、実物では表と後続段落を隔てた典拠注1の下にあり、訂正行との位置関係が再現されていない。
 2026-12-10	p07-humanities-researcher	b016	build-review	0	V2	Documents/Book/Other-chapters/Chapter 3 - Thursday timetable.docx	1頁§4.1の比較表が型のLHT Reference Tableを適用せずTable Gridの黒い全面罫線になっており、型の淡い葡萄色の見出し帯と青銅色の横罫を欠き、Weeks列も指定のLHT Table Numberによる右揃えになっていない。
 2026-12-10	p19-educator-instructional-designer	b016	coordinator	0	other	My files/Pictures/説明図/Choose the workshop notice.png	統括の抜き取りで不合格
+2026-12-10	p05-bi-data-analyst	b017	build-review	0	V1	Documents/メール/青木/2025-06-03_小型8店の引渡し記録をお送りします.eml	MIME添付「小型8店_引渡し記録.pdf」は65,429バイトで、原稿指定のDownloads保存版66,394バイトと不一致であり、全1頁の表示と抽出本文は一致するが、添付版には保存版にある作成者・作成日時等のPDFメタデータがない。
+2026-12-10	p05-bi-data-analyst	b017	check	0	source	Documents/営業会議/2025/06/2025-06-19_改装8店の売場売上_配布.pdf	body token overlap 0.355 < 0.5
+2026-12-10	p05-bi-data-analyst	b017	check	1	source	Documents/営業会議/2025/06/2025-06-19_改装8店の売場売上_配布.pdf	body token overlap 0.355 < 0.5
+2026-12-10	p05-bi-data-analyst	b017	check	2	source	Documents/営業会議/2025/06/2025-06-19_改装8店の売場売上_配布.pdf	body token overlap 0.355 < 0.5
+2026-12-10	p05-bi-data-analyst	b017	check	2	plan	Documents/メール/岡田/2025-06-20_改装8店の会議資料と店別集計です.eml	plan: planned file missing。成形の最終出力：対象の `2025-06-20_改装8店の会議資料と店別集計です.eml` は未成形です。指定された配布PDFと、その書き出し元の最終提出版PPTXが所定の場所にありません。退避先のPDFは、4ページ目の図の配置に問題があり再制作対象になった版です。 [再制作の判断](progress/p05-bi-data-analyst/b017.judgment.md) もう一方の添付 `2025-06-20_改装8店の店別集計.xlsx` は所定の場所にあり、`unzip -t` を通過しました。成形の再開に必要なのは、最終提出版PPTXから書き出し、指定先に保存した配布PDFです。
+2026-12-10	p13-corporate-privacy-counsel	b021	draft-review	0	D10	OneDrive - 東都文書データ/法務共有/2月9日_期限超過相談の報告.pdf	derived_from が指す「Documents/相談控え/2026/2月9日_期限超過相談の報告.docx」の原稿が存在せず、本文の「違いなし。」からは元WordのREV-002版1.0の管理欄と旧期限・根拠・滞留理由・再照会を示す3行を継承できない。
+2026-12-10	p13-corporate-privacy-counsel	b021	draft-review	1	D10	OneDrive - 東都文書データ/法務共有/2月9日_期限超過相談の報告.pdf	5行目のderived_fromが指す「Documents/相談控え/2026/2月9日_期限超過相談の報告.docx」の原稿が現存しない。PDF原稿10〜12行目のREV-002版1.0の管理欄と22〜26行目の3件の表は追記されたが、本文を全文記載した状態で、計画が求める元Wordの管理欄・本文・表の継承を照合できない。
+2026-12-10	p13-corporate-privacy-counsel	b021	draft-review	2	D10	OneDrive - 東都文書データ/法務共有/2月9日_期限超過相談の報告.pdf	PDF原稿8行目は「違いなし」に修正されたが、5行目のderived_fromが指す「Documents/相談控え/2026/2月9日_期限超過相談の報告.docx」の原稿が現存せず、REV-002版1.0の管理欄・本文・旧期限と根拠を記す3件の表を継承できない。
+2026-12-10	p13-corporate-privacy-counsel	b021	check	0	source	Documents/相談控え/2026/2月16日_相談の引継ぎ.docx	body token overlap 0.474 < 0.5
+2026-12-10	p13-corporate-privacy-counsel	b021	check	1	source	Documents/相談控え/2026/2月16日_相談の引継ぎ.docx	body token overlap 0.474 < 0.5
+2026-12-10	p13-corporate-privacy-counsel	b021	check	2	source	Documents/相談控え/2026/2月16日_相談の引継ぎ.docx	body token overlap 0.474 < 0.5
+2026-12-10	p01-software-engineer	b021	draft-review	0	D3	Documents/レビュー控え/2026/0605_5月設計台帳の締め議事録.docx	別表のDT-2605-01の4.5hと03の2.5hは、参照先の採録01「二件表示時」とPF-006の03「合格の根拠」では裏づけられず、別表前文が転記元とする台帳の「5月実績欄」は採録にも該当記録を開く参照にも含まれないため、01〜24の行別実績を元記録に照合できない。
+2026-12-10	p01-software-engineer	b021	build-review	0	V1	Documents/部内の用事/0612_月報配布後の保存メモ.md	第1項の締め参照は議事録別表で27件を追えるが、第2項「佐藤さんに出した値」の参照先 Library/CloudStorage/あさひ業務システムズ/設計会議/0608_5月設計月報.pdf に現物がなく、計画どおり提出月報v1.0を開けない。
+2026-12-10	p01-software-engineer	b021	build-review	0	V2	Downloads/0610_鈴木_二次保管の取出し確認控え.pdf	1ページ「控えの記入状況」の取出し控え列で、未記入指定の「保存前原本の末尾との照合結果」と「原本照合の確認者・日付」の2セルに指定語「空欄」が値として印刷されている（前回判定では両欄は未記入）。
+2026-12-10	p01-software-engineer	b021	check	2	plan	Documents/部内の用事/0612_月報配布後の保存メモ.md	plan: planned file missing。成形の最終出力：`Documents/部内の用事/0612_月報配布後の保存メモ.md` は成形を保留しました。原稿の参照先6件を照合し、うち5件の現物を確認しました。第2項「佐藤さんに出した値」が指す提出版 `0608_5月設計月報.pdf`（ABS-2026-EV-009 v1.0）は、指定の `people/` 配下にありません。月報PDFは今回の対象行に含まれておらず、前回の不合格理由は解消していません。 [前回のレビュー結果](</home/ttokunaga-ja/dev/github.com/ttokunaga-ja/personaCorpus/scratch/p01-software-engineer/b021/redraft2-build-wave0-build-review-r0-g2.tsv:1>)
+2026-12-10	p14-finance-controller	b022	draft-check	0	duplicate	Downloads/2024-08_みなと中央銀行_15日振込結果.pdf	duplicate: identical normalized shingles: Documents/支払/2025/2025-10/みなと中央銀行_10月15日振込照会.pdf
+2026-12-10	p14-finance-controller	b022	draft-check	0	duplicate	Downloads/2024-08_みなと中央銀行_月末振込結果.pdf	duplicate: normalized 5-word Jaccard >= 0.8: Documents/支払/2025/2025-10/みなと中央銀行_10月15日振込照会.pdf
+2026-12-10	p14-finance-controller	b022	draft-review	0	D3	Documents/支払/2024/2024-08/支払日別の資金実績.xlsx	「支払日別」E7が確保枠の根拠に挙げる「資金手当_月末.xlsx」CW-FIN-202408-CASH-02 v1.0の原稿がなく、29,000,000円は8月26日の確認用v0.1のC11と台帳で一致するものの、本文が採用したとする8月28日版の枠を参照先で照合できない。
+2026-12-10	p14-finance-controller	b022	build-review	0	V2	Documents/支払/2024/2024-08/定期便の請求照合.xlsx	「定期便」A4:F4の結合欄に表題が印刷され、前回は印刷ヘッダにあった表題が型とREADMEで未書式の余白とされる4行目に移っている。
+2026-12-10	p14-finance-controller	b022	build-review	0	V2	Documents/支払/2024/2024-08/資金手当_15日.xlsx	「15日」A4:F4の結合欄に「8月15日振込の資金手当」が印刷され、前回は印刷ヘッダにあった表題が型とREADMEで未書式の余白とされる4行目に戻っている。
+2026-12-10	p14-finance-controller	b022	build-review	0	V2	Documents/支払/2024/2024-08/買掛消込控え_15日.xlsx	「消込」A4:K4の結合欄に「8月15日振込 買掛消込控え」が印刷され、前回は印刷ヘッダにあった表題が型とREADMEで未書式の余白とされる4行目に戻っている。
+2026-12-10	p16-clinical-researcher	b021	build-review	0	V1	Documents/事務局メモ/0529_面談資料の保存メモ.txt	本文は原稿と一致するが、参照用の Desktop/0513_連休明けの作業割付_池田さん赤字.docx が指定先に存在せず監査の欠品指摘が未解消で、確定資料の Documents/事務局運営/0515_提出期限の評価面談記録.pdf も指定先に存在しない。
+2026-12-10	p16-clinical-researcher	b021	build-review	0	V2	Documents/事務局運営/0522_補助席の鍵と控えの返却票.pdf	1頁中央の3項目は署名と返却内容を読めるが、指定型の各項目の左に置くチェック枠とその下の「確認」「備考」の筆記欄・横区切り罫が、共通の列見出しを持つ3列の格子表に置き換わっている。
+2026-12-10	p16-clinical-researcher	b021	build-review	0	V2	Documents/事務局運営/0514_提出期限の面談資料.pptx	2枚目の「期限週別の定例提出（件）」を載せた左欄が白地で、型の二段レイアウトが規定する淡い赤紫の左本文枠がない。右枠は残っており、前回記録では左右とも枠があった。
+2026-12-10	p16-clinical-researcher	b021	build-review	2	V1	Documents/事務局メモ/0529_面談資料の保存メモ.txt	本文は原稿と一致するが、14行目で参照用に残すとした Desktop/0513_連休明けの作業割付_池田さん赤字.docx と6行目で確定資料として指定した Documents/事務局運営/0515_提出期限の評価面談記録.pdf がいずれも指定先に存在せず、前回の欠品が解消していない。
+2026-12-10	p11-account-executive	b023	draft-check	0	trace	Documents/Accounts/Merritt/2026-04-14_Routing discussion.docx	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	0	trace	Documents/Accounts/Merritt/2026-04-20_Support selection.docx	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	0	trace	Documents/Accounts/Merritt/2026-05-12_Admin session record.docx	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	0	trace	Documents/Accounts/Merritt/Merritt administrator exercise.pdf	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	0	trace	Documents/Accounts/Merritt/Merritt support options.xlsx	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	0	trace	Documents/Mail/Merritt/Merritt - booking MER-2486.eml	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	0	trace	OneDrive - Halstead/My-meeting-packs/Merritt administrator walk-through.pptx	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	0	trace	Pictures/Proposal-diagrams/Merritt routing responsibilities.png	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-review	0	D3	Documents/Accounts/Merritt/2026-05-13_Booking and usage check.xlsx	13行目の4月末残高35.75時間の根拠欄は1月報告HBC-MER-20260204-ADP-01を挙げるが、同報告が裏づけるのは1月末残高までで、2〜4月の控除なしを確認した別の記録が示されていない。
+2026-12-10	p11-account-executive	b023	draft-review	0	D3	Documents/Pricing-approvals/Merritt site inquiry disposition.docx	「Status and basis」表の「Site conditions and approver」行が根拠にする5月7日のNasrinの返信原稿（RE - Merritt - details before any site work.eml）が指定先に存在せず、立会者・見積承認者が未定で見積を求めないという回答を原文から確認できない。
+2026-12-10	p11-account-executive	b023	draft-review	0	D3	Documents/Accounts/Merritt/Merritt spring filing notes.txt	「The separate site-delegation inquiry and Nasrin’s May 7 reply are in」に続く5月7日の返信（Documents/Mail/Merritt/RE - Merritt - details before any site work.eml）は原稿が指定先に存在せず、次の電話で返信を開くための保管先として機能しない。
+2026-12-10	p11-account-executive	b023	draft-review	0	D4	Downloads/Merritt counter support request.pdf	署名欄（26行目）はNasrinの部署を「Business Planning」としており、12月の同人の依頼書の差出人欄・署名欄および指定のMerritt支援依頼書のヘッダにある「Operations Planning」と食い違う。
+2026-12-10	p11-account-executive	b023	draft-check	1	trace	Documents/Accounts/Merritt/2026-04-14_Routing discussion.docx	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	1	trace	Documents/Accounts/Merritt/2026-05-12_Admin session record.docx	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	1	source	Documents/Accounts/Merritt/2026-05-13_Booking and usage check.xlsx	/home/ttokunaga-ja/dev/github.com/ttokunaga-ja/personaCorpus/sources/p11-account-executive/Documents/Accounts/Merritt/2026-05-13_Booking and usage check.xlsx.md: No such file or directory (os error 2)
+2026-12-10	p11-account-executive	b023	draft-check	1	trace	Documents/Accounts/Merritt/Merritt administrator exercise.pdf	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	1	source	Documents/Accounts/Merritt/Merritt spring filing notes.txt	/home/ttokunaga-ja/dev/github.com/ttokunaga-ja/personaCorpus/sources/p11-account-executive/Documents/Accounts/Merritt/Merritt spring filing notes.txt.md: No such file or directory (os error 2)
+2026-12-10	p11-account-executive	b023	draft-check	1	trace	Documents/Accounts/Merritt/Merritt support options.xlsx	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	1	trace	Documents/Mail/Merritt/Merritt - booking MER-2486.eml	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	1	source	Documents/Pricing-approvals/Merritt site inquiry disposition.docx	/home/ttokunaga-ja/dev/github.com/ttokunaga-ja/personaCorpus/sources/p11-account-executive/Documents/Pricing-approvals/Merritt site inquiry disposition.docx.md: No such file or directory (os error 2)
+2026-12-10	p11-account-executive	b023	draft-check	1	trace	OneDrive - Halstead/My-meeting-packs/Merritt administrator walk-through.pptx	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	1	trace	Pictures/Proposal-diagrams/Merritt routing responsibilities.png	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	2	trace	Documents/Accounts/Merritt/2026-04-14_Routing discussion.docx	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	2	trace	Documents/Accounts/Merritt/2026-05-12_Admin session record.docx	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	2	trace	Documents/Accounts/Merritt/Merritt administrator exercise.pdf	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	2	trace	Documents/Accounts/Merritt/Merritt support options.xlsx	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	2	trace	Documents/Mail/Merritt/Merritt - booking MER-2486.eml	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	2	trace	OneDrive - Halstead/My-meeting-packs/Merritt administrator walk-through.pptx	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	2	trace	Pictures/Proposal-diagrams/Merritt routing responsibilities.png	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-review	2	D3	Documents/Accounts/Merritt/2026-05-13_Booking and usage check.xlsx	12行目のF12は1月報告の1月末35.75時間に続けて「no deductions February–April」と記すが、2〜4月の控除なしを確認した業務記録を示していない。1月報告は1月末まで、4月21日の予約メールは同日時点の残高までを裏づける。E13の35.75−1.00＝34.75は計算上合うが、起点の4月30日残高の根拠が不足している。
+2026-12-10	p11-account-executive	b023	draft-review	2	D3	Documents/Pricing-approvals/Merritt site inquiry disposition.docx	Disposition冒頭で保留の根拠とする5月7日のNasrinの返信（Documents/Mail/Merritt/RE - Merritt - details before any site work.eml）の原稿が指定先に存在せず、一方の拠点の立会者と見積承認者が未定で今回は見積を求めないという回答を原文で確認できない。現存する5月5日のメールはMichelleからの照会。
+2026-12-10	p11-account-executive	b023	draft-review	2	D3	Documents/Accounts/Merritt/Merritt spring filing notes.txt	「For the separate site inquiry, open」で案内する5月7日の返信（Documents/Mail/Merritt/RE - Merritt - details before any site work.eml）の原稿が指定先に存在せず、次の電話でNasrinの回答を開くための保管先として使えない。MER-2486実施控えと11月21日の契約範囲確定版は、それぞれ記載のパスにある。
+2026-12-10	p11-account-executive	b023	draft-check	0	trace	Documents/Accounts/Merritt/Merritt counter scope - Darren markup.docx	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	0	trace	Documents/Mail/Merritt/Merritt - worksheet and May session recap.eml	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	0	trace	OneDrive - Halstead/My-meeting-packs/Merritt routing options.pptx	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	1	trace	Documents/Accounts/Merritt/Merritt counter scope - Darren markup.docx	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	1	trace	OneDrive - Halstead/My-meeting-packs/Merritt routing options.pptx	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	2	trace	Documents/Accounts/Merritt/Merritt counter scope - Darren markup.docx	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	2	trace	OneDrive - Halstead/My-meeting-packs/Merritt routing options.pptx	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	0	trace	Documents/Mail/Internal/Merritt counter scope for contract review.eml	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-review	0	D10	OneDrive - Halstead/My-meeting-packs/Merritt routing options.pdf	継承元のPPTXの1枚目（Cover）の副題には4月14日の面談日しかなく、型が求める当該資料HBC-MER-20260413-BRF-01の発行日（4月13日）がPDFにも引き継がれない。
+2026-12-10	p11-account-executive	b023	draft-check	1	trace	Documents/Mail/Internal/Merritt counter scope for contract review.eml	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-review	1	D10	OneDrive - Halstead/My-meeting-packs/Merritt routing options.pdf	PDF原稿7行目は表紙に「Issued: April 13, 2026」を追加するが、派生元PPTXの1枚目の副題にある日付は面談日の4月14日だけ。計画19行目は表示文言の継承を指定し、台帳416行目もPPTXと同内容としているため、現状の派生元からは表示文言を保ったまま型の必須発行日を継承できない。
+2026-12-10	p11-account-executive	b023	draft-check	2	trace	Documents/Mail/Internal/Merritt counter scope for contract review.eml	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	2	source	OneDrive - Halstead/My-meeting-packs/Merritt routing options.pdf	/home/ttokunaga-ja/dev/github.com/ttokunaga-ja/personaCorpus/sources/p11-account-executive/OneDrive - Halstead/My-meeting-packs/Merritt routing options.pdf.md: No such file or directory (os error 2)
+2026-12-10	p11-account-executive	b023	draft-check	0	trace	Documents/Mail/Merritt/Merritt - April routing discussion.eml	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	1	trace	Documents/Mail/Merritt/Merritt - April routing discussion.eml	制作の痕跡
+2026-12-10	p11-account-executive	b023	draft-check	2	trace	Documents/Mail/Merritt/Merritt - April routing discussion.eml	制作の痕跡
+2026-12-10	p11-account-executive	b023	build-review	0	V3	Documents/Accounts/Merritt/2026-04-20_Support selection.docx	1ページ目のDecision直下にある3列表は幅7.40インチで本文幅6.98インチを超え、見出し帯と行の塗りが本文右端の余白へはみ出している。
+2026-12-10	p11-account-executive	b023	build-review	0	V2	Documents/Pricing-approvals/Merritt site estimate inputs.xlsx	Estimate readinessの印刷1ページ目、明細下の結合セルA14:F14に「Rate: blank. Amount: blank.」が印字され、空欄指定の単価・金額の値としてblankが出ている。
