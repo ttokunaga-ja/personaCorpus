@@ -380,3 +380,20 @@
 - 考察初稿と Fatima の変更履歴入り控えは `MDR-LDI-20251215-RM-01-R01`（Issued 12月15日、変更履歴は16日11:08）。17日の独立した比較報告は `MDR-LDI-20251217-RM-01-R01`。
 - 12月18日14:00、Vanessa・Michael・Emily・Fatima・Brandon の研究会。長さだけで10月の差全体を説明する仮説を退け、末尾へのアクセスの寄与と逆方向の入替りを研究結果に残す。用途採用は引き続き保留。
 - 独立した回覧 “December window comparison for filing” は12月19日10:34、Vanessa → Michael・Emily（Cc Fatima・Brandon）。December matched window comparison.pdf と December prediction switches.csv を添付。
+
+## サンディエゴのフォーラムの参加登録と手配（2026年2月）
+
+- Applied Document Research Forum の Charlotte Pearson（`charlotte@adr-forum.example`）が案内。登録は2月6日17:00 PST まで、1名 USD 260。Vanessa の2月5日決済控えは ADRF-628 の1枚。登録案内は料金の照合用。
+- 当初案は2月11日往路・12日朝受付・13日復路。2月4日の連絡で受付が11日08:15に繰り上がり、12日14:30終了は維持。Michael は直行便と10・11日の2泊、見積 USD 1,480 の案の手配を認めた。
+- 直行往復は Westfold Air WF-3861、2月5日発券・支払 USD 510。2月10日 WF 214 サクラメント08:35→サンディエゴ10:05、2月12日 WF 219 サンディエゴ17:20→サクラメント18:50。時刻はすべて PST。
+- Seaward Court Hotel は予約 SH-7316、宿泊は2月10・11日夜、12日退室。1泊 USD 270＋税30、2泊 USD 600 は12日決済、フォリオ SC-5162。正式旅程の Word と PDF は MDR-TRV-20260206-IT-01-R01、発行2月6日。
+- 独立メールは “February attendee registration” Charlotte → Vanessa 2月2日09:14（参加登録案内添付）、“Wednesday check-in at the forum” Charlotte → Vanessa 2月4日09:28（受付変更）、“San Diego travel arrangements” Michael → Vanessa 同日14:18（手配了承）。後2通は添付なし。
+
+## フォーラムの旅費申請と証憑突合（2026年2月）
+
+- 地上移動の紙控えは Juniper City Cab の JC-3148（2月10日10:52 空港→ホテル、USD 48）と JC-3226（2月12日15:58 ホテル→空港、USD 62）。2月13日付の同一スキャンの第1頁と第2頁を各申請明細に対応させる。
+- TR-268 は Vanessa の旅費申請番号。2月16日の初回と Imran のコメント付き返却版は MDR-TRV-20260216-CL-01-R01、6行 USD 1,740（ADRF-628 の USD 260 が二重）。同日10:25の手元の訂正メモは受入済み。
+- 同日提出版 MDR-TRV-20260216-CL-01-R02 は重複1行だけ除き、参加費260＋航空510＋宿泊600＋地上移動48＋62＝USD 1,480。正規の参加費1行に ADRF-628 の領収書1枚を残す。
+- 2月16日 PST のスレッドは “ADRF travel claim for review” 09:12 Vanessa → Imran（初回 Word 添付）、続いて “Re: ADRF travel claim for review” 09:56 Imran → Vanessa（初信を引用、コメント付き Word 添付）。
+- 同日11:19 “ADRF travel claim submission” は Vanessa → Imran の独立メール。R02 の Word、証憑照合 XLSX、参加費・航空・宿泊の各 PDF、タクシー2頁のスキャン PDF を添付。Vanessa と Imran は `vanessa@mercer-document.example`、`imran@mercer-document.example`。
+- 同日15:38 “TR-268 received” は Imran → Vanessa の独立した受付通知（添付なし）。5明細・4証憑ファイルで受付、事務処理待ち。17日に Vanessa は支給記録なしのまま手元控えを整理し、Dawson との共同研究費申請 USD 42,000 から分けた。

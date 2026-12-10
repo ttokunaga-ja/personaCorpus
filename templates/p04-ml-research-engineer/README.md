@@ -8,11 +8,23 @@
 | Research Memorandum | Mercer、Vanessa Nguyen。評価条件、仮説の採否、Michael Serrano への判断材料、Eric Sandoval に送る前の考察と原稿 | `mercer-research-note.docx` | US Letter 縦、独立表紙なし。題と発行情報に続けて、論点を短い節に分ける |
 | Lab Meeting Record | Mercer、Vanessa Nguyen・Fatima Rahman。研究会で確認した根拠、決定、次に確かめる点 | `mercer-lab-record.docx` | US Letter 縦、独立表紙なし。共通のヘッダ、下部にページ番号 |
 | Lab Meeting Deck | Mercer、Vanessa Nguyen。研究会で境界例、評価の母数、論点を説明 | `mercer-lab-meeting.pptx` | 16:9、白地にプラム色の題、細い上罫線と黄土色の下部マーク。1マスター・5レイアウト |
-| Adjudication Worksheet | Mercer、Vanessa Nguyen・Fatima Rahman・Joshua Ramirez。判定結果、案件と分割の対応、台帳の出所、原稿の比較条件を照合 | `mercer-adjudication.xlsx` | US Letter 横。白地、プラム色の列見出し、適用範囲・発行情報を印刷時に各頁に再掲 |
+| Adjudication Worksheet | Mercer、Vanessa Nguyen・Fatima Rahman・Joshua Ramirez。判定結果、分割、比較条件の照合。Vanessa は旅費の手配比較と証憑突合にも使う | `mercer-adjudication.xlsx` | US Letter 横。白地、プラム色の列見出し、適用範囲・発行情報を印刷時に各頁に再掲 |
 | Research Brief | Mercer、Vanessa Nguyen。研究計画、コレクション説明、再評価報告、誤分類の対例を直接 PDF に組む | `mercer-research-brief.cls` | US Letter 縦、独立表紙なし。Mercer の社名、二重罫線、番号・発行日・作成者、薄紫の表見出し |
 | Independent Methods Review | Hartwell Evaluation Institute、Nicole Foster。独立した方法レビューの所見と対応の依頼。受領した PDF はこの Word 型から `bin/office-pdf` で出力 | `hartwell-methods-review.docx` | US Letter 縦、独立表紙なし。短くなる3本の水平線と機関名を中央に置き、青緑の単線とセリフ体を使う |
-| Abstract Submission Guide | Applied Document Research Forum、Charlotte Pearson。投稿欄・語数・締切を案内する企画委員会の PDF | `adrf-submission-guide.cls` | US Letter 縦。左にフォーラム名、右に委員会名、銅色の細罫。紺のサンセリフ見出しとセリフ体の本文 |
+| Forum Circular | Applied Document Research Forum、Charlotte Pearson。企画委員会の投稿・参加登録案内と登録デスクの参加費領収書 | `adrf-submission-guide.cls` | US Letter 縦。左にフォーラム名、右に委員会名、銅色の細罫。紺のサンセリフ見出しとセリフ体の本文 |
 | Research Cost Note | Dawson Industrial Documents Inc、Scott Marquez。共同研究の費目、見積の前提、別建て費用を説明する受領 PDF | `dawson-cost-note.cls` | US Letter 縦、表紙なし。左に社名、右に Research、青灰色の細罫、サンセリフの本文 |
+| Travel Record | Mercer、Vanessa Nguyen・Imran Qureshi。社内の旅程、旅費申請と返却用のコメント付き申請 | `mercer-travel-record.docx` | US Letter 縦、表紙なし。Mercer のプラム色の書式と Research Administration のヘッダ・フッタ、時刻表と明細の横罫表 |
+| Electronic Ticket Receipt | Westfold Air、Passenger Services。購入者に発行する航空券の明細 | `westfold-ticket-receipt.cls` | US Letter 縦。青いサンセリフの見出しと青緑の罫、乗客と発券情報、便・運賃の行 |
+| Guest Folio | Seaward Court Hotel、フロント。退室時の宿泊明細 | `seaward-guest-folio.cls` | US Letter 縦。中央に緑のホテル名と短い罫、セリフ体の宿泊明細 |
+| Cab Receipt | Juniper City Cab、乗務員。支払時に渡す紙の乗車控え | `juniper-cab-receipt.cls` | 白黒、細い紙面の囲みと等幅文字。US Letter の読取面に紙1枚ずつを置く |
+
+## 2026年2月のフォーラム旅費
+
+- Mercer の旅程と申請は Travel Record の題を置き換え、題の直下に `Record` スタイルの段落を追加して Document ID、Issued、Author を入れる。番号は `MDR-TRV-YYYYMMDD-TT-NN-RNN`（旅程 `IT`、申請 `CL`、照合表 `AW`）。申請の事務番号は本文の申請情報に入れ、型の版と区別する。金額は表の数値欄に右寄せし、Word の返却用コメントには確認者と日時を記録する。
+- 手配比較と証憑突合には Adjudication Worksheet の6列と印刷設定を使う。証憑突合では D 列を金額、E 列を証憑番号、F 列をファイル内の位置にする。手配比較では D 列に直行案、F 列に乗継案の金額を入れ、E 列に条件の違いを書く。D 列は型の幅15を使う。金額明細は `Detail Count`、合計は `Total Count` を適用してから、どちらも数値書式を `"USD "#,##0.00` に変更する。金額列ごとに実際の明細範囲を参照する `SUM` を入れ、右隣の文字列には左インデント1を保つ。印刷プレビューで `USD 1,480.00` のような合計額が全文表示され、隣の証憑番号と間隔があることを確認する。
+- 参加登録案内と領収書は `\ForumGuide{題}{発行日}{発行担当}` を使い、領収書は Registration Desk を発行担当として決済日、参加者、登録番号、数量・単価・受領額を記す。参加費領収書には Mercer の番号を付けない。
+- 航空券の冒頭は `\WestfoldReceipt{乗客}{控え番号}{発行日}`、宿泊の冒頭は `\SeawardFolio{宿泊者}{フォリオ番号}{予約番号}{退室日}`。それぞれ `tabularx` と `booktabs` で明細と金額を組む。
+- タクシーは `\JuniperReceipt{控え番号}{日付}{乗車時刻・区間・料金と払済額の本文}` を1頁ごとに使い、改ページで控えを分ける。元の紙以外の成果物は作らず、組版した中間PDFを作業フォルダから `bin/scan` に渡す。
 
 ## 2025年の短文評価の撤回と再評価
 

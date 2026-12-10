@@ -359,7 +359,7 @@ p20-investigative-journalist	b017	2026-12-10	29	1	7	4	1	accepted	26102.91
 p02-site-reliability-engineer	b021	2026-12-10	28	2	4	1	0	accepted	5584.34
 p11-account-executive	b022	2026-12-10	27	3	11	0	0	accepted	8130.24
 p01-software-engineer	b021	2026-12-10	32	7	4	4	0	done	22776.14
-p04-ml-research-engineer	b018	2026-12-10	24	3	2	1	0	done	22654.17
+p04-ml-research-engineer	b018	2026-12-10	24	3	2	0	0	accepted	22958.04
 p15-recruiter-people-ops	b019	2026-12-10	34	1	5	0	0	accepted	7520.02
 p14-finance-controller	b022	2026-12-10	31	8	9	0	0	accepted	22904.83
 p13-corporate-privacy-counsel	b021	2026-12-10	39	13	3	6	0	done	24593.61
@@ -376,7 +376,7 @@ p02-site-reliability-engineer	b022	2026-12-10	30	3	2	5	2	accepted	6016.85
 p18-manufacturing-quality-engineer	b019	2026-12-10	33	5	5	0	0	done	13427.21
 p15-recruiter-people-ops	b020	2026-12-10	32	1	11	0	0	accepted	10943.53
 p07-humanities-researcher	b016	2026-12-10	29	1	5	3	0	done	21777.68
-p11-account-executive	b023	2026-12-10	30	18	2	15	0	done	8467.77
+p11-account-executive	b023	2026-12-10	30	18	2	5	0	done	12917.38
 p03-security-grc-analyst	b019	2026-12-10	30	11	4	3	0	done	6942.86
 p02-site-reliability-engineer	b023	2026-12-10	30	3	2	0	0	accepted	5604.53
 p06-life-science-researcher	b020	2026-12-10	31	3	4	0	0	accepted	5588.48
@@ -384,4 +384,4 @@ p16-clinical-researcher	b022	2026-12-10	23	3	6	1	0	accepted	5903.73
 p19-educator-instructional-designer	b017	2026-12-10	28	5	4	3	0	done	7652.16
 p08-product-manager	b019	2026-12-10	30	4	3	4	0	done	8815.64
 p02-site-reliability-engineer	b024	2026-12-10	31	2	4	0	0	accepted	6064.86
-p06-life-science-researcher	b021	2026-12-10	26	7	11	5	0	done	5343.98
+p06-life-science-researcher	b021	2026-12-10	26	7	11	5	0	done	7119.42
