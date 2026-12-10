@@ -19,6 +19,7 @@
 | Training agreement record | Elmwood、Heather。Janice と合意した研修の範囲、講座ごとの提出物と報告単位を控える直接 PDF | `elmwood-training-agreement.cls` | Letter 縦。Elmwood の配色とロゴ。題下に相手先と管理情報、下に Corporate courses とページ番号 |
 | Workplace operations notice | Brookdale Service Cooperative、Janice Mitchell。授業で参照し得る社外の業務通知を直接 PDF にする型 | `brookdale-workplace-notice.cls` | Letter 縦、右上に円と2本の山形、中央題と節番号。深緑と墨のセリフ体、下罫線に部門名とページ番号 |
 | Meeting agenda extract | Rosedale Workers Housing Cooperative、Glenn Fletcher。先方名義で受領した議題抜粋を直接 PDF にする型 | `rosedale-meeting-agenda.cls` | Letter 縦、家形と社名、煉瓦色の議題番号、麻色の管理帯、左揃えのサンセリフ体 |
+| Practice meeting notes | Rosedale Workers Housing Cooperative、Glenn Fletcher から Heather。模擬会議後に受領した議事メモを直接 PDF にする型 | `rosedale-practice-meeting-notes.cls` | Letter 縦。議題抜粋と同じ家形ロゴと配色。麻色の発行欄、決定ごとの担当・期限、持帰り理由と議長への確認欄。続頁にも文書番号と頁番号 |
 | Course review memorandum | Fletcher Course Review Ltd、Sean Desjardins から Heather。学習目標と設問の対応についての外部査読意見を直接 PDF にする型 | `fletcher-course-review.cls` | Letter 縦、右上にチェック印と社名。セリフ体の題と本文、青緑の小見出し、淡い青灰色の宛先・発行欄、右下のページ番号 |
 
 Brookdale 発行の業務通知には深緑の型、Rosedale 発行の議題には煉瓦色の型を使う。Janice からの条件確認は受信 EML として保存する。Heather が編集・作成した合意の控え、演習、報告は Elmwood の型を使う。匿名の申込区分は CSV、講座案内の控えは HTML で保存する。
@@ -29,7 +30,7 @@ Brookdale 発行の業務通知には深緑の型、Rosedale 発行の議題に�
 - 欧文の本文・題・表は Lato。Word と PowerPoint の東アジア書体および TeX の和文は Noto Sans CJK JP。Excel の Normal と入力用書式は英語資料のため Lato を明示する。和文セルが必要なら当該セルの書体を Noto Sans CJK JP に設定する。
 - 編さんする文書の番号は `ELM-COURSE-YYYY-KIND-NNN`。COURSE は CRW（Reading Conditions at Work）、CWM（Communicating in Workplace Meetings）、BPE（Building Proposals from Evidence）、EDB（Everyday Document Basics／学び直し文書入門）。YYYY は作成時の西暦、KIND は LP（授業案）、DD（設計判断）、IR（設問試行・採点例）、MAP（目標対応表・教材と授業の照合表）、SLD（スライド）、HO（配布資料）、REC（報告数値の照合）、RPT（講座成果報告）、MOD（独立採点の比較）、CAP（受講枠）、AGR（合意の控え）。複数講座を含む Brookdale 向け合意の控えと依頼主向け説明では COURSE の位置に取引先略称 BSC を使う。NNN は同講座・同年・同種内での3桁の通番。表示日付は `DD Mon YYYY`。Word・TeX の題下、PPTX の表紙、XLSX の管理欄に文書番号全文・日付・作成者を記す。
 - Brookdale 通知は `BSC-OPS-YYYY-NNN`（年別の業務通知通番）。日付書式は同じ。深緑 `#245747`、墨 `#28322E`、欧文 Liberation Serif、和文 Noto Serif CJK JP を使う。
-- Rosedale 議題の番号は `RWHC-AGD-YYYY-NNN`（年別の議題通番）。煉瓦色 `#873F38`、墨色 `#2D3439`、麻色 `#F3ECE1`。欧文 Liberation Sans、和文 Noto Sans CJK JP。表示日付は `DD Mon YYYY`。題下の帯に文書番号全文・日付・作成者を記す。
+- Rosedale の番号は議題抜粋が `RWHC-AGD-YYYY-NNN`、模擬議事メモが `RWHC-MIN-YYYY-NNN`。種別・年ごとの3桁通番。煉瓦色 `#873F38`、墨色 `#2D3439`、麻色 `#F3ECE1`。欧文 Liberation Sans、和文 Noto Sans CJK JP。表示日付は `DD Mon YYYY`。題下の帯に文書番号全文・日付・作成者を記す。
 - Fletcher の査読意見の番号は `FCR-REV-YYYY-NNN`（年別の査読通番）。青緑 `#20565E`、墨色 `#26333A`、淡い青灰色 `#E7EFF0`。題と本文は Liberation Serif、社名・節見出し・管理欄とフッタは Liberation Sans。和文はそれぞれ Noto Serif CJK JP と Noto Sans CJK JP。題下の帯に文書番号全文・`DD Mon YYYY` の発行日・査読者・宛先を記す。
 
 ## Word
@@ -117,7 +118,15 @@ Brookdale の依頼主向け説明では、マスターのフッタを Corporate
 
 `rosedale-meeting-agenda` は `\RoseAgenda{題}{文書番号}{日付}{作成者}` と `\RoseItem{議題番号と見出し}{本文}`。議題を独立した節に分ける。`bin/tex` で組む。
 
+`rosedale-practice-meeting-notes` は `\RoseMemo{題}{文書番号}{発行日}{作成者}` で始める。管理欄には値だけを入れる。`\RoseItem{Meeting context}{本文}` に会議日と演習の範囲を書き、必要に応じて `\RoseItem{Discussion record}{本文}` で発言と議長が確定したことを区別する。`\section*{Decisions}` の下に `\RoseDecision{番号と件名}{確認された行動と範囲}{指名された担当}{合意した期限}` を決定ごとに置く。`\section*{Carry forward}` の下に `\RoseCarryForward{番号と件名}{持ち帰った論点}{保留の理由}{議長に確認する事項}` で持帰りを記す。担当または期限が未確定なら、その状態を明記して議長へ確認する。討議の経過は段落境界で改頁できる。決定と持帰りは項目単位で同じ頁に収まるよう短く書き、詳しい経緯は Discussion record に置く。型2点のあるディレクトリを `TEXINPUTS` に加えるか、TeX 原稿の隣に `rosedale-practice-meeting-notes.cls` と `rosedale-meeting-agenda.cls` を置き、`bin/tex <原稿.tex> <出力.pdf>` で組む。
+
 `fletcher-course-review` は `\FletcherReview{題}{文書番号}{日付}{査読者}{宛先}` と `\FletcherFinding{見出し}{本文}`。Sean の査読範囲、指摘、求める改訂を記載する。Elmwood の改訂記録は設計判断や目標対応表に置く。`bin/tex` で組む。
+
+## Rosedale の議事録から引継ぎを練習する教材
+
+- Glenn 発行の模擬議事メモには Practice meeting notes を使う。10月の模擬会議は決定2件を先に置き、持帰り1件を続ける。読み手が受領したメモと書込み後の紙面には、同じ参照番号を残す。書込みを反映した紙面は `bin/scan <書込み済みの紙面> <出力.pdf>` で画像だけの PDF にする。
+- 教室投影には Classroom deck を使う。表紙の COURSE は CWM、KIND は SLD。Two columns で発言順と引継ぎ順を並べ、Heading and body で議長に返す問いを示す。資料の題と参照番号で Glenn のメモと照合できるようにする。
+- 議長への確認文は Curriculum design decision を開き、DD の番号を使う。3節を `Reference`、`Please confirm`、`Until confirmed` にし、Rosedale の参照番号と該当項目、確認したい担当と期限、回答を待つ間の扱いを記す。フッタの文書種別は `Chair clarification` にする。Work-examples の修正前後の対照には Item trial review を開き、IR の番号を使う。修正前の記述、メモから復元できる根拠、修正後の引継ぎと照会事項を順に置く。
 
 ## Brookdale の2024年11月〜2025年1月の完了確認
 
