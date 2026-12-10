@@ -7,8 +7,9 @@
 \RequirePackage[hidelinks]{hyperref}
 \setmainfont{Liberation Serif}
 \setsansfont{Liberation Sans}
-\setmainjfont{Noto Serif CJK JP}
-\setsansjfont{Noto Sans CJK JP}
+% Use HarfBuzz to avoid building node-mode CJK font caches on each bin/tex run.
+\setmainjfont[Renderer=HarfBuzz]{Noto Serif CJK JP}
+\setsansjfont[Renderer=HarfBuzz]{Noto Sans CJK JP}
 \definecolor{OakInk}{HTML}{183D52}
 \definecolor{OakIce}{HTML}{D9E9EE}
 \AtBeginDocument{\color{OakInk}\raggedbottom}

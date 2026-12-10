@@ -494,3 +494,25 @@
 - 読み合わせの PPTX とスライド面の PDF は CWR-HO-20251124-BRF-01 v1.0。11月24日18:05 CST 金子 → 和田（CC Jennifer）「申し送り読み合わせの控え」で PDF 1点を添付。
 - Jennifer が Jeremy に示す判断記録は CWR-HO-20251125-DEC-01 v1.0。時刻を埋めず照会先と「次に聞く人」を区別。受け手、渡し手、未合意を次の紙面で確認し、代車の返答状態には連動させない。
 - 11月25日14:32 CST Jennifer → Jeremy Sutton（jeremy.sutton@carver-workplace.example）「Inquiry owner for the next paper pass」、判断記録DOCXと組別経過XLSXの2点を添付。26日10:04 CST Jeremy → Jennifer が引用返信、添付なし。次の試行日と本番への反映は未定。
+
+## 読み上げ配車点検 — 往復便の対象と初読
+
+- 2025年12月の時刻はすべて CST。Christine は Carver／Fuller に点検用の4便の停車・注意の文字記録と紙面控えを認める。確認環境は従来の Route・Plan status・Window・Vehicle と選択便の Stops（Stop・Note）。5月・6月の修正案を入れず、便一覧の順は変えない。音声は保存しない。
+- R-684 Harbor Gate は往02／復07、Note は “Call the gatehouse before entry”。R-697 Canal Depot は往03／復08、Note は “On the return leg, notify the dock lead before unloading.”
+- R-712 Mason Yard は往02／復06、Note は “Hand in the signed manifest after the last delivery.”。R-726 Quarry Annex は往04／復09、Note は “Use bay 2”。4便の Note は復路行だけにあり、往路の Note は空。R-726 の用件は往路が積荷の引取り、復路が空容器の返却。
+- 12月5日10:00〜10:35、Amanda が Fuller の検証端末の読み上げソフトとブラウザで読み、Jennifer は表示と初回の答えを別々に控える。実施順と開始は R-684 10:04、R-697 10:11、R-712 10:18、R-726 10:26。便ごとに番号を省いた別紙の抜粋で初読、続いて選択便の Stops の通しで所属行を照合。
+- 初読で往路にも注意が掛かるように聞こえたのは R-684 と R-726（2/4）。R-697 は “On the return leg”、R-712 は “after the last delivery” で復路を指した。通しでは4便とも Note の所属を復路行で照合。母数は便。
+- 12/1 09:18 Jennifer → Amanda「Round trip stop check」（新規、添付なし）→ 12/2 14:06 Amanda → Jennifer「Re: Round trip stop check」（引用返信、添付なし）。12/2 10:12 Christine → Jennifer「Round trip rows for Fuller」（別件、添付なし）。
+- 手順票 CWR-SR-20251203-OBS-01 v1.0。12/4 09:26 Jennifer → Amanda（Cc Brian）「Paired stop check instructions」（新規、手順票 DOCX 1点）。Fuller の FAL-20251208-OBS-01 は12/8 11:42発行、12:03 Amanda → Jennifer「Round trip stop observations」（新規、Round Trip Stop Observations.pdf 1点）。
+- Jennifer の観察草案 CWR-SR-20251205-OBS-01 v0.1 と Brian の赤入れ v0.2 は同一文書。赤入れは R-726 の行の特定と用件の特定を分ける。4便比較表 CWR-SR-20251210-ORD-01 v1.0 の初読判定は Both legs 2便、Return leg only 2便。
+- 12/2の Christine の使用許可メールは、件名を保ち、手元では「2025-12-02 Round trip check clearance.eml」として保存する。
+
+## 読み上げ配車点検 — 停車番号の先読みと引継ぎ
+
+- Jeremy の番号省略・同名集約案 CWR-SR-20251210-DEC-01 は12/10の v0.1 から12/11の v0.2 で却下。番号先行の紙面と同じ案として扱わない。
+- 12月12日11:00〜11:30、Jeremy が読み手、Jennifer が交代の受け手役。4便を初読時と同じ順に、番号→停車名→注意で読み、4/4で復路行を特定。R-726 は09を復唱できても用件が不明。09の Note を “Return empty totes: use bay 2.” とした再読では用件まで復唱できた。机上の社内確認。
+- R-726 の原紙 CWR-SR-20251212-OBS-01 v1.0 は04・09を含み、09の Note は “Use bay 2”。紙の控えは09の余白に “09 is clear. Which job?”、“Return empty totes: use bay 2.” を書き足した同じ紙面。
+- 12月16日13:30〜14:00、Jennifer・Patrick・Jeremy は番号→停車名→注意を保持し、R-726 の09にだけ用件を補う案を次の試作へ渡す。12月18日10:00〜10:25、Jennifer・Christine は交代の受け手が R-726／09 の注意を復路担当運転者へ渡すと確認。04に共用しない。
+- 12/17 12:14 Jennifer → Christine「Return stop note handoff」（新規、CWR-SR-20251217-BRF-01 v1.0 のスライドPDFと4便比較XLSX）。12/18 11:07 Christine → Jennifer「Quarry Annex return instruction」（読み合わせ後の別件、添付なし）。
+- 12/19 09:32 Jeremy → Jennifer・Amanda「Stop note prototype checks」（新規、添付なし）。Jeremy は試作、Amanda は端末で09の注意が1回聞こえるかの再確認、Jennifer は受け手の復唱の照合を担当する。実施日と本番反映は未定。
+- 次の試作は R-726 の04から09までたどり、09での発話と空容器返却の復唱を別々に確認する。R-684 Harbor Gate を、番号を先に読むだけで行と用件を渡せるかの比較に残す。

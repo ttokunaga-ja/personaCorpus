@@ -24,6 +24,7 @@
 | 報告の反例記載照合 | Carver、Jennifer。半期評価で Patrick と、提出時の版ごとに本文中の反例を引く | `carver-report-review.xlsx` | Letter 横、共通ロゴと管理欄、黒鉛色の6列見出し。番号と版・掲載箇所・記載判定を分け、判定根拠と提言範囲を折り返す |
 | 配車の観察場面と人数の照合 | Carver、Jennifer と Brian。場面、人数に含める行、確認できた範囲を突き合わせる | `carver-dispatch-findings.xlsx` | Letter 横、共通ロゴと管理欄。人数欄は右寄せ、隣の照合結果は1字下げ。人数の集計は麻色 |
 | 会場費精算 | Carver、Jennifer。運営が発行した紙の明細と会場ごとの申請額を照合する | `carver-venue-expenses.xlsx` | Letter 横、共通ロゴと黒鉛色の列見出し。USD は小数2桁を右寄せ、理由欄は折り返す |
+| 往復の停車対照 | Carver、Jennifer と Brian。同じ停車名を持つ往路・復路の番号と復路の Note を1便1行で突き合わせる | `carver-stop-pairs.xlsx` | Letter 横。読み上げ順の表と共通のロゴ・管理欄、番号2列と注意文の広い欄。初読で注意が掛かった範囲を右端に記録する |
 | 場面共有スライド | Carver、Jennifer。引継ぎの四場面、夜勤棚卸の再開、研修画面の文言案を説明 | `carver-field-brief.pptx` | 16:9、白地。小さな社名と図形ロゴを上に、ページの区切り線を下に置く。マスター1種・レイアウト5種 |
 | 質問試行用紙 | Carver、金子。読み合わせに使う旧質問を余白のある紙面に組む | `carver-pilot-questionnaire.cls` | Letter 縦。麻色の管理欄、煉瓦色の区間見出し、番号付きの日英対。手で削除や言い直しを書き込める質問間隔 |
 | 現地調査報告 | Carver、Jennifer。Ronald に棚卸の再開位置を、Christine に配車の保留理由を表示する場面と観察範囲を伝える | `carver-field-report.cls` | Letter 縦、表紙なし。共通ロゴ、本文幅で折り返す26ptの題、煉瓦色の見出し。麻色の管理欄に提出先を独立表示し、根拠を黒鉛色の見出し付きの二列表にできる |
@@ -89,6 +90,13 @@
 
 - 未開封箱なしはB列を0、C列を空欄とし、個で受け取った実数をD列に入れる。ばらが無いことを確認した行はD列を0、封入数不明はC列を空欄。E列はたとえば7行目なら `=IF(OR(B7="",D7=""),"",IF(B7=0,D7,IF(OR(C7="",C7<=0),"",B7*C7+D7)))`。保留は小計を空欄にしF列に理由を記載。棚全体の Save 値や複数棚の合計は入れない。
 - フィルターは A6:F最終明細行、ペインは B7、印刷範囲は A1:F最終使用行。Letter 横・幅1頁・高さ自動で1〜6行を繰り返す。明細は根拠欄に応じて行高を調整し、`bin/recalc` と `bin/render` で数値、小計の空欄、根拠欄を確認する。
+
+### 往復の停車対照
+
+`carver-stop-pairs.xlsx` のシート `Paired stops` を開く。共通管理欄は案件 `SR`、用途 `ORD`。6行目の Route、Repeated stop、Outbound stop、Return stop、Return note、First attribution を使う。7行目から1便1行で、A〜D・F に `CWR Text`、E に `CWR Note` を使う。C・D は先頭の0を保つ文字列とする。明細は32ptを目安に、E列の折返しに合わせて行高を調整する。
+
+- 集計は明細直後に各24ptで置き、A列に便の `COUNTA` と初読で両方向を指した便の `COUNTIF`（F列、判定語 `Both legs`）を入れる。A〜F に `CWR Total`、B〜F の結合ラベルには `CWR Text` の位置揃えをコピーする。原稿に注記があれば次の行のA〜Fを結合し `CWR Note` を使う。
+- フィルターは A6:F最終明細行、ペインは B7、印刷範囲は A1:F最終使用行。Letter 横、幅1頁・高さ自動で1〜6行を繰り返す。`bin/recalc` 後に `bin/render` で管理欄、番号の先頭0、注意文と集計を確認する。
 
 ### 読み上げ順の項目表
 
@@ -184,6 +192,6 @@
 - Carver の報告は `\documentclass{carver-field-report}`。冒頭に `\CarverReport{題}{番号}{日付}{作成者}{提出先}`、節に `\CarverHeading{見出し}` を置く。観察した行動と判断を区別し、提言と観察範囲の留保をそれぞれ記載する。二列表には `tabularx` と `\CarverEvidenceHeader{左見出し}{右見出し}` を使う。補助面には `\rowcolor{CarverLinen}` を使える。
 - 会場費の紙明細は `\documentclass{carver-venue-statement}`。冒頭に `\CarverVenueStatement{文書番号と版}{発行日}{発行者}{提出先}`。行番号、利用日、会場と費目、金額の4列を `CarverVenueLines` 環境で組み、末尾に `\CarverVenueTotal{金額}` を置く。取消条件は表外に印字する。紙原版は作業フォルダで組み、計画がスキャンを指定している場合は `bin/scan` 後の画像だけの PDF を保存する。
 - Oakridge は `\documentclass{oakridge-screen-reference}`。濃紺 `183D52` と氷青 `D9E9EE`、配送経路の分岐図形を使う。欧文の表題・本文は Liberation Serif、管理欄・見出し・柱は Liberation Sans。和文がある場合はそれぞれ Noto Serif CJK JP と Noto Sans CJK JP。上部に社名と Dispatch Systems、下部に Screen Reference と頁を出す。
-- Oakridge の番号は `ODC-DSP-YYYYMMDD-REF-NN`。本文冒頭に `\OakDocument{題}{番号}{日付}{作成者}` を置く。受領日を発行日に置き換えず、発行元の担当者と日付を記載する。節は `\OakHeading{見出し}`。表の先頭行は `\OakTableHeader` を使い、長文は `tabularx` で折り返す。
+- Oakridge の番号は `ODC-DSP-YYYYMMDD-REF-NN`。本文冒頭に `\OakDocument{題}{番号}{日付}{作成者}` を置く。受領日を発行日に置き換えず、発行元の担当者と日付を記載する。節は `\OakHeading{見出し}`。表は `\begin{tabularx}{\linewidth}{列指定}` で組み、先頭行の最初に `\OakTableHeader` を置く。長文には `X` 列を使う。右寄せの番号列と次の文字列の間には既定の列間余白を保つ。表が1ページに収まらないときは節や場面の境目で表を分け、各表の先頭に列見出しを入れる。
 - Kenton は `\documentclass{kenton-count-instructions}`。棚のマークと太い罫はアンバー `F4C85B`、本文は青灰 `202D3A`、管理欄は薄い青灰 `EDF0F2`。欧文は DejaVu Sans、和文は Noto Sans CJK JP。柱に社名と Inventory Control、フッタに Warehouse Operations と頁を出す。日勤用の手順番号は `KCW-IC-YYYYMMDD-DAY-NN`。冒頭の `\KentonInstruction{題}{番号}{発行日}{発行担当者}` に発行元の情報を入れ、節は `\KentonHeading{見出し}` で組む。日勤手順の記載は夜勤での観察記録と区別する。
 - Fuller は `\documentclass{fuller-accessibility-observations}`。紫 `513E75` の波形と社名を上に置き、薄紫 `EEE9F4` を管理欄と右柱に、黒紫 `282339` を本文に使う。欧文は DejaVu Sans、和文は Noto Sans CJK JP。番号は `FAL-YYYYMMDD-OBS-NN`。冒頭に `\FullerObservation{題}{番号}{発行日}{作成者}`、節に `\FullerHeading{見出し}` を置く。題は27pt・行送り32ptで、本文幅に合わせて自動で折り返す。表は `\begin{FullerTable}{p{1.8in}X}` と `\end{FullerTable}` で囲み、先頭行に `\FullerTableHeader` を使う。`X` 列で長い観察記録を折り返す。表がページをまたぐ分量なら、観察区分の境目で表を分け、各表に列見出しを入れる。発行日・作成者は Fuller の原稿に合わせ、右柱とフッタに観察記録の種別と頁を表示する。
