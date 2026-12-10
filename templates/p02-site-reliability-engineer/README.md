@@ -29,6 +29,7 @@
 | Ticket archive interval comparison | BRT Reliability Engineering。Daniel と Sanjay が試験用の保管間隔ごとに UTC の観測枠、開始数、前回の書込みとの重複、追跡結果を照合 | `brt-archive-interval-comparison.xlsx` | A4 横。青地白字の繰返し見出し、橙の罫線。分・件数は右寄せ、直後の観測枠と根拠欄は左インデント付き |
 | Ticket archive recovery point comparison | BRT Reliability Engineering。Daniel と Sanjay が基準時刻、復旧点、時点の差と目標を照合 | `brt-recovery-point-comparison.xlsx` | A4 横。青地白字の繰返し見出し、橙の罫線、二つの UTC 日時列と右寄せの分・目標列 |
 | Refund and booking reconciliation | BRT Reliability Engineering。Daniel が返金予定日別に返金の提出状況と予約の突合結果を照合する内部用集計。予約明細は載せない | `brt-refund-reconciliation.xlsx` | A4 横。共通の段形マークと青・橙、青地白字の繰返し見出し、右寄せの件数 |
+| Boundary sensitivity | BRT Reliability Engineering。Daniel が時間帯別の決済結果と、割当て先を変えた場合の比較を運用部へ共有する | `brt-boundary-sensitivity.xlsx` | A4 横。BRT の段形マーク・青地白字の繰返し見出し。割当てと時間枠、件数、率、根拠を別欄に置く |
 | Shadow read dispositions | BRT Reliability Engineering。Daniel が単一の読取り観察枠の結果を、照合対象・抽出・初回表示差・時刻合わせ後の判定に分けて運用部へ共有する | `brt-shadow-read-dispositions.xlsx` | A4 横。段形マーク、橙罫と青地白字の繰返し見出し。件数と判定・根拠を別列に置く |
 | Travel claim reconciliation | Daniel が Finance の Richard に申請行単位の証憑・取下げと訂正前後の金額を示す | `brt-travel-reconciliation.xlsx` | A4 横。BRT 共通の社名・青い繰返し見出し・橙の罫。GBP は右寄せ、小数 2 桁 |
 | Reliability briefing | BRT Reliability Engineering。Daniel が運用上の判断と根拠を共有し、Emma と Passenger Identity の初回・再演習の結果を比較する。引継ぎ研修や乗車券保管間隔の試験候補選定にも使う | `brt-reliability-briefing.pptx` | 16:9 白地。全レイアウト共通で上部に社名と段形のマーク、上下に橙の細い罫線 |
@@ -204,6 +205,12 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 1. `Access and recipients` シートを開く。B3 に `BRT-AR-YYYYMMDD-連番3桁` の完全な番号、E3 に作成者、B4 に Excel の日付値で発行日、E4 に点検の対象と観察日の UTC 範囲を入れる。番号は発行日ごとの採番を台帳で共有する。シート表題を変える場合はブックの内部表題も揃える。
 2. 7 行目から A に確認項目、B に観察日時（UTC）、C に操作者または想定する受領者、D に観察した操作または実際の受領者、E に判定、F に根拠や確認時点を入れる。明細は `BRT Text` を使い、操作のみを確認する行と配送を確認する行を分ける。UTC がメタデータ欄だけに頼らず読めるようにし、未着時はどの時点まで確認したかを示す。
 3. A4 横、横 1 ページ・縦自動、1〜6 行を繰り返す。注記を置く場合は明細の次の行で A:F を結合し `BRT Note` を使う。折返しに合わせた行高を設定し、注記を含む最終行まで印刷範囲に入れる。
+
+### Boundary sensitivity
+
+1. `Boundary sensitivity` を開き、B3 に台帳で採番した `BRT-SC-YYYYMMDD-連番3桁`、E3 に作成者、B4 に発行日、E4 に対象と UTC の範囲を入れる。必要に応じて管理欄の行高を増やす。
+2. 7 行目から A に割当てまたは観測区分、B に UTC 枠または比較群、C・D に対象試行数と失敗数、E に両方が判明し分母が正のときの `D/C`、F に根拠または仮定を入れる。A・B・F は `BRT Text`、C・D は `BRT Count`、E は `BRT Rate`（小数 2 桁の百分率）を使う。経路への割当てが未確認の観測枠は、根拠欄で経路別の分母が不明と明記する。
+3. 観測値と割当てケースをそれぞれ独立した行群にし、各群の末尾で C・D をその群の明細だけから集計し、E の率は集計した件数で計算する。集計欄は `BRT Total Text`・`BRT Total Count`・`BRT Total Rate`。原稿に注記があれば A:F を結合して `BRT Note` を使う。行高は折返しに合わせて調整し、印刷の範囲を最終行まで広げる。A4 横、横 1 ページ・縦自動、1〜6 行目を繰り返す。集計・注記が明細群から離れないようにし、`bin/recalc` と `bin/render` で全頁を確認する。
 
 ### Shadow read dispositions
 

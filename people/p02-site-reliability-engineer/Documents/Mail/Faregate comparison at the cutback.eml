@@ -1,0 +1,72 @@
+From: Matthew Pickering <matthew@brt-booking.example>
+To: Daniel Jennings <daniel@brt-booking.example>
+Date: Fri, 17 Jul 2026 13:00:00 +0100
+Subject: Faregate comparison at the cutback
+Message-ID: <5c938a1b-68c7-4b4b-b3b2-6840f145f1aa@brt-booking.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============5556465986596071959=="
+
+--===============5556465986596071959==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Daniel,
+
+As read back at 12:00 UTC, the 13 July attempt-start windows give us:
+
+- 08:07=E2=80=9308:29 UTC, 22 minutes before cutback: 283 failures in 3,130 e=
+ligible attempts, or 9.04%.
+- 08:29=E2=80=9308:41 UTC, 12 minutes from cutback to observed recovery: 29 f=
+ailures in 1,670 eligible attempts, or 1.74%.
+- Together: 312 failures in 4,800 eligible attempts, or 6.50%.
+
+Each interval includes its start and excludes its end. The 08:41=E2=80=9308:5=
+6 watch is outside this comparison. The two counts use the same eligibility r=
+ule, with failures matched to the eligible attempts and assigned by attempt s=
+tart.
+
+The five-minute export has 750 attempts and 60 failures in [08:25, 08:30). Th=
+e minute extract divides that bucket at 08:29 into 590 attempts and 53 failur=
+es before the marker and 160 attempts and 7 failures after it. That is a spli=
+t by time, across routes. The retained routing summary shows both routes in t=
+he bucket but has no counts or join keys, and the extracts have no route fiel=
+d. We cannot recover either route's denominator from this split, so please ke=
+ep the two rates labelled as clock-window rates.
+
+I've attached both extracts so you can follow the boundary and the reconcilia=
+tion to the incident total. The lower later rate alone does not tell us what =
+the cutback caused.
+
+Thanks,
+Matthew
+
+--===============5556465986596071959==
+Content-Type: text/csv
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="faregate_incident_windows.csv"
+MIME-Version: 1.0
+
+d2luZG93X3N0YXJ0X3V0Yyx3aW5kb3dfZW5kX2V4Y2x1c2l2ZV91dGMsZWxpZ2libGVfZmFyZWdh
+dGVfYXR0ZW1wdHMsZWxpZ2libGVfaW5jaWRlbnRfZmFpbHVyZXMKMjAyNi0wNy0xM1QwODowNzow
+MFosMjAyNi0wNy0xM1QwODoxMDowMFosNDEwLDQzCjIwMjYtMDctMTNUMDg6MTA6MDBaLDIwMjYt
+MDctMTNUMDg6MTU6MDBaLDcyMCw2OQoyMDI2LTA3LTEzVDA4OjE1OjAwWiwyMDI2LTA3LTEzVDA4
+OjIwOjAwWiw2OTAsNjEKMjAyNi0wNy0xM1QwODoyMDowMFosMjAyNi0wNy0xM1QwODoyNTowMFos
+NzIwLDU3CjIwMjYtMDctMTNUMDg6MjU6MDBaLDIwMjYtMDctMTNUMDg6MzA6MDBaLDc1MCw2MAoy
+MDI2LTA3LTEzVDA4OjMwOjAwWiwyMDI2LTA3LTEzVDA4OjM1OjAwWiw3MDAsMTYKMjAyNi0wNy0x
+M1QwODozNTowMFosMjAyNi0wNy0xM1QwODo0MDowMFosNjgwLDYKMjAyNi0wNy0xM1QwODo0MDow
+MFosMjAyNi0wNy0xM1QwODo0MTowMFosMTMwLDAK
+
+--===============5556465986596071959==
+Content-Type: text/csv
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="faregate_cutback_minutes.csv"
+MIME-Version: 1.0
+
+d2luZG93X3N0YXJ0X3V0Yyx3aW5kb3dfZW5kX2V4Y2x1c2l2ZV91dGMsZWxpZ2libGVfZmFyZWdh
+dGVfYXR0ZW1wdHMsZWxpZ2libGVfaW5jaWRlbnRfZmFpbHVyZXMKMjAyNi0wNy0xM1QwODoyNTow
+MFosMjAyNi0wNy0xM1QwODoyNjowMFosMTQzLDE0CjIwMjYtMDctMTNUMDg6MjY6MDBaLDIwMjYt
+MDctMTNUMDg6Mjc6MDBaLDE1MSwxNQoyMDI2LTA3LTEzVDA4OjI3OjAwWiwyMDI2LTA3LTEzVDA4
+OjI4OjAwWiwxNDcsMTMKMjAyNi0wNy0xM1QwODoyODowMFosMjAyNi0wNy0xM1QwODoyOTowMFos
+MTQ5LDExCjIwMjYtMDctMTNUMDg6Mjk6MDBaLDIwMjYtMDctMTNUMDg6MzA6MDBaLDE2MCw3Cg==
+
+--===============5556465986596071959==--

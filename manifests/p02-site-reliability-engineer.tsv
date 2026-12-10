@@ -31,9 +31,15 @@ Desktop/Fairfield role cards - draft.docx	a425ad924b2bbdce92da9fed12ac25c5867d01
 Desktop/Fare Payments clock trial.png	43be47801f8b84128df0c0fdf8a2b0a4ed0b5e2c3bee10fe1ecdb05e395c15b7	108376	2025-06-16T08:42:00Z
 Desktop/Faregate bridge timeline.txt	fb80abe49f9803679eaacb2664f39367b6cdd254d153ee146ec53849e7ce2bbc	273	2026-07-13T08:15:00Z
 Desktop/Faregate bridge watch.txt	4fe6fb47278f20eb0184a8ca286dc51709e5db27b84f64844efba4aa3122f857	439	2026-07-13T08:46:00Z
+Desktop/Faregate chart margin notes.txt	706d65aef98ecec511017f7a47d9ef3ca54fcc032c89582d8cd40366be007c9c	479	2026-07-21T08:39:00Z
 Desktop/Faregate closeout - draft.docx	33b8a287946c97353958f8200fd2dbdef202c1903fcb13ab22f916d6e4dbc70e	39608	2025-01-29T15:03:00Z
+Desktop/Faregate closeout prompts.txt	95622a6cc083215bdc7c750b36881813a6605ba5fd37f5a3a93349576f7dbc7a	479	2026-07-23T15:28:00Z
+Desktop/Faregate comparison - Matthew.docx	e62ae228792bf1a4c196812070955c1bdc88e089477b51b246b73a9cc742e65f	41139	2026-07-17T12:48:00Z
+Desktop/Faregate comparison - draft.docx	eea6301ec8f2a8868822bc2025ce7ec563236d26b792332e4c6fb1254f1ac7e9	40039	2026-07-16T15:12:00Z
 Desktop/Faregate dashboard tally - rough.txt	267345cd856f7f6eca0e9badca7d5245318e6c1f99c907dfb9b683b69e623f86	374	2026-07-13T08:32:00Z
+Desktop/Faregate denominator questions.txt	20b30bafea0f346d17d2f673fbc79fc3d0dc952f11c0bf63d9462b43db5da643	754	2026-07-15T08:18:00Z
 Desktop/Faregate onset and paging clocks.png	9ddec4d1bec3b018825e77ffb41195c641053c3d12f18be57cda2babccb87c57	49257	2026-07-13T08:26:00Z
+Desktop/Faregate route join.txt	c9e5f56b191b52fb7b904f0a08d026ea21fecca3f72961867bade77719c5d600	782	2026-07-16T10:43:00Z
 Desktop/Faregate support wording.txt	956a3b233745ac87c0a21d2d92e74bd0ccdeace1ca200a2b3434d99959d6d276	519	2026-07-13T12:37:00Z
 Desktop/Faregate watch tally trial.txt	a1e95ec775d484537808855efa328aa26f873406ebd9e43c319bc75d961ea344	569	2025-01-27T14:15:00Z
 Desktop/Friday duty readback.txt	c15fdef9ab00a655eadfa0f04c3e3fd3b4899a4b1fdca232d75ab56dc110bec0	310	2024-06-21T14:17:00Z
@@ -150,6 +156,7 @@ Documents/Change-decisions/Fare Payments Tuesday queue check.md	2dc0a06ae61be119
 Documents/Change-decisions/Fare Payments closeout checklist.md	8e9ec5fe9ac2b2d3265060065e0b0f82aae98725526f39fcd89bc613c5fc20e6	1826	2025-07-09T14:05:00Z
 Documents/Change-decisions/Fare Payments freeze decision.docx	e659edd3af24a186dc8603aa7f9d01db34c6399e38683d62343d7695245660b2	39600	2026-07-13T12:10:00Z
 Documents/Change-decisions/Fare Payments holds after shadow.md	2c2c168747b60d3f4aa7aee670289c12fd8cb97d39b7df245d2172d79f78e11a	1081	2026-08-21T14:22:00Z
+Documents/Change-decisions/Faregate evidence - working notes.md	f3503d275bc5de4a25ba812ec54be4a08b802f609e6ca88869de6e185f4d0dc1	1257	2026-07-22T09:34:00Z
 Documents/Change-decisions/Faregate exercise closeout.docx	b7fbdb576b7c92396a727f20c823a1bfc765cbf43cc34ad14476c45bd7f9dcc6	40090	2025-01-31T14:37:00Z
 Documents/Change-decisions/Faregate exercise closeout.pdf	5e5ec97af5e3580bc3fafd2f78f08983d8453e37fc7bb2bc320f651c61138483	35481	2025-01-31T14:49:00Z
 Documents/Change-decisions/Faregate worklist under freeze.md	284bd6e7253740085a68b516ddfa37edc712d8dffa8ce3274a27bc824a5fc238	804	2026-07-13T11:44:00Z
@@ -192,11 +199,17 @@ Documents/Incidents/2025/2025-10-21/Refund matching method.md	900c2db2baee5b0b44
 Documents/Incidents/2025/2025-10-21/Refund reconciliation filing note.md	2ef203a797ed8dc340287fea5bc9367c9a55368587d583f8eff840ed8981ab62	804	2025-10-22T08:14:00Z
 Documents/Incidents/2025/2025-10-21/Westbury desk readback.md	efb728e1de0547803c3607a7d25daff6b7ef87b16fb815911c411a865f49413b	771	2025-10-21T12:24:00Z
 Documents/Incidents/2025/2025-10-21/Westbury refund reconciliation.xlsx	46bd1eb5e5f9b5e9c4820056dac45df3d3951f47e418c42651aaaa7d0429f106	8298	2025-10-21T10:21:00Z
+Documents/Incidents/2026/2026-07-13/Faregate closeout agenda.md	eb31ac5e2774609129611869f3a5c075b685ada9b5d52e9dee3bb8d355a2c035	822	2026-07-22T13:11:00Z
+Documents/Incidents/2026/2026-07-13/Faregate closeout minutes.docx	f6a6a8605dafb1e63e1472958749d02324d8841d5c5d99ddf6271bfbaf9ea604	40200	2026-07-24T11:06:00Z
+Documents/Incidents/2026/2026-07-13/Faregate cutback comparison.pptx	4e7b96e6a1133a191ca9d79d43436c7af0c5e2f64515a43c7806974dbdb24614	35582	2026-07-23T11:24:00Z
+Documents/Incidents/2026/2026-07-13/Faregate cutback sensitivity.xlsx	370272dae2e8aaab44ee3bd111e8080679f0092c89db4383ff1ff4b729e41a22	9638	2026-07-20T14:46:00Z
 Documents/Incidents/2026/2026-07-13/Faregate evidence readback.docx	d45a11d362bb5b33b4241fccf9677e87b223764890a829f1b920a378382bb580	40288	2026-07-13T10:48:00Z
 Documents/Incidents/2026/2026-07-13/Faregate failure count reconciliation.md	5a154425f1aa680bca5b79a10f4099593525067aef601802cad0e6b03978c327	1297	2026-07-13T10:25:00Z
 Documents/Incidents/2026/2026-07-13/Faregate incident file index.md	9b719f4333dd4674aa11d19d6deb5f12c58ca804c74743a9063a0e4b0a74d7a2	918	2026-07-14T13:50:00Z
 Documents/Incidents/2026/2026-07-13/Faregate incident review - draft.docx	efbde203a81c919b721bab5957c81ee0906440b6ce2e1c0ad22a586401fa830b	41545	2026-07-13T15:42:00Z
 Documents/Incidents/2026/2026-07-13/Faregate incident review.docx	29c521c71e8bfdb4dd1b1795bc5d73bee68c55ad4941e05bc52ade1a0273fc61	41492	2026-07-14T13:30:00Z
+Documents/Incidents/2026/2026-07-13/Faregate investigation addendum.docx	37da93e7b1541712722703d6bd2327460d51064076556a507688795c71b15b58	40751	2026-07-24T12:31:00Z
+Documents/Incidents/2026/2026-07-13/Faregate investigation addendum.pdf	008727315d57101a6e39f58dcbfa966c4687b0ed398163175231e838cd760015	44078	2026-07-24T12:46:00Z
 Documents/Incidents/2026/2026-07-13/Faregate onset time correction.md	1146929cec77eaab33b74b73856ce1f324d5b62d20d8e6ab370aff310e2d6c41	926	2026-07-13T10:21:00Z
 Documents/Incidents/2026/2026-07-13/Faregate questions for the follow-up.md	a9cb966babe9e858d6dfaa62410f37fdd2f5c57a4527c1abaa8e3e6c3bb931c3	1141	2026-07-14T09:02:00Z
 Documents/Incidents/2026/2026-07-13/Faregate recovery follow-through.md	cf958bbf56a3b2be93322b9b3a7faebbf37dd6dabb0ac078400e8c03f36b2675	879	2026-07-13T09:06:00Z
@@ -239,6 +252,9 @@ Documents/Mail/Fare Payments handover readback.eml	4bec5ab39dd25daf758c7a88f4a66
 Documents/Mail/Fare Payments peak forecast for 28 April.eml	2cdb05ce1ce3584bedeb083edba3a1d0f20a2bd40842528c1ec46b741dd9567f	82051	2025-04-25T13:18:00Z
 Documents/Mail/Faregate January actions closed.eml	d2741b850a61f3453a8c9c3680960603c8b4ca6923170b08bba91e1486478fc3	51917	2025-01-31T15:08:00Z
 Documents/Mail/Faregate checkout initial estimate.eml	9618e80e8a85b3c4c120cd19f48b8b9199e21de63f529b0219540ae4fb4b78a1	894	2026-07-13T08:18:00Z
+Documents/Mail/Faregate comparison at the cutback.eml	04e9e1e855896b30376a3f55ba9f8607262303150ead23958db07b6881f21022	3434	2026-07-17T12:00:00Z
+Documents/Mail/Faregate counts for Friday.eml	4828e9f01ac3002c09d19ce5949c9661deaa7212ab5c4b47cbb93e551ba6fa33	1120	2026-07-15T09:06:00Z
+Documents/Mail/Faregate follow-up papers.eml	30132606c8c9ac07dbff4bdc593f7c1fff580ebd01bd4fccf22043b0097973c6	75482	2026-07-24T13:24:00Z
 Documents/Mail/Faregate rehearsal evidence for Friday.eml	6e0914f84e79ec37c9c74c8d18fe17610dbb82dc2ac88e2d2dbe97c1f5b47662	2334	2025-01-24T11:17:00Z
 Documents/Mail/Faregate rehearsal slot this Thursday.eml	eb77d96fab2a1412d79fa3ba16c50354920a963d66eb6c9212ca574e8a4cb1d5	921	2025-01-20T09:21:00Z
 Documents/Mail/Follow-up for the archive load trial.eml	e0c25e8d2043e9d8df4c360e926e0c2484d4dbf1d7018af0d9f872ad839f10a3	2665	2024-09-20T09:15:00Z
@@ -281,6 +297,7 @@ Documents/Mail/Re Fairfield wording for a held receipt.eml	975a9e8df7ac7fd1d9a95
 Documents/Mail/Re Fare Payments peak forecast for 28 April - Daniel.eml	e05432bda300eb804dcd3f27804e81062a75bf39a22119663d40ae053746258f	1885	2025-04-25T14:06:00Z
 Documents/Mail/Re Fare Payments peak forecast for 28 April - Louise.eml	51e488254a104fb857f6bc04be9de6c461d11a99e27ca1edd84ca084b63592b7	1209	2025-04-28T08:12:00Z
 Documents/Mail/Re Faregate checkout initial estimate.eml	438b37a9b22d89e9a2b9701875c3a4fbf4891153645d03790193a4a7de46785c	1752	2026-07-13T09:10:00Z
+Documents/Mail/Re Faregate comparison at the cutback.eml	a48042f15e7971d16ebcfc989df178cc583fc8641555656a1a9fd120f3c4915e	2018	2026-07-17T13:16:00Z
 Documents/Mail/Re Faregate rehearsal slot this Thursday.eml	a85f8f00ca970598e0cb3646f62bc4d4ef52cb0d89ce1185cfa97a231032d288	1536	2025-01-20T10:07:00Z
 Documents/Mail/Re Identity November flash for review.eml	48b274cc132e5252bf42bcd3ce367b574a2a9fab3b5a3e3ee9a8318f55f67ace	53438	2024-12-03T13:41:00Z
 Documents/Mail/Re Identity figure for the Support brief.eml	48c92a484448d2df5cb6fd0aa204f6271cd913622e4c91159670d1c530122a17	1136	2024-12-11T10:14:00Z
@@ -313,6 +330,7 @@ Documents/Mail/Spare monitor collection on Monday.eml	60a89734afe1b83e35a61a52c1
 Documents/Mail/Summer weekend duty sheet for the desk.eml	74c48d3766fb3fa4047d4e8aa49c8dc820dbf8d07b565588bbd84af1cc3d5e41	49048	2024-06-21T15:31:00Z
 Documents/Mail/Three gaps for Wednesday.eml	b516bfc4dc8ddd1e1327c0e87d656a55cc8232a73feb52d415a00694b87a7cc4	874	2025-07-08T15:02:00Z
 Documents/Mail/Thursday bicycle entrance.eml	97966e45b79a4161efa4463837c023c59c6a32055bd541d18e67a184637061e1	665	2024-06-18T08:03:00Z
+Documents/Mail/Thursday duty board in the small room.eml	ea2ab609629467cfdcf5caed867218f76dcad66f971d4e42101e49f8cb9b2de7	598	2026-07-20T08:12:00Z
 Documents/Mail/Thursday first aid room swap.eml	8b48f1e0912e6d10944ad518f3aa142f178cd3df3108ca3b32eda60cebc9e4a4	747	2025-07-09T15:04:00Z
 Documents/Mail/Thursday locker key collection.eml	7e7ed0ec0d1433b47af628d3c872aa9bb97eda55f5ebe71847436e0b52b97a75	616	2025-03-06T11:26:00Z
 Documents/Mail/Ticket archive recovery guidance for Westbury.eml	4288e45ff961ecb3de6b69b8ef680acc05b63d5154242b5a9fe142832665c3ae	36154	2026-05-11T14:37:00Z
@@ -354,6 +372,7 @@ Documents/On-call/Fare Payments Friday desk note.md	8345c4e773d237d17edd51a1da68
 Documents/On-call/Fare Payments closeout read-through.pptx	ec494fdab19500406ab9a685f3f339dfce6b41c3617b087f7d8087c2dc34a401	34347	2025-09-04T09:08:00Z
 Documents/On-call/Faregate Monday handover.md	8ea96134286e4de6cacf8ad640c9e83bf42582cba4cedb1034774a1aef6affd5	1409	2026-07-13T15:23:00Z
 Documents/On-call/Faregate checkout watch briefing.pptx	104bc06f63068100c10ffd23969b64338b9493e11ca556f930801d92755de7be	59786	2025-01-28T14:33:00Z
+Documents/On-call/Faregate follow-up handover.md	e3d2726c81bfef0baa912d546e366a69f802f1c73fedc64a42d68d511f520014	1225	2026-07-24T14:32:00Z
 Documents/On-call/Faregate watch acceptance notes.md	f5ba744e55ed714a7cba05d66b614c5b642ef711ee023064d246a421f05dfe9b	1532	2025-01-27T10:44:00Z
 Documents/On-call/Faregate watch exercise cues.md	c60560fcec04947360ded20375c0ea7928b7d84abdbfaffacd7da9019ccdfa37	1475	2025-01-29T11:16:00Z
 Documents/On-call/Faregate watch handover card.md	547986615a85729e8dfacde196749accfcd2e021735ee4948f3b61799c0c2882	1266	2025-01-30T15:37:00Z
@@ -447,6 +466,9 @@ Documents/Reading-notes/Authority and ticket evidence.md	d4aa6fcbecdb00d6ed10e37
 Documents/Reading-notes/Bristol deadline calendar.md	84a4961703f4381f14294b62af8a57b006e7b4a8fbc95f7b20fbc68e140366fd	929	2026-05-20T09:08:00Z
 Documents/Reading-notes/Capture interval and recovery point.md	c3ba441de52da8af2c86a9b6c3e4754fbe0ccbf2eb08a34646685ed759a5047f	1382	2024-09-13T10:24:00Z
 Documents/Reading-notes/Clock change filing note.md	869e1753c5ab327f23347029d6ecf84ec12e9090e7d9f73b199a0e462cc26b08	818	2026-03-31T08:28:00Z
+Documents/Reading-notes/Faregate comparison alternatives.md	421e7c50b0434c5bfd1c4df9ce6933df7be966f6f66375234b3a71629d3cbf1d	1473	2026-07-21T13:18:00Z
+Documents/Reading-notes/Faregate population checks.md	80c697a8c74c204691079c46460cdda714423ec9a1f19d15ca87091b54256295	1793	2026-07-15T13:32:00Z
+Documents/Reading-notes/Faregate route denominators.md	b973dbc352a5868adb433db9ecd759570b72c3d23eef859fed0273bd183b4def	1876	2026-07-17T15:07:00Z
 Documents/Reading-notes/Identity target rounding example.md	ab849589e97ec8788be268899a5cda053784c4385639962251c6dc5b089c4786	1026	2024-12-05T09:19:00Z
 Documents/Reading-notes/June budget denominator.md	862eb87928eef83392e4a64b272a833710fddbe9b066fb18e52d63e82e03a982	915	2026-06-02T09:01:00Z
 Documents/Reading-notes/Monitor export time fields.md	bae0264c3e3ffb7526f408c6ac1e67ae370cd710fd9881993fd21c41b9efab30	858	2026-03-23T11:22:00Z
@@ -578,6 +600,7 @@ Documents/Shared-drive/Fare Payments Saturday duty.html	6528ea504f83cbc7540ae1ef
 Documents/Shared-drive/Fare Payments closeout entry examples.html	8d751a81eccd7611cac12377a0b4c1201168a60f211f545c69358f7277f8dbf3	3801	2025-09-03T13:36:00Z
 Documents/Shared-drive/Fare Payments duty notice.html	38137e9baae4fa200a588fdd06daebbaa60a1a16ab94d6ee9b1d7f59adf896da	1868	2026-08-25T13:02:00Z
 Documents/Shared-drive/Fare Payments freeze decision.pdf	a012ac7204876cec378c5d61225f6ba2bb9e2b8e09e1ac0b52292d8518a75fb1	26107	2026-07-13T12:19:00Z
+Documents/Shared-drive/Faregate rollout evidence.html	2577d173881a504ceb9d667b0295d1b5aa088b49c412768d43ef172be870532a	2427	2026-07-24T13:04:00Z
 Documents/Shared-drive/Friday duty readback.pdf	8fa44906181505c4706460039d03039b4868dfedce0130a86510c720a0b72e4f	35585	2024-06-21T14:52:00Z
 Documents/Shared-drive/Identity exercise - decision owner.html	88e98136d6a19dd8277a83bd6396738005b822a3b78c64114523a72207ed4b2f	2786	2024-10-18T12:23:00Z
 Documents/Shared-drive/Identity holiday cover.html	480decf0c3e34536887b1107cb1ff11f2d70260709150ca79ce90ed4f502dcf0	3249	2026-09-11T08:38:00Z
@@ -672,6 +695,8 @@ Downloads/fare_payments_change_register.csv	791050fa84a3c01903815fd1d44ba3956da5
 Downloads/fare_payments_june_mtd.csv	d05574348f5be05960737a4b2d0dfe31acd1db3b92d197945c03e1f080f2f36b	322	2026-06-02T08:07:00Z
 Downloads/fare_payments_watch_summary.csv	6b4adaaa1c1d6282cd18f8a16e3ee48f8ccc8e416bc489a4ddb79ac9b20ce183	273	2026-03-30T08:10:00Z
 Downloads/faregate_checkout_hourly.csv	e994c35b603990c2db66d61253a3098244f4048cf8fb1c632becbf4ac67ed1c7	285	2026-07-13T11:04:00Z
+Downloads/faregate_cutback_minutes.csv	fea4ee176680aa103962c43f1e0708049f00b5c9391bae4dccf1f80d7a08b83b	340	2026-07-17T10:26:00Z
+Downloads/faregate_incident_windows.csv	d4aaa721e6dd55c3e669b84165e973ce22459390e8be18ce462b8fee7549cafb	486	2026-07-16T09:14:00Z
 Downloads/faregate_recovery_5min.csv	85b3934d8cc90e31d1058b14e1459cbe917bb27e8ffa2d8f0d46839957b71b8f	259	2026-07-13T09:01:00Z
 Downloads/identity_cover_observations.csv	5c7e4d7c37930490ebce21419acf812969bc83c2d905fcde8e60dfa04a82ac30	1751	2026-09-09T12:23:00Z
 Downloads/identity_verifier_apr30.csv	cb53e648ebadc091a7512f58b0490a9b7cf8100cdea27c2f6361dddb02191273	639	2024-05-02T09:26:00Z
@@ -693,6 +718,7 @@ Pictures/Reliability-charts/Fare Payments June weekend demand.png	e94cf7c21f30d2
 Pictures/Reliability-charts/Fare Payments Q4 downtime breakdown.png	88f8448dedef1976f29a0568a5a6d3ddfef2ecb6cec187c0ffc5c12a790f8854	71824	2025-01-14T09:38:00Z
 Pictures/Reliability-charts/Fare Payments Saturday readiness.png	ac4dee35820bc3ba94b541ad048f3b3c4ba17ad46f624066469362088c99cb45	96680	2025-06-23T09:38:00Z
 Pictures/Reliability-charts/Faregate checkout observation gap.png	a490528787397738ecfa2b779d5bb382baf347042229267d0684f70495eceb73	71868	2025-01-23T11:26:00Z
+Pictures/Reliability-charts/Faregate cutback windows.png	31556c3a10e88d8dd0761619a473d3ce5f0390c9a92ebe7e694adc41a28b12d5	104851	2026-07-20T10:28:00Z
 Pictures/Reliability-charts/Faregate hourly concentration.png	3a50395be5752ed95b295512fe0312caf3f65cc0599b0d5aa5a5fdb2129be127	74430	2026-07-13T11:12:00Z
 Pictures/Reliability-charts/Holiday routing diagram.png	03aa8331d6c72569d67db7b88d16471387875e3f47eb1419a01d34eb068f977b	56360	2024-06-14T13:12:00Z
 Pictures/Reliability-charts/Identity April collector coverage.png	d3631f64f8ab9c60755fac1283b7f8a18b57c7a9991f0bb054b9af412c61bec3	155696	2024-05-03T08:32:00Z
