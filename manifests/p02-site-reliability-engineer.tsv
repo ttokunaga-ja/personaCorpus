@@ -40,6 +40,7 @@ Desktop/Identity timing comparison notes.txt	81084d328e3c1537020b381d7e03ff35ea4
 Desktop/Identity verification finish notes.txt	c6d4df31f8a31b5588ce532cc758aa8c76568e36672c0a1fb98cf457f6adeb8e	530	2024-10-16T10:02:00Z
 Desktop/June Friday cover - first option.txt	469d185d415a14a8cb211c0ebfa69ae969d861ad066a12bd2aca67ef13105f43	447	2025-05-09T09:17:00Z
 Desktop/June Saturday capacity options.txt	8ddf2e1ada0f093b5fe6a1504c83e30ed327cefc4a371f27e478524678891a77	617	2025-06-17T13:18:00Z
+Desktop/June budget axis notes.txt	fef4f66a61908b8fe87193e58f56add285fd78b82a0c515c0a3736b36fecca1a	582	2026-06-02T08:24:00Z
 Desktop/June checkpoint margin notes.txt	30134a1edd465c31542c259eb622b6ce637388bc542f97dfbd18ce3aede8ef70	490	2026-06-01T09:39:00Z
 Desktop/June diary readback.txt	a93b843d2ae7dd3e87a70475bb0ba3109919d77b0dfc7329a64ab29843df03aa	704	2024-06-10T10:19:00Z
 Desktop/June rota swap prep.txt	e59ed16d0fff51f7c01901a1b1c10be6e309525067a8024a9f1310fdced15e6b	457	2025-05-09T07:43:00Z
@@ -55,6 +56,7 @@ Desktop/Peak sizing - Matthew comments.md	02afc8e05347d53df7907bd9824fd8f6a4cd27
 Desktop/Peak sizing - first draft.md	890fe613e38125d6a7dedf5d9c74d2dc7085291daea90cff0b9670a9951ec265	486	2025-04-25T09:12:00Z
 Desktop/Publisher wording - draft.txt	f247e676daf951d59c626eceb28828e1a099c70afd0f957b6ab082aa454d390e	547	2026-05-27T14:29:00Z
 Desktop/Q4 availability weighting notes.txt	8869ac8a742d4d98ffd7ff618240a92a55e3cef133ae07fce9c0ba4cd6f6120e	643	2025-01-13T09:12:00Z
+Desktop/Receipt cards - first pass.txt	afc0b42f8455110a227e5fff1243d1d4ec2f629a49c93989be6c15d8e7129428	632	2026-06-04T08:49:00Z
 Desktop/Reconciliation shadow - first pass.md	1e1bfdc39a68615ac62b3dfd0ca84b19e1c78c62163f72f611de822882fe5790	748	2026-08-18T09:32:00Z
 Desktop/Reconciliation shadow stop notes.txt	5742192058fe00cfbdb4c1da773e6a3c2a30bea0c7ba364e8644a517ec162bc6	645	2026-08-18T09:49:00Z
 Desktop/Reserve billing notes.txt	cddde69942053cb9202b063fd67742f39b05768e49f7cff4c8cc3ffc44e62900	521	2025-08-18T08:22:00Z
@@ -84,6 +86,7 @@ Desktop/Westbury enquiry figures - notes.txt	149622dbc92acebe34e5be9008e275fcd72
 Desktop/Westbury fixed clock trial.txt	a603d81351c30f8e18a675b798b713f45f0871078d4a81f6f44f783b37002854	384	2024-11-07T11:36:00Z
 Desktop/Westbury peak check reminder.txt	1c9db97194a1d51189568956dfc8b29a61bf07f7e094675779224aad2465a722	275	2024-07-22T14:41:00Z
 Desktop/Westbury readout margins.txt	9520c7fe8ee6fc32d0062948f927530d50aea9c63ee9d743fad55018f262fcc3	853	2024-11-18T09:46:00Z
+Desktop/Westbury receipt wording - draft.txt	bbc9f387a748f1033428fb0a3db36c4bee238ea66ee01bd3e962253321b0e20b	694	2026-06-09T10:38:00Z
 Desktop/Westbury refund reply - first draft.txt	43abf88d14cbb856ec8a45417fcc875587ee3cbee3b8594a1ff95f60b2925019	403	2025-10-21T08:26:00Z
 Desktop/Westbury refund submission notes.txt	0e45b35a02e2cded8737ebf2f6326bc9449d0026d21e53248318d86650c46301	358	2025-10-21T10:43:00Z
 Documents/Capacity/April peak review decisions.docx	51ce09e638b9b0f281d194d7a2d8837c4c2b5ccb2debbb228e9d0f6af4268edb	40230	2025-04-28T12:06:00Z
@@ -131,9 +134,17 @@ Documents/Change-decisions/Faregate exercise closeout.pdf	5e5ec97af5e3580bc3fafd
 Documents/Change-decisions/Faregate worklist under freeze.md	284bd6e7253740085a68b516ddfa37edc712d8dffa8ce3274a27bc824a5fc238	804	2026-07-13T11:44:00Z
 Documents/Change-decisions/Handover field decision.md	3ee3ea003335ea72345d788059f58ec8e293d9cbae3db51d16671162ed2d9b4c	1157	2025-09-03T11:02:00Z
 Documents/Change-decisions/Read-only reconciliation guardrails.md	37d88d7031dcd20622fc3d3e51565130dc62c87e8c2a14e30d06d2de5620952d	1633	2026-08-18T11:34:00Z
+Documents/Change-decisions/Receipt resend isolated check.md	9e86b12ee39b3ae0548f2fdf899c44ded389f90a8a0a2d3e63e3bbffe422b45d	1265	2026-06-02T09:33:00Z
+Documents/Change-decisions/Receipt resend observations.md	aabee9ca73aef15ecbc3db69cc815970043ca63092b87f0c03a013d5738105c2	1483	2026-06-05T11:16:00Z
+Documents/Change-decisions/Receipt resend read-through cards.md	d4c9c4a336ea99a1ce229dc89025432af748b2e133b3f6fb9ff6c7b5942d6a81	1193	2026-06-04T13:17:00Z
 Documents/Change-decisions/Retained closeout entries.md	b64d95d2fd7d768eeed2282c43954b24cccffdd3fa823b03ff3d3c1169ed2bcf	2538	2025-08-27T08:38:00Z
+Documents/Change-decisions/SVC-17 June decision - comments.docx	354d2575b2bf08808abe6b1a40292ce505b83defc4a08248add963445d7910a1	40367	2026-06-02T12:34:00Z
+Documents/Change-decisions/SVC-17 June decision.docx	bba28f418582faf2a6e8e81acd7cc15df6bf3d756ac4c29bcabbfa4dd7844efd	40248	2026-06-02T13:22:00Z
+Documents/Change-decisions/SVC-17 June queue.xlsx	19318231291b0cd4f23ab38f1b2ef5754e636d2052197d0c42011755d9bd4b5d	8437	2026-06-02T11:08:00Z
+Documents/Change-decisions/SVC-17 evidence follow-up.docx	9f384c5de815d40015ae3a1e365932b870de244bedafc55af2fe7b6983331ff1	40288	2026-06-10T11:09:00Z
 Documents/Change-decisions/SVC-17 queue at the April review.csv	44b7525c16e29cd019c94747332dc677fc00976c855569718b6266b23db8d001	800	2026-04-07T08:37:00Z
 Documents/Change-decisions/SVC-17 queue follow-up.md	f7538462367d7427a511be4a3d19db0705c6f00f80209e9ac02834a3b0dced2e	1238	2026-04-07T13:53:00Z
+Documents/Change-decisions/SVC-17 receipt evidence gaps.csv	90848326da317940268dfc6659c11533725aaa520572c177d225aa34883fecf4	602	2026-06-08T12:35:00Z
 Documents/Change-decisions/Saturday readiness agreement.docx	7e72aaa651fa354bda5c426a7d93f0fefae5354762966a048202af414b357f40	40661	2025-06-18T11:04:00Z
 Documents/Change-decisions/Ticket archive trial scope.docx	c90cf74423c60e185a835697d6e7a0d0483f358fab700ada363580aa659222fb	40084	2024-09-19T13:28:00Z
 Documents/Change-decisions/Verification checkbox proposal.md	33f6072c0fb23ea49858016cb2b5b1e7545321a779398ed9b41d3e65085d4661	615	2025-07-09T12:41:00Z
@@ -149,6 +160,7 @@ Documents/Customer-updates/Westbury callback counting notes.md	82329e1e5f3783f63
 Documents/Customer-updates/Westbury desk examples.txt	275c31113b6ffe5b82b862383a83c9f2c3caf97706df7b46829dea6a72ee6086	872	2024-11-19T14:16:00Z
 Documents/Customer-updates/Westbury desk question draft.md	717051d5f7415197c3b25d85138d48d2553c71048b36bac34066c5ce00fb77ad	1097	2024-11-06T11:17:00Z
 Documents/Customer-updates/Westbury evening booking response.pdf	2ec835d0dde1c76794294b348746ce92c48f4e52a5efc450f9ae549ad4d7bc6e	34888	2024-11-21T09:18:00Z
+Documents/Customer-updates/Westbury receipt enquiries.html	613d4fce85ca4f007e330c857abb2b109ed969d8b96494868d3ae1a114c74602	2010	2026-06-11T13:28:00Z
 Documents/Customer-updates/Westbury refund guidance.pdf	27b2ca8c6eb2ee556c3c30370b53506244bb9cbd2ccfd7d29d9524db015e5ece	32463	2025-10-21T13:29:00Z
 Documents/Customer-updates/Westbury refund reply - revised.txt	e47581e7806fb6338271c6c1871372e9de880e50efd3792489d20d0dc227b459	1095	2025-10-21T12:52:00Z
 Documents/Customer-updates/Westbury reporting agreement.md	6216d4c2638fc66fd6575061ced6476ec0ce2afff9782f3a572a21d4dbe92013	1120	2024-11-20T11:36:00Z
@@ -203,6 +215,7 @@ Documents/Mail/Faregate rehearsal slot this Thursday.eml	eb77d96fab2a1412d79fa3b
 Documents/Mail/Follow-up for the archive load trial.eml	e0c25e8d2043e9d8df4c360e926e0c2484d4dbf1d7018af0d9f872ad839f10a3	2665	2024-09-20T09:15:00Z
 Documents/Mail/January Identity exercise readout and interval extract.eml	a106c25f9237a4e89fb3d1dbd120831c66e64b1be4dcdb627be82184d5705266	48834	2026-01-20T15:46:00Z
 Documents/Mail/July and August weekend cover.eml	0e189adbd9c986764999620b7b56911eed60d595d3cfff77784c94a7c29ad280	842	2024-06-03T08:18:00Z
+Documents/Mail/June figures for SVC-17.eml	fa41baa4764e41d07fec87d407679a6e6d0d64b0d77c4a2ebd90eb9828ecbbfe	1764	2026-06-02T09:18:00Z
 Documents/Mail/June weekend Fare Payments forecast.eml	110d83592268ad90655ed2a221a1beb779703046ff82f37d7967507f7cfba51d	1228	2025-06-09T13:12:00Z
 Documents/Mail/March clock change sheet for the desk.eml	1a7d33eb95f9a2b2b20483ece2f64002fc903c88792a8c6e8d1a42b421ee1f45	49294	2026-03-27T14:38:00Z
 Documents/Mail/March duty review and cutoff evidence.eml	161cb3323563017f933ea1280ec6018558bd0dca6c1e9b71ddf5ac083e6c210c	48768	2026-03-30T13:36:00Z
@@ -231,6 +244,7 @@ Documents/Mail/Re June weekend Fare Payments forecast.eml	025660f2e50bd2f5cc6454
 Documents/Mail/Re Please check the four June Friday exchanges - Andrew.eml	c7a640265bc303b3d01c520583c1cb8dba6bdfc4340e928b221b1f1c6d6408eb	1605	2025-05-09T13:02:00Z
 Documents/Mail/Re Please check the four June Friday exchanges - Sanjay.eml	d8d2d188166d0101732379b495aedd4aee5116b1a3ffba564751dc5c64f92183	1520	2025-05-09T13:37:00Z
 Documents/Mail/Re Q4 Faregate windows for the Tuesday report.eml	36a2fb9c086978f8aaf9273721aa10293e0904fdc4599fc267a43c6311bb1a50	1580	2025-01-14T08:47:00Z
+Documents/Mail/Re Receipt note for the July desk pack.eml	8e690c59d11632137e740a1d9cc71aead98312ca090c769cf42d94b106395534	1364	2026-06-12T08:41:00Z
 Documents/Mail/Re Saturday peak readback.eml	b4e699b46cd770f9f2bbfe4edabde614b4b290211c00e645de874778058db470	1725	2025-06-17T09:07:00Z
 Documents/Mail/Re September archive observation slots.eml	d881349385755a8c07a383ab1117eed8c6f5229ae628a82f21e1c692f24bcd46	1456	2024-09-03T10:04:00Z
 Documents/Mail/Re Tuesday report issue time.eml	381309b79d9114efe4996294214cfc069acada96fdd0b58f869400efea468e80	1429	2026-05-27T09:06:00Z
@@ -238,12 +252,16 @@ Documents/Mail/Re Westbury bookings slow before the last departures.eml	b46b7712
 Documents/Mail/Re Westbury refunds still showing as due.eml	0a153f5d32445ea403e032bb8b7bc82185fb515ed9bdfee47f49c8a3de38bd01	46546	2025-10-21T13:48:00Z
 Documents/Mail/Re Westbury waits before crew cutoff.eml	50afd393ce4b30a59150c46e5840c722d101eea6a8164e96f0ebab01ef267376	1922	2024-11-04T10:05:00Z
 Documents/Mail/Re Year-end Fare Payments cover dates.eml	fcc14d3b03637f31c0c04536be3a7ca40bc4a8bac831019c9d0ba7d8f70e5582	90038	2025-12-05T10:37:00Z
+Documents/Mail/Receipt note for the July desk pack.eml	9da42b200dfdf8185f3c1cc2bed356533f31e8f7cb80db689d58196204e07a2a	818	2026-06-09T09:06:00Z
+Documents/Mail/Receipt resend tabletop readout.eml	77b957e8feefdcf44a4f0e76f6dbdd583cad66498227a3292f7f9e12e7edd219	3641	2026-06-05T13:04:00Z
 Documents/Mail/Report handover slides for duty.eml	88c85269eb8c97aae74301ef7c6473d6d5a24aaf7a16627898e5fc12c3d5ac4b	48389	2026-06-01T14:18:00Z
+Documents/Mail/SVC-17 June decision and budget.eml	ff397850d3ac4e7c6a75373567f1e283649e6bbb9771029ea494251d12daf34f	50774	2026-06-02T13:53:00Z
 Documents/Mail/Saturday peak readback.eml	6761dbd40ab0be4263c66006718703d805da1e486161b0e7e362525fca7e69de	16679	2025-06-16T13:06:00Z
 Documents/Mail/September archive observation slots.eml	8b8e0e66901732926fd02267bda56ca7d5755404a954e82e4f46491c0e8cfa3c	1109	2024-09-02T09:16:00Z
 Documents/Mail/September lift inspection.eml	7c055f7db0f3aa85b89a6f49974e864cc7d4be32c1c147ab16f8cf6090329b98	832	2025-09-01T09:18:00Z
 Documents/Mail/Small room until quarter to eleven.eml	404ef2d741a5550c527c294e2fea2f3cb0632c6dae346cd6f16fef24fa013a80	637	2025-02-24T08:37:00Z
 Documents/Mail/Spare USB-C adaptor for Thursday.eml	8336ea2d74c79040772308d4ef2b88d31b85471cdfa0a6f67a66f44807c3b85f	692	2024-05-02T07:52:00Z
+Documents/Mail/Spare display adaptor for Thursday.eml	ca94baf250b801a7a6dbea3971fc4001d91ef4d014dd8b5b1d894c9a24476e05	650	2026-06-03T14:16:00Z
 Documents/Mail/Spare keyboard back in the cupboard.eml	fc0a00e511f06752755702df24fd5c6179a29b35e5f92609e62c9988546b9354	595	2024-07-22T09:24:00Z
 Documents/Mail/Spare monitor collection on Monday.eml	60a89734afe1b83e35a61a52c18fba0b70575c8936ffbe59d13316c19454403c	635	2024-09-06T14:07:00Z
 Documents/Mail/Summer weekend duty sheet for the desk.eml	74c48d3766fb3fa4047d4e8aa49c8dc820dbf8d07b565588bbd84af1cc3d5e41	49048	2024-06-21T15:31:00Z
@@ -373,10 +391,13 @@ Documents/Reading-notes/Archive clock rounding.md	b9ff5028725a367759a2ccbbac03e6
 Documents/Reading-notes/Bristol deadline calendar.md	84a4961703f4381f14294b62af8a57b006e7b4a8fbc95f7b20fbc68e140366fd	929	2026-05-20T09:08:00Z
 Documents/Reading-notes/Capture interval and recovery point.md	c3ba441de52da8af2c86a9b6c3e4754fbe0ccbf2eb08a34646685ed759a5047f	1382	2024-09-13T10:24:00Z
 Documents/Reading-notes/Clock change filing note.md	869e1753c5ab327f23347029d6ecf84ec12e9090e7d9f73b199a0e462cc26b08	818	2026-03-31T08:28:00Z
+Documents/Reading-notes/June budget denominator.md	862eb87928eef83392e4a64b272a833710fddbe9b066fb18e52d63e82e03a982	915	2026-06-02T09:01:00Z
 Documents/Reading-notes/Monitor export time fields.md	bae0264c3e3ffb7526f408c6ac1e67ae370cd710fd9881993fd21c41b9efab30	858	2026-03-23T11:22:00Z
 Documents/Reading-notes/Readiness at a bucket boundary.md	4eda9b11db7b64285aafe710ac656b7cae13bf7694e2af3c4cecf64681070f24	1382	2025-06-25T13:44:00Z
 Documents/Reading-notes/Reading a weekend demand peak.md	6f388a7ae95cd144ccdf1024b5adecae76632704d7df5a3f621533727ccc497b	1412	2025-06-17T10:20:00Z
 Documents/Reading-notes/Reading availability with missing data.md	a6d2dfec087b9574a1b7142cc7e86968f658730ddee112671cefce7ed97cf2f6	1666	2024-05-08T08:16:00Z
+Documents/Reading-notes/SVC-17 June filing note.md	b360dd3a51e93e3020993ef6561085de728116a83b4cf13b50422099a3804f7e	1346	2026-06-12T14:22:00Z
+Documents/Reading-notes/SVC-17 queue evidence questions.md	487e8f774262a91776d636c9c5a8ada24a4943deb9274542c6f91c5ab218b146	1330	2026-06-03T09:24:00Z
 Documents/Reading-notes/UTC dates and Bristol dates.md	d9c012a1a92a7892a75263f0db02f039f8625d4c5dcd30bba048926616574f5f	993	2026-03-18T14:36:00Z
 Documents/Reading-notes/UTC dates on supplier quotes.md	066641ff04f5695508416c1eceb1ad54096368f95114946845edf615a8137d27	963	2025-12-12T10:16:00Z
 Documents/Reading-notes/Watch cutoff and receipt time.md	ebbdab66043483050288eb14197d46970678224dee3f04e8dc5b3899f6dfe1eb	920	2026-03-30T10:14:00Z
@@ -417,6 +438,8 @@ Documents/Service-reviews/BRT Fare Payments/2026-04-07/April budget before SVC-1
 Documents/Service-reviews/BRT Fare Payments/2026-04-07/SVC-17 April change review.pptx	010612807f1fab05e7239ba8817943634998bf390a241431dda1a76baf77367d	31682	2026-04-07T09:40:00Z
 Documents/Service-reviews/BRT Fare Payments/2026-04-07/SVC-17 June review requirements.txt	aff9d7ff477e105a5c81d9c5f48facac5aafc399a759abf97b94ceec0114461d	1042	2026-04-07T10:43:00Z
 Documents/Service-reviews/BRT Fare Payments/2026-04-07/SVC-17 review agenda.md	245aa242946d0cc0df2473af464ab7e5cf5fbb32b5d8850038af623582bebafa	699	2026-04-02T14:24:00Z
+Documents/Service-reviews/BRT Fare Payments/2026-06-02/SVC-17 June comparison.pptx	46bba56810e79ea43f893bbeb3c02ecc3a56b666ceba4354da3b6c2b84672c8a	32491	2026-06-02T09:52:00Z
+Documents/Service-reviews/BRT Fare Payments/2026-06-02/SVC-17 review notes.md	cd380e567465078d5f9fe6dce8c0367676b7e5f0f34b594613d9bfab608eec9c	1671	2026-06-02T10:46:00Z
 Documents/Service-reviews/BRT Fare Payments/2026-09-15/September review - training allocation.docx	2d904051d909990d9a0eeab935d4d8d3e31ad9c3eb9a92bd19639d7b5b076efa	40007	2026-09-15T11:28:00Z
 Documents/Service-reviews/BRT Fare Payments/2026-09-15/Westbury enquiry counting rules.md	a4248503adde26ec03419a477a047a0f19c68577ca499041b2032422261eb597	832	2026-09-15T08:34:00Z
 Documents/Service-reviews/BRT Fare Payments/2026-09-15/Westbury support review.pptx	566161e80c45eaaf7680cd3563e6dee1775680085890beb2df3cb724dc7eb480	62064	2026-09-15T09:32:00Z
@@ -474,6 +497,8 @@ Documents/Shared-drive/January exercise readout decisions.pdf	a71e55c040a6e57996
 Documents/Shared-drive/March duty clock display.html	60a537c9e6e56287d7ee2c6b8a6e50ee34ac46899660516cf3ebf40b509b360e	1659	2026-03-27T14:24:00Z
 Documents/Shared-drive/March duty review.pdf	a1d4dfd7bfc67adbb21425e7cda8355e86f7bd144d3f5e779d8c4a1d6be7bb31	33441	2026-03-30T13:19:00Z
 Documents/Shared-drive/May archive recovery - review decisions.pdf	1a77f5eb8b1575903dcb3b72b69de7155ec84c24a3ecda1807156c29e881ffb3	33676	2026-05-11T13:49:00Z
+Documents/Shared-drive/SVC-17 June decision.pdf	a7b9b705ff9944e4ff222349b98c8938bd12bd20685269c02953cbec90f15b59	35260	2026-06-02T13:38:00Z
+Documents/Shared-drive/SVC-17 evidence follow-up.pdf	c3eccc5ab5ed1f33efa42b8061c4ad0855577d372063c5267410afc23a6fdbeb	35934	2026-06-10T11:26:00Z
 Documents/Shared-drive/Saturday readiness agreement.pdf	49ae18706d69d0ba4175183ea088e20ac32d9eaefc76199dcc65ec9bde01307c	50893	2025-06-18T11:23:00Z
 Documents/Shared-drive/September Westbury review decisions.pdf	af3ce6a3a37846affae9e4232b11b8767b08c3f15f1a6c01373bcdbdcb99d986	31142	2026-09-15T11:51:00Z
 Documents/Shared-drive/Summer holiday duty contacts.html	28f0a2c2f51e9d1ca2b34fb2a6c1a038bc7096f34fe2e3a8e709f1b11df48127	1736	2024-06-21T15:19:00Z
@@ -540,6 +565,7 @@ Downloads/Westbury desk enquiries by week.csv	5dfc091c857f83887c02dea10b043ea154
 Downloads/Westbury evening waits - Support.html	1d09aa65eb8758481f45bb31dff4ad7bae17c41a77a40afd4fdf4be4de8fcdba	2606	2024-11-21T11:28:00Z
 Downloads/Westbury refund desk guidance.html	05a54942f5517d10beb9ce828943df610b60c23327007001cbd134faf3607e92	2189	2025-10-21T14:19:00Z
 Downloads/fare_payments_change_register.csv	791050fa84a3c01903815fd1d44ba3956da5e66ff23034d16df670e2754bcb9e	641	2025-08-26T09:02:00Z
+Downloads/fare_payments_june_mtd.csv	d05574348f5be05960737a4b2d0dfe31acd1db3b92d197945c03e1f080f2f36b	322	2026-06-02T08:07:00Z
 Downloads/fare_payments_watch_summary.csv	6b4adaaa1c1d6282cd18f8a16e3ee48f8ccc8e416bc489a4ddb79ac9b20ce183	273	2026-03-30T08:10:00Z
 Downloads/faregate_checkout_hourly.csv	e994c35b603990c2db66d61253a3098244f4048cf8fb1c632becbf4ac67ed1c7	285	2026-07-13T11:04:00Z
 Downloads/faregate_recovery_5min.csv	85b3934d8cc90e31d1058b14e1459cbe917bb27e8ffa2d8f0d46839957b71b8f	259	2026-07-13T09:01:00Z
@@ -553,6 +579,7 @@ Pictures/Reliability-charts/CHG-4368 evidence timeline.png	ea4947f24adadb61fe4ec
 Pictures/Reliability-charts/Fairfield receipt record sequence.png	20b88a3f609033b9c5a8aed7910668ba672037c3701ce88abc28d470a7a67fd8	104040	2025-03-19T13:52:00Z
 Pictures/Reliability-charts/Fairfield release and readback flow.png	b2f3669ff0d02c5f887fec41f22600c91ea8e1403545ff45d7721965e2a87844	77810	2025-09-12T14:02:00Z
 Pictures/Reliability-charts/Fairfield repeat readback times.png	84c76b25b6869049693d9bfd101aaeec8da499c8d67c1c44b091a4d15e418aa7	74386	2025-09-15T10:21:00Z
+Pictures/Reliability-charts/Fare Payments June budget.png	e6c380fc8892c58d69deae584d193c9a8b9ea346634c25caa8c78ef8d2c386c6	85206	2026-06-02T08:41:00Z
 Pictures/Reliability-charts/Fare Payments June weekend demand.png	e94cf7c21f30d281b0aadd8355066739eece39d4c4d86c5c6091d0804f7a893c	200451	2025-06-16T10:34:00Z
 Pictures/Reliability-charts/Fare Payments Q4 downtime breakdown.png	88f8448dedef1976f29a0568a5a6d3ddfef2ecb6cec187c0ffc5c12a790f8854	71824	2025-01-14T09:38:00Z
 Pictures/Reliability-charts/Fare Payments Saturday readiness.png	ac4dee35820bc3ba94b541ad048f3b3c4ba17ad46f624066469362088c99cb45	96680	2025-06-23T09:38:00Z

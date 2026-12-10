@@ -1,0 +1,68 @@
+From: Daniel Jennings <daniel@brt-booking.example>
+To: Anjali Shah <anjali@brt-booking.example>,
+ Matthew Pickering <matthew@brt-booking.example>
+Date: Fri, 05 Jun 2026 14:04:00 +0100
+Subject: Receipt resend tabletop readout
+Message-ID: <09c21935-8094-4a87-aea5-10af47e6b382@brt-booking.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============7663665664982503741=="
+
+--===============7663665664982503741==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Anjali, Matthew,
+
+I've attached the observations from this morning's paper read-through. Both c=
+ards said =E2=80=9CSent=E2=80=9D, so that label alone could not distinguish t=
+he intended receipt from the decoy. On the second pass Matthew matched the re=
+quest for 2814 to card 2814 and rejected 2841 by reading the reference back; =
+I could check that against the request.
+
+Matthew, please carry the reference readback into the evidence plan. This est=
+ablishes a check on the paper pair, not the actual destination, delivery or l=
+ive fallback.
+
+The authorisation for the 5 June tabletop has now been used. All four product=
+ion dates remain held; any further scheduling needs a recorded Operations dec=
+ision and the fresh budget and evidence plans called for in BRT-CD-20260602-0=
+01.
+
+Thanks,
+Daniel
+
+--===============7663665664982503741==
+Content-Type: text/markdown
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Receipt resend observations.md"
+MIME-Version: 1.0
+
+IyBSZWNlaXB0IHJlc2VuZCB0YWJsZXRvcCBvYnNlcnZhdGlvbnMKCkZvciBNYXR0aGV3IFBpY2tl
+cmluZyBhbmQgQW5qYWxpIFNoYWggIAo1IEp1bmUgMjAyNiwgMTA6MzAgVVRDICAKT2JzZXJ2ZXI6
+IERhbmllbCBKZW5uaW5nczsgZGVzayB1c2VyOiBNYXR0aGV3IFBpY2tlcmluZwoKIyMgU2V0dXAK
+ClRoZSBwYXBlciByZXF1ZXN0IG5hbWVkIGJvb2tpbmcgMjgxNC4gTWF0dGhldyBoYWQgb25lIGlu
+dGVuZGVkIHJlY2VpcHQgY2FyZCBmb3IgMjgxNCBhbmQgYSBkZWNveSBmb3IgMjg0MTsgYm90aCBz
+YWlkIOKAnFNlbnTigJ0uIE5vIGxpbmsgd2FzIHVzZWQgYW5kIG5vIGVtYWlsIHdhcyBzZW50LiBU
+aGlzIHdhcyB0aGUgaXNvbGF0ZWQgcGFwZXIgcmVhZC10aHJvdWdoIHBlcm1pdHRlZCBieSBCUlQt
+Q0QtMjAyNjA2MDItMDAxLCBub3QgYSBwcm9kdWN0aW9uIGNoYW5nZS4KCiMjIFdoYXQgd2Ugc2F3
+CgpPbiB0aGUgZmlyc3QgcGFzcywgdGhlIGRlbGl2ZXJ5IHdvcmRpbmcgb24gaXRzIG93biBjb3Vs
+ZCBub3QgZGlzdGluZ3Vpc2ggdGhlIHR3byBjYXJkczogYm90aCBjYXJyaWVkIHRoZSBzYW1lIOKA
+nFNlbnTigJ0gbGFiZWwuIEl0IHdhcyBub3QgYSBiYXNpcyBmb3IgYWNjZXB0aW5nIGVpdGhlciBj
+YXJkIGFzIHRoZSByZXF1ZXN0ZWQgcmVjZWlwdC4KCk9uIHRoZSBzZWNvbmQgcGFzcyBNYXR0aGV3
+IHJlYWQgdGhlIHJlZmVyZW5jZSBhZ2FpbnN0IHRoZSByZXF1ZXN0LiBIZSBtYXRjaGVkIDI4MTQg
+dG8gYm9va2luZyAyODE0IGFuZCByZWplY3RlZCAyODQxLiBJIGNvdWxkIGluZGVwZW5kZW50bHkg
+Y2hlY2sgaGlzIGNob2ljZSBhZ2FpbnN0IHRoZSByZWZlcmVuY2Ugb24gdGhlIHJlcXVlc3QgYW5k
+IHRoZSBjYXJkOyB0aGUgcGFwZXIgbWF0Y2ggaXMgdGhlIG9ic2VydmVkIG91dGNvbWUuCgojIyBM
+aW1pdHMgYW5kIG5leHQgZXZpZGVuY2UKClRoZSBleGVyY2lzZSBkaWQgbm90IHZlcmlmeSB0aGUg
+YWN0dWFsIGRlc3RpbmF0aW9uLCBkZWxpdmVyeSwgb3IgdGhlIGxpdmUgZmFsbGJhY2suIEEgcmVm
+ZXJlbmNlIG1hdGNoIGhlcmUgZG9lcyBub3QgZXN0YWJsaXNoIHRob3NlIG91dGNvbWVzIGluIHNl
+cnZpY2UuIFRoZSBwcm9kdWN0aW9uIGRhdGVzIGZvciBDaGVja291dCBzYXZlZC1jYXJkIHByb21w
+dCwgUmVjZWlwdCByZXNlbmQgbGluaywgUGVuZGluZy1wYXltZW50IGJhbm5lciBhbmQgV2FsbGV0
+IGJ1dHRvbiBwbGFjZW1lbnQgcmVtYWluIGhlbGQuIEFueSBsYXRlciBwcm9kdWN0aW9uIHNjaGVk
+dWxpbmcgbmVlZHMgYSBmdXJ0aGVyIHJlY29yZGVkIE9wZXJhdGlvbnMgZGVjaXNpb24sIGEgZnJl
+c2ggYnVkZ2V0IGN1dCBhbmQgcGxhbnMgZm9yIHRpbWVkIGZhbGxiYWNrIGNvbmZpcm1hdGlvbiwg
+YSB0aW1lZCBmaXJzdCB3YXRjaGVkIGNoZWNrb3V0IG91dGNvbWUgYW5kIGEgbmFtZWQsIHRpbWVk
+IHNlY29uZC1lbmdpbmVlciByZWFkYmFjay4gUmVjb3JkIHJvbGxvdXQgZW5kIHNlcGFyYXRlbHku
+Cg==
+
+--===============7663665664982503741==--

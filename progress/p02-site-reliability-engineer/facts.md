@@ -425,3 +425,24 @@
 
 - Daniel leads a 1 June 14:30 BST practice with Andrew Cartwright and Carys Morgan using BRT-RB-20260601-001. The practice starts with one outstanding impact-evidence check on Friday and a Tuesday deadline of 17:00 BST (16:00 UTC); in the first pass Andrew offers the evidence check only and Carys spots the missing publisher, then Andrew explicitly accepts publication with the deadline and Daniel checks the reply.
 - Standalone “Report handover slides for duty”, 1 June 15:18 BST, Daniel → Andrew and Carys, attaches Report publication handover.pptx only. The exercise material omits the appraisal figures and report identifiers.
+
+## SVC-17 June reassessment and production holds
+
+- Daniel Jennings, Matthew Pickering and Anjali Shah meet on 2 June 2026 at 10:00 UTC (11:00 BST). The April decision BRT-CD-20260407-001 is historical; the June attempt-based allowance starts afresh on 1 June.
+- June cut is [1 June 00:00, 2 June 08:00) UTC at 99.9%. The first 24 hours have 24,000 eligible attempts, 24 allowed and 4 used; the next 8 hours have 16,000, 16 and 2. Total 40,000 attempts, 40 allowed, 6 used (15% of allowance) and 34 remaining (85%); observed failure share is 0.015%.
+- Anjali permits a paper tabletop for Receipt resend link only. Production dates stay held for Checkout saved-card prompt, Receipt resend link, Pending-payment banner and Wallet button placement.
+- Matthew issues BRT-CQ-20260602-001 for the 2 June queue. Anjali's decision BRT-CD-20260602-001 is v0.1 with comments and v1.0 as issued Word and unchanged PDF. The issued Word file is saved at 14:22 BST and its PDF at 14:38 BST.
+- Any subsequent production scheduling requires a further recorded Operations decision, a fresh June budget cut and a plan for a timed fallback confirmation, timed first watched checkout outcome and named, timed second-engineer closeout readback. A rollout-end stamp is a separate record.
+- Standalone “June figures for SVC-17”, 2 June 10:18 BST, Daniel → Anjali and Matthew, attaches fare_payments_june_mtd.csv. Standalone “SVC-17 June decision and budget”, 2 June 14:53 BST, Anjali → Daniel and Matthew, Cc Claire Hutchinson, attaches SVC-17 June decision.pdf and fare_payments_june_mtd.csv.
+
+## Receipt resend link tabletop and evidence readback
+
+- On 5 June at 10:30 UTC (11:30 BST), Matthew acts as the desk user and Daniel observes. A paper request for booking 2814 is paired with two receipt cards, 2814 and decoy 2841, both labelled “Sent”; no actual link or email is used.
+- The wording alone cannot distinguish the two cards on the first pass. With reference readback on the second pass Matthew matches 2814 and rejects 2841. The tabletop establishes a paper reference check; actual destination, delivery and live fallback remain unverified.
+- Standalone “Receipt resend tabletop readout”, 5 June 14:04 BST, Daniel → Anjali and Matthew, attaches Receipt resend observations.md.
+- At 10:30 UTC on 10 June, Daniel, Matthew and Anjali read back the gaps under BRT-MT-20260610-001. Matthew owns fallback planning and finding a named second reviewer; Daniel owns the watched outcome plan and fresh budget cut. All four production dates remain held.
+
+## Westbury July desk pack enquiry
+
+- “Receipt note for the July desk pack” thread, BST: (1) 9 June 10:06, Stephen Cartledge → Claire Hutchinson, Cc Daniel, asks about adding the resend-link instruction before the 12 June noon print cutoff; (2) 12 June 09:41, Claire → Stephen, Cc Daniel, “Re: Receipt note for the July desk pack”, quotes (1). Neither email has attachments.
+- Claire's 11 June internal Support answer and 12 June reply retain the current desk instructions and existing Support route for missing receipts. The proposed link is under review and Support gives no availability or training date.

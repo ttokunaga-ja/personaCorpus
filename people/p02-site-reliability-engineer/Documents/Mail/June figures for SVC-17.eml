@@ -1,0 +1,42 @@
+From: Daniel Jennings <daniel@brt-booking.example>
+To: Anjali Shah <anjali@brt-booking.example>,
+ Matthew Pickering <matthew@brt-booking.example>
+Date: Tue, 02 Jun 2026 10:18:00 +0100
+Subject: June figures for SVC-17
+Message-ID: <b428b704-d80f-4e64-9eb7-dc655716e4db@brt-booking.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============5213204768318212311=="
+
+--===============5213204768318212311==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Anjali, Matthew,
+
+Ahead of the 11:00 BST review, I've attached the underlying June counts. Plea=
+se read the 2 June 08:00 UTC cut as 6 qualifying failures used out of 40 allo=
+wed, on 40,000 eligible attempts. The window starts at 00:00 UTC on 1 June an=
+d ends at 08:00 UTC on 2 June, exclusive; 34 of the allowance remain at that =
+cut.
+
+This is a small, early-month count. I'll bring a comparison of the evidence n=
+eeded for each of the four proposals, including what we could check independe=
+ntly on the receipt idea.
+
+Thanks,
+Daniel
+
+--===============5213204768318212311==
+Content-Type: text/csv
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="fare_payments_june_mtd.csv"
+MIME-Version: 1.0
+
+cmVjb3JkX3R5cGUsc3RhcnRfdXRjLGVuZF91dGNfZXhjbHVzaXZlLGVsaWdpYmxlX2F0dGVtcHRz
+LGFsbG93YW5jZV9hdF85OV85X3BjdCxxdWFsaWZ5aW5nX2ZhaWx1cmVzLHJlbWFpbmluZ19hbGxv
+d2FuY2UKd2luZG93LDIwMjYtMDYtMDEgMDA6MDAsMjAyNi0wNi0wMiAwMDowMCwyNDAwMCwyNCw0
+LDIwCndpbmRvdywyMDI2LTA2LTAyIDAwOjAwLDIwMjYtMDYtMDIgMDg6MDAsMTYwMDAsMTYsMiwx
+NAptb250aF90b19kYXRlX3RvdGFsX2V4Y2x1ZGVfZnJvbV93aW5kb3dfc3VtLDIwMjYtMDYtMDEg
+MDA6MDAsMjAyNi0wNi0wMiAwODowMCw0MDAwMCw0MCw2LDM0Cg==
+
+--===============5213204768318212311==--

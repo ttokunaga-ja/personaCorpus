@@ -10,6 +10,7 @@
 | Reliability meeting record | BRT Reliability Engineering。Daniel が打合せで照合した根拠、決定と担当者を記録 | `brt-reliability-meeting.docx` | A4 縦、独立表紙なし。事後報告と共通の書式で、議題・照合・決定の三節 |
 | Night duty handover | BRT Reliability Engineering。引継ぎ担当者が当番枠、未解決の通知、送付先と受領確認を記録。旧票 BRT-NH-20240408-001 は Andrew Cartwright が Daniel の当番について作成 | `brt-night-handover.docx` | A4 縦、表紙なし。共通の青と橙、当番枠・未解決事項・連絡の三節 |
 | Change decision | BRT Operations。Anjali が通常変更の凍結・延期・限定再開の判断、根拠、次回確認の条件を記録。承認記録はこの型で編集して PDF にできる | `brt-change-decision.docx` | A4 縦、独立表紙なし。冒頭が判断欄。フッタは Operations • Internal |
+| Change queue | BRT Reliability Engineering。Matthew が変更待ちの案ごとに、机上確認の扱い、本番日程、根拠の担当と次に確かめることを記録 | `brt-change-queue.xlsx` | A4 横。段形マーク、橙罫、青地白字の繰返し見出し。案名の手前に右寄せの行番号 |
 | Monthly error budget | BRT Reliability Engineering。Daniel が UTC 窓ごとの対象件数・消費量を照合し、月初来の残率を計算 | `brt-error-budget.xlsx` | A4 横。青地白抜きの見出し、橙のブランド罫線、青い上罫線の集計行 |
 | Peak capacity comparison | BRT Reliability Engineering。Daniel が混雑時間帯の同一基準需要に対し、旧上限と承認後の上限を比較 | `brt-capacity-comparison.xlsx` | A4 横。エラーバジェットと共通の段形マークと青・橙。需要・上限・符号付き差分を小数 2 桁で横に並べる |
 | Reserve capacity payment and usage | BRT Reliability Engineering。Daniel が Palmer の見積と利用日別集計を照合し、Richard に支払月と利用月の見込みを示す | `brt-reserve-period-reconciliation.xlsx` | A4 横。段形マーク、橙罫と青地白字の繰返し見出し。支払月・利用月と、それぞれの GBP 金額を別列に置く |
@@ -52,6 +53,8 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 2025 年 6 月の Fare Payments 週末照合では、Louise の予測 PDF に `palmer-capacity-forecast.cls`、Daniel の比較表に `brt-weekend-demand-comparison.xlsx`、準備時刻の合意 PDF に `brt-reliability-meeting.docx` を使う。実測 CSV、時系列 PNG、Reading-notes の MD、当番向け HTML はそれぞれの原稿から成形する。CSV・表・図の時間軸と集計条件を照合する。当番向け HTML では準備を始める時刻と準備が完了した時刻を区別し、現地時刻には BST を明記する。
 
 2025 年 12 月の年末容量費用の照合では、Louise の見積 PDF に `palmer-capacity-forecast.cls`、Daniel の支払月・利用月照合に `brt-reserve-period-reconciliation.xlsx`、予算説明に `brt-reliability-briefing.pptx` を使う。共有用の決定控えは `brt-reliability-meeting.docx` から PDF に書き出す。利用日別 CSV、費用推移 PNG、Richard の確認 EML は各原稿の形式を使い、表と図の金額は系列ごとの月の定義と照合する。
+
+2026 年 6 月の SVC-17 再審査では、Change-decisions の 4 案の待ち行列に `brt-change-queue.xlsx`、比較説明に `brt-reliability-briefing.pptx`、Anjali の判断書 PDF に `brt-change-decision.docx` を使う。判断書の Decision に机上確認の対象と本番日程の保留、Basis and restrictions に 6 月月初来の許容 40 件と消費 6 件、Review conditions に次の判断に必要な根拠を入れ、`bin/office-pdf` で書き出す。集計 CSV と PNG は同じ集計期間と分母を明記し、監視対象の試行数と消費率の分母である許容件数を区別する。机上確認の観察は MD、Claire の回答は Customer-updates の HTML とする。回答では確認中の範囲を伝え、顧客への日付の約束は避ける。
 
 ## 共通の書式
 
@@ -99,6 +102,13 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 12. 事後報告の中間面談は `brt-reliability-meeting.docx` を使う。管理欄に `MT` 番号、発行日、Anjali Shah を入れる。Agenda に面談日時と参加者、Evidence reviewed に対象の締め日と期限内件数および例外、Decisions and owners に休暇前の引受け確認と次の判定時期を記す。面談控えは `bin/office-pdf` で書き出す。
 
 ## Excel
+
+### Change queue
+
+1. `brt-change-queue.xlsx` の `Change queue` シートを開く。B3:C3 の左上に完全な管理番号（待ち行列の種別は `CQ`。例 `BRT-CQ-20260602-001`）、E3:F3 の左上に作成者、B4:C4 の左上に Excel の日付値、E4:F4 の左上に対象サービス・審査番号・確認時点（UTC）を入れる。4 つの入力先には Noto Sans CJK JP 10 pt、青灰、折返しを設定済み。日時を含む対象範囲が収まるよう 4 行目の高さを調整する。
+2. 6 行目が列見出し。7 行目から 1 案につき 1 行を作り、A に行番号を整数で入れて `BRT Count`、B:F に順に案名、机上確認の扱い、本番日程の扱い、根拠の担当者、次の確認内容を入れて `BRT Text` を適用する。A は右寄せ、B:F は左寄せで、どちらもインデント 1 を保つ。明細行は 40 pt を目安に折返しに合わせる。SVC-17 の再審査後の記録では Receipt resend link のみ机上確認を認め、本番日程は 4 案とも保留と記す。
+3. 原稿に集計がある場合は最終明細の直後に追加する。A:B を結合して A に集計名、C に `=COUNT(A7:A<最終明細行>)` で案数、D:F を結合して D に集計に対応する判断を入れる。A と D は `BRT Total Text`、C は `BRT Total Count`、結合後に B・E・F の上罫線も A とそろえる。原稿の注記は次行で A:F を結合して `BRT Note` を適用し、行高を調整する。
+4. 印刷範囲は A1 から F 列の最終使用行まで。A4 横、横 1 ページ・縦自動、1〜6 行を各ページに繰り返す。最終明細と集計・注記が離れる場合は、2 行で収まる明細の行高を 34 pt に詰めるか、改ページ位置を調整する。集計式は `bin/recalc` で再計算し、`bin/render` で番号全文、先頭の数値と案名の間隔、続頁の見出しとフッタ、最終行の折返しを確認する。
 
 ### Post-incident report deadlines
 
