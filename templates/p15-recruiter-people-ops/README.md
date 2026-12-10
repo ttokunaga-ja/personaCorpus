@@ -176,6 +176,22 @@ b001は2026-08-10〜09-30の研修設計リード採用3枠を扱う。8観点�
 - XLSXのA列は紙面上の行番号。資料や候補者と対応づけるキーは設けない。B列は原稿にある保管区分とし、明細は個人を特定できない集計単位で記載する。C列とE列は実日付で入力し、起算日が一つに定まらない集計行や確認前の行は該当欄を空欄にする。F列に状態と次の対応を記す。見本の明細は40ptで、18明細では15行目の後で改ページする。D列の件数を合計する場合は、重複のない内訳に限る。
 - 人事の運営メモに保存するCSVは保管場所別の集計。規程と手順のHTMLは、原稿の見出しと段落で、共有先へ伝える範囲、返答先、確認日の記録、未回答時の再照会を示す。選考資料の添付・個人の控え・氏名と照合できる索引を作らない。
 
+### 2026年2月の月次人件費と入社月の照合（b021）
+
+| 名前 | 組織・利用者と用途 | 実際のファイル名 | 見た目と入力 |
+|---|---|---|---|
+| 月次人件費についての経理との質疑 | みらい職場研修、佐藤が中村との照合と訂正の扱いを記録 | `mirai-approval.docx` | A4縦、表紙なし。ヘッダの用途を「月次人件費の照合」に変更し、本のロゴと桑実色を保持。用途コードは `REC` |
+| 開始月の照合・年度着地の試算 | 同社、佐藤と中村が前倒し分を照合し、年度内の予算計上済み月を確認 | `mirai-expenses.xlsx` | A4横。管理欄を続頁にも繰り返し、比較する開始月と金額を同じ行に並べる。用途コードは `EXP` |
+| 費用が動く月の説明 | 同社、佐藤から渡辺へ、2月単月差・予算開始月・年度着地を報告 | `mirai-recruiting.pptx` | 16:9、桑実色の左帯。表紙に `BRF` の管理情報、表に照合結果、図に費用の発生月と予算開始月 |
+| 訂正後の部門説明 | 同社、佐藤が部門向けに訂正後の数字の読み方を配布 | `mirai-recruiting-note.cls` | A4縦。本のロゴ、桑実色の節見出しとページ番号。用途コードは `BRF`、ヘッダに「月次人件費の照合」 |
+
+- 質疑の節は「照合の対象」「2月単月に差が出た理由」「年度内の計上月」「取り下げる初稿と訂正後の扱い」とする。23日に確認した2月単月の予算差は240万円。月60万円相当の会社負担が合計4人月先に発生した。決裁欄を入れる場合は原稿にある決裁情報を使う。
+- 開始月の照合はA〜F列を「部門／対象（人）／予算開始月／比較開始月／前倒し（人月）／2月差額（円）」、列幅を31・16・24・24・24・26とする。A列は `MW Text`、C・D列は実日付に `MW Date` と `yyyy-mm`、B・E・F列は `MW Number`。同じ開始月を持つ部門別の匿名集計を1行に置く。2月に実績で発生し予算にはまだ含まれていない人数をE列へ人月として計上し、F列はE列×原稿の会社負担相当額とする。比較開始月に実績開始月を入れた表と、予算開始月に戻した比較を同じ式で作り、2月の前倒し分が解消することを確認する。合計は重複しない明細のE・F列に付ける。
+  見本ではC・D列に月初日を入力し、E7を `=IF(AND(D7<=DATE(2026,2,1),C7>DATE(2026,2,1)),B7,0)`、F7を `=E7*600000` とした。開始月を戻す比較ではD列だけをC列とそろえる。
+- 年度着地の試算はA〜F列を「対象月／集計範囲／当初予算（円）／訂正後（円）／差額（円）／計上の根拠」、列幅を18・25・24・24・20・34とする。A列は `MW Date` と `yyyy-mm`、B・F列は `MW Text`、C〜E列は `MW Number`。E列を訂正後から当初予算を引く式とし、年度差は各月差額の合計とする。年度内に予算計上済みの月分は基準額に残し、追加計上を前倒し分に限定する。試算の対象範囲を題や注記に記す。見本は明細44pt、合計・注記25pt、年度試算は13行目の後で改ページする。
+- 会議資料では単月の差と年度着地を別に表示し、予算に含む月を図で示す。部門説明PDFはプリアンブルで `\renewcommand{\MWDocumentUse}{月次人件費の照合}` とし、「2月単月の差」「年度着地の見方」「訂正と部門への確認」の順で組む。月240万円を毎月上乗せした初稿の取下げを記す。
+- 月別・部門別の匿名集計はCSV。集計には個人名・個人給与を載せない。部門別の開始月・人数・年度着地の値と版は計画・事実台帳・原稿に従う。2024年度の募集枠査定とは別の集計として扱う。
+
 ## 共通の意匠と管理
 
 - 178人の研修会社として、小さな「開いた本」の図形と社名を使う。本の左ページは桑実色 `963A65`、右ページは灰緑 `7B8270`。本文は墨 `34383C`、白地、合計の淡色は桑実色の濃淡 `F5EDF1`。Word・Excelの図形は埋込みPNG、PowerPointはネイティブ図形、TeXはTikZ。外部画像リンクはない。
@@ -264,28 +280,32 @@ Miltonの研修提案書は同じ `TEXINPUTS` で `\documentclass{milton-trainin
 
 ## 今回の見本と確認先
 
-作業フォルダは `scratch/p15-recruiter-people-ops/b020/work/templates-0004/`。表のパスは作業フォルダからの相対パス。見本の文書番号・日時・明細は書式確認用。成果物の実値は計画・事実台帳・原稿に従う。起算日と返答の照合は明細40pt、費用照合は明細34ptと合計・注記25pt。両方の18明細版で15行目の後に改ページを指定する。
+作業フォルダは `scratch/p15-recruiter-people-ops/b021/work/templates-0003/`。表内のパスはこのフォルダからの相対パス。見本の番号・明細は書式と計算を確認するための例。b021の部門別配分・開始月・年度着地試算の金額にも確認用の値を使用した。成果物の値は計画・事実台帳・原稿に従う。評価型の見本は明細40pt、費用照合は明細34ptと合計・注記25pt。両方の18明細版で15行目の後に改ページを指定した。
 
-| 型／確認内容 | 見本 | 全ページの画像 |
+| 使用した型・確認内容 | 見本 | 全ページの画像 |
 |---|---|---|
-| 採用枠・報酬帯の承認（所定の4節） | `examples/mirai-approval-original-sections.docx` | `render/mirai-approval-original-sections/` |
-| 選考資料の処理記録の記載例（3明細） | `examples/mirai-approval.docx` | `render/mirai-approval/` |
-| 選考資料の処理記録の記載例（45明細の継続表） | `examples/mirai-approval-long.docx` | `render/mirai-approval-long/` |
-| 面接の追加確認 | `examples/mirai-interview.docx` | `render/mirai-interview/` |
+| 承認の4節と短い表 | `examples/mirai-approval.docx` | `render/mirai-approval/` |
+| 承認の継続表 | `examples/mirai-approval-long.docx` | `render/mirai-approval-long/` |
+| 経理との質疑 | `examples/b021-questions.docx` | `render/b021-questions/` |
+| 面接・追加確認の4節 | `examples/mirai-interview.docx` | `render/mirai-interview/` |
 | 候補者への案内 | `examples/mirai-notice.docx` | `render/mirai-notice/` |
-| 期限起算日と返答の照合（3明細） | `examples/mirai-evaluation.xlsx` | `render/mirai-evaluation/` |
-| 期限起算日と返答の照合（18明細） | `examples/mirai-evaluation-long.xlsx` | `render/mirai-evaluation-long/` |
-| 研修提供費の照合（3明細と合計） | `examples/mirai-expenses.xlsx` | `render/mirai-expenses/` |
-| 研修提供費の照合（18明細と合計） | `examples/mirai-expenses-long.xlsx` | `render/mirai-expenses-long/` |
-| 選考資料の保管期限点検（全5レイアウト） | `examples/mirai-recruiting.pptx` | `render/mirai-recruiting/` |
+| 評価型の開始月・確認日の照合（3明細） | `examples/mirai-evaluation.xlsx` | `render/mirai-evaluation/` |
+| 評価型の開始月・確認日の照合（18明細） | `examples/mirai-evaluation-long.xlsx` | `render/mirai-evaluation-long/` |
+| 費用照合（3明細と合計） | `examples/mirai-expenses.xlsx` | `render/mirai-expenses/` |
+| 費用照合（18明細と合計） | `examples/mirai-expenses-long.xlsx` | `render/mirai-expenses-long/` |
+| 実績開始月で照合 | `examples/b021-start-month.xlsx` | `render/b021-start-month/` |
+| 予算開始月に戻した比較 | `examples/b021-start-month-aligned.xlsx` | `render/b021-start-month-aligned/` |
+| 年度着地の試算（12か月） | `examples/b021-fy-outlook.xlsx` | `render/b021-fy-outlook/` |
+| 人件費と開始月の会議資料（全5レイアウト） | `examples/b021-month-brief.pptx` | `render/b021-month-brief/` |
+| 訂正後の部門説明 | `examples/b021-department-note.tex`、`examples/b021-department-note.pdf` | `render/b021-department-note/` |
 | 青山の採用支援の連絡 | `examples/aoyama-recruiting-note.docx` | `render/aoyama-recruiting-note/` |
-| 青山の紹介計上条件（短い表） | `examples/aoyama-channel-handout.tex`、`examples/aoyama-channel-handout.pdf` | `render/aoyama-channel-handout/` |
-| 青山の紹介計上条件（継続表） | `examples/aoyama-channel-handout-long.tex`、`examples/aoyama-channel-handout-long.pdf` | `render/aoyama-channel-handout-long/` |
-| 共有先への処理確認手順（短い表） | `examples/mirai-recruiting-note.tex`、`examples/mirai-recruiting-note.pdf` | `render/mirai-recruiting-note/` |
-| 共有先への処理確認手順（継続表） | `examples/mirai-recruiting-note-long.tex`、`examples/mirai-recruiting-note-long.pdf` | `render/mirai-recruiting-note-long/` |
+| 青山の紹介経路の確認（短い表） | `examples/aoyama-channel-handout.tex`、`examples/aoyama-channel-handout.pdf` | `render/aoyama-channel-handout/` |
+| 青山の紹介経路の確認（継続表） | `examples/aoyama-channel-handout-long.tex`、`examples/aoyama-channel-handout-long.pdf` | `render/aoyama-channel-handout-long/` |
+| みらいの年度人員計画の配布（短い表） | `examples/mirai-recruiting-note.tex`、`examples/mirai-recruiting-note.pdf` | `render/mirai-recruiting-note/` |
+| みらいの年度人員計画の配布（継続表） | `examples/mirai-recruiting-note-long.tex`、`examples/mirai-recruiting-note-long.pdf` | `render/mirai-recruiting-note-long/` |
 | 明星の掲載原稿（短い表） | `examples/myojo-ad-proof.tex`、`examples/myojo-ad-proof.pdf` | `render/myojo-ad-proof/` |
 | 明星の掲載原稿（継続表） | `examples/myojo-ad-proof-long.tex`、`examples/myojo-ad-proof-long.pdf` | `render/myojo-ad-proof-long/` |
 | 岡部の演習資料（短い表） | `examples/okabe-interviewer-exercise.tex`、`examples/okabe-interviewer-exercise.pdf` | `render/okabe-interviewer-exercise/` |
 | 岡部の演習資料（継続表） | `examples/okabe-interviewer-exercise-long.tex`、`examples/okabe-interviewer-exercise-long.pdf` | `render/okabe-interviewer-exercise-long/` |
 | Miltonの英語研修提案（短い表） | `examples/milton-training-proposal.tex`、`examples/milton-training-proposal.pdf` | `render/milton-training-proposal/` |
-| Miltonの英語研修提案（55明細の継続表） | `examples/milton-training-proposal-long.tex`、`examples/milton-training-proposal-long.pdf` | `render/milton-training-proposal-long/` |
+| Miltonの英語研修提案（継続表） | `examples/milton-training-proposal-long.tex`、`examples/milton-training-proposal-long.pdf` | `render/milton-training-proposal-long/` |
