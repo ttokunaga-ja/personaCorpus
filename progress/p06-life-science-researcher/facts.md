@@ -390,3 +390,35 @@
 - September 3 13:42, Melissa → Benjamin, Lauren and Patricia, “September handoff practice”, new thread with actual BRF-005-R00 PPTX and TBL-025-R00 XLSX attached.
 - September 11 15:24, Lauren → Melissa and Benjamin, “Thursday receiver change record”, new thread with actual HP-02 desk-slip PDF attached. September 12 08:48, Benjamin → Lauren and Melissa, “Re: Thursday receiver change record”, quotes Lauren's sentence about Patricia and has no attachment.
 - September 25 16:12, Lauren → Melissa and Benjamin, “Four weeks of handoff observations”, new thread with the actual TBL-026-R00 XLSX attached. September 26 11:46, Melissa → Benjamin, Lauren and Patricia, “Handoff coverage from Monday”, new thread with the actual DEC-022-R00 PDF attached.
+
+## December routine handoffs — scope and intake
+
+- December 2025 dates and times are Philadelphia EST (UTC−05:00). Melissa and Lauren open the review on Dec 1. Scope is two routine handoffs each weekday Dec 1–12, RH-01 to RH-20 in sequence, archived in the Lab-book December binder under Dec 1–5 and Dec 8–12.
+- DEC-001-R00, effective Oct 20, supplies the existing inclusive 24 h ceiling for the evaluated nonclinical workflow. Count handoffs reviewed under that rule, with no new storage-study readings. RH-10 on Dec 5 is the directly documented 24 h example, included in the ten complete first-week slips checked on LAB-031-R00.
+- At intake, 17 of 20 are documented within on the desk slip and three are pending for missing times. Lauren and Melissa review the 20 at 10:00 on Dec 15 (BCE-CE-2025-MIN-025-R00), when two referrals have already cleared and RH-20 is still pending.
+- BCE-CE-2025-TBL-027-R00, saved Dec 15, reconstructs the intake state as recorded before each inquiry. Its Dec 18 R01 preserves the intake rows and adds resolutions: 17 directly documented within, 2 source-confirmed within, 1 excluded and 0 pending. In all, 20 assessed and 19 meet the timing rule. There are no documented excesses in these 20.
+
+## RH-11 and RH-16 — missing end entries
+
+- RH-11 is Dec 8's first handoff. BCE-CE-2025-LAB-032-R00 records 08:35 and a blank end. Lauren refers at 15:20. The original Dec 8 receipt RH-11, signed by Benjamin Ortiz and Lauren Brooks and located in the afternoon return divider on Dec 9, documents 14:50. The elapsed time is 6 h 15 min. Anthony clears the timing Dec 9 at 11:20 and Lauren files the signed-source correction LAB-033-R00.
+- RH-16 is Dec 10's second handoff. BCE-CE-2025-LAB-034-R00 records the 16:04 referral and the desk slip's 08:50 start and blank end. The Dec 11 tray check turns up RH-15 and an unsigned copy. On Dec 12 Benjamin locates the signed Dec 10 receipt RH-16 behind RH-15. Benjamin and Lauren's original records 16:00, giving 7 h 10 min. Anthony clears the timing Dec 12 at 10:25 and Lauren files LAB-035-R00.
+- Original desk-slip entries stay as received. File each correction with the applicable December signed receipt and cross-reference the correction from the index. Measure confirmation latency in local calendar dates from referral to source-confirmed clearance. RH-11 is 1 day and RH-16 is 2 days.
+
+## RH-20 — unverified start and exclusion
+
+- RH-20 is Dec 12's second handoff. BCE-CE-2025-LAB-036-R00 shows the signed 14:35 end with a blank start and elapsed field. Lauren refers at 14:45 and sets the case aside before routine use.
+- On Dec 16 Lauren and Benjamin check the outgoing divider and the signed receiving sheet. A bench reservation entry is not signed evidence of a start. Lauren sends the search results in BCE-CE-2025-TBL-028-R00 to Anthony and Melissa. RH-20's start and elapsed time stay blank.
+- Dec 17 at 10:00, Anthony, Lauren and Melissa review RH-20 (BCE-CE-2025-MIN-026-R00). Anthony excludes it from routine use at 10:40 and issues BCE-CE-2025-DEV-003-R00 at 11:28. Five calendar days from referral to disposition are counted separately from confirmations.
+- Lauren posts the removal from the working use list at 13:50 on Dec 17 (BCE-CE-2025-LAB-037-R00). Keep original signed receipt and intake slip in the December binder and use the Lab-book index to locate the separate Quality/Deviations ruling.
+
+## December timing report and lab share
+
+- The referral CSV lists RH-11 and RH-16 at 1 and 2 calendar days to confirmation and RH-20 at 5 calendar days to disposition with confirmation blank. The circulated chart counts the two confirmed referrals only, with the unresolved start called out separately.
+- Melissa writes BCE-CE-2025-REV-024-R00 on Dec 18. Anthony marks the print Dec 19 to separate confirmation from disposition and distinguish 20 assessed from 19 meeting the rule. The Dec 19 R01 and its 12:16 PDF contain the same three-route evidence table and revised intervals.
+- Dec 22 at 10:30, Melissa, Lauren, Benjamin and Anthony review RH-16 and RH-20 using BCE-CE-2025-BRF-006-R00 (minutes BCE-CE-2025-MIN-027-R00). Lauren demonstrates keeping the original desk slip with a documented correction. Anthony confirms the existing referral route for a blank that cannot be resolved.
+
+## December timing inquiries — saved correspondence
+
+- Dec 8 15:54, Lauren → Benjamin, Cc Anthony, “RH-11 signed receipt”, new thread, no attachment. Dec 9 11:48, Lauren → Benjamin, Cc Anthony and Melissa, “Re: RH-11 signed receipt”, quotes her request and attaches the actual LAB-033-R00 correction PDF.
+- Dec 12 15:44, Lauren → Anthony and Benjamin, Cc Melissa, “RH-20 start record”, new thread with the actual LAB-036-R00 intake scan attached.
+- Dec 19 13:08, Melissa → Robert, Cc Lauren and Anthony, “December handoff timing review”, new thread with the actual REV-024-R01 PDF and separate TBL-027-R01 XLSX. Dec 19 15:46, Robert → Melissa, Cc Lauren and Anthony, “Monday handoff cases”, a new scheduling thread with no attachment.
