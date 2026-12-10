@@ -411,3 +411,34 @@
 - 9月8日15:02 Nicholas→Colin、Cc Connor・Neha「Checks on six August pairs」（照会 DOCX 添付）→9月10日11:03 Colin→Nicholas、Cc Connor・Neha「Re: Checks on six August pairs」（引用、照合 XLSX を新規添付）。
 - 9月22日14:12 Nicholas→Colin、Cc Neha・Oliver「Papers for Wednesday read-through」（読合せ PPTX、訂正対照 PDF、次回点検 XLSX の順に添付）。
 - 9月26日10:27 Colin→Nicholas、Cc Neha・Oliver「October purchasing check ownership」（読合せ後の新規便、添付なし）。
+
+## Pioneer の2拠点での需要共有の試行
+
+- 2025-08-13 14:00 BST に Meera・Nicholas・Neha・Connor が Site 1 と Site 2 で8月18日〜9月10日の試行を確認。各拠点の入力担当から Buying 窓口の Meera に初報を送り、変更は依頼参照ごとに数える。この試行で使用したのは手元の共有表。
+- 締切は必要日の前営業日15:00 EDT（BSTでは20:00）。15:00ちょうどまでを通常枠とする。Pioneer の両拠点は土日と2025-09-01が休業で、9月2日必要分の締切は8月29日15:00 EDT。
+- 拠点窓口は `site1.intake@pioneer-trade.example` と `site2.intake@pioneer-trade.example`。Meera・Nicholas・Neha・Connor・Paul・Oliver のアドレスは「Pioneer の現行例外要領と緊急申請の照会」の記録を使う。
+- 独立した開始の連絡「Contacts for the two site trial」は8月11日14:07 BST、Meera → Nicholas・Neha、添付なし。「Monday trial desk note」は8月15日14:16 BST、Meera → 両拠点の受付窓口（Cc Nicholas、Neha）、`14 Aug - Pilot desk instructions.pdf` を実添付。
+- `demand_changes_sep.csv` は9月10日に書き出した8件。初報の受領は8件とも締切前。上書きで表の初報数が抜けたのは DSR-214・226・233。9月15日に2件を別の控えで突合できたが、原 CSV では3件とも初報数を空欄のまま保持する。
+- 各行の時刻は EDT、単位は cases。以下の必要日の前営業日が各行の初報受領と変更記録の日。記載の変更時刻は、試行の共有表で変更が記録された時刻。
+- DSR-214（Site 1、shipping labels、必要日8月20日）：8月19日14:12受領、15:17に156。Buying の受領控えで初報120を確認し、締切後増分36。
+- DSR-219（Site 2、carton dividers、必要日8月22日）：8月21日14:03受領で84、14:41に72。締切前の減12。Site 2 が変更前後の控えを保存。
+- DSR-226（Site 2、sealing tape、必要日8月27日）：8月26日13:31受領、15:24に90。Site 2 の送付控えと Buying の受領記録で初報60を確認し、締切後増分30。
+- DSR-233（Site 1、pallet wrap、必要日8月29日）：8月28日14:09受領の見出しのみ、15:33に110。初報数と増分は10月3日時点でも空欄で Meera が照会を継続。
+- DSR-241（Site 1、packing sleeves、必要日9月4日）：9月3日13:52受領で45、14:56に65。締切前の増20。
+- DSR-247（Site 2、corner boards、必要日9月5日）：9月4日14:35受領で100、15:06に124。締切後増分24。
+- DSR-252（Site 1、pallet covers、必要日9月9日）：9月8日14:28受領で96、15:12に80。締切後の減16は通常の数量調整として Buying に知らせる。
+- DSR-259（Site 2、carton inserts、必要日9月10日）：9月9日14:20受領で68、15:00に80。締切内の増12。
+- 「The demand changes extract」は9月10日16:24 BST、Meera → Connor（Cc Nicholas、Neha）、`demand_changes_sep.csv` を実添付した独立した送付。
+- 1通目「Three missing first quantities」9月11日14:04 BST、Connor → Meera（Cc Nicholas、Neha）。2通目「Re: Three missing first quantities」9月15日14:27 BST、Meera → Connor（Cc Nicholas、Neha）が1通目を引用して回答。両通とも添付なし。
+
+## Pioneer の初報の保管と変更分の引渡し
+
+- Neha の引渡し案は HRA-PIO-BUY-EV-2025-006。8月29日 v0.2 は未確認分の照会担当が曖昧。9月16日に Elizabeth が DSR-233 の110を増分と読める点を指摘し、9月17日 v0.4 で Meera が原数量を拠点へ確認する手順を明記。
+- Connor の9月16日の8件の対照表は HRA-PIO-BUY-DCH-2025-001 v1.0。締切後の正の差を確認できたのは DSR-214・226・247 の3件。表の回付列は改訂後の判断例で、実際の例外申請や承認を遡って認定しない。
+- 元の受領控えを保存し、原参照を使って変更時刻と更新数量を別行に記す。締切後の確認済み増分だけを PTD-BUY-EXC-2025-001 Rev 2 の数量欄に回し、必要日・理由・依頼元・証拠を添える。既存の Buying の決定と時刻を記録してから発注する。
+- 9月18日の画面注記は別行を使う演習用 Excel。DSR-214 の14:12の120と15:17の156を並べ、+36を例外申請に写す箇所を示す。画面には判断・送信機能を持たせない。
+- 役割演習 HRA-PIO-BUY-BRF-2025-011 は9月19日 v0.2 と9月23日 v1.0。9月24日14:00 BST（09:00 EDT）、Meera・Neha・Nicholas と各拠点の受付担当が、DSR-214 の例外増分36と DSR-233 の照会を入力役・Buying 役で確認。
+- 「Role exercise for both sites」は9月23日16:04 BST、Nicholas → Meera・両拠点の受付窓口（Cc Neha）、`23 Sep - Site role exercise v1.0.pptx` を実添付した独立した送付。
+- 「Intake examples for the site desks」は9月29日14:18 BST、Meera → 両拠点の受付窓口（Cc Nicholas、Neha）、`26 Sep - Site intake examples.pdf` と `18 Sep - Demand entry fields.png` を実添付した独立した送付。受付例は HRA-PIO-BUY-NTE-2025-003 v1.0。
+- 「Pilot evidence and record ownership」は10月3日13:08 BST、Nicholas → Meera（Cc Neha、Connor）、`02 Oct - Pilot record and custody.pdf` と別添 `16 Sep - Demand revision comparison.xlsx` を実添付した独立した送付。
+- 10月3日14:00 BST に Meera・Nicholas・Neha・Connor が引渡しを確認。対象は2拠点のまま。入力元が原控えと変更行を残し、Meera が Buying の例外判断と時刻を保管して DSR-233 の照会を引き取る。Holt は確定対照表を共有控えとする。

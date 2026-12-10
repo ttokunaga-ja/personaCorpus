@@ -1,0 +1,52 @@
+From: Meera Kulkarni <meera@pioneer-trade.example>
+To: Connor Atkinson <connor@holt-reeves.example>
+Cc: Nicholas Hargreaves <nicholas@holt-reeves.example>,
+ Neha Patel <neha@holt-reeves.example>
+Date: Wed, 10 Sep 2025 11:24:00 -0400
+Subject: The demand changes extract
+Message-ID: <5d7087ab-01e1-472b-a13f-7c912301f096@pioneer-trade.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============2151180018655586188=="
+
+--===============2151180018655586188==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Connor,
+
+I=E2=80=99ve attached the eight quantity changes from the two desks for Augus=
+t 18 through September 10. The receipt and change times in the extract are ED=
+T. DSR-214, DSR-226 and DSR-233 still show when the first notice was received=
+, but the original quantity is missing from the sheet on all three.
+
+Could you check how each of those first entries was overwritten and tell me w=
+hich receipt or sent copy we should pull? It would help to know if the copy w=
+as taken after the change was entered. I=E2=80=99ve left the first quantities=
+ blank in the extract. Please keep any values we recover in the comparison so=
+ we can still see what the sheet held today.
+
+Thanks,
+Meera
+
+--===============2151180018655586188==
+Content-Type: text/csv
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="demand_changes_sep.csv"
+MIME-Version: 1.0
+
+UmVxdWVzdCByZWZlcmVuY2UsU2l0ZSxJdGVtLFJlcXVpcmVkIGRhdGUsRmlyc3QgcmVjZWlwdCAo
+RURUKSxGaXJzdCBxdWFudGl0eSAoY2FzZXMpLENoYW5nZSByZWNvcmRlZCAoRURUKSxSZXZpc2Vk
+IHF1YW50aXR5IChjYXNlcykNCkRTUi0yMTQsU2l0ZSAxLHNoaXBwaW5nIGxhYmVscywyMDI1LTA4
+LTIwLDIwMjUtMDgtMTkgMTQ6MTIsLDIwMjUtMDgtMTkgMTU6MTcsMTU2DQpEU1ItMjE5LFNpdGUg
+MixjYXJ0b24gZGl2aWRlcnMsMjAyNS0wOC0yMiwyMDI1LTA4LTIxIDE0OjAzLDg0LDIwMjUtMDgt
+MjEgMTQ6NDEsNzINCkRTUi0yMjYsU2l0ZSAyLHNlYWxpbmcgdGFwZSwyMDI1LTA4LTI3LDIwMjUt
+MDgtMjYgMTM6MzEsLDIwMjUtMDgtMjYgMTU6MjQsOTANCkRTUi0yMzMsU2l0ZSAxLHBhbGxldCB3
+cmFwLDIwMjUtMDgtMjksMjAyNS0wOC0yOCAxNDowOSwsMjAyNS0wOC0yOCAxNTozMywxMTANCkRT
+Ui0yNDEsU2l0ZSAxLHBhY2tpbmcgc2xlZXZlcywyMDI1LTA5LTA0LDIwMjUtMDktMDMgMTM6NTIs
+NDUsMjAyNS0wOS0wMyAxNDo1Niw2NQ0KRFNSLTI0NyxTaXRlIDIsY29ybmVyIGJvYXJkcywyMDI1
+LTA5LTA1LDIwMjUtMDktMDQgMTQ6MzUsMTAwLDIwMjUtMDktMDQgMTU6MDYsMTI0DQpEU1ItMjUy
+LFNpdGUgMSxwYWxsZXQgY292ZXJzLDIwMjUtMDktMDksMjAyNS0wOS0wOCAxNDoyOCw5NiwyMDI1
+LTA5LTA4IDE1OjEyLDgwDQpEU1ItMjU5LFNpdGUgMixjYXJ0b24gaW5zZXJ0cywyMDI1LTA5LTEw
+LDIwMjUtMDktMDkgMTQ6MjAsNjgsMjAyNS0wOS0wOSAxNTowMCw4MA0K
+
+--===============2151180018655586188==--
