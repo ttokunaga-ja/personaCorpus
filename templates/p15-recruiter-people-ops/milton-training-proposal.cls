@@ -50,6 +50,10 @@
   \nobreak\smallskip}
 \newcommand{\MLPNote}[1]{\par{\small\sffamily\textbf{Note}\enspace #1\par}}
 \newenvironment{MLPTable}[1]{%
-  \small\sffamily\renewcommand{\arraystretch}{1.42}\begin{longtable}{#1}%
+  \small\sffamily\renewcommand{\arraystretch}{1.35}\begin{longtable}{#1}%
 }{\end{longtable}}
 \newcommand{\MLPTableHeader}{\rowcolor{MLPpale}}
+% End the final detail row with \\* to keep it with this note.
+\newcommand{\MLPTableNote}[2]{%
+  \multicolumn{#1}{@{}p{\dimexpr\linewidth-2\tabcolsep\relax}@{}}{%
+    \smallskip\small\sffamily\textbf{Note}\enspace #2}\\}
