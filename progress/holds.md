@@ -7,3 +7,4 @@
 | p08-product-manager | b019 | 監査 hold: progress/p08-product-manager/b019.audit.md | 2026-12-10T14:52:44.865998+00:00 |
 | p10-management-consultant | b017 | 監査 hold: progress/p10-management-consultant/b017.audit.md | 2026-12-10T14:54:52.059227+00:00 |
 | p12-support-success-lead | b021 | 監査 hold: progress/p12-support-success-lead/b021.audit.md | 2026-12-10T15:02:28.241060+00:00 |
+| p07-humanities-researcher | b016 | 監査 hold: progress/p07-humanities-researcher/b016.audit.md | 2026-12-10T15:18:49.073499+00:00 |
