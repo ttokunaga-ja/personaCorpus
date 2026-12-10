@@ -802,6 +802,13 @@ fn print_source(parent: &str, body: &str, request: &str) -> String {
             .lines()
             .filter(|line| {
                 let text = line.trim();
+                if text.starts_with("<!-- ノート差分：")
+                    && text
+                        .split_once("-->")
+                        .is_some_and(|(_, rest)| rest.is_empty())
+                {
+                    return false;
+                }
                 if text == "Speaker notes:" {
                     note_paragraph = true;
                     return false;
@@ -4454,6 +4461,21 @@ mod print_scope_tests {
             assert_eq!(body.contains("Unprinted detail"), contains_detail);
             assert!(body.contains("Combined mean.") && body.contains("Mark the mean."));
         }
+    }
+
+    #[test]
+    fn slide_handout_omits_standalone_note_revision_comments() {
+        let body = "題：比較結果\n<!-- ノート差分：口頭の説明順を変更。 -->\n発表者メモ：先に日数を説明。\n<!-- ノート差分：旧 --> 印刷する文\n次の面";
+        let printed = print_source(
+            "deck.pptx",
+            body,
+            "スライド面に違いなし。発表者メモは含めない。",
+        );
+        assert_eq!(
+            printed,
+            "題：比較結果\n<!-- ノート差分：旧 --> 印刷する文\n次の面"
+        );
+        assert_eq!(print_source("deck.pptx", body, "発表者メモを含む。"), body);
     }
 
     #[test]
