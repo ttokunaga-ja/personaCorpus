@@ -7852,3 +7852,22 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-10	p20-investigative-journalist	b017	check	0	source	Documents/Stories/Library-purchases/Scott counter sketch.pdf	body token overlap 0.099 < 0.3
 2026-12-10	p20-investigative-journalist	b017	check	1	source	Documents/Stories/Library-purchases/Scott counter sketch.pdf	body token overlap 0.099 < 0.3
 2026-12-10	p20-investigative-journalist	b017	check	2	plan	Music/Interviews/2026-02-10 - Gerald Scott floor walk.m4a	plan: planned file missing。成形の最終出力：**未作成:** `Music/Interviews/2026-02-10 - Gerald Scott floor walk.m4a` 原稿を確認しましたが、指定された2人の自然な現地取材音声を生成できる手段を利用できませんでした。成果物は書き出していないため、再生時間・区間の点検と実聴も未実施です。 stage・commit・push は行っていません。
+2026-12-10	p04-ml-research-engineer	b018	templates-review	0	other	README.md	型13件と参照コマンド3件は実在するが、旅費節が指定する「既存の Record 段落」は Travel Record に存在せず、実物では題の直下に Record スタイルで段落を追加する必要がある。
+2026-12-10	p04-ml-research-engineer	b018	templates-review	0	other	mercer-adjudication.xlsx	旅費見本の Adjudication!D11 で幅12の金額列に USD 表記を設定した合計 USD 1,480.00 が印刷で ### になり、同じ見本でD列のみ幅15にすると全文が表示された。
+2026-12-10	p04-ml-research-engineer	b018	draft-review	0	D1	Downloads/ADRF Attendee Registration.pdf	「Payment receipt」節は登録完了時に発行される控えを取得・保管するよう求めるだけで、完了画面・確認メールなど具体的にどこで受け取るかが書かれておらず、計画が求める受け取り方を案内できていない。
+2026-12-10	p04-ml-research-engineer	b018	draft-review	0	D3	Documents/Conferences-and-funding/ADRF booking comparison.xlsx	6行目の乗継運賃438ドルとA12の「arrives at night」を同じ候補に結び付ける便名・到着時刻・見積の参照先がなく、関連するCharlotteのメールが裏付けるのは2月11日08:15の受付時刻までなので、72ドル上乗せを選ぶ根拠を表から検証できない。
+2026-12-10	p04-ml-research-engineer	b018	draft-review	1	D10	Documents/Conferences-and-funding/ADRF booking comparison.xlsx	6行目でUSD 438の乗継案にWF 340・WF 342、21:45着、2月4日のWestfold Air運賃検索を対応づけたが、旅費用の型はE列が条件、F列が乗継額であり、原稿の5〜10行目はE列が乗継額、F列が条件になっているため、型どおりに成形するにはE10のSUM(E6:E9)とD11の差額式も書き換える必要がある。
+2026-12-10	p04-ml-research-engineer	b018	draft-review	0	D10	Documents/Conferences-and-funding/ADRF travel claim - Imran.docx	原稿7行目のderived_fromが空で、計画が指定する元のADRF travel claim - First pass.docxを参照していない。元原稿と照合すると10〜40行目は管理欄から6明細・USD 1,740まで同文で、差分は42〜48行目のImranによる重複行へのコメントだけだが、派生原稿の本文に元の全文を再掲している。
+2026-12-10	p04-ml-research-engineer	b018	build-review	0	V2	Documents/Conferences-and-funding/ADRF booking comparison.xlsx	AdjudicationのD6:D11とF6:F10が旅費用に指定されたUSD付き小数2桁の書式になっておらず、印刷1頁のD10・F10が「USD 1,480.00」「USD 1,408.00」ではなく「1,480」「1,408」と表示される。
+2026-12-10	p04-ml-research-engineer	b018	build-review	0	V2	Documents/Conferences-and-funding/ADRF San Diego itinerary.docx	1頁目のSchedule表にResearch Tableが適用されず、見本と型にある紫の横罫と淡紫の見出し背景がなく、先頭行も繰り返し見出しに設定されていない。
+2026-12-10	p15-recruiter-people-ops	b019	templates-review	0	other	README.md	一覧の型12件は実在するが、245行目で指定する b018/work/templates-0002 配下に見本・画像の参照先55件がすべて存在しない。
+2026-12-10	p15-recruiter-people-ops	b019	templates-review	0	other	milton-training-proposal.cls	A4短版の管理欄と55明細版4頁の継続見出しは収まるが、55明細版のDelivery condition列で英語の所有格 caller’s の U+2019 が Noto Sans CJK JP になり、紙面と抽出テキストで caller’ s と分断される。
+2026-12-10	p15-recruiter-people-ops	b019	draft-review	0	D3	Documents/研修/英語窓口/英語窓口試行_年末の手配控え.xlsx	手配控えシート9行目の会場行は確認根拠に12月24日のCSVだけを挙げているが、CSVが裏づけるのは会場・日付・時刻までで、E9の「9ペア分の机と予備席」の出典である12月22日の「本社研修室_6月の仮押さえ.xlsx」を同じ行からたどれない。
+2026-12-10	p15-recruiter-people-ops	b019	build-review	0	V1	Documents/メール控え/2025-12-25_Re 6月の一次受付の引受範囲.eml	復号したtext/plain本文の最終行に、引用の外の添付指定「添付：なし」が受取人向け本文として残っている。
+2026-12-10	p15-recruiter-people-ops	b019	build-review	0	V3	Documents/研修/英語窓口/研修提供費の照合.xlsx	費用照合シートの印刷1ページ目でE6の「差額（確認−見積）」の閉じ括弧だけが2行目に孤立している。
+2026-12-10	p15-recruiter-people-ops	b019	build-review	0	V3	Documents/研修/英語窓口/一次受付の切替前後の分担.xlsx	切替シートの印刷1ページ目で、A14の「受渡し合計（分）」の閉じ括弧だけが2行目に孤立し、G6の「当番個人名（実施前確認）」も「確」と「認）」の間で折り返している。
+2026-12-10	p15-recruiter-people-ops	b019	build-review	0	V3	Documents/研修/英語窓口/2025-12-12_小林さん向け一次受付の時間帯.pptx	4枚目の担当移行図の14:00枠は文字領域の幅が足りず、「研修開始・営業課が」の「が」だけが独立行になり、その次の行に「一次受付」が落ちている。
+2026-12-10	p15-recruiter-people-ops	b019	build-review	0	V2	Documents/研修/英語窓口/2025-12-12_営業課との当番協議.docx	「担当と次の確認」の3列表に型のMW Tableが適用されず、TableGridの黒い全罫線と白地の見出しで印刷される。見本は桑実色の白抜き見出しと横罫線。
+2026-12-10	p15-recruiter-people-ops	b019	build-review	1	V2	Documents/研修/英語窓口/2025-12-12_小林さん向け一次受付の時間帯.pptx	4枚目の14:00枠の「が」の孤立は解消したが、担当移行図の4枠はすべて淡い紫（#EDE5EA）で、見本と型の手順が指定する桑実色・灰緑のうち灰緑が図に使われていない。
+2026-12-10	p15-recruiter-people-ops	b019	build-review	1	V2	Documents/研修/英語窓口/2025-12-12_営業課との当番協議.docx	「担当と次の確認」の3列表にMW Tableと横罫線は適用されたが、見出し3セルの直接指定色 #74445F が型・見本の組織色 #963A65 を上書きしている。
+2026-12-10	p11-account-executive	b022	check	0	source	Documents/Accounts/JDH/Adoption/Booking crosscheck - Darren edits.docx	body token overlap 0.582 < 0.6

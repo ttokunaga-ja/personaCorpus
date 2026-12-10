@@ -156,6 +156,13 @@ b001は2026-08-10〜09-30の研修設計リード採用3枠を扱う。8観点�
 - 管理者への配布資料と無記名演習票の版下には `mirai-recruiting-note.cls` を使う。用途コードは `REC`。配布資料のヘッダ用途は「管理者向け配布資料」とし、「最初に確かめること」「担当を外す前の確認」「引受けが確定しないとき」に手順を入れる。演習票の用途は「負担相談の演習確認票」。相談先と翌朝の当番を別に記し、空いた当番は解消前の状態で残す。管理欄に載せる作成者は版下の発行担当。受講者の氏名欄を設けず、記入済みの版下を `bin/scan` で画像のみのPDFにする。
 - 研修室のJPGには、ペアで席を移して当番を相談できる配置を写す。撮影用の書式は使わない。
 
+### 2025年12月8〜26日の英語窓口研修の費用確定と当番調整（b019）
+
+- 営業当番の空きと一次受付に必要な人時の突合には `mirai-evaluation.xlsx` を使う。A〜F列は「番号／候補時間帯／一次受付に必要（人時）／営業当番の空き（人時）／不足（人時）／小林の確認・引受状況」、列幅は12・28・23・24・19・39。A・C〜E列は `MW Number`、B・F列は `MW Text`。E列の不足は両方の人時が確認できた行で `=MAX(0,C7-D7)`、未確認の空きは空欄にし、F列に照会先と状態を残す。候補が競合する場合は足し合わせない。18人×2時間×4回の受講者拘束144人時は受付を埋める人時と別に記す。
+- 中村の費用確認と渡辺の決裁は `mirai-approval.docx`。用途と節見出しは原稿に合わせる。税別32万円の対象と上限、渡辺の了承、日程・窓口代行の確認状況を区別する。照合表を付ける場合は `mirai-expenses.xlsx` に見積と確認額を円で載せる。当番交代・受講の時間を研修費に加算しない。
+- Diane Mitchellの英語の実施条件は `milton-training-proposal.cls` で直接PDF化し、Downloadsに置く。対象・時間、実施条件、費用と双方の担当を英語でまとめる。佐藤・中村とDianeの英語の往復はEMLとして、返信・引用・添付の対応を保つ。
+- 小林向けの説明は `mirai-recruiting.pptx`。閉められない時間帯、営業当番の空き、連続4日案から翌年6月の2週に分ける準備を示す。社内向けの引受範囲は `mirai-recruiting-note.cls` でヘッダ用途を「一次受付の引受範囲」とし、用件・希望日・人数の聞き取り、返答予定、営業への引継ぎを載せる。金額と開催日の確約は営業が判断する。
+
 ## 共通の意匠と管理
 
 - 178人の研修会社として、小さな「開いた本」の図形と社名を使う。本の左ページは桑実色 `963A65`、右ページは灰緑 `7B8270`。本文は墨 `34383C`、白地、合計の淡色は桑実色の濃淡 `F5EDF1`。Word・Excelの図形は埋込みPNG、PowerPointはネイティブ図形、TeXはTikZ。外部画像リンクはない。
@@ -234,7 +241,7 @@ b001は2026-08-10〜09-30の研修設計リード採用3枠を扱う。8観点�
 
 Miltonの研修提案書は同じ `TEXINPUTS` で `\documentclass{milton-training-proposal}` を指定する。A4縦、左右23mm、上35mm、下24mm。本文11pt、題28pt。冒頭に `\MLPHeading{題}{顧客名}{提案番号}{版}{発行日}{作成者}` を置く。表紙を設けず、顧客名・題の下に提案番号全文と版・日付・作成者を2行に表示する。`\MLPSection{見出し}` と `\MLPNote{注記}` は原稿の節と注記に使う。ヘッダには社名と Training proposal、フッタには社名・Client programmes・ページ番号を表示する。
 
-短い案比較の表は `\begin{MLPTable}{@{}rp{36mm}rp{64mm}@{}}`、文章が長い確認項目表は `\begin{MLPTable}{@{}rp{36mm}p{100mm}@{}}` から組む。見出し行頭に `\MLPTableHeader`、見出し行末の `\\` に続けて `\endhead` を置く。明細は原稿の行数を入れ、列間の左右各7ptを残す。列幅は本文幅164mm以内に収める。`bin/render` で全ページの管理欄、表見出しと数値の区切り、続頁の社名とページ番号を確認する。
+短い案比較の表は `\begin{MLPTable}{@{}rp{36mm}rp{64mm}@{}}`、文章が長い確認項目表は `\begin{MLPTable}{@{}rp{36mm}p{100mm}@{}}` から組む。見出し行頭に `\MLPTableHeader`、見出し行末の `\\` に続けて `\endhead` を置く。明細は原稿の行数を入れ、列間の左右各7ptを残す。列幅は本文幅164mm以内に収める。英語の所有格に使う右シングルクォート（U+2019）は欧文フォントで組む。`bin/render` で全ページの管理欄、表見出しと数値の区切り、続頁の社名とページ番号を確認する。所有格を含む場合は `pdftotext` でも `caller’s` のように一語で抽出されることを確認する。
 
 ## 型を使わない記録
 
@@ -242,7 +249,7 @@ Miltonの研修提案書は同じ `TEXINPUTS` で `\documentclass{milton-trainin
 
 ## 今回の見本と確認先
 
-作業フォルダは `scratch/p15-recruiter-people-ops/b018/work/templates-0002/`。表のパスは作業フォルダからの相対パス。見本の文書番号・日時・演習上の業務や明細は書式確認用で、成果物の実値は計画・事実台帳・原稿に従う。費用照合の見本は明細34pt、合計・注記25ptとし、18明細版は15行目の後で改ページする。
+作業フォルダは `scratch/p15-recruiter-people-ops/b019/work/templates-0003/`。表のパスは作業フォルダからの相対パス。見本の文書番号・日時・明細は書式確認用。成果物の実値は計画・事実台帳・原稿に従う。当番照合の見本は明細40pt、費用照合は明細34ptと合計・注記25pt。両方の18明細版で15行目の後に改ページを指定する。
 
 | 型／確認内容 | 見本 | 全ページの画像 |
 |---|---|---|
@@ -250,21 +257,19 @@ Miltonの研修提案書は同じ `TEXINPUTS` で `\documentclass{milton-trainin
 | 試行条件と渡辺の了承（継続表） | `examples/mirai-approval-long.docx` | `render/mirai-approval-long/` |
 | 面接の追加確認 | `examples/mirai-interview.docx` | `render/mirai-interview/` |
 | 候補者への案内 | `examples/mirai-notice.docx` | `render/mirai-notice/` |
-| 当番の組替え演習（3明細） | `examples/mirai-evaluation.xlsx` | `render/mirai-evaluation/` |
-| 当番の組替え演習（18明細） | `examples/mirai-evaluation-long.xlsx` | `render/mirai-evaluation-long/` |
-| 配布準備の費用照合（3明細と合計） | `examples/mirai-expenses.xlsx` | `render/mirai-expenses/` |
-| 配布準備の費用照合（18明細と合計） | `examples/mirai-expenses-long.xlsx` | `render/mirai-expenses-long/` |
-| 負担相談の進行（全5レイアウト） | `examples/mirai-recruiting.pptx` | `render/mirai-recruiting/` |
+| 一次受付の当番照合（3明細） | `examples/mirai-evaluation.xlsx` | `render/mirai-evaluation/` |
+| 一次受付の当番照合（18明細） | `examples/mirai-evaluation-long.xlsx` | `render/mirai-evaluation-long/` |
+| 研修提供費の照合（3明細と合計） | `examples/mirai-expenses.xlsx` | `render/mirai-expenses/` |
+| 研修提供費の照合（18明細と合計） | `examples/mirai-expenses-long.xlsx` | `render/mirai-expenses-long/` |
+| 英語窓口研修と一次受付（全5レイアウト） | `examples/mirai-recruiting.pptx` | `render/mirai-recruiting/` |
 | 青山の採用支援の連絡 | `examples/aoyama-recruiting-note.docx` | `render/aoyama-recruiting-note/` |
 | 青山の紹介計上条件（短い表） | `examples/aoyama-channel-handout.tex`、`examples/aoyama-channel-handout.pdf` | `render/aoyama-channel-handout/` |
 | 青山の紹介計上条件（継続表） | `examples/aoyama-channel-handout-long.tex`、`examples/aoyama-channel-handout-long.pdf` | `render/aoyama-channel-handout-long/` |
-| 負担相談の無記名演習票（版下） | `examples/mirai-recruiting-note.tex`、`examples/mirai-recruiting-note.pdf` | `render/mirai-recruiting-note/` |
-| 負担相談の無記名演習票（スキャン） | `examples/mirai-exercise-scan.pdf` | `render/mirai-exercise-scan/` |
-| 負担相談の演習票（継続表の確認） | `examples/mirai-recruiting-note-long.tex`、`examples/mirai-recruiting-note-long.pdf` | `render/mirai-recruiting-note-long/` |
-| 翌朝の当番を確かめる管理者向け配布資料 | `examples/mirai-manager-handout.tex`、`examples/mirai-manager-handout.pdf` | `render/mirai-manager-handout/` |
+| 一次受付の引受範囲（短い表） | `examples/mirai-recruiting-note.tex`、`examples/mirai-recruiting-note.pdf` | `render/mirai-recruiting-note/` |
+| 一次受付の引受範囲（継続表） | `examples/mirai-recruiting-note-long.tex`、`examples/mirai-recruiting-note-long.pdf` | `render/mirai-recruiting-note-long/` |
 | 明星の掲載原稿（短い表） | `examples/myojo-ad-proof.tex`、`examples/myojo-ad-proof.pdf` | `render/myojo-ad-proof/` |
 | 明星の掲載原稿（継続表） | `examples/myojo-ad-proof-long.tex`、`examples/myojo-ad-proof-long.pdf` | `render/myojo-ad-proof-long/` |
 | 岡部の演習資料（短い表） | `examples/okabe-interviewer-exercise.tex`、`examples/okabe-interviewer-exercise.pdf` | `render/okabe-interviewer-exercise/` |
 | 岡部の演習資料（継続表） | `examples/okabe-interviewer-exercise-long.tex`、`examples/okabe-interviewer-exercise-long.pdf` | `render/okabe-interviewer-exercise-long/` |
 | Miltonの英語研修提案（短い表） | `examples/milton-training-proposal.tex`、`examples/milton-training-proposal.pdf` | `render/milton-training-proposal/` |
-| Miltonの英語研修提案（継続表） | `examples/milton-training-proposal-long.tex`、`examples/milton-training-proposal-long.pdf` | `render/milton-training-proposal-long/` |
+| Miltonの英語研修提案（55明細の継続表） | `examples/milton-training-proposal-long.tex`、`examples/milton-training-proposal-long.pdf` | `render/milton-training-proposal-long/` |

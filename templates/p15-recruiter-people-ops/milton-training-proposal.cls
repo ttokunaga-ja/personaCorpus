@@ -7,6 +7,9 @@
 \setsansfont{Liberation Sans}
 \setmainjfont{Noto Serif CJK JP}
 \setsansjfont{Noto Sans CJK JP}
+% Keep U+2019 in the active Latin font for English possessives.
+\ltjdefcharrange{10}{"2019}
+\ltjsetparameter{jacharrange={-10}}
 \definecolor{MLPteal}{HTML}{007477}
 \definecolor{MLPink}{HTML}{1F3042}
 \definecolor{MLPpale}{HTML}{E4F2EF}
