@@ -331,7 +331,7 @@ p13-corporate-privacy-counsel	b019	2026-12-07	32	5	9	0	0	accepted	20443.55
 p08-product-manager	b016	2026-12-07	30	4	3	0	0	accepted	15145.11
 p11-account-executive	b020	2026-12-07	30	3	4	1	1	accepted	13295.22
 p02-site-reliability-engineer	b019	2026-12-07	28	2	1	2	1	accepted	12948.55
-p07-humanities-researcher	b015	2026-12-07	34	15	8	4	4	done	82776.73
+p07-humanities-researcher	b015	2026-12-07	34	15	8	4	0	accepted	82776.73
 p04-ml-research-engineer	b016	2026-12-07	30	4	3	0	0	accepted	13778.12
 p19-educator-instructional-designer	b015	2026-12-07	28	7	7	2	1	accepted	17905.16
 p12-support-success-lead	b018	2026-12-07	32	2	2	0	0	accepted	20758.28
