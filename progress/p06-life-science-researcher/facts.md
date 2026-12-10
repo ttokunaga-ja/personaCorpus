@@ -367,3 +367,26 @@
 - Lauren's source index BCE-CE-2025-TBL-023-R00 has 60 round–label rows for 30 reused labels. MX72-06 is output row 27 in each CSV: MX-250617 → June 13 / J13-11 / LAB-022-R00; MX-250626 → June 23 / J23-26 / LAB-024-R00.
 - June 26 13:39 Lauren → Melissa, Cc Patricia, “June exchange source records”, starts a new handoff thread with both original reader CSVs, the TBL-023-R00 XLSX and the two observation-sheet PDFs attached.
 - The repeat review is BCE-CE-2025-TBL-024-R00. June 27 at 10:30–11:00 Melissa, Patricia and Lauren verify the two source routes and record both 72 h CVs of 21.0% (BCE-CE-2025-MIN-023-R00). The June findings BCE-CE-2025-REV-022-R00 have the same content in Word and PDF; the cause of the spread and next-cycle scope remain open.
+
+## September weekly handoff practice — sessions and retained slips
+
+- September 2025 times are Philadelphia EDT. Lauren's September 2 schedule BCE-CE-2025-TBL-025-R00 holds September 4, 11, 18 and 25 at 14:00–14:25. Benjamin Ortiz gives each practice folder; the exercises use empty folders with practice labels.
+- September 4, HP-01, BCE-CE-2025-LAB-026-R00: Melissa observes Benjamin and Lauren signing at routine receipt at 14:09. There is no change or return.
+- September 11, HP-02, BCE-CE-2025-LAB-027-R00: Lauren observes Patricia Jensen yield the receiver role to Melissa at 14:11 and Benjamin and Melissa sign at 14:16. Benjamin's desk slip names Patricia alone in the receiver block and carries his giver entry; the incoming receiver, change time and receiving signature are blank on that slip.
+- Lauren files the September 11 paper original in the September practice divider of the Staff Training binder and the desk slip in the adjacent copy sleeve. The desk slip stays as found and points to LAB-027-R00; it is not a fifth observation.
+- September 18, HP-03, BCE-CE-2025-LAB-028-R00: Lauren observes Benjamin enter the 14:08 change from Melissa to Patricia on the spot, before he and Patricia sign at 14:13. No return or prompt.
+- September 25, HP-04, BCE-CE-2025-LAB-029-R00: Melissa observes Patricia return the folder at 14:06 for a blank folder reference, then Benjamin record the switch to Lauren at 14:12 while the return is open. Benjamin resubmits at 14:17; he and Lauren sign at 14:19, without a prompt.
+
+## September weekly handoff practice — teaching copies, review and coverage
+
+- Melissa's September 3 role deck BCE-CE-2025-BRF-005-R00 embeds the Patricia-to-Melissa example diagram, with a blank for the change time. For all practice cases, both signatures are checked at actual receipt; during an open return the original return entry remains visible.
+- Melissa's BCE-CE-2025-REV-023-R00 draft uses the separate HP-X1 worked example with arrival at 14:05, return at 14:07 and resubmission at 14:14. Lauren marks the R00 print on September 15. R01 on September 16 adds the Patricia-to-Lauren change at 14:10 and Lauren's acceptance with both signatures at 14:16; the matching desk-print PDF preserves the full R01 text and worked-entry table.
+- Lauren's September 25 workbook BCE-CE-2025-TBL-026-R00 contains the four observations by practice date, with the September 11 copy noted within its row. Its scope note is a proposal pending the next morning's review.
+- September 26, 10:00–10:25: Melissa, Benjamin and Lauren review the four observations (BCE-CE-2025-MIN-024-R00). Lauren prepares BCE-CE-2025-DEC-022-R00, approved by Melissa and issued at 11:24, effective September 29.
+- Benjamin can lead routine handoffs to an unchanged, identified receiver without an observer and checks both signatures with the receiver at receipt. Lauren attends receiver changes before acceptance and returns, with Melissa covering when Lauren is unavailable.
+
+## September weekly handoff practice — saved correspondence
+
+- September 3 13:42, Melissa → Benjamin, Lauren and Patricia, “September handoff practice”, new thread with actual BRF-005-R00 PPTX and TBL-025-R00 XLSX attached.
+- September 11 15:24, Lauren → Melissa and Benjamin, “Thursday receiver change record”, new thread with actual HP-02 desk-slip PDF attached. September 12 08:48, Benjamin → Lauren and Melissa, “Re: Thursday receiver change record”, quotes Lauren's sentence about Patricia and has no attachment.
+- September 25 16:12, Lauren → Melissa and Benjamin, “Four weeks of handoff observations”, new thread with the actual TBL-026-R00 XLSX attached. September 26 11:46, Melissa → Benjamin, Lauren and Patricia, “Handoff coverage from Monday”, new thread with the actual DEC-022-R00 PDF attached.

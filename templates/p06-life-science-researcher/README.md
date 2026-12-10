@@ -54,6 +54,8 @@ Forum の募集要領は `\ForumNotice{title}{issued date}{program contact}` の
 
 研究記録には `bennett-laboratory-records.xlsx` を開く。作成する文書を別名保存してから必要なシートだけを残し、明細と集計を追加する。使用するシートを題名に合わせて改名する場合は、集計式に改名後のシート名を使う。予算には `bennett-funding-budget.xlsx` を開く。どちらも明細を持たない型で、管理欄と列見出しは1〜7行、明細は8行目から。
 
+Laboratory records の文書プロパティの「タイトル」は空欄。完成ブックにタイトルを付ける場合は、表紙に相当するシートの A2 に合わせて設定する（openpyxl では `workbook.properties.title = sheet["A2"].value`）。複数シートを使う場合はブック全体の表題を設定する。保存後に開き直し、タイトルを空欄のまま保存したか、設定した表題が入っているかを確認する。
+
 | 研究記録のシート | 使う場面 |
 |---|---|
 | `Run summary`、`Run readings` | 単一ランの集計と明細、培地交換間隔の判断と追跡、9月再試験の日別・条件別集計と明細 |
@@ -122,6 +124,8 @@ Forum の募集要領は `\ForumNotice{title}{issued date}{program contact}` の
 ### PowerPoint
 
 `BCE Cover` は題名と番号・日付・作成者を配置する。番号・日付・作成者のプレースホルダーは濃紫 `#362742` を継承する。`BCE Heading and Body` は見出しと本文、`BCE Two Columns` は全体と培養日別などを並べる用途。 `BCE Evidence Table` は表用プレースホルダーと下部の出典欄、`BCE Figure and Caption` は左側に画像、右側に説明を入れる。表はアイリス塗り・白字の見出し、濃紫の本文、必要な集計行だけ淡藤で示す。数値列は右寄せで、続く文字列セルには左余白を約 0.2 in とる。図には測定母数、凡例・単位、出典を必要に応じて入れる。日付は表紙の管理欄に記録する。スライド番号はフッタ右端の罫線下に置き、マスターの番号欄（左11.77 in、上6.96 in、幅0.96 in、右寄せ）を5つのレイアウトで継承する。成形時はスライド番号を有効にする。プログラムで成形する場合は、レイアウトの番号プレースホルダーをスライドに追加し、番号フィールド（`slidenum`）に実際のスライド番号を入れる。
+
+図のプレースホルダーは幅 7.25 in、高さ約 3.02 in（12:5）。12:5 の PNG（例 840×350 px）は左の画像枠にそのまま挿入する。別の比率の画像は、PowerPoint で画像を選び、［図の形式］→［トリミング］→［枠に合わせる］で全体を表示する。プログラムで `insert_picture` を使う場合は、元の画像が収まる 12:5 の白いキャンバスに中央配置してから挿入する。たとえば 640×360 px の画像は 864×360 px のキャンバスに左右 112 px ずつ余白を加える。右側の説明は別のプレースホルダーに入れ、レンダリングで図の両端と説明を確認する。
 
 ### TeX とスキャン
 
@@ -233,6 +237,14 @@ Storage-study の計画は Study plan を開き、設計の節に 0・24・48 �
 2. A7:G7 は `Bennett Header` のまま No.、Material / revision、Desk copies、Measured date、Planned use、Handling、Source / copy location に替える。8行目から資料・出典日・利用先をたどれる行を作る。A・C は右インデント1の `Bennett Number`、B・E:G は左インデント1の `Bennett Text`、D は左インデント1の `Bennett Date`。予定表の D は空欄にし、測定値の列がないことと確認元を G に記す。値を伴う資料は、ファイル保存日から転記せず、元の測定日と参照先を記す。差し替え版の行には残す測定日を入れ、G に旧版の出典範囲を記す。旧版を明細にも載せる場合は行と版を分ける。
 3. 枚数の記録がある行だけ C を埋める。同じ紙が出典日ごとに複数行へ載る場合はその枚数を重ねて数えず、回収の合計は回収票で確認する。明細の最後の次行で A:G を結合し、`Bennett Note` で保留通知番号と判断の範囲を示す。
 4. 明細は43 pt、注記は28 ptを目安にし、折返しに応じて広げる。US Letter 横・固定倍率78%・反復行1〜7を保ち、印刷範囲を A1:G の最終行にする。3行は改ページなし。43 pt の18行は9行目の後（`Break(id=16)`）で改ページする。実際の行数・行高に応じて改ページを調整し、全頁で番号、管理欄の値、A/B と C/D の間隔、折返し、最終明細と注記を確認する。
+
+### 2025年9月の週次受渡し実習
+
+- 役割別教材は Laboratory director briefing を使う。表紙に BRF 番号・日付・作成者を置き、本文では引渡し側、受取側、観察者が残す記録を示す。2段で通常受渡しと受取担当交代を対比し、表で差戻し時の記録と対応を示す。役割交代図 PNG は 12:5（例 840×350 px）で作り、左右に交代前後の担当名、中央に交代時刻を記す位置を示す。`BCE Figure and Caption` の左の画像枠に入れ、別の比率の図は PowerPoint 節の手順で全体を収める。スライドを画像にして、左右の担当名と交代時刻の記入位置がすべて読めることを確認する。
+- 観察票は Measurement work sheet の `\BennettRecord[Practice date]{title}{document no.}{practice date}{recorded by}` を使う。本文は `Roles and scenario`、`Observed handoff`、`Follow-up and filing` の3節。観察者が双方の署名、交代前後の担当と交代時刻、差戻しの有無を記録できる余白を確保する。原票と控えで記載が違う場合は記録の所在も残す。観察者の記入を載せた紙面を `bin/scan` に通す。
+- 習得状況は Laboratory records の `Run readings` を残し、`Weekly practice` に改名する。A2・B4・E4・B5 に表題・TBL 番号・作成者・現地日付を入れ、D5 を `Scope` に替えて E5 に対象期間と実習範囲を記す。A7:G7 は `Week`、`Scenario`、`Practice date`、`Observer`、`Receiver / change`、`Outcome`、`Record / follow-up`。8行目から観察1件につき1行を追加し、A は `Bennett Number`、C は `Bennett Date`、B・D:G は `Bennett Text`。2週目の控えに残った記載と Lauren が保管した原票への参照を所見に残し、後の2週の交代時刻と引継先をそれぞれの観察票から転記する。行高は43 ptを目安に広げ、最終明細の次行の A:G を結合した `Bennett Note` に単独担当と同席が必要な範囲を記す。印刷範囲は A1:G の最終行まで。US Letter 横・固定倍率78%・反復行1〜7を保つ。
+- 差戻しの記入例は Findings review を開き、管理行に REV 番号・日付・作成者・版を入れる。本文は `Scenario`、`Entry as received`、`Return entry`、`Resubmission and filing` の4節にし、差戻し時点の記載と再提出時に記録する内容を分ける。
+- 担当範囲の決定 PDF は Laboratory operating decision の `Decision`、`Basis`、`Application` を使う。管理欄の承認者は Melissa。通常時の単独担当、判断に用いた観察票、例外時に同席を続ける範囲をそれぞれの節に記す。
 
 ## 印刷確認
 
