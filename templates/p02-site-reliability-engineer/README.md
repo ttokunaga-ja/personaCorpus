@@ -11,6 +11,7 @@
 | Night duty handover | BRT Reliability Engineering。引継ぎ担当者が当番枠、未解決の通知、送付先と受領確認を記録。旧票 BRT-NH-20240408-001 は Andrew Cartwright が Daniel の当番について作成 | `brt-night-handover.docx` | A4 縦、表紙なし。共通の青と橙、当番枠・未解決事項・連絡の三節 |
 | Change decision | BRT Operations。Anjali が通常変更の凍結・延期・限定再開の判断、根拠、次回確認の条件を記録。承認記録はこの型で編集して PDF にできる | `brt-change-decision.docx` | A4 縦、独立表紙なし。冒頭が判断欄。フッタは Operations • Internal |
 | Change queue | BRT Reliability Engineering。Matthew が変更待ちの案ごとに、机上確認の扱い、本番日程、根拠の担当と次に確かめることを記録 | `brt-change-queue.xlsx` | A4 横。段形マーク、橙罫、青地白字の繰返し見出し。案名の手前に右寄せの行番号 |
+| Identity access and recipients | BRT Reliability Engineering。Daniel が Passenger Identity 演習の操作権限と、交代前後の承認控えの受領者を照合 | `brt-identity-access-review.xlsx` | A4 横。段形マーク、橙罫、青地白字の繰返し見出し。操作の観察結果と控えの配送結果を別行で表示 |
 | Monthly error budget | BRT Reliability Engineering。Daniel が UTC 窓ごとの対象件数・消費量を照合し、月初来の残率を計算 | `brt-error-budget.xlsx` | A4 横。青地白抜きの見出し、橙のブランド罫線、青い上罫線の集計行 |
 | Peak capacity comparison | BRT Reliability Engineering。Daniel が混雑時間帯の同一基準需要に対し、旧上限と承認後の上限を比較 | `brt-capacity-comparison.xlsx` | A4 横。エラーバジェットと共通の段形マークと青・橙。需要・上限・符号付き差分を小数 2 桁で横に並べる |
 | Reserve capacity payment and usage | BRT Reliability Engineering。Daniel が Palmer の見積と利用日別集計を照合し、Richard に支払月と利用月の見込みを示す | `brt-reserve-period-reconciliation.xlsx` | A4 横。段形マーク、橙罫と青地白字の繰返し見出し。支払月・利用月と、それぞれの GBP 金額を別列に置く |
@@ -190,6 +191,12 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 1. `Reconciliation` シートの B3 に管理番号、E3 に作成者、B4 に発行日、E4 に対象と UTC の照合時点を入れる。対象・照合時点が複数行になる場合は 4 行目を広げる。
 2. 7 行目から返金予定日（UTC）ごとに A に日付、B に遅延返金件数、C にそのうち予約と突合できた件数、D に決済事業者への提出を確認した件数を入力する。E は提出待ち `=B7-D7`、F は対応する予約が見つからない件数 `=B7-C7`。差分の算出は全対象を照合済みの場合に行い、照合中の値を 0 として扱わない。A は `BRT Date`、B:F は `BRT Count`。
 3. 最終明細の直後に A を `BRT Total Text`、B:F を `BRT Total Count` として列ごとに SUM を入れる。全体にかかる注記は次行の A:F を結合し `BRT Note` を用いる。返金の提出と着金の違いを明記する。A4 横、横 1 ページ・縦自動、1〜6 行を繰り返し、実際の最終行までを印刷範囲にする。 `bin/recalc` で計算結果を保存し、 `bin/render` で全ページを確認する。
+
+### Identity access and recipients
+
+1. `Access and recipients` シートを開く。B3 に `BRT-AR-YYYYMMDD-連番3桁` の完全な番号、E3 に作成者、B4 に Excel の日付値で発行日、E4 に点検の対象と観察日の UTC 範囲を入れる。番号は発行日ごとの採番を台帳で共有する。シート表題を変える場合はブックの内部表題も揃える。
+2. 7 行目から A に確認項目、B に観察日時（UTC）、C に操作者または想定する受領者、D に観察した操作または実際の受領者、E に判定、F に根拠や確認時点を入れる。明細は `BRT Text` を使い、操作のみを確認する行と配送を確認する行を分ける。UTC がメタデータ欄だけに頼らず読めるようにし、未着時はどの時点まで確認したかを示す。
+3. A4 横、横 1 ページ・縦自動、1〜6 行を繰り返す。注記を置く場合は明細の次の行で A:F を結合し `BRT Note` を使う。折返しに合わせた行高を設定し、注記を含む最終行まで印刷範囲に入れる。
 
 ### Shadow read dispositions
 

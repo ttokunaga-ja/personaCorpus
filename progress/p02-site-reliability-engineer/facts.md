@@ -464,3 +464,20 @@
 - “Friday room and screen”: 20 August 14:32 BST, Andrew → Daniel, standalone room change for the 21 August 11:30 BST meeting; remote invite unchanged.
 - “August shadow review for Operations”: 21 August 13:10 BST, Daniel → Anjali, Matthew and Andrew, standalone dispatch with August shadow readout.pptx (BRT-RB-20260821-001) and the separate Shadow read dispositions.xlsx (BRT-SR-20260820-001).
 - On 28 August at 15:00 BST Andrew reads back the unchanged duty posture to Daniel, who keeps R-93. “Fare Payments handover readback”: 15:06 BST, Andrew → Daniel, standalone confirmation.
+
+## Passenger Identity quarterly exercise access and approval-copy routing, 1–4 September 2026
+
+- The October 2024 role rule still applies. The September review rechecks the three January preflight actions in the exercise record: read the request, record and read back the practice decision, see both verification results. It measures no restoration time and changes no live access.
+- On 3 September Emma Wilkinson witnesses Andrew Cartwright's check with Daniel Jennings. In UTC: Emma sees the primary's control copy at 09:58; the exercise role switches to Andrew at 10:00; Andrew reads at 10:01, records and reads back at 10:03, and sees both results at 10:05. All 3 pass.
+- The 3 September post-switch copy goes only to Emma at 10:04 UTC. Andrew sees no copy through his 10:08 UTC check despite being able to reopen his decision. Daniel issues the comparison workbook BRT-AR-20260904-001 on 4 September.
+- Standalone mail, BST: 1 September 09:22 “September Identity access review”, Emma → Andrew and Daniel, Cc Carys Morgan, no attachment; 4 September 11:02 “Identity recipient check for review”, Daniel → Emma and Andrew, Cc Carys, attaches Identity access and recipients.xlsx.
+- Standalone office mail, BST: 2 September 15:14 “Locker key for the spare headset”, Matthew → Daniel and Carys, no attachment. The key is in Operations reception from 3 September 09:30 BST and due back before 12:30 BST.
+
+## Passenger Identity holiday cover readback and close, 8–11 September 2026
+
+- Two standalone exercise-request emails, BST, both from Carys to Daniel and Emma with no attachments: (1) 8 September 11:00 “Exercise request - held sign-in check” (PI-COVER-17); (2) 9 September 11:10 “Exercise request - verification review” (PI-COVER-18).
+- PI-COVER-17, 8 September UTC: logged 10:00, Andrew accepts sole decision ownership at the two-minute trigger at 10:02, records the decision at 10:03; the automatic copy reaches Emma only at 10:04. Andrew sees no copy at 10:07 and this handover stays open in the exercise record.
+- PI-COVER-18, 9 September UTC: logged 10:10, Emma explicitly transfers at 10:11 and Andrew accepts in the record in the same minute before deciding at 10:12. Emma alone gets the automatic copy at 10:13 and uses a witnessed manual relay at 10:14. Andrew receives the copy and reads back the reference and decision at 10:15.
+- On 10 September at 10:00 UTC Emma, Andrew, Carys and Daniel agree to close the exercise handover at the named holiday holder's timed receipt. PI-COVER-18 meets that condition at 10:15 UTC on 9 September. The automatic route remains open for follow-up, separate from sole ownership of the decision.
+- Daniel reserves BRT-MT-20260910-001 for his draft v0.1 and issues v1.0 on 10 September; the unchanged PDF keeps the reference, version and evidence table. Standalone “Quarterly Identity access review pack”, 10 September 13:18 BST, Daniel → Anjali and Emma, Cc Andrew and Carys, attaches Quarterly access review.pdf and Identity access and recipients.xlsx.
+- Emma publishes the holiday duty desk guidance on 11 September. At her 14:00 UTC follow-up the automatic route is still open, pending witnessed automatic receipt by named cover after an exercise role change.
