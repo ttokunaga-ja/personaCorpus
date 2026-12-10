@@ -7784,3 +7784,15 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-10	p07-humanities-researcher	b015	coordinator	0	other	Pictures/Reading-diagrams/IMG_0644.jpg	統括の抜き取りで不合格
 2026-12-10	p18-manufacturing-quality-engineer	b018	draft-review	0	D10	Documents/是正と効果/BR-2410_中間集計の控え一覧.xlsx	「10月の控え」シートの必須欄D4（確認者）が「確認前」のみで、前回の判定理由で確認されていた宮崎の確認待ちが管理欄から消えているため、別行の宛先からは確認担当者を確定できない。
 2026-12-10	p18-manufacturing-quality-engineer	b018	build-review	0	V2	Documents/是正と効果/BR-2410_加工数と不良の照合.xlsx	「直別照合」に測定型のC7ウィンドウ枠固定がなく、20明細をスクロールすると管理欄・列見出しが追従しない。両シートの印刷管理欄、直別明細、期間計の2.8%・1.6%は確認した。
+2026-12-10	p20-investigative-journalist	b017	draft-review	0	D1	Music/Interviews/2026-02-10 - Gerald Scott floor walk.m4a	00:00で氏名と役職を尋ねるが、00:09のGeraldは「I’m the person in charge of the library」と説明するだけで、既存の5月20日記名録音と5月16日メールで本人が名乗る職名「Library Director」をこの録音で確認していない。00:18の承諾も職名を明示していない。
+2026-12-10	p20-investigative-journalist	b017	draft-check	1	trace	Music/Interviews/2026-02-10 - Gerald Scott floor walk.m4a	制作の痕跡
+2026-12-10	p20-investigative-journalist	b017	check	0	source	Documents/Stories/Library-purchases/Scott counter sketch.pdf	body token overlap 0.107 < 0.3
+2026-12-10	p20-investigative-journalist	b017	build-review	0	V2	Documents/Stories/Library-purchases/Library captions v0.3.docx	1ページ目の固定設備2行の候補表にTable Gridが使われ、型のDesk Evidenceで指定された淡い赤みの見出し地とえんじの横罫が黒い格子罫と白地に変わっており、見出し行の繰り返し指定もない。
+2026-12-10	p20-investigative-journalist	b017	build-review	0	V5	Pictures/Reporting/IMG_2872.jpg	10:26の西壁返却口が09:44の固定部写真と一致しない。09:44はブロック壁・カーペットと白地の銘板付きの平らな扉だが、10:26は目地のない壁・テラゾー床と金属面に直接印字された張り出し付きの投入口で、同じ固定部への進入を示せない。
+2026-12-10	p20-investigative-journalist	b017	build-review	0	V1	Pictures/Charts/Library floor - during hours.png	東側の「Sign table (movable)」は閲覧区画の直線の西辺に接する平場に描かれ、原稿と10:24の写真が示す閲覧区画の手前のくぼみが図にない。
+2026-12-10	p20-investigative-journalist	b017	build-review	0	V2	Documents/Stories/Library-purchases/Library captions - Francesca marks.docx	1ページ目の3列表が初稿と型のDesk EvidenceではなくTable Gridで組まれ、見出しの淡い赤みの地とえんじの横罫、見出し行の繰り返し指定がなくなっている。
+2026-12-10	p20-investigative-journalist	b017	build-review	0	V1	Pictures/Reporting/Library return slot at west wall.jpg	固定返却口を常設配置の説明に使うカットだが、下半分の前景を仮置きの木目台が占め、中央に台上のReturns札が大きく写るため、この時点だけの仮置き台を含む配置写真になっている。
+2026-12-10	p20-investigative-journalist	b017	build-review	0	other	Music/Interviews/2026-02-10 - Gerald Scott floor walk.m4a	音声入力を利用できず実聴未了。対象パス Music/Interviews/2026-02-10 - Gerald Scott floor walk.m4a。
+2026-12-10	p20-investigative-journalist	b017	check	1	source	Documents/Stories/Library-purchases/Scott counter sketch.pdf	body token overlap 0.092 < 0.3
+2026-12-10	p20-investigative-journalist	b017	check	2	source	Documents/Stories/Library-purchases/Scott counter sketch.pdf	body token overlap 0.107 < 0.3
+2026-12-10	p20-investigative-journalist	b017	check	2	plan	Music/Interviews/2026-02-10 - Gerald Scott floor walk.m4a	plan: planned file missing。成形の最終出力：**未作成:** `Music/Interviews/2026-02-10 - Gerald Scott floor walk.m4a` 原稿と関連する事実を確認しましたが、利用可能な音声合成は FFmpeg の Flite のみで、指定された2人の自然な現地取材音声を作る手段を確認できませんでした。成果物は書き出していないため、再生時間・区間の点検と実聴も未実施です。 stage・commit・push は行っていません。
