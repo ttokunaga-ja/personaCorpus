@@ -9,3 +9,4 @@
 | p03-security-grc-analyst | b019 | 監査 hold: progress/p03-security-grc-analyst/b019.audit.md | 2026-12-10T14:50:32.141991+00:00 |
 | p13-corporate-privacy-counsel | b021 | 監査 hold: progress/p13-corporate-privacy-counsel/b021.audit.md | 2026-12-10T14:50:59.551332+00:00 |
 | p08-product-manager | b019 | 監査 hold: progress/p08-product-manager/b019.audit.md | 2026-12-10T14:52:44.865998+00:00 |
+| p10-management-consultant | b017 | 監査 hold: progress/p10-management-consultant/b017.audit.md | 2026-12-10T14:54:52.059227+00:00 |
