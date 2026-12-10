@@ -30,6 +30,7 @@
 | 年末の短縮受付時間表 | 小坂冷熱サービス、保守課の田村。短縮受付の適用日、区間別の開始・締切、照会先を通知 | `kosaka-reception-hours.cls` | LuaLaTeX、A4縦。小坂の青い通風格子と管理欄、5列の受付表。続頁に列見出しと保守課の頁番号 |
 | Partner Request Brief | Dalton Distribution Partners、Nathan Hammond。海外販売窓口に届いた要望の用途と照会事項をオルタへ送る | `dalton-request-brief.cls` | LuaLaTeX、US Letter縦、表紙なし。斜線2本と英語社名、銅色の上罫、セリフ体の題と本文。続頁に表見出しを再掲 |
 | Sales Talking Points | Dalton Distribution Partners、Nathan Hammond。商談で使う英文をオルタに送り、文面を読み合わせる | `dalton-request-brief.cls` | Daltonの共通レターヘッドと管理欄、話題と英文の3列表。右上に SALES TALKING POINTS、続頁に表見出し |
+| 運賃見積書 | 運賃の見積発行元。提示時点の利用区間・金額・適用条件をオルタへ通知 | `fare-quotation.cls` | A4縦。切符の図形と発行元名、紫褐色の太い上罫、明朝の本文、淡紫の管理ラベル。続頁に運賃表の見出しを再掲 |
 
 受付観察は `olta-minutes.docx`、再利用要件は `olta-report.docx` を使う。開発向け比較と営業向け説明は共通の `olta-review.pptx` から別々に作る。DOCXと同内容のPDFは完成したDOCXから `bin/office-pdf` で出し、小野から届く受付手順は若松の `wakamatsu-intake.cls` で組む。
 
@@ -140,6 +141,21 @@
 | 匿名集計と応対の分岐 | CSV、PNG | CSVは各期間の受付件数と集計区分を照合できる列にし、元の受付番号・氏名などは載せない。図は案内後の応答を確かめ、窓口で終了、条件の聞き直し、開発へ取次ぎのどれに進むか示す |
 
 比較表ではA2とシート名を用途に合わせ、A6:G6を「照合順／確認項目／従来（件）／改善後（件）／減少幅（件）／比較条件／根拠・照会先」に変更する。列幅は10・20・14・14・15・30・39、見出し行高は32pt。管理欄は共通手順に従い、基準日と受付期間を別に示す。A・C〜Eは `OF Number`、B・F・Gは `OF Text`。A→BとE→Fに左インデント1を保つ。7行目から確認項目ごとに1行を作り、行高は40ptを目安に折返しに合わせる。比較可能な行の減少幅は `=C7-D7` のように同行を参照する。件数のない照合項目はC〜Eを空ける。両期間の件数を足す合計行は設けない。注記・フィルタ・印刷範囲は共通手順に従い、再計算して全ページを確認する。
+
+### 2026年2月の2社合同説明
+
+| 用途 | 型・形式 | 成形時に入れる内容 |
+|---|---|---|
+| 行程と乗継余裕の比較 | `olta-requests.xlsx` | `RQ`。個別訪問案と合同案を同じ粒度で比較し、移動区間、到着予定と次の出発、乗継余裕、集合・開始に関わる注意を記す |
+| 福田への訪問申請 | `olta-report.docx` | `RP`。「訪問の目的と対象」「見積の比較」「申請内容と説明範囲」「承認後の引継ぎ」に本文を入れる。個別訪問案64,000円、交通費の減額11,000円、合同案の申請額53,000円を区別 |
+| 当日の合同投影 | `olta-review.pptx` | `BR`。表紙副題に暦年2026年Q1／FY2025 Q4と管理情報。共通投影は巡回依頼の基本操作に絞り、表で操作と確認点、図で操作順を示す。費用と社別の質問は各担当の手元資料に置く |
+| 個別相談の進行控え | `olta-minutes.docx` | `MT`。「相談枠と参加者」「聞き取ること」「その場で確認する範囲」「持ち帰りと担当」に本文を入れる。小坂と若松の控えは別々にする |
+| 小坂・若松への集合案内 | `olta-guidance.docx` | `NT`。各社宛てに「集合日時と場所」「共通説明と個別相談」「当日の連絡先」の3節。発信元はオルタ。案内を添付するメールでは宛先と添付の会社名を照合する |
+| 共有用の行程PDF | `olta-extract.cls` | `NT`。`\OFGuideRecord[当日の行程]` と `\OFSection` で「集合と移動」「共通説明の担当」「個別相談への引継ぎ」を組む。配布先に必要な予定と担当を載せる |
+| Downloadsの受領運賃見積 | `fare-quotation.cls` | 発行元の番号・発行日・担当・期限、対象区間と運賃条件。見積時点の金額を保持する |
+| 承認メール | EML | 福田の承認額と対象四半期、説明範囲を記す。承認記録と当日担当への引継ぎを残す |
+
+行程比較はシート名とA2を用途に合わせ、A6:G6を「順／案／移動区間・集合／到着予定／次の出発／乗継余裕（分）／照合先・注意」とする。列幅は10・18・31・14・14・16・35、見出し行高は30pt。管理欄を共通手順で埋める。7行目から1区間1行で、AとD〜Fは `OF Number`、B・C・Gは `OF Text`。D・Eは時刻値に `hh:mm` を指定する。時刻がともに確認できた同日の乗継はFに `=ROUND((E7-D7)*1440,0)` のように同行の差を入れる。日をまたぐ行程ではD・Eを日付時刻値にして日付も表示する。乗継がない行や時刻未確認の行ではFを空け、Gに理由を入れる。A→BとF→Gの左字下げを保つ。A・Fは数値書式を `#,##0_0` にし、印刷時に数字の右側にも1桁分の間隔を置く。明細行は36ptを基準に調整。案をまたぐ乗継余裕の合計は設けない。印刷は共通手順どおり、1〜6行目を再掲する。
 
 ## 組織の識別と管理項目
 
@@ -254,7 +270,7 @@ for index, row in enumerate(table.rows):
 1. `load_workbook` で `kosaka-round-log.xlsx` を開く。C3（C3:D3）に管理番号、G3（G3:H3）に版、C4（C4:D4）に発行日、G4（G4:H4）に作成者を入れる。C4は日付値と `yyyy-mm-dd`。3〜4行目は24pt高で、入力欄の左字下げと折返しを保つ。
 2. 7行目から実明細を1巡回1行で加える。Aは巡回No.、Bは実施日、Cは区間、D〜Gは移動・点検・待機・所要の各分数、Hは受付条件・備考。AとD〜Gには `KS Minutes`（整数、右字下げ1、右罫線）、Bは `KS Date`、CとHは `KS Text`（左字下げ1）。実施日と備考を数値から離して読むため、A→BとG→Hでもこの間隔を保つ。明細は23ptを基準にし、折返しに必要な行だけ高さを増やす。所要を計算するときは、内訳がそろった行のGに `=SUM(D7:F7)` のように同行を参照する式を入れる。記録済みの0分と未記録は区別する。
 3. 同じ集計範囲の明細を合算するときは、最終明細の次の行でA:Cを結合し、左寄せで「記録分の合計」と書く。ラベルとD〜Gの `SUM` に `KS Total` を指定し、24pt高を基準にする。移動割合を記す場合は移動分の合計÷所要分の合計で求める。注記は内容のある場合にA:Hを結合し、`KS Note` で入れる。
-4. フィルタはA6:Hの最終明細まで、印刷範囲はA1:Hの実内容の末尾まで。A4横、幅1頁・縦は自動、繰返し1〜6行、固定位置D7を維持する。数式を `bin/recalc` で計算し、`bin/render` で全頁の受付条件、管理番号、見出しの再掲、頁番号を確かめる。
+4. フィルタはA6:Hの最終明細まで、印刷範囲はA1:Hの実内容の末尾まで。A4横、固定倍率82%で全8列を紙幅内に収める。用紙に合わせる設定は使わず、繰返し1〜6行、固定位置D7を維持する。数式を `bin/recalc` で計算し、`bin/render` で全頁の受付条件、管理番号、見出しの再掲、頁番号を確かめる。合計を入れた場合は最終頁の「記録分の合計」とD〜Gの値まで確認する。
 
 ## PowerPointで説明資料を作る
 
@@ -302,17 +318,25 @@ Dalton発の販売説明は同じクラスで `\DDPSalesRecord{題}{管理番号
 
 オルタ発の商談用読み上げPDFは `olta-extract.cls` で `\OFSalesRecord{題}{文書番号}{版}{発行日}{作成者}{販売対象期間}` を使う。文書番号は `EX`、発行日は `YYYY-MM-DD`。管理欄の英語ラベルは型から出るので、引数には値だけを渡す。`\OFSection` で設定の支援、顧客が行う点検、製品問い合わせの取次ぎの3節を作る。`\OFSalesCue{話す場面}{読み上げ文}` で小見出しと12ptの英文を置く。会社ロゴと右ヘッダ、フッタ、頁番号は型が印字する。配る販売説明がDOCX等と同じ内容の場合は、元のOffice文書からPDFに出す。
 
+受領運賃見積は `fare-quotation.cls` をTeX原稿の隣にコピーして読み込む。和文は Noto Serif CJK JP、欧文は Liberation Sans。本文は墨 `302932`、切符の図形・上罫・見出しは紫褐色 `663D58`、管理ラベルの地色は淡紫 `F1E9EF`。冒頭の `\FQQuote{発行元名}{宛先}{見積番号}{版}{発行日}{見積担当}{有効期限}` に値だけを渡す。日付は `YYYY-MM-DD`。見本の番号は `FQ-YYYYMM-連番3桁` を使い、受領資料を成形するときは発行元の番号と版を保持する。発行元の名前をヘッダとフッタ、見積番号と頁番号をフッタに表示する。
+
+`\FQSection` で「見積対象」「区間別運賃」「適用条件」の3節を作る。「区間別運賃」には `FQFares` 環境を置き、原稿の行を `順 & 区間・運賃条件 & 金額 & 適用・備考 \\[4pt]` の形で入れる。順と運賃は右寄せで、次の文字列との境に5mmを確保する。見出しは型が印字し、続頁にも出る。合算の提示が原稿にある場合は表の直後に対象と合計を記す。「適用条件」には有効期限に加え、変更条件と見積に含む費目を原稿どおり記す。見積と予約・支払実績は区別する。`bin/tex` と `bin/render` で全頁を確認する。計画の作り方は `tex:fare-quotation.cls`。
+
 ## 型を使わない記録
 
 CSVは原稿の素の列と値だけを出し、ロゴ・管理行を混入させない。EMLは送受信ヘッダと本文・引用・実添付。公開範囲の決定メールには対象四半期を記す。石田の翌朝の書き直しメモはMarkdownやTXTで、会社の便箋にしない。画面スクリーンショットはアプリの表示として作り、Officeの紙面へ貼り替えない。製品名、期間、画面に表示する集計値は計画と台帳に従う。写真・手書き画像を制作する段階ではimagegen skillを読む。
 
 ## 組版見本
 
-問い合わせ比較と取次ぎに使う4型の見本は `scratch/p08-product-manager/b018/work/templates-0002/examples/`、全ページの画像は `scratch/p08-product-manager/b018/work/templates-0002/render/` にある。表内の名前はそれぞれのフォルダからの相対パス。見本の番号・版・事例は組版確認用。成形時は計画・台帳・原稿の値を使う。
+b019の見本は `scratch/p08-product-manager/b019/work/templates-0002/examples/`、全ページの画像は `scratch/p08-product-manager/b019/work/templates-0002/render/` にある。表内の名前はそれぞれのフォルダからの相対パス。見本の番号・版・事例は組版確認用。成形時は計画・台帳・原稿の値を使う。
 
 | 用途 | `examples/` 内の見本 | `render/` 内のページ画像フォルダ |
 |---|---|---|
-| 案内で解決しなかった例（3明細・24明細） | `olta-intake-case.docx`、`olta-intake-case-long.docx` | `olta-intake-case/`、`olta-intake-case-long/` |
-| 月次比較（3明細・21明細） | `olta-intake-comparison.xlsx`、`olta-intake-comparison-long.xlsx` | `olta-intake-comparison/`、`olta-intake-comparison-long/` |
-| 月次レビュー（5レイアウト） | `olta-intake-review.pptx` | `olta-intake-review/` |
-| 取次ぎ早見（本文のみ・確認項目付き） | `olta-intake-guide.tex`、`olta-intake-guide.pdf`、`olta-intake-guide-long.tex`、`olta-intake-guide-long.pdf` | `olta-intake-guide/`、`olta-intake-guide-long/` |
+| 小坂の巡回所要時間記録（3明細・32明細） | `kosaka-round-log-3.xlsx`、`kosaka-round-log-32.xlsx` | `kosaka-round-log-3/`、`kosaka-round-log-32/` |
+| 行程と乗継余裕（3明細・24明細） | `olta-visit-route-3.xlsx`、`olta-visit-route-24.xlsx` | `olta-visit-route-3/`、`olta-visit-route-24/` |
+| 訪問申請（3明細・26明細） | `olta-visit-request-3.docx`、`olta-visit-request-26.docx` | `olta-visit-request-3/`、`olta-visit-request-26/` |
+| 個別相談の進行控え | `olta-consult-kosaka.docx`、`olta-consult-wakamatsu.docx` | `olta-consult-kosaka/`、`olta-consult-wakamatsu/` |
+| 各社への集合案内 | `olta-meeting-kosaka.docx`、`olta-meeting-wakamatsu.docx` | `olta-meeting-kosaka/`、`olta-meeting-wakamatsu/` |
+| 合同投影（5レイアウト） | `olta-shared-briefing.pptx` | `olta-shared-briefing/` |
+| 共有用行程（3明細・40明細） | `olta-shared-itinerary-3.tex`、`olta-shared-itinerary-3.pdf`、`olta-shared-itinerary-40.tex`、`olta-shared-itinerary-40.pdf` | `olta-shared-itinerary-3/`、`olta-shared-itinerary-40/` |
+| 受領運賃見積（3明細・42明細） | `fare-quotation-3.tex`、`fare-quotation-3.pdf`、`fare-quotation-42.tex`、`fare-quotation-42.pdf` | `fare-quotation-3/`、`fare-quotation-42/` |
