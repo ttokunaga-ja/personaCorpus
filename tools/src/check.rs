@@ -797,10 +797,20 @@ fn append_handout_lines(mut printed: String, handout: &str) -> String {
 // Compare the printed portion when the derivative explicitly excludes working material.
 fn print_source(parent: &str, body: &str, request: &str) -> String {
     if slides_without_notes(parent, request) {
+        let mut note_paragraph = false;
         return body
             .lines()
             .filter(|line| {
-                !line.trim_start().starts_with("発表者メモ：")
+                let text = line.trim();
+                if text == "Speaker notes:" {
+                    note_paragraph = true;
+                    return false;
+                }
+                if text.is_empty() || text.starts_with(['#', '|']) || text.starts_with("Caption:") {
+                    note_paragraph = false;
+                }
+                !note_paragraph
+                    && !line.trim_start().starts_with("発表者メモ：")
                     && !line.trim_start().starts_with("発表者ノート：")
                     && !line.trim_start().starts_with("Speaker notes:")
             })
@@ -1170,6 +1180,43 @@ fn revised_word_source(parent: &str, changes: &str) -> String {
     if let Some(finalized) = finalized_word_source(parent, changes) {
         return finalized;
     }
+    // Revision rows describe the reviewed draft. Keep rows of other authors,
+    // ordinary tables and all prose when a final copy explicitly resolves one reviewer.
+    let reviewer =
+        re(r"に残る([一-龯々]+)の変更履歴とコメントは[^。\n]+に残さない。").captures(changes);
+    let mut history = false;
+    let mut records = false;
+    let cleaned;
+    let parent = if let Some(reviewer) = reviewer {
+        cleaned = parent
+            .lines()
+            .filter(|line| {
+                let text = line.trim();
+                if text.starts_with('#') {
+                    history = text == "## 変更履歴";
+                    records = false;
+                } else if history && text.starts_with('|') {
+                    let fields = cells(text);
+                    if fields == ["種類", "人物", "日時", "対象の文", "新しい文・コメント"]
+                    {
+                        records = true;
+                    } else if records
+                        && fields.len() == 5
+                        && matches!(fields[0].as_str(), "コメント" | "削除" | "挿入")
+                    {
+                        return fields[1].split_whitespace().next() != Some(&reviewer[1]);
+                    }
+                } else if !text.is_empty() || records {
+                    records = false;
+                }
+                true
+            })
+            .collect::<Vec<_>>()
+            .join("\n");
+        &cleaned
+    } else {
+        parent
+    };
     let trimmed = removed_word_table_row(parent, changes);
     let parent = trimmed.as_deref().unwrap_or(parent);
     // A revised external copy can explicitly replace both the caption and all body prose.
@@ -1948,6 +1995,53 @@ mod source_image_tests {
     }
 
     #[test]
+    fn final_export_excludes_only_the_note_paragraph() {
+        let slides = "Face one\nSpeaker notes:\nPrivate oral explanation.\nSecond line.\n\nCaption: keep this.\n## Slide 2 — Next\nFace two";
+        assert_eq!(
+            print_source(
+                "deck.pptx",
+                slides,
+                "Export the slide faces only; omit speaker notes."
+            ),
+            "Face one\n\nCaption: keep this.\n## Slide 2 — Next\nFace two"
+        );
+    }
+
+    #[test]
+    fn reply_source_keeps_quoted_numbers_but_excludes_attachment_metadata() {
+        let actual = "上田さん、照会番号8312について返信します。\n> 11日13:30から40分の会議で訂正の発信順を確認します。";
+        let source =
+            format!("{actual}\n\n新規添付：なし（引用元の添付：0507_4月の誤案内指摘.csv）");
+        assert_eq!(
+            source_reason(&source, actual, false, "eml", false, false),
+            None
+        );
+        assert!(
+            source_reason(
+                &source,
+                &actual.replace("8312", "7321"),
+                false,
+                "eml",
+                false,
+                false
+            )
+            .is_some()
+        );
+    }
+
+    #[test]
+    fn resolved_reviewer_table_is_excluded_only_for_named_author() {
+        let parent = "## Work\nRetain table and paragraph.\n## 変更履歴\n\n| 種類 | 人物 | 日時 | 対象の文 | 新しい文・コメント |\n|---|---|---|---|---|\n| コメント | 佐々木 和夫 | 2026-02-05 | topic | old comment |";
+        let changes = "題は「評価」とする。草稿表示を外し、v0.2に残る佐々木の変更履歴とコメントは面談用の文面に残さない。";
+        let final_text = revised_word_source(parent, changes);
+        assert!(final_text.contains("Retain table and paragraph."));
+        assert!(!final_text.contains("old comment"));
+        assert!(
+            revised_word_source(parent, &changes.replace("佐々木", "清水")).contains("old comment")
+        );
+    }
+
+    #[test]
     fn retains_literal_paths_and_non_image_links() {
         let source = "Store `../../Pictures/0224_distribution.png` and see [record](https://example.test/7340).";
         assert_eq!(source_body(source), source);
@@ -2378,6 +2472,17 @@ fn source_reason(
         // Keep the list, message headers, quoted text and any subsequent sections.
         let mut attachments = false;
         let mut build_notes = false;
+        let expected = expected.trim_end();
+        // The final no-new-attachment declaration identifies the earlier mail's file.
+        // Numeric prefixes in that filename are not part of this sender's message.
+        let (body, last) = expected.rsplit_once('\n').unwrap_or(("", expected));
+        let expected = if re(r"^新規添付：なし（引用元の添付：[^（）/\\]+\.[A-Za-z0-9]+）$")
+            .is_match(last)
+        {
+            body
+        } else {
+            expected
+        };
         let lines = expected.lines().filter(|line| {
             let heading = line.trim_end();
             if heading.starts_with('#') {
