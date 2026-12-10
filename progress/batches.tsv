@@ -352,7 +352,7 @@ p04-ml-research-engineer	b017	2026-12-08	29	2	4	0	0	accepted	24389.97
 p11-account-executive	b021	2026-12-08	32	6	10	0	0	accepted	36661.91
 p13-corporate-privacy-counsel	b020	2026-12-08	33	10	7	4	2	accepted	27277.72
 p03-security-grc-analyst	b017	2026-12-10	30	7	10	0	0	accepted	29057.29
-p19-educator-instructional-designer	b016	2026-12-10	25	3	3	0	0	done	43256.77
+p19-educator-instructional-designer	b016	2026-12-10	25	3	3	1	1	accepted	43256.77
 p12-support-success-lead	b019	2026-12-10	32	6	1	1	0	accepted	28559.58
 p09-ux-researcher	b018	2026-12-10	33	4	3	1	1	accepted	22823.22
 p20-investigative-journalist	b017	2026-12-10	29	1	7	3	0	done	15689.80
@@ -374,3 +374,5 @@ p10-management-consultant	b017	2026-12-10	35	5	8	2	0	done	10971.13
 p17-construction-project-manager	b017	2026-12-10	34	6	8	3	0	done	10766.80
 p02-site-reliability-engineer	b022	2026-12-10	30	3	2	5	2	accepted	6016.85
 p18-manufacturing-quality-engineer	b019	2026-12-10	33	5	5	3	0	done	10305.82
+p15-recruiter-people-ops	b020	2026-12-10	32	1	11	1	0	done	9422.27
+p07-humanities-researcher	b016	2026-12-10	29	1	5	0	0	done	10821.11

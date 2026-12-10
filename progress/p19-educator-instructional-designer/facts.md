@@ -372,3 +372,22 @@
 - 「Ashford review on 23 June」2025-06-16 10:24 EDT Heather → Bernadette・Kathleen、単独メール。添付は DD-003 v1.0 の `Ashford completion guide.pdf`。
 - 「Ashford review and adviser materials」① 2025-06-25 10:42 EDT Heather → Bernadette、Cc Kathleen。添付は `Ashford course review.pptx`、`2025-06-24_Ashford contact routes.xlsx`（MAP-003 v1.0）、`Ashford interview choices.png`、`Ashford adviser desk card.pdf`（HO-011 v1.0）。
 - 同スレッド② 2025-06-26 11:11 EDT Bernadette → Heather、Cc Kathleen。「Re: Ashford review and adviser materials」で①の本文を引用。新規添付なし。
+
+## 8月22日の週次学習相談
+
+- 2025-08-22 10:00〜10:30 EDT、Room 2でHeather CallahanとKathleen Royが8月18〜21日受付の11件を読む。Arjun Deshmukhの匿名CSVのAUG-01〜11は相談記録を指す符号で、人の識別子ではない。
+- 端末補助へ回した6件の内訳は、似た名前の候補で止まったAUG-01〜03、保存場所が分からなかったAUG-04〜05、行が未選択だったAUG-06。8月22日は案内先を決めた時点。
+- 残る5件は最後に読めた文を尋ねる。紙を一緒に見る入口をAUG-07〜08、電話で文を尋ねる入口をAUG-09〜10に用意し、AUG-11は相談方法を次の連絡で確認する。いずれも読解の判定は保留。
+- 講座共通のLearner Support文書は番号のCOURSE欄をLSとする。初回聞取り票 ELM-LS-2025-IR-001 は8月18日の v0.1、22日のKathleenコメント版 v0.2、25日の配備版 v1.0。配備版では画面の状態と最後に読んだ文を別欄にする。
+- 「Friday learner support review」2025-08-18 09:16 EDT Kathleen（kathleen@elmwood-learning.example）→ Heather（heather@elmwood-learning.example）・Arjun（arjun@elmwood-learning.example）、単独・添付なし。8月22日09:30までの書き出しを依頼し、CSVは同日09:12に保存された。
+
+## 8月28日の端末補助教室と再相談
+
+- Arjunの掲示名は “Getting started with files”。2025-08-28 13:00〜13:30 EDT、Room 2。Heatherが実演し、Kathleenは紙で始める席と再相談を担当、Arjunは貸出端末2台と練習本文・操作カード各8部を準備する。
+- 操作はChromeOSの Files で My files 内の Downloads を開き、“Workshop desk notice.pdf” の行を選び、名前を確認してEnterで開く。次に開いた紙面で見出しを見つけ、その直下の文を指す。8月26日PNGは選択済みで、紙面を開く前の状態。
+- 練習本文 HO-001 v1.0 の “Where to check in” 直下は “Sign in at the front desk before you go upstairs.”。“What to bring” 直下は “Bring the slip from your welcome pack.”。参加者の操作カードは HO-002 v1.0、相談員の事例は SLD-001 v1.0。
+- 受付机に置く HO-003 v1.0 は “Getting started with files”／“Thursday, 28 August · 1:00–1:30 p.m. · Room 2”／“Bring your device, or start with a paper copy.”。IMG_0528は8月28日12:49 EDT、Room 2入口でその印刷面を撮った控え。
+- 「Materials for Thursday device clinic」① 2025-08-27 11:08 EDT Heather → Kathleen・Arjun、“Device clinic operation card.pdf”、“Workshop desk notice.pdf”、“Clinic counsellor cases.pptx” の3点を添付。
+- 同スレッド② 2025-08-27 14:24 EDT Arjun → Heather・Kathleen、「Re: Materials for Thursday device clinic」で①の本文を引用し、3点の受領、各8部の印刷と端末2台の準備を返信。新規添付なし。
+- 8月29日の確認では、補助教室へ回した6記録のうちAUG-01・02・05で開く操作を確認し、AUG-06は端末操作の支援継続、AUG-03・04は教室での確認なし。教室に案内した数と、観察した結果を分けて扱う。
+- AUG-02は端末でHO-001を開き、“Where to check in” 下の一文まで示した。次はKathleenと紙で “What to bring” から続ける。本人の希望する連絡方法は記入されていない。
