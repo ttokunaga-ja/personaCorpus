@@ -8,3 +8,4 @@
 | p18-manufacturing-quality-engineer | b019 | 監査 hold: progress/p18-manufacturing-quality-engineer/b019.audit.md | 2026-12-10T13:03:02.022747+00:00 |
 | p19-educator-instructional-designer | b017 | 監査 hold: progress/p19-educator-instructional-designer/b017.audit.md | 2026-12-10T13:03:02.610926+00:00 |
 | p04-ml-research-engineer | b018 | 監査 hold: progress/p04-ml-research-engineer/b018.audit.md | 2026-12-10T13:27:38.334845+00:00 |
+| p08-product-manager | b019 | 監査 hold: progress/p08-product-manager/b019.audit.md | 2026-12-10T13:31:33.987567+00:00 |
