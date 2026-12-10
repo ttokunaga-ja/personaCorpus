@@ -111,6 +111,22 @@
 2. 出発は前区間の点検終了と移動開始条件を確かめた値を使う。7行目の到着は `=IF(COUNT(B7:C7)<2,"",B7+C7/1440)`、受付見込は `=IF(COUNT(D7:F7)<3,"",MAX(D7,E7))`、終了見込は `=IF(COUNT(G7:H7)<2,"",G7+H7/1440)`。各行で参照を調整する。受付締切を越えた案の終了見込は比較上の時刻であることを注記し、確定順には使わない。未確認の受付枠は空欄とし、田村への照会をJに記す。
 3. 受付時刻や比較案を単純に合算せず、注記が必要なら明細末尾にA:Jの結合セルを作って `OF Note` を付ける。フィルタはA6:Jの最終明細まで、印刷範囲はA1:Jの最終記載行まで。用紙はA4横、幅1頁、縦は自動。印刷では1〜6行目を繰り返す。数式を `bin/recalc` で再計算し、全ページで管理番号・見出し・時刻・判定の表示を確認する。
 
+### 2026年1月の拠点ボード公開再判定
+
+対象期間は暦年2026年Q1／FY2025 Q4。1月14日までに松田が対象外・解除後の一覧と件数を、三浦が同時点・同じ範囲の元表との一致を点検する。解除直後に行が消えても件数に旧範囲が残る1例は保留の根拠にする。1月16日は福田が公開保留を継続し、太田へ件数更新後の再確認を求める。
+
+| 用途 | 型・形式 | 成形時に入れる内容 |
+|---|---|---|
+| 役割を替えた試験条件 | `olta-report.docx` | `RP`。「対象と試験前提」「役割を替えた試験手順」「合格条件と証跡」「不一致時の引継ぎ」の4節。許可あり・対象外・解除後の違いと、解除直後・件数更新後それぞれの確認を記す。判定値は原稿に従う |
+| 時刻別の突合 | `olta-requests.xlsx` | `RQ`。下記の列と印刷手順を使い、一覧、表示件数、同時点の元表件数を区別する |
+| 福田向けの判断材料 | `olta-review.pptx` | `BR`。表紙に管理情報と対象四半期、本文に保留を続ける理由、2段に確認済みと不一致、表に解除前後の照合、図に修正と再確認の順・担当を置く |
+| 営業が回答できる範囲 | `olta-extract.cls` | `NT`。`\OFGuideRecord[営業向け配付資料]` に題・番号・版・発行日・作成者・配布先を値だけで渡す。「案内できること」「回答を保留すること」「問い合わせと再案内」の3節を `\OFSection` で組む |
+| 操作順と証跡、再確認の引継ぎ、決裁 | MD・PNG・EML | MDに失敗を再現した操作と時刻を記す。画面PNGは同じ閲覧者の解除前後を並べ、役割・絞り込み・一覧・件数・時刻を読めるようにする。引継ぎ図は太田の件数更新、松田の再試験、三浦の突合と受渡しを示す。決裁EMLは対象四半期、保留の理由、再確認を依頼する相手を記す |
+
+時刻別突合は、Excelの共通手順で管理欄を埋める。A2とシート名に用途を記し、A6:G6を「照合順／照合時刻（JST）／役割・操作段階／対象の一覧行／表示件数／同時点の元表件数／判定・証跡の扱い」に替える。列幅は11・21・23・16・12・16・32、見出しは32pt。B3:D3などの結合は維持する。7行目から1観測につき1行を作り、A・B・E・Fは `OF Number`、C・D・Gは `OF Text` を使う。Bは実時刻に `hh:mm:ss` を指定し、照合日ごとにシートを分ける。C・Gの左インデント1を残し、右寄せの時刻・元表件数と間を空ける。行高は36ptを目安に、折返しが収まる高さにする。時点ごとの件数は合算しない。観測の締め・範囲の注記があれば末尾のA:Gを結合し `OF Note` を適用する。フィルタは明細末尾まで、印刷は注記まで。A4横、幅1頁、縦は自動で、1〜6行目を繰り返す。画面と元表で時刻や範囲が揃わない記録は、その理由をGに記して判定を保留する。
+
+営業配付には、広い公開範囲・公開日・導入枠の確約を載せない。旧日程案内済みの相手への訂正は藤原が個別に扱い、公開日への照会は石田へつなぐ。紙幅を超える照会一覧が原稿にある場合は「照会の受け渡し」節にし、TeXの共通手順で続頁に表見出しを再掲する。10月の延期承認と7工程表は既発行の資料を参照する。1月の試験結果は社内月次報告の算入には使わない。
+
 ## 組織の識別と管理項目
 
 - 自社ロゴは、下を回って右へ上がる青緑の巡回経路と、右上の黄土の矢印、その右の社名。青緑 `006D77`、黄土 `D69E36`、本文の墨 `283C40` の3色。Officeのテーマにも同じ配色を登録している。淡青緑 `EAF3F3` は主色の背景用濃淡。Word・Excelは図形部分を内部に埋め込み、社名は編集可能な文字。PowerPointのマスターとTeXは図形で持つ。外部画像依存はない。
@@ -238,7 +254,7 @@ for index, row in enumerate(table.rows):
 
 ## TeXで直接PDFを作る
 
-オルタの利用状況出力・経営会議資料・公開日程変更通知と若松の受付手順に使う。`olta-extract.cls` を指定scratchのTeX原稿と同じディレクトリへコピーし、`\documentclass{olta-extract}` で読み込む。`bin/tex 原稿.tex 出力.pdf` で組む。クラス単体に本文・例文はない。
+オルタの利用状況出力・経営会議資料・公開日程変更通知・営業配付に使う。`olta-extract.cls` を指定scratchのTeX原稿と同じディレクトリへコピーし、`\documentclass{olta-extract}` で読み込む。`bin/tex 原稿.tex 出力.pdf` で組む。クラス単体に本文・例文はない。
 
 `\OFRecord[版]{題}{文書番号}{基準日}{出力日時}{作成者}` で実値を指定する。版を管理しない出力では角括弧を省ける。本文は10pt・墨、題は青緑、`\OFSection{見出し}` も青緑。余白23mm、上29mm、下24mm。`longtable` の見出し行は `\rowcolor{OFteal}` と各セルの `\OFHead{列名}` を使い、`\endfirsthead` と `\endhead` で繰返す。列幅の合計と列間余白を本文幅164mm以内に収める。見本では15＋45＋90mmと列間余白を使う。先頭を右寄せにする場合は `>{\raggedleft\arraybackslash}p{15mm}@{\hspace{5mm}}` で次の左寄せ列との間を空ける。型の色は定義するだけでなく、本文・管理題・見出し・ヘッダ・フッタ・ロゴへ適用済み。長い出力でも管理欄と表を重ねない。
 
@@ -278,16 +294,11 @@ CSVは原稿の素の列と値だけを出し、ロゴ・管理行を混入さ�
 
 ## 組版見本
 
-優先順位付け研修と短縮受付日の型を、`scratch/p08-product-manager/b016/work/templates-0002/examples/` の見本で確認した。全ページの画像は `scratch/p08-product-manager/b016/work/templates-0002/render/` にある。表内の名前は各フォルダからの相対パス。見本の番号・版・明細は組版確認用で、成形時は計画・台帳・原稿の値を使う。
+拠点ボードの再判定に使う4型を、`scratch/p08-product-manager/b017/work/templates-0002/examples/` の見本で確認した。全ページの画像は `scratch/p08-product-manager/b017/work/templates-0002/render/` にある。表内の名前はそれぞれのフォルダからの相対パス。見本の番号・版・観測値は組版確認用。成形時は計画・台帳・原稿の値を使う。
 
 | 用途 | `examples/` 内の見本 | `render/` 内のページ画像フォルダ |
 |---|---|---|
-| 回答前の順位表（3件・12件） | `olta-training-rank-3.xlsx`、`olta-training-rank-12.xlsx` | `olta-training-rank-3/`、`olta-training-rank-12/` |
-| 採点根拠（3件・12件） | `olta-training-evidence-3.xlsx`、`olta-training-evidence-12.xlsx` | `olta-training-evidence-3/`、`olta-training-evidence-12/` |
-| 個別指導記録（表の明細3件・12件） | `olta-training-coaching-3.docx`、`olta-training-coaching-12.docx` | `olta-training-coaching-3/`、`olta-training-coaching-12/` |
-| 講師用（5レイアウト）・原田の説明用 | `olta-training-instructor.pptx`、`olta-training-harada.pptx` | `olta-training-instructor/`、`olta-training-harada/` |
-| 匿名の演習冊子・共有用の判断例 | `olta-training-booklet.tex`、`olta-training-booklet.pdf`、`olta-training-decisions.tex`、`olta-training-decisions.pdf` | `olta-training-booklet/`、`olta-training-decisions/` |
-| 小坂の受付時間表（4区間・改頁確認32明細） | `kosaka-reception-hours-4.tex`、`kosaka-reception-hours-4.pdf`、`kosaka-reception-hours-32.tex`、`kosaka-reception-hours-32.pdf` | `kosaka-reception-hours-4/`、`kosaka-reception-hours-32/` |
-| 石田の時刻比較（4件・改頁確認36明細） | `olta-reception-compare-4.xlsx`、`olta-reception-compare-36.xlsx` | `olta-reception-compare-4/`、`olta-reception-compare-36/` |
-| 元の説明案と保守課向けスライド | `olta-reception-draft.docx`、`olta-reception-brief.pptx` | `olta-reception-draft/`、`olta-reception-brief/` |
-| 例外日だけの班配付 | `olta-reception-distribution.tex`、`olta-reception-distribution.pdf` | `olta-reception-distribution/` |
+| 役割を替えた試験条件（3明細・36明細） | `olta-board-conditions-3.docx`、`olta-board-conditions-36.docx` | `olta-board-conditions-3/`、`olta-board-conditions-36/` |
+| 時刻別突合（3明細・36明細） | `olta-board-reconciliation-3.xlsx`、`olta-board-reconciliation-36.xlsx` | `olta-board-reconciliation-3/`、`olta-board-reconciliation-36/` |
+| 福田向け再判定（5レイアウト） | `olta-board-decision.pptx` | `olta-board-decision/` |
+| 営業配付（本文のみ・照会一覧付き） | `olta-board-sales.tex`、`olta-board-sales.pdf`、`olta-board-sales-long.tex`、`olta-board-sales-long.pdf` | `olta-board-sales/`、`olta-board-sales-long/` |
