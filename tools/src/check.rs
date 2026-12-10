@@ -1025,7 +1025,153 @@ fn check_rewritten_paragraph(file: &Path, source: &str, zone: chrono_tz::Tz) -> 
     Ok(())
 }
 
+// A final manuscript may account for the entire reviewed draft by supplying
+// the control block, a named prose-and-table replacement, and a new tail.
+fn finalized_word_source(parent: &str, changes: &str) -> Option<String> {
+    let changes = changes.trim().strip_prefix(
+        "赤字版の変更履歴を反映し、コメントを解消した確定稿とする。以下の箇所を差し替える。",
+    )?;
+    let mut blocks = changes.split("\n## ").skip(1);
+    let (control_heading, control) = blocks.next()?.split_once('\n')?;
+    let (scope_heading, scope) = blocks.next()?.split_once('\n')?;
+    let (tail_heading, tail) = blocks.next()?.split_once('\n')?;
+    if control_heading != "題と管理欄" || blocks.next().is_some() {
+        return None;
+    }
+    let control = re(
+        r"^題を「([^」\n]+)」に変更する。管理欄は次に置き換える。\s+(文書番号：[^\n]+\n宛先：[^\n]+)$",
+    ).captures(control.trim())?;
+    let scope_name = scope_heading
+        .strip_prefix('「')?
+        .strip_suffix("」とその表を差し替え")?;
+    let tail_name = tail_heading
+        .strip_prefix('「')?
+        .strip_suffix("」以降を差し替え")?;
+    let (draft, history) = parent
+        .trim()
+        .split_once("\n# 変更履歴\n")
+        .or_else(|| parent.trim().split_once("\n## 変更履歴\n"))?;
+    if !history.trim_start().starts_with("- 種類：")
+        || history
+            .lines()
+            .any(|line| line.trim_start().starts_with('#'))
+    {
+        return None;
+    }
+    let mut prior = draft.split("\n## ");
+    let prior_control = prior.next()?;
+    if !re(r"^# [^\n]+\n文書番号：[^\n]+\n宛先：[^\n]+$").is_match(prior_control.trim()) {
+        return None;
+    }
+    let (prior_scope, old_body) = prior.next()?.split_once('\n')?;
+    let (prior_tail, _) = prior.next()?.split_once('\n')?;
+    if (prior_scope, prior_tail) != (scope_name, tail_name) || prior.next().is_some() {
+        return None;
+    }
+    let replacement = |block: &str| {
+        let mut lines = block.trim().lines();
+        lines.next().is_some_and(|line| line.starts_with("### "))
+            && lines.any(|line| {
+                !line.trim().is_empty() && !line.trim_start().starts_with(['#', '|', '-'])
+            })
+    };
+    let table = re(r"(?m)^(\|[^\n]+\|)\n(\|[-: |]+\|)\n(\|[^\n]+\|)$");
+    let has_table = |block: &str| {
+        table.captures(block).is_some_and(|c| {
+            let columns = cells(&c[1]).len();
+            let rules = cells(&c[2]);
+            columns == rules.len() && separator(&rules) && cells(&c[3]).len() == columns
+        })
+    };
+    if !replacement(scope) || !replacement(tail) || !has_table(old_body) || !has_table(scope) {
+        return None;
+    }
+    Some(format!(
+        "# {}\n{}\n\n{}\n\n{}",
+        &control[1],
+        &control[2],
+        scope.trim(),
+        tail.trim()
+    ))
+}
+
+// Locate the source row by its table, ordinal and first cell, then locate the
+// comment by the same target and reviewer before excluding either.
+fn removed_word_table_row(parent: &str, changes: &str) -> Option<String> {
+    let directive = re(
+        r"(?m)^- ([^\n]+?) 表の第([1-9][0-9]*)明細「([^」\n]+)」と、同じ行に付いた ([^\n]+?) のコメントを削除する。",
+    ).captures(changes)?;
+    let heading = format!("## {}", &directive[1]);
+    let mut parent = parent.lines().collect::<Vec<_>>();
+    let (heading_index, _) = parent
+        .iter()
+        .enumerate()
+        .find(|(_, line)| line.trim() == heading)?;
+    if parent.iter().filter(|line| line.trim() == heading).count() != 1 {
+        return None;
+    }
+    let start = heading_index + 1;
+    let table_start = start
+        + parent[start..]
+            .iter()
+            .take_while(|line| line.trim().is_empty())
+            .count();
+    let table = parent[table_start..]
+        .iter()
+        .take_while(|line| line.trim_start().starts_with('|'))
+        .copied()
+        .collect::<Vec<_>>();
+    let row_offset = directive[2].parse::<usize>().ok()?.checked_add(1)?;
+    let row = *table.get(row_offset)?;
+    if !separator(&cells(table[1])) || cells(row).first()?.as_str() != &directive[3] {
+        return None;
+    }
+    let history = parent
+        .iter()
+        .rposition(|line| matches!(line.trim(), "## 変更履歴" | "# 変更履歴"))?;
+    let row_index = table_start + row_offset;
+    if history <= row_index {
+        return None;
+    }
+    let mut records = parent[history + 1..]
+        .iter()
+        .enumerate()
+        .take_while(|(_, line)| !line.trim_start().starts_with('#'))
+        .filter(|(_, line)| line.trim() == "- 種類：コメント")
+        .filter_map(|(offset, _)| {
+            let start = history + 1 + offset;
+            let following = &parent[start + 1..];
+            let count = following
+                .iter()
+                .take_while(|line| line.starts_with([' ', '\t']) && !line.trim().is_empty())
+                .count();
+            let fields = &following[..count];
+            let author = format!("人物：{}", &directive[4]);
+            let target = format!(
+                "対象：{} 表の第{}明細「{}」の ",
+                &directive[1], &directive[2], &directive[3]
+            );
+            (fields.iter().any(|line| line.trim() == author)
+                && fields
+                    .iter()
+                    .any(|line| line.trim_start().starts_with(&target)))
+            .then_some(start..start + count + 1)
+        });
+    let record = records.next()?;
+    if records.next().is_some() {
+        return None;
+    }
+    parent.drain(record);
+    parent.remove(row_index);
+    Some(parent.join("\n"))
+}
+
 fn revised_word_source(parent: &str, changes: &str) -> String {
+    if let Some(finalized) = finalized_word_source(parent, changes) {
+        return finalized;
+    }
+    let trimmed = removed_word_table_row(parent, changes);
+    let parent = trimmed.as_deref().unwrap_or(parent);
     // A revised external copy can explicitly replace both the caption and all body prose.
     let full_copy = re(concat!(
         r"(?s)^Replace the internal review caption with the presenting author and affiliation below\. ",
@@ -1578,6 +1724,9 @@ fn separator(cells: &[String]) -> bool {
 }
 fn source_body(text: &str) -> String {
     let text = re(r"`+\s*=[^`\n]*`+").replace_all(text, "");
+    // A standalone Markdown illustration contributes alt text, not its file path.
+    let text = re(r"(?m)^ {0,3}!\[([^\[\]\r\n]*)\]\((?:<[^<>\r\n]+>|[^\s()<>]+)\)[ \t]*\r?$")
+        .replace_all(&text, "$1");
     let lines: Vec<_> = text.lines().collect();
     let mut result = Vec::new();
     let mut i = 0;
@@ -1632,6 +1781,38 @@ fn source_body(text: &str) -> String {
     }
     result.join("\n")
 }
+
+#[cfg(test)]
+mod source_image_tests {
+    use super::*;
+
+    #[test]
+    fn image_destination_is_not_printed_pdf_content() {
+        let manuscript = "Monthly duty report\n\nThere were 3240 assignments.\n\n![Distribution across 4720 slots](../../Pictures/0224_distribution.png)\n\nTotal attendance 5160.";
+        let actual = "Monthly duty report\nThere were 3240 assignments.\nDistribution across 4720 slots\nTotal attendance 5160.";
+        let reason = |actual: &str| source_reason(manuscript, actual, false, "pdf", false, false);
+        assert_eq!(reason(actual), None);
+        assert_eq!(
+            reason(&actual.replace("4720", "")),
+            Some("missing source values: 4720".into())
+        );
+        assert_eq!(
+            reason(&actual.replace("5160", "")),
+            Some("missing source values: 5160".into())
+        );
+    }
+
+    #[test]
+    fn retains_literal_paths_and_non_image_links() {
+        let source = "Store `../../Pictures/0224_distribution.png` and see [record](https://example.test/7340).";
+        assert_eq!(source_body(source), source);
+        let escaped = r"\![Proof](../../Pictures/6150_example.png)";
+        assert_eq!(source_body(escaped), escaped);
+        let angle_destination = "![Proof 6150](<Pictures/6151 example.png>)";
+        assert_eq!(source_body(angle_destination), "Proof 6150");
+    }
+}
+
 fn data_lines(text: &str, ext: &str) -> String {
     let mut lines = Vec::new();
     let mut sample = Vec::new();
@@ -4351,6 +4532,62 @@ mod workbook_manuscript_tests {
 #[cfg(test)]
 mod derived_word_tests {
     use super::*;
+
+    #[test]
+    fn final_word_replacement_removes_only_explicitly_superseded_sections() {
+        let parent = "# Draft\n文書番号：DOC-1　版：v0.2\n宛先：Reviewer\n## Scope\nOld scope\n| Item | Count |\n|---|---|\n| A | 3 |\n## Entry\nOld proposal\n# 変更履歴\n- 種類：コメント\n  - 人物：Reviewer\n  - コメント：Draft note";
+        let changes = "赤字版の変更履歴を反映し、コメントを解消した確定稿とする。以下の箇所を差し替える。\n\n## 題と管理欄\n\n題を「Final」に変更する。管理欄は次に置き換える。\n\n文書番号：DOC-1　版：v1.0\n宛先：Reader\n\n## 「Scope」とその表を差し替え\n\n### Current scope\n\nPublished scope.\n\n| Item | Count |\n|---|---|\n| A | 4 |\n\n## 「Entry」以降を差し替え\n\n### Entry example\n\nPublished example.";
+        let expected = revised_word_source(parent, changes);
+        assert!(!expected.contains("Draft note"));
+        assert!(!expected.contains("Old scope"));
+        for content in [
+            "Final",
+            "Current scope",
+            "Published scope.",
+            "| A | 4 |",
+            "Entry example",
+            "Published example.",
+        ] {
+            assert!(expected.contains(content));
+        }
+        assert!(source_reason(&expected, "Final DOC-1", false, "docx", false, true).is_some());
+        for incomplete in [
+            changes.replace("| A | 4 |", ""),
+            changes.replace("| A | 4 |", "| A |"),
+            changes.replace("Published example.", ""),
+            changes.replace("「Scope」", "「Missing」"),
+            changes.replace("コメントを解消した確定稿", "コメントを保留した確定稿"),
+        ] {
+            assert!(revised_word_source(parent, &incomplete).contains("Draft note"));
+        }
+        assert!(
+            revised_word_source(
+                &parent.replace("## Scope", "## Retained\nKeep purpose.\n## Scope"),
+                changes
+            )
+            .contains("Keep purpose.")
+        );
+    }
+
+    #[test]
+    fn word_table_row_comment_is_removed_only_for_named_row_and_author() {
+        let parent = "# Claim\n## Expenses\n| Fee | Amount |\n|---|---|\n| Original | 100 |\n| Duplicate | 100 |\n\n## 変更履歴\n\n- 種類：コメント\n  人物：Reviewer\n  対象：Expenses 表の第2明細「Duplicate」の Receipt reference 欄\n  新しい文：Do not count this twice.\n- 種類：コメント\n  人物：Other\n  対象：Original\n  新しい文：Keep the receipt.";
+        let changes = "- Expenses 表の第2明細「Duplicate」と、同じ行に付いた Reviewer のコメントを削除する。第1明細は引き継ぐ。";
+        let body = revised_word_source(parent, changes);
+        assert!(!body.contains("Do not count this twice."));
+        assert!(!body.contains("| Duplicate | 100 |"));
+        assert!(body.contains("| Original | 100 |"));
+        assert!(body.contains("Keep the receipt."));
+        for incomplete in [
+            changes.replace("第2明細", "第1明細"),
+            changes.replace("Reviewer の", "Other の"),
+            changes.replace("Expenses", "Other table"),
+        ] {
+            let body = revised_word_source(parent, &incomplete);
+            assert!(body.contains("Do not count this twice."));
+            assert!(body.contains("| Duplicate | 100 |"));
+        }
+    }
 
     #[test]
     fn accepted_revisions_keep_visible_parent_text_and_unresolved_comments() {

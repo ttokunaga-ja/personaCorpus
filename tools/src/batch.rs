@@ -1264,6 +1264,12 @@ impl Batch {
         if (self.args.rebuild || self.args.redraft) && judgment.is_file() {
             references.push((judgment, "再制作の対象・判断理由・照合する資料を確認する"));
         }
+        if self.args.rebuild && !Self::rebuild_audit_selection(&s).is_empty() {
+            let audit = self.plan.with_file_name(format!("{}.audit.md", self.batch));
+            if audit.is_file() {
+                references.push((audit, "監査で不合格になった理由と確認箇所を読む"));
+            }
+        }
         if stage == "plan" {
             for p in files(self.plan.parent().unwrap()) {
                 let name = p.file_name().unwrap().to_string_lossy();
@@ -3536,6 +3542,13 @@ impl Batch {
         })?;
         Ok(())
     }
+    fn rebuild_audit_selection(state: &Value) -> &[Value] {
+        let generation = state["rebuild_generation"].as_u64().unwrap_or(0);
+        state["completed"][format!("rebuild{generation}/audit-selection")]
+            .as_array()
+            .map(Vec::as_slice)
+            .unwrap_or_default()
+    }
     fn interrupted_rebuild(state: &Value) -> bool {
         let generation = state["rebuild_generation"].as_u64().unwrap_or(0);
         let stage = text(&state["stage"]);
@@ -3543,11 +3556,82 @@ impl Batch {
             && ["running", "failed"].contains(&text(&state["status"]))
             && (stage == "rebuild" || stage.starts_with(&format!("rebuild{generation}/")))
     }
+    fn audit_rebuild_paths(&self, state: &Value, rows: &[Value]) -> Result<HashSet<String>> {
+        if state["stage"] != "done" || !["done", "failed"].contains(&text(&state["status"])) {
+            return Ok(HashSet::new());
+        }
+        let audit = safe_file(
+            self.plan.parent().unwrap(),
+            &format!("{}.audit.md", self.batch),
+        )?;
+        let final_check = self.scratch.join("logs/final-check.log");
+        // A hold can select the reviewed output only after its latest production check.
+        if !audit.is_file()
+            || !final_check.is_file()
+            || fs::metadata(&audit)?.modified()? <= fs::metadata(final_check)?.modified()?
+        {
+            return Ok(HashSet::new());
+        }
+        let report = read(&audit)?;
+        let mut lines = report.lines();
+        if lines.next() != Some("verdict: hold") {
+            return Ok(HashSet::new());
+        }
+        if !git(
+            &self.root,
+            &["ls-tree", "HEAD", "--", &rel(&self.root, &self.plan)],
+        )?
+        .is_empty()
+        {
+            return Ok(HashSet::new());
+        }
+        let drops: Vec<String> = serde_json::from_str(
+            lines
+                .next()
+                .and_then(|line| line.strip_prefix("drop: "))
+                .ok_or_else(|| anyhow!("監査のdropがない"))?,
+        )?;
+        let paths: HashSet<_> = drops.iter().cloned().collect();
+        let scoped: Vec<_> = rows
+            .iter()
+            .filter(|row| paths.contains(text(&row["パス"])))
+            .cloned()
+            .collect();
+        if scoped.len() != paths.len() || drops.len() != paths.len() {
+            bail!("監査のdropが計画外または重複");
+        }
+        self.protected(&scoped, false)?;
+        let staged = git(&self.root, &["diff", "--cached", "--name-only", "-z"])?;
+        let staged: HashSet<_> = staged.split('\0').collect();
+        for row in &scoped {
+            let relative = text(&row["パス"]);
+            let artifact = safe_file(&self.folder, relative)?;
+            let source = self.source(relative)?;
+            if staged.contains(rel(&self.root, &artifact).as_str())
+                || staged.contains(rel(&self.root, &source).as_str())
+                || text(&row["内容"]).starts_with("破棄：")
+                || !artifact.is_file()
+                || !source.is_file()
+                || state["draft-review_verdicts"][relative][0] != "pass"
+            {
+                bail!("監査のdropを再成形できない: {relative}");
+            }
+        }
+        Ok(paths)
+    }
     fn rebuild_pending(&self) -> Result<()> {
         let all = plan_rows(&self.plan)?;
         let state = self.state();
         let saved = array(&state["rebuild_paths"]);
         let interrupted = Self::interrupted_rebuild(&state);
+        let audit_paths: HashSet<String> = if interrupted {
+            Self::rebuild_audit_selection(&state)
+                .iter()
+                .map(|path| text(path).to_owned())
+                .collect()
+        } else {
+            self.audit_rebuild_paths(&state, &all)?
+        };
         let pending: Vec<_> = all
             .iter()
             .filter(|r| {
@@ -3555,6 +3639,7 @@ impl Batch {
                     saved.contains(&r["パス"])
                 } else {
                     text(&r["内容"]).starts_with("成形待ち：")
+                        || audit_paths.contains(text(&r["パス"]))
                 }
             })
             .cloned()
@@ -3570,19 +3655,20 @@ impl Batch {
             .iter()
             .map(|r| text(&r["パス"]).to_string())
             .collect();
-        self.set(
-            "rebuild_paths",
-            json!(pending.iter().map(|r| text(&r["パス"])).collect::<Vec<_>>()),
-        )?;
         for p in &paths {
             if !self.source(p)?.is_file() {
                 bail!("成形待ちの原稿がない: {p}");
             }
         }
         let generation = self.update(|s| {
-            let n = (s["rebuild_generation"].as_u64().unwrap_or(0)
-                + u64::from(["done", "accepted"].contains(&text(&s["status"]))))
-            .max(1);
+            let n = s["rebuild_generation"].as_u64().unwrap_or(0) + u64::from(!interrupted);
+            if !interrupted {
+                s["rebuild_paths"] =
+                    json!(pending.iter().map(|r| text(&r["パス"])).collect::<Vec<_>>());
+                if !audit_paths.is_empty() {
+                    s["completed"][format!("rebuild{n}/audit-selection")] = json!(audit_paths);
+                }
+            }
             s["rebuild_generation"] = json!(n);
             s["status"] = json!("running");
             s["stage"] = json!("rebuild");
@@ -3592,7 +3678,25 @@ impl Batch {
         batch.prefix = format!("rebuild{generation}/");
         restore_plan(&self.plan, &paths, "成形待ち：")?;
         let result = (|| -> Result<()> {
-            let result = batch.build_phase(&pending, &all)?;
+            if !audit_paths.is_empty() {
+                batch.step("audit-backup", audit_paths.len(), || {
+                    for relative in &audit_paths {
+                        let artifact = safe_file(&self.folder, relative)?;
+                        let backup = safe_file(
+                            &self.scratch,
+                            &format!("rebuild{generation}/audit-rejected/{relative}"),
+                        )?;
+                        if !backup.try_exists()? {
+                            fs::create_dir_all(backup.parent().unwrap())?;
+                            fs::rename(artifact, backup)?;
+                        }
+                    }
+                    Ok(Value::Null)
+                })?;
+            }
+            let result = batch.step("build-complete", pending.len(), || {
+                batch.build_phase(&pending, &all)
+            })?;
             let mut failures: Map<String, Value> = map(&self.state()["failures"])
                 .into_iter()
                 .filter(|(p, _)| !paths.contains(p))
@@ -3625,6 +3729,7 @@ impl Batch {
         self.update(|s| {
             s["status"] = json!("done");
             s["stage"] = json!("done");
+            s["reason"] = json!("");
         })
     }
     fn run(&mut self) -> Result<()> {
@@ -4154,6 +4259,12 @@ impl Batch {
             && (state["redraft_requested_from"].is_string() || state["redraft_active"] == true)
         {
             bail!("原稿のやり直しが未完了の batch は受入できない");
+        }
+        if !discard
+            && Self::interrupted_rebuild(&state)
+            && !Self::rebuild_audit_selection(&state).is_empty()
+        {
+            bail!("監査のやり直しが未完了の batch は受入できない");
         }
         let mut rebuilding: HashSet<String> = array(&state["rebuild_paths"])
             .iter()

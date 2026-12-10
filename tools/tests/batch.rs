@@ -787,6 +787,88 @@ fn pending_rebuild_preserves_original_source_and_supports_accept_redo() {
     }
 }
 #[test]
+fn audit_rebuild_replaces_only_rejected_output_and_resumes() {
+    let f = Fixture::new();
+    f.run("ok", true);
+    let source = fs::read(f.source(FIRST)).unwrap();
+    let other = fs::read(f.artifact(SECOND)).unwrap();
+    write(&f.artifact(FIRST), "監査の不合格版");
+    let audit = f.root.join(format!("progress/{P}/b001.audit.md"));
+    let hold = format!("verdict: hold\ndrop: {}\n", json!([FIRST]));
+    write(&audit, &hold);
+    f.cli(&["run", "p01", "b001", "--rebuild"], "final-fail", false);
+    let rebuild = f.state();
+    assert_eq!(rebuild["rebuild_paths"], json!([FIRST]));
+    assert_eq!(
+        rebuild["completed"]["rebuild1/audit-selection"],
+        json!([FIRST])
+    );
+    assert!(rebuild.get("rebuild_audit_paths").is_none());
+    assert_eq!(f.calls()["build"], 2);
+    assert_eq!(f.calls()["build-review"], 2);
+    assert_eq!(fs::read(f.source(FIRST)).unwrap(), source);
+    assert_eq!(fs::read(f.artifact(SECOND)).unwrap(), other);
+    assert_ne!(read(&f.artifact(FIRST)), "監査の不合格版");
+    let rejected = f.scratch().join("rebuild1/audit-rejected").join(FIRST);
+    assert_eq!(read(&rejected), "監査の不合格版");
+    f.cli(&["accept", "p01", "b001"], "ok", false);
+    f.run("ok", true);
+    assert_eq!(f.state()["status"], "done");
+    assert_eq!(
+        f.state()["rebuild_generation"],
+        rebuild["rebuild_generation"]
+    );
+    assert_eq!(f.calls()["build"], 2);
+    assert_eq!(f.calls()["build-review"], 2);
+    f.cli(&["run", "p01", "b001", "--rebuild"], "ok", true);
+    assert_eq!(f.calls()["build"], 2);
+
+    write(&audit, &hold);
+    f.cli(&["run", "p01", "b001", "--rebuild"], "ok", true);
+    assert_eq!(f.state()["rebuild_generation"], 2);
+    assert_eq!(f.calls()["build"], 3);
+    f.accepted();
+    let manifest = read(&f.root.join(format!("manifests/{P}.tsv")));
+    assert!(manifest.contains(FIRST) && manifest.contains(SECOND));
+}
+
+#[test]
+fn audit_rebuild_checks_drop_scope_and_protects_committed_files() {
+    let f = Fixture::new();
+    f.run("ok", true);
+    let audit = f.root.join(format!("progress/{P}/b001.audit.md"));
+    let output = fs::read(f.artifact(FIRST)).unwrap();
+    write(
+        &audit,
+        format!("verdict: hold\ndrop: {}\n", json!([FIRST, "outside.txt"])),
+    );
+    f.cli(&["run", "p01", "b001", "--rebuild"], "ok", false);
+    assert_eq!(f.calls()["build"], 1);
+    assert_eq!(fs::read(f.artifact(FIRST)).unwrap(), output);
+
+    let f = Fixture::new();
+    f.run("ok", true);
+    let output = fs::read(f.artifact(FIRST)).unwrap();
+    f.git(&["add", "--", &format!("people/{P}/{FIRST}")]);
+    f.git(&["commit", "-m", "Protect committed output"]);
+    write(
+        &f.root.join(format!("progress/{P}/b001.audit.md")),
+        format!("verdict: hold\ndrop: {}\n", json!([FIRST])),
+    );
+    f.cli(&["run", "p01", "b001", "--rebuild"], "ok", false);
+    assert_eq!(f.calls()["build"], 1);
+    assert_eq!(fs::read(f.artifact(FIRST)).unwrap(), output);
+
+    f.git(&["add", "--", &format!("progress/{P}/b001.md")]);
+    f.git(&["commit", "-m", "Accept batch plan"]);
+    write(
+        &f.root.join(format!("progress/{P}/b001.audit.md")),
+        format!("verdict: hold\ndrop: {}\n", json!([SECOND])),
+    );
+    f.cli(&["run", "p01", "b001", "--rebuild"], "ok", true);
+    assert_eq!(f.calls()["build"], 1);
+}
+#[test]
 fn interrupted_rebuild_recovers_selected_paths_after_plan_was_restored() {
     let f = Fixture::new();
     f.run("reject-always", true);
