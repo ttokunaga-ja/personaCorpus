@@ -501,3 +501,20 @@
 - Anjali agrees the check at the 9 Dec review; Emma publishes the procedure on 12 Dec after an 11 Dec read-through. Begin with the December reporting window, whose next cutoff is 1 Jan 2025 00:00 UTC. The actual check remains ahead as of 13 Dec.
 - The duty team saves the previous month's still-open sign-in outages at the UTC cutoff; incoming duty saves early recoveries. Emma matches the entries and verifies the cut with Daniel, who checks both postings, keeps unobserved minutes visible and refers any unresolved crossing to Anjali before circulation.
 - Standalone “January Identity close cover”: 13 Dec 09:44 GMT, Andrew Cartwright → Daniel and Emma, no attachment. Andrew confirms both capture responsibilities are in the duty handover.
+
+## Fairfield normal ticketing tabletop, 17–25 November 2025
+
+- Hannah Cartwright, Daniel Jennings and Claire Hutchinson run the paper exercise on 24 November, 10:00–10:35 GMT. Hannah receives the exercise all-clear from Fairfield Operations at 10:05 UTC. It clears the operating mode and supplies no evidence of individual issue.
+- Hannah's 20 November registers are FTS-DR-20251120-001 (intake) and FTS-DR-20251120-002 (issue evidence). T41 and T42 are North Hall (I41 and I42 appear in reverse order in the issue extract), T43 is Station Road, T44 is Coach Yard, T45 is South Hall and T46 is Riverside.
+- T41–T44 match I41–I44 by printed intake reference. T45's intake slip is untouched in the unstarted tray. T46 has an intake receipt and a torn “prepared” slip without an issue reference or completion line. A matching original issue copy or register entry confirming completion would establish issue.
+- In the old all-six paper walk, T41 reaches the normal issue step at 10:18 UTC, demonstrating one would-be duplicate. The same route exposes all four confirmed issued items to reissue. T46 is an additional unresolved risk. No additional tickets are printed.
+- At 10:23 UTC Hannah sends only T45 to the ordinary queue, keeps the four matched items with closed continuity records and retains T46 in the reconciliation sleeve. The marked handover sheet is FTS-DR-20251124-001. Daniel's workbook is BRT-TI-20251124-001.
+- Standalone mails (GMT): 17 Nov 09:24 “Fairfield return tabletop”, Hannah → Daniel and Claire; 20 Nov 09:08 “Small room speaker on Monday”, Andrew → Daniel.
+- Standalone “Fairfield exercise paper pack”, 20 Nov 11:26 GMT, Hannah → Daniel and Claire, with Fairfield exercise intake receipts.pdf and Fairfield exercise issue copies.pdf attached separately.
+
+## Fairfield wording for a held receipt, 27–28 November 2025
+
+- Wording thread (GMT): (1) 27 Nov 10:06 “Fairfield wording for a held receipt”, Claire → Hannah, Cc Daniel, with Riverside desk wording - draft.txt attached; (2) 27 Nov 14:12 “Re: Fairfield wording for a held receipt”, Hannah → Claire, Cc Daniel, quoting (1) with no new attachment.
+- At 10:30 GMT on 28 November Daniel, Hannah and Claire review the 4/1/1 outcome (BRT-MT-20251128-001). Hannah keeps the original request and owns the update by 14:30 GMT, Claire issues the words to desk staff and Daniel files the evidence. The wording gives a time for news, asks the person not to apply again and leaves the issue outcome open.
+- Standalone “Fairfield return exercise records”, 28 Nov 12:05 GMT, Daniel → Hannah and Claire, with Fairfield return decision record.pdf and Fairfield issue reconciliation.xlsx attached separately.
+- At the 14:30 GMT wording replay, T46 remains unverified and Hannah uses the still-checking reply, giving 16:00 GMT for the next exercise update. The exercise file closes with the ticket state unresolved.

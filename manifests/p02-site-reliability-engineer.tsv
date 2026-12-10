@@ -22,9 +22,11 @@ Desktop/Dual clock label trial.txt	9c2862de71b0e26aaf8bae2618c595efb12e85e5e4cda
 Desktop/Export time quick check.txt	dbf6e463b8104db2fc3bd815f87ab00c2af43f6e8a84030205f3305052de78a0	546	2026-08-19T11:39:00Z
 Desktop/Fairfield desk card - draft.docx	455b3d0bced23f410af134f93a5b57bd3b9dcb085e44c1f20c328b0b6be1c423	39488	2025-09-15T08:08:00Z
 Desktop/Fairfield handover seats.png	b9c43125af25a2df1c9962f3280aad6e323d5fdb825dcfddab43ba67641349ca	133890	2025-03-07T15:16:00Z
+Desktop/Fairfield pairing scratch.csv	77eda8510881d2131223cf5d72bfb418435b3e5e34b3c4839abb44a696bdc869	212	2025-11-24T10:11:00Z
 Desktop/Fairfield receipt box trial.txt	bb8cc03366a1057ad8b141056ff12060855427f811325ed816c3cd917d34ff29	517	2025-03-17T09:34:00Z
 Desktop/Fairfield receipt wording.txt	3bed131c635d73cde4c57e6e3a16bf4fad8214940fc404deb815274c8851fa6b	508	2025-03-04T14:18:00Z
 Desktop/Fairfield release timeline sketch.png	18306e88dfd894a4ba2d3c36dc8b051d35fdbd6e36ced47e802bf80c8e475fbe	57546	2025-02-24T13:18:00Z
+Desktop/Fairfield return routing - draft.md	6abb0c4543ce8fe044bd237a7cda1776ceb26013ba03f170c1796c7cc31e9d57	508	2025-11-18T10:07:00Z
 Desktop/Fairfield role cards - draft.docx	a425ad924b2bbdce92da9fed12ac25c5867d01e3d5362afedd978ad229740d7f	40101	2025-03-10T09:12:00Z
 Desktop/Fare Payments clock trial.png	43be47801f8b84128df0c0fdf8a2b0a4ed0b5e2c3bee10fe1ecdb05e395c15b7	108376	2025-06-16T08:42:00Z
 Desktop/Faregate bridge timeline.txt	fb80abe49f9803679eaacb2664f39367b6cdd254d153ee146ec53849e7ce2bbc	273	2026-07-13T08:15:00Z
@@ -57,6 +59,7 @@ Desktop/June rota swap prep.txt	e59ed16d0fff51f7c01901a1b1c10be6e309525067a8024a
 Desktop/March desk sheet questions.md	4e5df6d58594417f192cbd09da6962e05788ba9f60b0bd430e609465225b3a64	637	2026-03-25T16:08:00Z
 Desktop/March join scratch.txt	d4eb72ecc47423eb1df51cf37ebe556d82866344cc02d27615b7af67b9deb66d	494	2026-03-30T08:22:00Z
 Desktop/November close wording - Draft.txt	8c967b630cccb0407f18be1f2ae7dd6573fc3dbaf8765d1a74568d3afad76ab7	540	2024-12-05T11:38:00Z
+Desktop/Old return queue walk.txt	6c78ffb172fbd0157d6874dc6628eda703457fe26c714dbe7dc5be37dcb1602b	950	2025-11-24T10:21:00Z
 Desktop/Operations readout prompt card.txt	88949727d19678ac0a813becc52db82f0354fa5867b7e87c61ac8b68df73566b	359	2026-08-21T10:07:00Z
 Desktop/Overnight page dedup notes.txt	ab9d6b7f6255dc3b27ab74306d7c96c074f7b2f155baed837e6c33382c5b4fc8	499	2024-04-09T07:54:00Z
 Desktop/Page dedup - five-minute trial.md	a8341e8588f0fe77579d18e25e9bb4455afec8eb70a00d5c46198a42be091f61	1006	2024-04-09T10:43:00Z
@@ -75,6 +78,7 @@ Desktop/Reserve billing notes.txt	cddde69942053cb9202b063fd67742f39b05768e49f7cf
 Desktop/Reserve review prompts.txt	5448af00bec0daa1ab4c3a6134ca35aff16d4322bbe0b9d9e9d125a69be6c80b	348	2025-12-19T09:27:00Z
 Desktop/Review deadline tally - draft.txt	05ee7936347a8a38935916a95f303905f78e93430ed0745f638a5dc391658b75	464	2026-02-23T08:46:00Z
 Desktop/Riderpass training prep.txt	5e674b9098f313ffc4420b34444a4c58ea9ff82c5519dfaea0adba2cef00888b	391	2026-09-15T14:02:00Z
+Desktop/Riverside desk wording - draft.txt	15c586197a70ffa6c02969b41eacf46ec5f33cf2bc1feed112778b08382c236a	587	2025-11-27T09:42:00Z
 Desktop/SVC-17 queue - May option.txt	3a61ad80a2a2b8650d77f044be7da3e2aba408e3a5f72756dd4f0a7ebe6d57d4	495	2026-04-07T07:26:00Z
 Desktop/Saturday prep acknowledgement.txt	e6842d05b64f5c88b94d3f5c3b1b5f325fccbdecd03240759b72977583f77069	391	2025-06-16T09:08:00Z
 Desktop/Shadow read review - Matthew.docx	2e7782d8a1dd447d5ae412c2dd0b855c653c4b310a6d0adc498778841f6f866f	40844	2026-08-20T14:08:00Z
@@ -225,7 +229,11 @@ Documents/Mail/Fairfield - who had the release at 1003.eml	654af0366d1c5b5cfcf83
 Documents/Mail/Fairfield February exercise receipts.eml	189db9001a03ec9b7e4b4e69b020338c790af1268097eee61de1201664b8d066	45488	2025-02-24T11:32:00Z
 Documents/Mail/Fairfield Monday cue and readback.eml	7420829bc85885ff974d3c9ecfc83e52937c7285ce63245d98409d9cc3941958	1173	2025-09-12T10:42:00Z
 Documents/Mail/Fairfield cover for 12 March.eml	4774dadea03ec41b378c3983b034bdda0143ca5c634348f78701de9ee5934e1b	64355	2025-03-05T10:26:00Z
+Documents/Mail/Fairfield exercise paper pack.eml	16804dd9382efd303fbf9c974ac2ca4a8fadff6e5d2890c0dfbfb6c3391f6e7f	84327	2025-11-20T11:26:00Z
 Documents/Mail/Fairfield relief readback decision.eml	1d8ee5eabb0a6235c5081eee1976c47d31ddabeecc028865eb8e46cd8bb7c5db	51919	2025-03-18T13:12:00Z
+Documents/Mail/Fairfield return exercise records.eml	a0aab2059c8a485eaff319fb5b854793f9403b78b5fad78980127b55765bddfe	60522	2025-11-28T12:05:00Z
+Documents/Mail/Fairfield return tabletop.eml	e13cfe86876c1c93d181f67f0016d2f8a9db807f7b5c1a28b4768393b2655275	1182	2025-11-17T09:24:00Z
+Documents/Mail/Fairfield wording for a held receipt.eml	feff9224a4794ba88d76701823e4dc6a3353baab53e3b0a2bd9f38ebfa4cac04	2094	2025-11-27T10:06:00Z
 Documents/Mail/Fare Payments closeout from the next change.eml	a1f6eb213bd1b655595a99f9265b5870f5bc7a5156ecaf4de46587c60f17a7cf	4388	2025-07-09T14:37:00Z
 Documents/Mail/Fare Payments handover readback.eml	4bec5ab39dd25daf758c7a88f4a66b8bd7dd6ef96d8ba487e606e5cc6d4544f1	919	2026-08-28T14:06:00Z
 Documents/Mail/Fare Payments peak forecast for 28 April.eml	2cdb05ce1ce3584bedeb083edba3a1d0f20a2bd40842528c1ec46b741dd9567f	82051	2025-04-25T13:18:00Z
@@ -269,6 +277,7 @@ Documents/Mail/Re Can you take the 19 July weekend.eml	e439a02723d9a49b7905bc4ce
 Documents/Mail/Re Clock change weekend cover.eml	a6c30f765f12b08ec0fcd15391a16ec27168b6ed8b4a53d55fef485b00b02fc9	1750	2026-03-19T11:06:00Z
 Documents/Mail/Re Fairfield - who had the release at 1003.eml	bd1741e4ff037f51641617f8040a2db7d07f75af5494c55bbe87894591f7a71a	2633	2025-02-24T12:48:00Z
 Documents/Mail/Re Fairfield cover for 12 March.eml	2525023ed1bfadde4bea2a5411545f384f29f42255ff97a25c2a958153c234c9	57811	2025-03-10T13:48:00Z
+Documents/Mail/Re Fairfield wording for a held receipt.eml	975a9e8df7ac7fd1d9a95e42cbd1729c3e9f9c6fee3d2755b7f96770d2f8b72e	1753	2025-11-27T14:12:00Z
 Documents/Mail/Re Fare Payments peak forecast for 28 April - Daniel.eml	e05432bda300eb804dcd3f27804e81062a75bf39a22119663d40ae053746258f	1885	2025-04-25T14:06:00Z
 Documents/Mail/Re Fare Payments peak forecast for 28 April - Louise.eml	51e488254a104fb857f6bc04be9de6c461d11a99e27ca1edd84ca084b63592b7	1209	2025-04-28T08:12:00Z
 Documents/Mail/Re Faregate checkout initial estimate.eml	438b37a9b22d89e9a2b9701875c3a4fbf4891153645d03790193a4a7de46785c	1752	2026-07-13T09:10:00Z
@@ -434,6 +443,7 @@ Documents/Personal-admin/Westbury hotel charge check.txt	7b765279ffbe84923cef8ec
 Documents/Personal-admin/Westbury hotel duplicate check.txt	f0df4178fa222b6d3ac7e653ec00e032073329cbc743ae64c44c3783a3974cb2	532	2026-09-23T10:29:00Z
 Documents/Reading-notes/Archive clock rounding.md	b9ff5028725a367759a2ccbbac03e699785d781f5dfb2fdd20a6484543cb6fa4	499	2024-09-05T10:47:00Z
 Documents/Reading-notes/Archived display evidence.md	5434716731974e43805b5f7ef50aaf7dd0828729c09d8ab4eff289b45288ad6f	1014	2026-08-24T09:16:00Z
+Documents/Reading-notes/Authority and ticket evidence.md	d4aa6fcbecdb00d6ed10e37ef479b6222a0ba9c2168565b6294de65be251627d	1444	2025-11-25T12:14:00Z
 Documents/Reading-notes/Bristol deadline calendar.md	84a4961703f4381f14294b62af8a57b006e7b4a8fbc95f7b20fbc68e140366fd	929	2026-05-20T09:08:00Z
 Documents/Reading-notes/Capture interval and recovery point.md	c3ba441de52da8af2c86a9b6c3e4754fbe0ccbf2eb08a34646685ed759a5047f	1382	2024-09-13T10:24:00Z
 Documents/Reading-notes/Clock change filing note.md	869e1753c5ab327f23347029d6ecf84ec12e9090e7d9f73b199a0e462cc26b08	818	2026-03-31T08:28:00Z
@@ -560,7 +570,9 @@ Documents/Shared-drive/Bristol kitchen shelves.html	eed99cfdceada69991a3cbea9741
 Documents/Shared-drive/Fairfield February review.pdf	62af360a64794dc62c606d9ffab934fc776501c835719e4dced5d5caf8cedb65	33237	2025-02-24T15:47:00Z
 Documents/Shared-drive/Fairfield March relief review.pdf	ee7889147b9770211797cd0b77bca6b2f3ab343b9ba070a016297712cc94cc81	36719	2025-03-18T12:26:00Z
 Documents/Shared-drive/Fairfield September readout.pdf	fab0bdce6a94496f8c7efddfd9ef80132147f2914a7b4f3e590daa85d3cfbd11	37163	2025-09-15T13:49:00Z
+Documents/Shared-drive/Fairfield held receipt replies.html	7ccb643aef59b771b7076de6834799aa792662f115460859e5241d1ae65cba02	1306	2025-11-28T11:44:00Z
 Documents/Shared-drive/Fairfield relief note for Support.html	9289fe2d17066b11a217c94042eb32633ea0582b43ce426313ac7e2ab4ca39b4	1562	2025-03-21T10:18:00Z
+Documents/Shared-drive/Fairfield return decision record.pdf	4c95a2af0a3e8d91ec63f73979d7538f014a75b030aaf85edc82cc2e97eda5b0	34115	2025-11-28T11:31:00Z
 Documents/Shared-drive/Fairfield switch card issue notice.html	032063affb5d70b5bfdd4fa5f263a4cc6d407e34434c495bb9d1a786832fc8b4	1071	2025-09-15T15:22:00Z
 Documents/Shared-drive/Fare Payments Saturday duty.html	6528ea504f83cbc7540ae1ef9f659371f62075237c9f7ae6fdb18c198e0891c2	1470	2025-06-18T13:04:00Z
 Documents/Shared-drive/Fare Payments closeout entry examples.html	8d751a81eccd7611cac12377a0b4c1201168a60f211f545c69358f7277f8dbf3	3801	2025-09-03T13:36:00Z
@@ -613,6 +625,18 @@ Documents/Ticket-office-continuity/2025-09-15/Fairfield release timing compariso
 Documents/Ticket-office-continuity/2025-09-15/Fairfield repeat - card decision.docx	6ae82da804b2bad2635d3bddb8e586da91247197567eff53bed4da143dae4320	40581	2025-09-15T13:34:00Z
 Documents/Ticket-office-continuity/2025-09-15/Fairfield repeat run sheet.md	f3d6bde4170a21be2bdf5c4b53b2847e8e666038a942d6c3926ba611b0856ba4	1627	2025-09-12T13:06:00Z
 Documents/Ticket-office-continuity/2025-09-15/Hannah's marks on the desk card.pdf	9191a206c227d3ffbddbf3a22398fd57204d5e2d3d62c14dd26032f014be1ba6	89208	2025-09-15T08:37:00Z
+Documents/Ticket-office-continuity/2025-11-24/Fairfield exercise file index.md	eadc2f9e6e0b87b5e4be25c07ba31f72195aac7112d62b385e545b98201a5584	2254	2025-11-28T16:24:00Z
+Documents/Ticket-office-continuity/2025-11-24/Fairfield handover sheet.pdf	901c71e7e53494e6e37c81e2aec880f875d9545959bc92b62d62f6233d3fb8a7	169193	2025-11-24T10:42:00Z
+Documents/Ticket-office-continuity/2025-11-24/Fairfield issue reconciliation.xlsx	d54e5323f41030eff3ed3df51b7707438fcccea7608a834fee8b142891d4b8dd	8715	2025-11-24T10:19:00Z
+Documents/Ticket-office-continuity/2025-11-24/Fairfield return debrief.pptx	ae1cc5c94f9874c61b1f9cbb07996783d107be4cd8d6b4d75f70ea5940ce903b	35553	2025-11-26T10:47:00Z
+Documents/Ticket-office-continuity/2025-11-24/Fairfield return routing.md	12d4ed3391405ac75cf7a5f3833627218a0d969b86484fb5c6529034c1ce6d35	1967	2025-11-25T09:36:00Z
+Documents/Ticket-office-continuity/2025-11-24/Fairfield return run sheet.md	ed7664a8a51d20b911463c0c9aaf37521a4e983c5a702b389517d3ac7089f756	1261	2025-11-17T15:38:00Z
+Documents/Ticket-office-continuity/2025-11-24/Normal desk transfer log.csv	c46933aa90bf95381996dfa9a0c88b81050a2250071d839407cab0783d6815d2	417	2025-11-24T10:26:00Z
+Documents/Ticket-office-continuity/2025-11-24/Observer comparison notes.md	3842efe303c79c2b3b3ab9f934e38937e148a6799ef31cd7e3ce4c72259bc196	1528	2025-11-21T14:36:00Z
+Documents/Ticket-office-continuity/2025-11-24/Operations all-clear record.txt	c212e7d929632f43b6ccca00cf8d9fffe63dba8ecb8e65a99a7c4ca32bc26bdd	610	2025-11-24T10:06:00Z
+Documents/Ticket-office-continuity/2025-11-24/Riverside follow-up handback.txt	0c13c73da4d379a50d3c9fbaa1df4ad60d98863801948eff99cce937f9224600	553	2025-11-28T14:37:00Z
+Documents/Ticket-office-continuity/2025-11-24/Riverside source check.md	e149029292180cd50fa2717796c9ccbcd00db06fae43ac9803e3533cd7a6af2e	912	2025-11-24T11:18:00Z
+Documents/Ticket-office-continuity/2025-11-24/Riverside wording decisions.docx	fd91f7104fb30b8ffee70e8aec211f4012f31e1016908363a95e3e39bf06ec6c	40404	2025-11-28T11:12:00Z
 Documents/Ticket-office-continuity/Fairfield staffed desk switch card.docx	bc268c30405939b8f533a189547c48268ba93702c65783c70bcd6feb0c9faf26	39707	2025-09-15T14:16:00Z
 Documents/Ticket-office-continuity/Fairfield staffed desk switch card.pdf	389274987d5083a508a281afc217c2b9fcf4b295adc5c80e7d8e4bc926606ca9	30162	2025-09-15T14:34:00Z
 Downloads/2024-08-19_Archive timestamps.csv	f9ab3a1624dd723c9ac15da035ff14e69b638330834cc8d58d882ec95a243d60	475	2024-08-19T10:33:00Z
@@ -626,6 +650,8 @@ Downloads/August allocated peak capacity.csv	1ad3277d6465012aca692a0b858f493e49c
 Downloads/August rehearsal hold points.csv	08471a58b2c0b6cbbbfa1565cdca713fdd5b62a45d10c761d5ed8cbb19c2b7ef	388	2026-08-17T15:05:00Z
 Downloads/Fairfield March shift extract.pdf	50cd13f48ec7f3fa061ef63c9523af427d221682d5ef6a9a5f02e4b583722b14	45968	2025-03-05T10:08:00Z
 Downloads/Fairfield desk receipt record.pdf	3dc3a7d2cf1b8af2f4dbf778d1c6f78f88275cf464fc09abf16849069642c974	32322	2025-02-24T11:18:00Z
+Downloads/Fairfield exercise intake receipts.pdf	590673fd09743a0a7a38d6541e204cba6cdfb523279e6e3a35ef29b31857bf59	28934	2025-11-20T11:05:00Z
+Downloads/Fairfield exercise issue copies.pdf	b23d3d8782be14d0b55f8e19c47b2bdf294169619f4c0672a91767c15f9c70b7	31607	2025-11-20T11:09:00Z
 Downloads/Fare Payments Q4 2024 availability.csv	acb26b208b44277b943952f76347dc66177d7022f27ea5b90d56643a05c40721	392	2025-01-14T09:02:00Z
 Downloads/Faregate indications by disposition.csv	7cb1700fa90b7424c885f6f7c718f347235dee798c6b665fde34b2b474d7d035	197	2026-07-13T10:12:00Z
 Downloads/Henmere House guest folio.pdf	061b26a9dafde807a7e511b3a39583d97d102437bf690c5a5983c51ab6d63776	34415	2026-09-23T08:04:00Z
@@ -661,6 +687,7 @@ Pictures/Reliability-charts/CHG-4368 evidence timeline.png	ea4947f24adadb61fe4ec
 Pictures/Reliability-charts/Fairfield receipt record sequence.png	20b88a3f609033b9c5a8aed7910668ba672037c3701ce88abc28d470a7a67fd8	104040	2025-03-19T13:52:00Z
 Pictures/Reliability-charts/Fairfield release and readback flow.png	b2f3669ff0d02c5f887fec41f22600c91ea8e1403545ff45d7721965e2a87844	77810	2025-09-12T14:02:00Z
 Pictures/Reliability-charts/Fairfield repeat readback times.png	84c76b25b6869049693d9bfd101aaeec8da499c8d67c1c44b091a4d15e418aa7	74386	2025-09-15T10:21:00Z
+Pictures/Reliability-charts/Fairfield return queue overlap.png	8538f14bbca7533a6e72bb1f5ce79b3bdf1a1cc30cd8c9de25f755292a10e496	92656	2025-11-24T13:25:00Z
 Pictures/Reliability-charts/Fare Payments June budget.png	e6c380fc8892c58d69deae584d193c9a8b9ea346634c25caa8c78ef8d2c386c6	85206	2026-06-02T08:41:00Z
 Pictures/Reliability-charts/Fare Payments June weekend demand.png	e94cf7c21f30d281b0aadd8355066739eece39d4c4d86c5c6091d0804f7a893c	200451	2025-06-16T10:34:00Z
 Pictures/Reliability-charts/Fare Payments Q4 downtime breakdown.png	88f8448dedef1976f29a0568a5a6d3ddfef2ecb6cec187c0ffc5c12a790f8854	71824	2025-01-14T09:38:00Z

@@ -11,6 +11,7 @@
 | Night duty handover | BRT Reliability Engineering。引継ぎ担当者が当番枠、未解決の通知、送付先と受領確認を記録。旧票 BRT-NH-20240408-001 は Andrew Cartwright が Daniel の当番について作成 | `brt-night-handover.docx` | A4 縦、表紙なし。共通の青と橙、当番枠・未解決事項・連絡の三節 |
 | Change decision | BRT Operations。Anjali が通常変更の凍結・延期・限定再開の判断、根拠、次回確認の条件を記録。承認記録はこの型で編集して PDF にできる | `brt-change-decision.docx` | A4 縦、独立表紙なし。冒頭が判断欄。フッタは Operations • Internal |
 | Change queue | BRT Reliability Engineering。Matthew が変更待ちの案ごとに、机上確認の扱い、本番日程、根拠の担当と次に確かめることを記録 | `brt-change-queue.xlsx` | A4 横。段形マーク、橙罫、青地白字の繰返し見出し。案名の手前に右寄せの行番号 |
+| Ticket issue reconciliation | BRT Reliability Engineering。Daniel が受付控えと発券控えを照合し、発券状態と引渡し先を分けて記録 | `brt-ticket-issue-reconciliation.xlsx` | A4 横。段形マーク、橙罫、青地白字の繰返し見出し。照合の根拠と引渡し先は折返し |
 | Identity access and recipients | BRT Reliability Engineering。Daniel が Passenger Identity 演習の操作権限と、交代前後の承認控えの受領者を照合 | `brt-identity-access-review.xlsx` | A4 横。段形マーク、橙罫、青地白字の繰返し見出し。操作の観察結果と控えの配送結果を別行で表示 |
 | Monthly error budget | BRT Reliability Engineering。Daniel が UTC 窓ごとの対象件数・消費量を照合し、月初来の残率を計算 | `brt-error-budget.xlsx` | A4 横。青地白抜きの見出し、橙のブランド罫線、青い上罫線の集計行 |
 | Peak capacity comparison | BRT Reliability Engineering。Daniel が混雑時間帯の同一基準需要に対し、旧上限と承認後の上限を比較 | `brt-capacity-comparison.xlsx` | A4 横。エラーバジェットと共通の段形マークと青・橙。需要・上限・符号付き差分を小数 2 桁で横に並べる |
@@ -111,6 +112,12 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 2. 6 行目が列見出し。7 行目から 1 案につき 1 行を作り、A に行番号を整数で入れて `BRT Count`、B:F に順に案名、机上確認の扱い、本番日程の扱い、根拠の担当者、次の確認内容を入れて `BRT Text` を適用する。A は右寄せ、B:F は左寄せで、どちらもインデント 1 を保つ。明細行は 40 pt を目安に折返しに合わせる。SVC-17 の再審査後の記録では Receipt resend link のみ机上確認を認め、本番日程は 4 案とも保留と記す。
 3. 原稿に集計がある場合は最終明細の直後に追加する。A:B を結合して A に集計名、C に `=COUNT(A7:A<最終明細行>)` で案数、D:F を結合して D に集計に対応する判断を入れる。A と D は `BRT Total Text`、C は `BRT Total Count`、結合後に B・E・F の上罫線も A とそろえる。原稿の注記は次行で A:F を結合して `BRT Note` を適用し、行高を調整する。
 4. 印刷範囲は A1 から F 列の最終使用行まで。A4 横、横 1 ページ・縦自動、1〜6 行を各ページに繰り返す。最終明細と集計・注記が離れる場合は、2 行で収まる明細の行高を 34 pt に詰めるか、改ページ位置を調整する。集計式は `bin/recalc` で再計算し、`bin/render` で番号全文、先頭の数値と案名の間隔、続頁の見出しとフッタ、最終行の折返しを確認する。
+
+### Ticket issue reconciliation
+
+- `Reconciliation` の B3 に台帳の管理番号 `BRT-TI-YYYYMMDD-連番3桁`、E3 に作成者、B4 に発行日の Excel 日付値、E4 に演習名と照合時点（UTC）を入れる。管理欄は結合セルの左上に入力する。
+- 7 行目から受付単位で A:F に受付参照、窓口、受付の根拠、発券の根拠、発券状態、引渡し先を入れ、`BRT Text` を適用する。状態は `Issued`、`Unstarted`、`Unverified`。発券控えに該当がないときも、未着手を確認した根拠と未確認の理由を区別する。
+- 最終明細の後に、3 状態をそれぞれ E 列の実明細範囲に対する `COUNTIF` で数え、総件数は A 列の `COUNTA` で確認する。集計は A:B を結合して `BRT Total Text`、C に `BRT Total Count`、注記は A:F を結合して `BRT Note` を使う。旧経路の重複候補と未確認の受付は別に示す。行高は折返しに合わせ、印刷範囲は A1:F の最終使用行までとする。A4 横、横 1 頁・縦自動で 1〜6 行を繰り返し、再計算後に全頁を確かめる。
 
 ### Post-incident report deadlines
 
@@ -300,6 +307,7 @@ Fairfield の勤務前説明では、表紙に対象と管理欄、本文に演�
 - `FairfieldReceipts` に `連絡順 & 窓口名 & 受領時刻（UTC） & 受領記録または例外 \\` を入れる。番号列は右寄せ、窓口名との間隔は 6 mm。明細は確認した窓口分だけ作り、見出しは改ページ後も繰り返す。時刻は発信・着信・受領のうち記録が実際に表すものを照合し、判明していない受領時刻は未確認と示す。
 - 表全体の注記を付ける場合は最終明細を `\\*` で閉じ、次行に `\FairfieldReceiptNote{注記}` を入れる。最終明細と注記は同じページに載る。初回の 7 分の遅れと再演習の最終窓口までの所要 2 分は別の指標として記す。組版と確認は上記の `TEXINPUTS`・`bin/tex`・`bin/render` を使う。
 - 交代の机上確認では、`\FairfieldSection` で `Receipt at the desk` と `Handover readback` を作る。最初の節に窓口への到着時刻と到着時の担当、次の節に発信役へ復唱した時刻と受領者を別々に記す。書込みを受ける票は原稿にある記入項目だけを印字し、その項目に十分な余白を取って原紙を組む。手書きの内容は原稿に従って imagegen で原紙に加え、`bin/scan` に通す。印字部分と書込みの両方が読めることを画像で照合する。
+- 発券復帰の演習用控えと引渡し票には同じ `\FairfieldReceipt` の管理欄、切符マーク、配色、フッタを使う。表は用途ごとの原稿の列名で組む。受付控えは受付参照・窓口・受付 UTC、発券控えは受付参照・発券控え番号・根拠、引渡し票は受付参照と窓口の印字に加え、状態・処置・時刻を手で書く余白を確保する。上部の復帰許可欄と明細の発券根拠欄を分け、書込み前の紙は作業フォルダに置く。
 
 ### Fairfield の勤務交代抜粋
 
