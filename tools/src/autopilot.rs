@@ -1149,15 +1149,33 @@ impl Pilot {
         let mut log = csv::ReaderBuilder::new()
             .delimiter(b'\t')
             .has_headers(false)
+            .flexible(true)
             .from_path(path)?;
         for row in log.records() {
             let row = row?;
-            if row.get(2) != Some(persona) {
+            // A full disk can truncate the detail of a global error before its newline.
+            // In that case replay the following complete event, including a batch action.
+            let fields: Vec<_> = row.iter().collect();
+            let (event, owner, batch, detail) = match fields.as_slice() {
+                [_, event, owner, batch, detail] => (*event, *owner, *batch, *detail),
+                [_, "error", "", "", joined, event, owner, batch, detail]
+                    if joined.char_indices().any(|(i, _)| {
+                        chrono::DateTime::parse_from_rfc3339(&joined[i..]).is_ok()
+                    }) =>
+                {
+                    (*event, *owner, *batch, *detail)
+                }
+                _ => bail!(
+                    "運転ログの {} 行目の列が不正",
+                    row.position().unwrap().line()
+                ),
+            };
+            if owner != persona {
                 continue;
             }
-            let entry = (row.get(1).unwrap_or(""), row.get(3).unwrap_or(""));
+            let entry = (event, batch);
             if entry == launch {
-                matching_job = row.get(4) == Some(job);
+                matching_job = detail == job;
                 acted = false;
             } else if matching_job && entry == action {
                 acted = true;

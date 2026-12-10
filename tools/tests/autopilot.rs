@@ -1373,6 +1373,13 @@ fn rebuild_after_audit_requires_a_new_audit() {
         .append(true)
         .open(f.r.join("scratch/autopilot/log.tsv"))
         .unwrap();
+    // A partial global error was followed by a usage-stop on the same line.
+    writeln!(
+        log,
+        "2026-11-18T23:00:00Z\terror\t\t\tstatus interrupted2026-11-19T01:00:00Z\tusage-stop\t\t\t解除"
+    )
+    .unwrap();
+    write!(log, "2026-11-19T01:00:59Z\terror\t\t\tpartial status").unwrap();
     writeln!(
         log,
         "2026-11-19T01:01:00Z\tresume\tp01-test\tb001\t--rebuild"
