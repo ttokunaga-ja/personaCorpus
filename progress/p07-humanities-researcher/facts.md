@@ -324,3 +324,25 @@
 - 読解会① 2025-08-06 14:08 BST、Judith → Susan Atkinson <susan@langley-history.example>、件名「Ledger notes for Thursday」。EVD-001 の v0.1 の DOCX を添付。
 - 読解会② 2025-08-07 14:24 BST、Susan → Judith、件名「Re: Ledger notes for Thursday」。①を引用し、コメント入り v0.1a の DOCX を添付。
 - 索引回覧 2025-08-21 14:06 BST、Judith → Susan、件名「Reader index and line register」。新規メールで内部索引 PDF と54行の所在表 CSV を2点別添。
+
+## 箱14の委員会書簡と第5章の4議題
+
+- 2025年9月、Camille は閲覧用の紙複写 CR/14/B f.217 と ff.222–226 の6葉12面を5日に発送。Judith は9日に York で受領し、10日に各葉を表・裏の順で保存。先に読んだ ff.198–199 は1868年10月の木曜開室試行の典拠。
+- 木曜延長案。1868-10-27、会の書記 → 委員長。f.217r 3–6行「Je vous prie de faire circuler la proposition […] avant de la mettre aux voix」。木曜20時までの試行を11月も続ける案の回付依頼。
+- f.217v は委員長への外宛書き、折り山、受取側の横書き「Reçu le 28 octobre. À faire passer aux membres.」。10月28日は受領日。委員への配布の指示までが確認でき、配布の完了と決定日は未確認。
+- 返却控え。1868-11-03、貸出係 → 委員会（f.222r 3–6行、遅れて返った本の控えを棚に戻してから1週間残す提案）。f.222v の書記の議題名は「Billets de retour」。
+- f.223r 3–7行、1868-11-07、委員長 → 貸出係。「Le comité a décidé, dans sa séance du 6 novembre」による決定日は11月6日。1週間保存を翌週から適用。貸出係の受取は f.223v の11月9日。
+- 灯の保護枠。1868-12-01、当番 → 委員会（f.224r 3–6行、机上灯2台に提案）。f.224v「Au trésorier pour avis」は意見照会の取次ぎ。
+- f.225r 3–7行、1868-12-05、委員長 → 会計係。「Le comité a arrêté, dans sa séance du 4 décembre」により12月4日に入口側の1台だけを承認。f.225v の12月7日は受取で、見積を先に取る追記がある。購入の実績は未確認。
+- 招待客別紙。1868-12-08、土曜当番 → 委員会（f.226r 3–6行）。f.226v は外宛書きと折り跡。提案以降の返書・決定日・実施は未確認。
+- 9月11日10:00–11:45 BST、Judith と Julie が資料室の長机で宛先・裏書・仏文を照合。初稿が木曜1件で取り違えた採決を回付依頼へ訂正。18日10:15–11:00 BST、Judith と Susan が6葉を目録と照合。
+- 第5章作業抜粋 LHT-20250910-CHP-001。10日の v0.1 は木曜の採決を誤記（決定日なし）、11日の v0.2 は Julie の校閲コメント入り、22日の v0.3 は Judith が v0.1 から起こした訂正版。23日の回覧PDFは22日の文書日付と v0.3 を継承。
+- 25日14:00–14:45 BST、Judith と Roger は、4件中、決定日を1868年11月6日（返却控え）と12月4日（保護枠）に限ると確認。木曜は回付依頼、招待客別紙は提案段階。
+
+## 箱14の複写手配と第5章作業抜粋の回覧
+
+- 複写① 2025-09-02 10:32 BST（11:32 CEST）、Judith → Camille Laurent、件名「Faces à copier au carton 14」。6葉両面の紙複写を新規依頼。添付なし。
+- 複写② 2025-09-04 09:46 BST（10:46 CEST）、Camille → Judith、件名「Re: Faces à copier au carton 14」。①を引用して紙便の発送予定を回答。添付なし。
+- 読み合わせ① 2025-09-10 15:40 BST、Judith → Julie、件名「Four committee letters」。Committee letters - Working extract.docx（v0.1）を添付。
+- 読み合わせ② 2025-09-11 14:23 BST、Julie → Judith、件名「Re: Four committee letters」。①を引用し、Committee letters - Julie marks.docx（v0.2）を添付。
+- 2025-09-24 09:19 BST、Judith → Roger Hewitt、件名「Chapter 5 committee papers」。Committee agenda - Source notes.pdf（LHT-20250923-PAP-001 v1.0）と Committee agenda concordance.csv を別々に添付。章稿 v0.3 のPDFは25日に机上で開く。
