@@ -145,6 +145,28 @@
 - 「JDH two destinations to check」①09-11 10:16 Michelle → Janet・Caleb・Nora、Cc Divya（例外表XLSXを実添付）、②09-24 10:18 Janet → Michelle・Divya、Cc Caleb・Nora（Re:、①の照会を引用、`JDH billing callback check.csv`を実添付）。
 - 09-28 13:12 Michelle → Janet・Caleb、Cc Divya「JDH September approval packet」は独立、`JDH release review.pdf`と`2026-09-25_Approval queue.xlsx`を別々に実添付。
 
+## 8月の実施明細と予約控えの突合
+
+- 時刻は2026年のDenver（MDT）。集計期間は08-01〜08-31、期首60.00 h。既存業務の遠隔支援のみで、追加40席の名簿・切替作業や9月の現場練習、5〜7月延長の実績は別扱い。
+- Darren Vasquezは `darren@halstead-branch.example`、Morgan Haleは `morgan@jdh-route.example`、Renee Bentonは既存の折返し受付担当。
+- Contact orientationの2件は、JDH-3811（08-05 09:00、予定1.50 h／実施1.25 h、Morganの配車窓口）とJDH-3812（08-07 10:00、1.25 h／1.25 h、Reneeの折返し受付）。
+- Remote rehearsal supportは、JDH-3813（08-19 10:00予定を同じ予約番号で08-20 10:00へ変更、2.00 h／1.50 h、Morganの既存配車の代行練習）とJDH-3815（08-24 14:00、2.00 h／1.75 h、Reneeの既存受付の引継ぎ練習）。
+- JDH-3814は08-25 14:00の既存配車の遠隔練習予備枠1.50 h。08-21 14:18のJanetの連絡で取消、代替なし・実施0.00 h。Janetの控えは取消を残すが、Darrenの実施CSVには行を入れない。
+- Post-launch reviewは既存稼働分のJDH-3816（08-26 09:30、1.25 h／1.00 h、Morganと引継ぎ照会を確認）とJDH-3817（08-28 11:00、1.50 h／1.25 h、Reneeと折返しの滞留を確認）。
+- 08-31時点のJanetの予約控えは7予約・11.00 h。うち6件の有効枠9.50 hに対し、Darrenの確定実施6件は8.00 h。実施は用途順2.50／3.25／2.25 h。差3.00 hは取消1.50 h＋実施済み枠の未使用1.50 h。
+- 09-02のMichelleの試算は日付の完全一致でJDH-3813の1.50 hを拾えず一致分6.50 h。差異は未配賦として残し、09-03 10:00にJanet・Darren・Michelleが同一番号と実施日で6件を確定。繰越52.00 h（208四半時間単位）。
+- 「JDH August 25 practice hold」①08-21 14:18 Janet → Darren、Cc Michelle（取消）→②同日14:44 Darren → Janet、Cc Michelle「Re: JDH August 25 practice hold」（①を引用、受付確認）。両通とも添付なし。
+- 独立メール 08-05 11:04 Darren → Morgan、Cc Michelle「JDH dispatch desk orientation notes」（`JDH dispatch desk orientation.pdf`を実添付）。
+- 独立メール 09-01 08:42 Janet → Darren・Michelle「JDH August booking copies」（`JDH August booking register.docx`を実添付）。同日10:18 Darren → Janet、Cc Michelle「JDH August delivered hours detail」（`JDH August delivered hours.csv`を実添付）。
+- 09-03の差異説明 HBC-JDH-20260903-BRF-02 v1.0 はPPTXと投影内容だけのPDFで同版。既存の夜間現場練習説明BRF-01とは別。
+
+## 8月の確定明細と9月の残高照会
+
+- 購買向け確定明細 HBC-JDH-20260904-ADP-01 v1.0 はWordとPDFで同版。別添残高表は HBC-JDH-20260904-ADP-02 v1.0。支援条件の引用番号は HBC-JDH-20260716-SVC-01 v1.0。
+- 「JDH August support statement」①09-04 10:32 Darren → Janet、Cc Michelle（`JDH August support statement.pdf` と `2026-09-04_August support balance.xlsx` を実添付）→②09-04 13:36 Janet → Darren、Cc Michelle「Re: JDH August support statement」（①を引用、受領、新規添付なし）。
+- 「JDH September shared support balance」①09-09 09:26 Janet → Darren、Cc Michelle（仮に遠隔練習1.25 hを取った場合の残高を照会）→②同日11:08 Darren → Janet、Cc Michelle「Re: JDH September shared support balance」（①を引用、添付なし）。
+- 9月照会の基準は8月末52.00 h。1.25 hを仮予約しても52.00 hで、全量実施した場合だけ50.75 hになる例。照会段階で予約や控除は記帳しない。09-16にDarrenとMichelleは、次回控えに取消状態・変更前予約日・実施日を残す手順を確認。
+
 # Aldridge Service Group
 
 時刻は Denver 現地時刻（America/Denver。2024-11-03の切替前は MDT、切替後は MST）。Ahmed Farouk は Aldridge Service Group の事業企画責任者（`ahmed@aldridge-service.example`）。Halstead の Allison Kim、Marisol Torres、Jonathan Salgado はそれぞれ `allison`、`marisol`、`jonathan` @ `halstead-branch.example`。

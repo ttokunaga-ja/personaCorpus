@@ -357,9 +357,9 @@ p12-support-success-lead	b019	2026-12-10	32	6	1	1	0	accepted	28559.58
 p09-ux-researcher	b018	2026-12-10	33	4	3	1	1	accepted	22823.22
 p20-investigative-journalist	b017	2026-12-10	29	1	7	2	0	done	6956.44
 p02-site-reliability-engineer	b021	2026-12-10	28	2	4	1	0	accepted	5584.34
-p11-account-executive	b022	2026-12-10	27	3	11	0	0	done	8130.24
+p11-account-executive	b022	2026-12-10	27	3	11	0	0	accepted	8130.24
 p01-software-engineer	b021	2026-12-10	32	7	4	3	0	done	10396.07
-p04-ml-research-engineer	b018	2026-12-10	24	3	2	2	0	done	12941.35
+p04-ml-research-engineer	b018	2026-12-10	24	3	2	2	0	done	13491.48
 p15-recruiter-people-ops	b019	2026-12-10	34	1	5	0	0	accepted	7520.02
 p14-finance-controller	b022	2026-12-10	31	8	9	3	0	done	11141.45
 p13-corporate-privacy-counsel	b021	2026-12-10	39	13	3	10	0	done	9980.12
@@ -369,6 +369,7 @@ p08-product-manager	b018	2026-12-10	30	4	8	3	0	done	6594.48
 p03-security-grc-analyst	b018	2026-12-10	34	12	3	2	0	accepted	7561.91
 p16-clinical-researcher	b021	2026-12-10	27	3	8	2	0	done	8845.71
 p09-ux-researcher	b019	2026-12-10	34	4	5	4	0	done	7493.70
-p12-support-success-lead	b020	2026-12-10	33	7	4	1	0	done	8380.33
+p12-support-success-lead	b020	2026-12-10	33	7	4	1	0	done	8714.95
 p10-management-consultant	b017	2026-12-10	35	5	8	5	0	done	8275.74
 p17-construction-project-manager	b017	2026-12-10	34	6	8	6	0	done	8683.60
+p02-site-reliability-engineer	b022	2026-12-10	30	3	2	4	0	done	5436.77
