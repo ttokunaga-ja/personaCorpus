@@ -358,11 +358,11 @@ p09-ux-researcher	b018	2026-12-10	33	4	3	1	1	accepted	22823.22
 p20-investigative-journalist	b017	2026-12-10	29	1	7	3	0	done	26102.91
 p02-site-reliability-engineer	b021	2026-12-10	28	2	4	1	0	accepted	5584.34
 p11-account-executive	b022	2026-12-10	27	3	11	0	0	accepted	8130.24
-p01-software-engineer	b021	2026-12-10	32	7	4	4	0	done	20237.99
+p01-software-engineer	b021	2026-12-10	32	7	4	4	0	done	22776.14
 p04-ml-research-engineer	b018	2026-12-10	24	3	2	3	0	done	20849.57
 p15-recruiter-people-ops	b019	2026-12-10	34	1	5	0	0	accepted	7520.02
 p14-finance-controller	b022	2026-12-10	31	8	9	0	0	accepted	22904.83
-p13-corporate-privacy-counsel	b021	2026-12-10	39	13	3	10	0	done	19628.58
+p13-corporate-privacy-counsel	b021	2026-12-10	39	13	3	6	0	done	24593.61
 p05-bi-data-analyst	b017	2026-12-10	36	10	3	1	0	done	23144.39
 p06-life-science-researcher	b019	2026-12-10	24	7	6	1	0	accepted	16104.40
 p08-product-manager	b018	2026-12-10	30	4	8	0	0	accepted	13948.08
@@ -370,8 +370,8 @@ p03-security-grc-analyst	b018	2026-12-10	34	12	3	2	0	accepted	7561.91
 p16-clinical-researcher	b021	2026-12-10	27	3	8	2	0	accepted	18131.96
 p09-ux-researcher	b019	2026-12-10	34	4	5	3	0	done	16578.19
 p12-support-success-lead	b020	2026-12-10	33	7	4	2	0	done	18795.59
-p10-management-consultant	b017	2026-12-10	35	5	8	2	0	done	10971.13
-p17-construction-project-manager	b017	2026-12-10	34	6	8	3	0	done	10766.80
+p10-management-consultant	b017	2026-12-10	35	5	8	3	0	done	22576.30
+p17-construction-project-manager	b017	2026-12-10	34	6	8	2	0	done	23665.16
 p02-site-reliability-engineer	b022	2026-12-10	30	3	2	5	2	accepted	6016.85
 p18-manufacturing-quality-engineer	b019	2026-12-10	33	5	5	0	0	done	11382.41
 p15-recruiter-people-ops	b020	2026-12-10	32	1	11	1	0	done	10287.39
@@ -380,3 +380,6 @@ p11-account-executive	b023	2026-12-10	30	18	2	15	0	done	8467.77
 p03-security-grc-analyst	b019	2026-12-10	30	11	4	3	0	done	6942.86
 p02-site-reliability-engineer	b023	2026-12-10	30	3	2	0	0	accepted	5604.53
 p06-life-science-researcher	b020	2026-12-10	31	3	4	0	0	accepted	5588.48
+p16-clinical-researcher	b022	2026-12-10	23	3	6	1	0	accepted	5903.73
+p19-educator-instructional-designer	b017	2026-12-10	28	5	4	3	0	done	6738.81
+p08-product-manager	b019	2026-12-10	30	4	3	5	0	done	6599.31
