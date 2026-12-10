@@ -1,0 +1,4 @@
+checkpoint_utc,interval_start_utc,interval_end_utc,p95_eligible_attempts_per_min,normal_pool_ceiling_per_min,headroom_pct,floor_pct
+2026-08-19T09:00:00Z,2026-08-19T08:45:00Z,2026-08-19T09:00:00Z,1960,2800,30,25
+2026-08-19T09:15:00Z,2026-08-19T09:00:00Z,2026-08-19T09:15:00Z,2016,2800,28,25
+2026-08-19T09:30:00Z,2026-08-19T09:15:00Z,2026-08-19T09:30:00Z,2044,2800,27,25

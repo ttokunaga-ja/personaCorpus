@@ -446,3 +446,21 @@
 
 - “Receipt note for the July desk pack” thread, BST: (1) 9 June 10:06, Stephen Cartledge → Claire Hutchinson, Cc Daniel, asks about adding the resend-link instruction before the 12 June noon print cutoff; (2) 12 June 09:41, Claire → Stephen, Cc Daniel, “Re: Receipt note for the July desk pack”, quotes (1). Neither email has attachments.
 - Claire's 11 June internal Support answer and 12 June reply retain the current desk instructions and existing Support route for missing receipts. The proposed link is under review and Support gives no availability or training date.
+
+## Fare Payments shadow reads and display review, 19–20 August 2026
+
+- Matthew Pickering verified the normal pool, comparable workload mix and no write/post route before the 19 August 09:00–09:30 UTC (10:00–10:30 BST) window. The usual production path stayed in place. No live stop signal was observed and Matthew stopped on schedule.
+- Eligible/compared by half-open ten-minute UTC band from 09:00: 640/58, 810/73, 950/85. Total 2,400/216 (9.0%); the 2,184 unselected jobs have no comparison disposition.
+- Daniel's trailing 15-minute p95 of one-minute eligible attempt rates at 09:00/09:15/09:30 UTC was 1,960/2,016/2,044 per minute. Against the comparable 2,800/min ceiling these are 30%/28%/27% headroom. The 25% floor corresponds to 2,100/min and was not breached. PCS-DF-20260820-001 is Louise's finding on this window; PCS-DF-20260818-001 covered the earlier hourly bands.
+- Daniel, Matthew and Anjali reviewed retained displays at 11:00 UTC on the 19th and first found three display flags after the window had closed. The disposition is 213 initial matches, two matches after alignment and one unexplained display; the evidence concerns display agreement only.
+- Review-only labels R-41/R-76/R-93 have signed initial offsets (shadow minus primary) +48/−36/+22 seconds and shared observation times 09:08:00/09:17:36/09:24:00 UTC on 19 August. The aligned offsets are all zero; R-93 still differs, with its displayed value's lineage unconfirmed.
+- “Observation times on three shadow pairs”: 19 August 12:18 BST, Daniel → Louise Turner, Cc Matthew, with Display offsets - first view.png; “Re: Observation times on three shadow pairs”: 14:07 BST, Louise → Daniel, Cc Matthew, quotes the request and reports the two matches and R-93 outstanding.
+- “Palmer observations for the shadow window”: 20 August 11:24 BST, Louise → Daniel and Matthew, standalone dispatch with Palmer shadow window observations.pdf (PCS-DF-20260820-001).
+
+## Fare Payments operations readout and handover, 21–28 August 2026
+
+- BRT-MT-20260821-001 is reserved in v0.1 for the 21 August issue of Daniel's record of the 19 August review. Matthew comments on 20 August; Daniel issues v1.0 on 21 August after the 10:30 UTC (11:30 BST) Operations meeting with Anjali Shah, Matthew Pickering and Andrew Cartwright. The PDF is an unchanged export of v1.0.
+- Anjali confirms on the 21st that the trial ends without an extension. The normal reconciliation release (including write/post) and next Faregate rollout tranche remain held under BRT-CD-20260713-001. Daniel retains R-93 as unexplained; follow-up in this period is limited to retained evidence.
+- “Friday room and screen”: 20 August 14:32 BST, Andrew → Daniel, standalone room change for the 21 August 11:30 BST meeting; remote invite unchanged.
+- “August shadow review for Operations”: 21 August 13:10 BST, Daniel → Anjali, Matthew and Andrew, standalone dispatch with August shadow readout.pptx (BRT-RB-20260821-001) and the separate Shadow read dispositions.xlsx (BRT-SR-20260820-001).
+- On 28 August at 15:00 BST Andrew reads back the unchanged duty posture to Daniel, who keeps R-93. “Fare Payments handover readback”: 15:06 BST, Andrew → Daniel, standalone confirmation.

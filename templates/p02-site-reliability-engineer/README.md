@@ -27,6 +27,7 @@
 | Ticket archive interval comparison | BRT Reliability Engineering。Daniel と Sanjay が試験用の保管間隔ごとに UTC の観測枠、開始数、前回の書込みとの重複、追跡結果を照合 | `brt-archive-interval-comparison.xlsx` | A4 横。青地白字の繰返し見出し、橙の罫線。分・件数は右寄せ、直後の観測枠と根拠欄は左インデント付き |
 | Ticket archive recovery point comparison | BRT Reliability Engineering。Daniel と Sanjay が基準時刻、復旧点、時点の差と目標を照合 | `brt-recovery-point-comparison.xlsx` | A4 横。青地白字の繰返し見出し、橙の罫線、二つの UTC 日時列と右寄せの分・目標列 |
 | Refund and booking reconciliation | BRT Reliability Engineering。Daniel が返金予定日別に返金の提出状況と予約の突合結果を照合する内部用集計。予約明細は載せない | `brt-refund-reconciliation.xlsx` | A4 横。共通の段形マークと青・橙、青地白字の繰返し見出し、右寄せの件数 |
+| Shadow read dispositions | BRT Reliability Engineering。Daniel が単一の読取り観察枠の結果を、照合対象・抽出・初回表示差・時刻合わせ後の判定に分けて運用部へ共有する | `brt-shadow-read-dispositions.xlsx` | A4 横。段形マーク、橙罫と青地白字の繰返し見出し。件数と判定・根拠を別列に置く |
 | Travel claim reconciliation | Daniel が Finance の Richard に申請行単位の証憑・取下げと訂正前後の金額を示す | `brt-travel-reconciliation.xlsx` | A4 横。BRT 共通の社名・青い繰返し見出し・橙の罫。GBP は右寄せ、小数 2 桁 |
 | Reliability briefing | BRT Reliability Engineering。Daniel が運用上の判断と根拠を共有し、Emma と Passenger Identity の初回・再演習の結果を比較する。引継ぎ研修や乗車券保管間隔の試験候補選定にも使う | `brt-reliability-briefing.pptx` | 16:9 白地。全レイアウト共通で上部に社名と段形のマーク、上下に橙の細い罫線 |
 | Customer service update | BRT Customer Support。Claire が Westbury などへ復旧と引き続き適用する制約を説明する直接組版 PDF | `brt-customer-update.cls` | A4 縦、独立表紙なし。青の題と小見出し。各ページ下部に Customer Support とページ番号 |
@@ -189,6 +190,12 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 1. `Reconciliation` シートの B3 に管理番号、E3 に作成者、B4 に発行日、E4 に対象と UTC の照合時点を入れる。対象・照合時点が複数行になる場合は 4 行目を広げる。
 2. 7 行目から返金予定日（UTC）ごとに A に日付、B に遅延返金件数、C にそのうち予約と突合できた件数、D に決済事業者への提出を確認した件数を入力する。E は提出待ち `=B7-D7`、F は対応する予約が見つからない件数 `=B7-C7`。差分の算出は全対象を照合済みの場合に行い、照合中の値を 0 として扱わない。A は `BRT Date`、B:F は `BRT Count`。
 3. 最終明細の直後に A を `BRT Total Text`、B:F を `BRT Total Count` として列ごとに SUM を入れる。全体にかかる注記は次行の A:F を結合し `BRT Note` を用いる。返金の提出と着金の違いを明記する。A4 横、横 1 ページ・縦自動、1〜6 行を繰り返し、実際の最終行までを印刷範囲にする。 `bin/recalc` で計算結果を保存し、 `bin/render` で全ページを確認する。
+
+### Shadow read dispositions
+
+1. `Dispositions` シートを開く。B3 に `BRT-SR-YYYYMMDD-連番3桁` の集計表番号、E3 に作成者、B4 に発行日、E4 にサービスと照合枠（UTC）を入れる。文書番号は発行日ごとの採番を台帳で共有する。
+2. 7 行目から判定ごとに 1 行を入れる。A は判定区分、B は照合対象数、C は読取り比較数、D は初回に表示差が出た数、E は時刻を合わせた後の判定、F は根拠または取扱い。B:D を `BRT Count`、A・E・F を `BRT Text` とする。対象内の未抽出行では C・D に 0 を入れ、E で照合外と示す。
+3. 明細の直後に B:D の SUM を入れ、数値に `BRT Total Count`、A の集計名に `BRT Total Text` を使う。注記は次の行で A:F を結合し `BRT Note` を適用する。A4 横、横 1 ページ、縦は自動、繰返しは 1〜6 行。注記の行高を調整し、最終行を印刷範囲に含める。
 
 ### Travel claim reconciliation
 
