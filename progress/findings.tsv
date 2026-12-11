@@ -8955,3 +8955,5 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-11	p03-security-grc-analyst	b020	check	0	source	Documents/四半期点検/異動引継ぎ/2026-03-19_兼務継続の適用判断.docx	body token overlap 0.433 < 0.6
 2026-12-11	p03-security-grc-analyst	b020	check	1	source	Documents/四半期点検/異動引継ぎ/2026-03-19_兼務継続の適用判断.docx	body token overlap 0.394 < 0.5
 2026-12-11	p03-security-grc-analyst	b020	check	2	source	Documents/四半期点検/異動引継ぎ/2026-03-19_兼務継続の適用判断.docx	body token overlap 0.433 < 0.6
+2026-12-11	p03-security-grc-analyst	b020	check	0	source	Documents/四半期点検/異動引継ぎ/2026-03-19_兼務継続の適用判断.docx	body token overlap 0.394 < 0.5
+2026-12-11	p03-security-grc-analyst	b020	check	2	source	Documents/四半期点検/異動引継ぎ/2026-03-19_兼務継続の適用判断.docx	body token overlap 0.394 < 0.5
