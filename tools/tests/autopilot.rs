@@ -2110,3 +2110,32 @@ fn the_force_stop_line_cuts_off_running_jobs_and_their_redo_is_not_a_failure() {
     assert!(f.holds().is_empty() || !f.holds().contains("p01"), "{}", f.holds());
     assert_eq!(f.state()["batches"]["p01-test/b001"]["resumes"].as_i64().unwrap_or(0), 0);
 }
+#[test]
+fn a_cut_off_batch_that_was_redone_before_is_redone_again_not_held() {
+    let mut f = Fixture::new();
+    let sessions = codex_usage(&f, 50.0, 4_000_000_000);
+    f.env.push((
+        "AUTOPILOT_CODEX_SESSIONS".into(),
+        sessions.to_string_lossy().into_owned(),
+    ));
+    f.cli(&["usage", "--kill-at", "95"]);
+    f.roadmap(None);
+    f.once();
+    // A real failure: the batch is redone once.
+    f.job("p01-b001", "failed");
+    f.once();
+    assert_eq!(f.called("batch", "resume"), 1);
+    assert_eq!(f.state()["batches"]["p01-test/b001"]["resumes"].as_i64(), Some(1));
+    // The redo is cut off by the force line.
+    f.job("p01-b001-r2", "running");
+    codex_usage(&f, 96.0, 4_000_000_000);
+    f.once();
+    assert!(f.r.join("scratch/autopilot/pause").exists());
+    // After `start`, the cut-off redo is not a second failure: it is redone, not held.
+    f.job("p01-b001-r2", "failed");
+    codex_usage(&f, 1.0, 4_000_000_000);
+    f.cli(&["start"]);
+    f.once();
+    assert!(!f.holds().contains("p01"), "{}", f.holds());
+    assert_eq!(f.called("batch", "resume"), 2);
+}

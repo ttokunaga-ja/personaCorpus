@@ -1512,7 +1512,8 @@ impl Pilot {
                 if epoch() - rec["limit_since"].as_f64().unwrap_or(0.) < 1800. {
                     return Ok(());
                 }
-            } else if rec["resumes"].as_i64().unwrap_or(0) >= 1 {
+            } else if !interrupted && rec["resumes"].as_i64().unwrap_or(0) >= 1 {
+                // A run cut off by a force stop is not a second failure.
                 self.hold(p, b, &format!("resume 後に再失敗: {reason}"))?;
                 return Ok(());
             }
