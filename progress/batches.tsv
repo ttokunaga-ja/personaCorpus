@@ -385,9 +385,9 @@ p19-educator-instructional-designer	b017	2026-12-10	28	5	4	1	0	accepted	15146.84
 p08-product-manager	b019	2026-12-10	30	4	3	0	0	accepted	19509.91
 p02-site-reliability-engineer	b024	2026-12-10	31	2	4	0	0	accepted	6064.86
 p06-life-science-researcher	b021	2026-12-10	26	7	11	9	0	done	23861.48
-p14-finance-controller	b023	2026-12-10	34	10	7	1	0	done	18094.22
+p14-finance-controller	b023	2026-12-10	34	10	7	0	0	accepted	19148.24
 p12-support-success-lead	b021	2026-12-10	34	3	11	0	0	accepted	8156.37
-p16-clinical-researcher	b023	2026-12-10	28	5	9	0	0	failed	22337.56
+p16-clinical-researcher	b023	2026-12-10	28	5	9	2	0	done	23306.18
 p15-recruiter-people-ops	b021	2026-12-10	29	2	10	0	0	accepted	10555.79
 p20-investigative-journalist	b018	2026-12-10	32	2	6	2	0	done	20656.74
 p02-site-reliability-engineer	b025	2026-12-10	28	4	1	1	0	accepted	6324.89
@@ -396,7 +396,7 @@ p09-ux-researcher	b020	2026-12-10	32	2	7	3	0	failed	13720.05
 p17-construction-project-manager	b018	2026-12-10	34	7	11	0	0	accepted	12699.09
 p19-educator-instructional-designer	b018	2026-12-10	33	3	6	0	0	failed	17819.63
 p02-site-reliability-engineer	b026	2026-12-10	26	1	4	0	0	accepted	5285.23
-p11-account-executive	b024	2026-12-10	28	3	5	1	0	failed	8455.08
+p11-account-executive	b024	2026-12-10	28	3	5	1	0	done	10298.99
 p04-ml-research-engineer	b020	2026-12-10	27	2	1	0	0	accepted	4537.38
 p10-management-consultant	b018	2026-12-10	34	6	0	0	0	failed	2899.98
 p08-product-manager	b020	2026-12-10	28	6	5	0	0	failed	5548.45
