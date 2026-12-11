@@ -417,3 +417,29 @@
 - 「What travels from the minutes」① 09-09 09:18 Glenn → Heather。②「Re: What travels from the minutes」09-10 10:26 Heather → Glenn、①を引用し9月11日の打合せを打診。両便とも添付なし。
 - 「Notes from the kit loan meeting」10-09 10:36 Glenn → Heather、独立した送付。Kit loan meeting notes.pdf（RWHC-MIN-2025-001）を添付。
 - 「Clarification on the second kit」① 10-10 13:24 Heather → Glenn、Rosedale chair clarification.pdf（ELM-CWM-2025-DD-002 v1.0）を添付。②「Re: Clarification on the second kit」10-14 09:12 Glenn → Heather、①の本文を引用して回答し、新規添付なし。
+
+## 展示札の照合台を使う提案講座の11月試行
+
+- 一般講座 Building Proposals from Evidence の教室ケース。展示札の照合台は09:30–11:00の90分間連続で開ける。集中案は一人で通し、交代案は別々の三人が09:30–10:00、10:00–10:30、10:30–11:00の主担当となる。
+- 当番表 ELM-BPE-2025-HO-013 v1.0 はHeather、見積 ELM-BPE-2025-HO-014 v1.0 はErinが作成。集中は90 staff-minutes/day。交代も持ち場だけで90 staff-minutes/day、後任の引継ぎ同席を5 staff-minutes/handoffで2回追加する。
+- 引継ぎは09:55–10:00と10:25–10:30。前任のこの時間は持ち場90分に含まれ、後任だけを加算する。三人の連続拘束は30・35・35分で、交代案は合計100 staff-minutes/day、最長35分。集中案は合計90 staff-minutes/day、最長90分。
+- 初稿とErinがコメントした版は ELM-BPE-2025-IR-006 v0.1。11月20日10:00–10:35 ESTにHeatherとErinがRoom 2で試行し、ELM-BPE-2025-HO-015 v1.0 を使って初回の選択を6組から回収した。
+- N01・N04は90と100に揃えて集中、N03・N06は同じ日計に揃えて交代。N02は5を日計として、N05は5が一回分だと読んでも回数を掛けず、いずれも90と直接比べて交代を選んだ。未換算2/6は初回記述の集計。
+- 11月21日に匿名CSVを書き出し、照合表 ELM-BPE-2025-MAP-003 v1.0 は集中2組・交代4組、未換算は交代の2組と集計。11月24日13:00–13:30にHeatherとErinが読み、日計と一人の連続拘束を分ける改訂へ進めた。
+
+## 12月の二つの負担指標と運営責任者への推薦
+
+- 12月2日13:30–13:55 ESTにHeather・Erin・Davidが改訂を確認。12月11日の教材では同じ当番表・見積を再使用し、運営責任者役が求める連続40分以内と日計105 staff-minutes以内を別紙 ELM-BPE-2025-HO-016 v1.0 で追加する。
+- 基準の5分では交代が日計100・最長35で両上限内。設営開始前に運営責任者が三人の配置を確認できれば交代を推薦できる。集中は日計90で収まるが、最長90分は連続上限を超える。
+- 再計算表 ELM-BPE-2025-MAP-004 v1.0 の標準入力は1回5分。1回8分に変えると追加16人・分、交代の日計106人・分・最長38分となる。これは条件を変えた練習で、105人・分を超えた場合は運営責任者へ条件の再調整を相談する。
+- 12月の記入用紙は ELM-BPE-2025-IR-007 v1.0。Wordと教室配布PDFは同じ版・内容。12月11日10:00–10:45 ESTにHeatherとErinがRoom 2で使い、日計と連続拘束を書いてから、その値と上限の関係を運営責任者に伝える理由を書かせた。
+- D04の12月11日答案は集中90人・分／日・最長90分、交代100人・分／日・最長35分と正しく計算し交代を選んだが、“It spreads the duty around.” の一文までで、上限との関係と配置確認が抜けた。12日にErinが元の紙面に講評を付け、15日13:15–13:40にHeatherとErinが読み合わせた。
+- 12月の記述例を11月の組IDに接続せず、12月の全体比率や前後の成績差は算出しない。既存の採点尺度は維持する。
+
+## 展示札の当番比較で保存した連絡
+
+- 「A staffing comparison for November」2025-11-06 10:15 EST Erin MacDonald（erin@elmwood-learning.example）→ Heather Callahan（heather@elmwood-learning.example）、単独、添付なし。
+- 「November staffing papers for Room 2」① 2025-11-18 14:22 EST Heather → Arjun Deshmukh（arjun@elmwood-learning.example）。Display table rota.pdf、Display table time estimates.pdf、November duty comparison.pdfを添付し、19日15:00までに各7枚を依頼。
+- 「Re: November staffing papers for Room 2」② 2025-11-19 14:32 EST Arjun → Heather、①を引用して印刷・配置を報告。②に新規添付なし。
+- 「Label sleeves in the supply cupboard」2025-12-09 13:51 EST Linda Lau（linda@elmwood-learning.example）→ Heather、単独、添付なし。
+- 「Papers and workbook for 11 December」2025-12-10 10:28 EST Heather → Erin、単独。December staffing worksheet.pdf と Display table workload.xlsx を別添し、翌朝の授業に備える。
