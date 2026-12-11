@@ -157,6 +157,23 @@
 
 行程比較はシート名とA2を用途に合わせ、A6:G6を「順／案／移動区間・集合／到着予定／次の出発／乗継余裕（分）／照合先・注意」とする。列幅は10・18・31・14・14・16・35、見出し行高は30pt。管理欄を共通手順で埋める。7行目から1区間1行で、AとD〜Fは `OF Number`、B・C・Gは `OF Text`。D・Eは時刻値に `hh:mm` を指定する。時刻がともに確認できた同日の乗継はFに `=ROUND((E7-D7)*1440,0)` のように同行の差を入れる。日をまたぐ行程ではD・Eを日付時刻値にして日付も表示する。乗継がない行や時刻未確認の行ではFを空け、Gに理由を入れる。A→BとF→Gの左字下げを保つ。A・Fは数値書式を `#,##0_0` にし、印刷時に数字の右側にも1桁分の間隔を置く。明細行は36ptを基準に調整。案をまたぐ乗継余裕の合計は設けない。印刷は共通手順どおり、1〜6行目を再掲する。
 
+### 2026年6月の拠点ボード再照合
+
+照合は2026年6月2日09:00 JSTの候補台帳と同時点の閲覧承認原簿で行う。6月1日16:00 JSTの証跡持寄り、原簿上の適用開始、抽出や受領の実時刻は別々に記す。6月は候補47・報告対象46・確認待ち1、5月は5月5日09:00 JST基準の報告対象44を維持する。報告対象は月次資料に載せる閲覧承認済みの範囲を指す。利用開始と公開承認はそれぞれの記録で扱う。
+
+| 用途 | 型・形式 | 成形時に入れる内容 |
+|---|---|---|
+| 新旧コードの対応 | `olta-sites.xlsx` | `ST`。照合担当用。候補コードと原簿のコードを文字列で保持し、対応の根拠・適用開始・今回の扱いを下記の列に記す |
+| 松田の照合所見 | `olta-report.docx` | `RP`。表紙なし。「照合対象と基準」「持越し3拠点の所見」「報告範囲の判定」「次回への引継ぎ」に本文を入れる。照合表は「順／候補コード／原簿で確認した根拠／6月の扱い」の4列（14／25／87／38mm）。順は右寄せ、候補コードは左3.5mm字下げ。見出し再掲と行分割禁止はWordの共通手順に従う |
+| 石田の経営会議説明 | `olta-review.pptx` | `BR`。表紙副題に管理情報と対象月（5月・6月）および暦年2026年Q2／FY2026 Q1。本文で基準を示し、2段に5月と6月、表に候補・報告対象・確認待ち、図に持寄りから判定までの流れを置く |
+| 経営会議配付 | `olta-extract.cls` | `EX`。`\OFMeetingRecord` で発行日と対象月を入れ、「照合基準」「月間差」「確認待ちと次回の扱い」に本文を置く。5月の据置きの理由を基準日時とともに記す。経営会議資料には集計と判断理由を載せ、個別コード・照合根拠は担当者用記録に置く |
+| 締め後の根拠を扱う例題 | `olta-extract.cls` | `EX`。`\OFGuideRecord[月次照合の例題]` を使い、配布先を月次照合担当とする。「判定の前提」「例題」「提出する判断」に本文を入れる。受領日時、適用開始、締めの基準を比較できる仮想事例を使い、現行の判定と別に扱う |
+| 候補抽出・適用日の時系列 | CSV・PNG | CSVは候補フラグを根拠に1拠点1行。照合結果・利用状況は別記録に置く。PNGは青緑の基準線と黄土の確認待ちを使い、適用開始と受領の時刻を別の段に置く。日時はJST。基準後など範囲だけ判明したものは帯や注記で示す |
+
+**新旧コードの対応表（ST）**。`olta-sites.xlsx` のシート名とA2を「拠点コードの対応照合」とし、A6:G6を「照合順／候補コード／原簿コード／照合根拠／適用開始／6月の扱い／残件・照会先」に替える。列幅は10・17・17・32・17・17・29、6行目は30pt。管理欄はB3・F3・B4・F4に番号・版・基準日・作成者だけを記入する。
+
+7行目から1拠点1行にし、Aは `OF Number` と `#,##0_0`、B〜DとF〜Gは `OF Text`。Eは実日付なら `OF Date`、根拠が基準の前後までなら `OF Text`、不明なら値を空けてGに理由・照会先を書く。Aの右側に数字1桁分を空け、Bの左インデント1を保つ。コードは先頭ゼロを含め文字列で入れる。OB-012は承認番号の根拠、OB-029は新旧コードが同一拠点と分かる根拠、OB-043は更新の適用開始が基準後である根拠を記す。36ptを目安に折返し量で行高を調整する。対応照合の抜粋には合計を設けず、注記がある場合は最終明細の次のA:Gを結合して `OF Note` を適用する。A6:Gの最終明細までをフィルタ範囲、A1:Gの実内容の末尾までを印刷範囲とし、A4横・幅1頁・縦自動で1〜6行目を全頁に再掲する。
+
 ## 組織の識別と管理項目
 
 - 自社ロゴは、下を回って右へ上がる青緑の巡回経路と、右上の黄土の矢印、その右の社名。青緑 `006D77`、黄土 `D69E36`、本文の墨 `283C40` の3色。Officeのテーマにも同じ配色を登録している。淡青緑 `EAF3F3` は主色の背景用濃淡。Word・Excelは図形部分を内部に埋め込み、社名は編集可能な文字。PowerPointのマスターとTeXは図形で持つ。外部画像依存はない。
@@ -328,15 +345,13 @@ CSVは原稿の素の列と値だけを出し、ロゴ・管理行を混入さ�
 
 ## 組版見本
 
-b019の見本は `scratch/p08-product-manager/b019/work/templates-0002/examples/`、全ページの画像は `scratch/p08-product-manager/b019/work/templates-0002/render/` にある。表内の名前はそれぞれのフォルダからの相対パス。見本の番号・版・事例は組版確認用。成形時は計画・台帳・原稿の値を使う。
+b020の見本は `scratch/p08-product-manager/b020/work/templates-0002/examples/`、全ページの画像は `scratch/p08-product-manager/b020/work/templates-0002/render/` にある。表内の名前はそれぞれのフォルダからの相対パス。見本の番号・版・発行日・旧コード表記と事例は組版確認用。成形時は計画・台帳・原稿の値を使う。
 
 | 用途 | `examples/` 内の見本 | `render/` 内のページ画像フォルダ |
 |---|---|---|
-| 小坂の巡回所要時間記録（3明細・32明細） | `kosaka-round-log-3.xlsx`、`kosaka-round-log-32.xlsx` | `kosaka-round-log-3/`、`kosaka-round-log-32/` |
-| 行程と乗継余裕（3明細・24明細） | `olta-visit-route-3.xlsx`、`olta-visit-route-24.xlsx` | `olta-visit-route-3/`、`olta-visit-route-24/` |
-| 訪問申請（3明細・26明細） | `olta-visit-request-3.docx`、`olta-visit-request-26.docx` | `olta-visit-request-3/`、`olta-visit-request-26/` |
-| 個別相談の進行控え | `olta-consult-kosaka.docx`、`olta-consult-wakamatsu.docx` | `olta-consult-kosaka/`、`olta-consult-wakamatsu/` |
-| 各社への集合案内 | `olta-meeting-kosaka.docx`、`olta-meeting-wakamatsu.docx` | `olta-meeting-kosaka/`、`olta-meeting-wakamatsu/` |
-| 合同投影（5レイアウト） | `olta-shared-briefing.pptx` | `olta-shared-briefing/` |
-| 共有用行程（3明細・40明細） | `olta-shared-itinerary-3.tex`、`olta-shared-itinerary-3.pdf`、`olta-shared-itinerary-40.tex`、`olta-shared-itinerary-40.pdf` | `olta-shared-itinerary-3/`、`olta-shared-itinerary-40/` |
-| 受領運賃見積（3明細・42明細） | `fare-quotation-3.tex`、`fare-quotation-3.pdf`、`fare-quotation-42.tex`、`fare-quotation-42.pdf` | `fare-quotation-3/`、`fare-quotation-42/` |
+| 新旧コードの対応表（3明細・47明細） | `code-crosswalk-3.xlsx`、`code-crosswalk-47.xlsx` | `code-crosswalk-3/`、`code-crosswalk-47/` |
+| 松田の照合所見（3明細・47明細） | `matsuda-opinion-3.docx`、`matsuda-opinion-47.docx` | `matsuda-opinion-3/`、`matsuda-opinion-47/` |
+| 経営会議の月間差説明（5レイアウト） | `monthly-briefing.pptx` | `monthly-briefing/` |
+| 経営会議配付 | `monthly-handout.tex`、`monthly-handout.pdf` | `monthly-handout/` |
+| 締め後に届いた根拠の例題（3問・27問） | `late-evidence-3.tex`、`late-evidence-3.pdf`、`late-evidence-27.tex`、`late-evidence-27.pdf` | `late-evidence-3/`、`late-evidence-27/` |
+| 証跡の持寄りと適用開始の時系列 | `effective-timeline.png` | `effective-timeline/` |
