@@ -8950,3 +8950,8 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-11	p15-recruiter-people-ops	b022	build-review	2	V2	Documents/人員計画/2026年度/2026-03-16_部署内の兼務時間照合.xlsx	追加シート「別に確認すること」のC7固定と1〜6行の繰り返しは復元したが、2頁目のD6:F6に明細のない3列分の空の見出し帯が残り、帯の右端が原稿どおりの3列表の右端からはみ出す。
 2026-12-11	p15-recruiter-people-ops	b022	build-review	2	V3	Documents/人員計画/2026年度/2026-03-25_次年度人員計画の選択肢.pptx	5枚目の左段第2項は一行に収まるが、右段3項の継続行「計1枠相当。」「開始月・費用を見直す。」「留し高橋へ戻す。」はいずれも箇条書き記号より左から始まる。
 2026-12-11	p15-recruiter-people-ops	b022	build-review	2	V2	Documents/人員計画/2026年度/2026年度_三月末の人員計画控え.xlsx	3頁目のD18で句点は「348万円。」と同じ行に収まるが、「提出値」A11と「三月末の状態」A15・A18の合計ラベルは型の入力手順が指定する左インデント2に対し1で、明細より左にずれている。
+2026-12-11	p08-product-manager	b020	build-review	0	V2	Desktop/2026-06-10_拠点ボード月次例題の読み合わせ.pptx	前回指摘の3枚目の矢印2本と3枠の罫線・背景、4枚目の表見出しと明細5行の配色、右下の頁番号1〜4は確認済み。3枚目の時系列図では、前日16:00・当日09:00・当日12:00の各枠内の時刻と説明が #203D40、図下の設問とJST注記が #273C43 で、共通の本文色および見本の図中文字・注記の #283C40 と一致しない。
+2026-12-11	p01-software-engineer	b022	build-review	0	V3	Documents/レビュー控え/2026/0730_印刷見出しの配置案_田中コメント.docx	1ページ目「配置案」表の「対案」行・「見出し」列で、元の見出し末尾「詳細」と追記冒頭「狭い条件の行分け候補」が区切りなしの「詳細狭い条件…」につながり、変更を反映した表示でも元の見出しと補足の境目が示されない。
+2026-12-11	p03-security-grc-analyst	b020	check	0	source	Documents/四半期点検/異動引継ぎ/2026-03-19_兼務継続の適用判断.docx	body token overlap 0.433 < 0.6
+2026-12-11	p03-security-grc-analyst	b020	check	1	source	Documents/四半期点検/異動引継ぎ/2026-03-19_兼務継続の適用判断.docx	body token overlap 0.394 < 0.5
+2026-12-11	p03-security-grc-analyst	b020	check	2	source	Documents/四半期点検/異動引継ぎ/2026-03-19_兼務継続の適用判断.docx	body token overlap 0.433 < 0.6
