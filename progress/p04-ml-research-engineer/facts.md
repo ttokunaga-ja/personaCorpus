@@ -418,3 +418,36 @@
 - 比較報告は3月16日発行 `MDR-LDI-20260316-RM-01-R01`、17日10:25 PDTの Emily コメント控えも同じ発行情報を保持。指摘は手確認8票を独立欄にし、比較母数300票と候補48票を区別すること。18日発行の改訂は `MDR-LDI-20260316-RM-01-R02`、PDFも同じ版と発行情報。
 - 3月20日14:00 PDT、Vanessa Nguyen・Michael Serrano・Joshua Ramirez・Emily Chen・Fatima Rahman。文字一致での全除去は不採用、欄位置条件は別系列300票での研究手順の候補。Joshua は照合位置を保管、Emily は図表8票の手確認を担当し、Fatima は固定評価の扱いを維持する。
 - 回覧 “March page break findings” は3月23日10:36 PDT、Vanessa → Michael・Emily・Joshua（Cc Fatima）。Page break extraction comparison.pdf と Extraction results by layout.csv を添付。3月2〜3日の照合依頼とは別便で、同じ Mercer の既出アドレスを使う。
+
+## 半期面談で照合した再評価の根拠
+
+- 2026年5月25日に確認した既存記録は下の8件（12月3件、1月1件、3月3件、4月1件）。件数は記録数で、異なる評価・開発・原票の件数は合算しない。
+- 1. `Documents/長文点検記録分類/Long-documents/Inspection evidence reading brief.pdf`（MDR-LDI-20251210-RM-01-R01）。Vanessa と Fatima の逆方向事例の読解。LD-214 と LD-409 で有効句が窓に残ることと要処置予測を区別する。
+- 2. `Documents/長文点検記録分類/Cost-discussions/Compute timing by window.pdf`（MDR-LDI-20251212-RM-01-R01）。Brandon と Emily の同長計時を Vanessa が参照。同一480件、各3反復の一巡中央値。各予算内0.3秒差と10月の18%費用指数は別。
+- 3. `Documents/長文点検記録分類/Long-documents/December matched window comparison.pdf`（MDR-LDI-20251217-RM-01-R01）。Vanessa と Emily が不足窓を測り、固定480件のうち要処置180件で同予算の見落とし37／19、26／11を比較。用途採用は保留。
+- 4. `Documents/Lab-meetings/2026/Jan 12 - Reading decisions.docx`（MDR-STI-20260112-LR-01-R01）。Vanessa と Nicole の開発誤分類160件の読解。否定の作用域41件と個別に読む119件を分離し、固定評価を再採点せず考察を直した。
+- 5. `Documents/Data-descriptions/Mar 9 - Page match desk sheet.xlsx`（MDR-LDI-20260309-AW-01-R01）。Joshua と Emily の原票照合用ワークシート。結果件数の根拠は6番で、ここでは票番号・頁・欄・原文への戻り方を参照する。
+- 6. `Documents/長文点検記録分類/Long-documents/Page break extraction comparison R02.docx`（MDR-LDI-20260316-RM-01-R02）。Vanessa の抽出比較。別系列300票・反復候補48票で位置条件は除去31、本文再掲保持9、図表手確認8。固定評価480件を更新しない。
+- 7. `Documents/Publications/Revision/Case split audit memo.pdf`（MDR-STI-20260324-RM-01-R01）。Vanessa が4月固定割付2,804／935／935と3区画間の共有案件0を、Joshua の照合表・受領証跡で検証できる範囲に整理した。公開用の集計から個々の結合は戻せない。
+- 8. `Documents/Publications/Revision/Short intake comparison conditions.xlsx`（MDR-STI-20260427-AW-01-R01）。Vanessa が用意し Emily が改稿への反映を点検した6条件。学習多数クラスと線形分類器は同じ固定評価935件、開発誤分類の読解は別。
+
+## 5月25日の半期面談と次期の比較確認
+
+- 振り返りは2025年12月〜2026年5月。Vanessa の初稿で裏付けを確認できた発表実施は0件。フォーラム参加の控え1件と短文原稿の準備中1件は別欄で、5月15日の受領予定だけでは送付・受理・発表を確定しない。
+- 自己評価初稿は MDR-SR-20260512-RM-01-R01、Issued 5月12日。5月14日の Michael の変更履歴入り控えはこの発行情報と著者 Vanessa を保持。5月18日改稿は同系列の R02。
+- 5月19日に Emily が予備読解した2件は12月の同予算報告と3月の短文の割付監査メモ。前者で評価480／要処置180と窓は読め、後者で区画件数は読めたが、個々の本文への割付には Joshua 管理の資料が要った。
+- 5月25日14:00〜14:45 PDT、Sacramento で Vanessa と Michael の二人。根拠一覧 MDR-SR-20260520-AW-01-R01 の8件を確認し、面談記録 MDR-SR-20260525-LR-01-R01 に研究貢献と次期の確認項目を残す。
+- 次期は、説明を受けていない読み手が保存資料で評価対象・除外、比較条件、参照と分母を復元し、不足の所在を残せるかを確認する。対象は短文の2025年4月固定評価と同年12月の長文同予算比較の2件。再採点を求めない。
+- Joshua が6月5日までに権限付き資料への案内を用意し、Emily が6月12日までに独立読解、Vanessa が不足を取りまとめ Michael と確認する。5月時点ではいずれも次期の予定。
+- 事前資料の根拠一覧と、面談後も同じ一覧を再添付する。「Reevaluation contributions.pdf」は MDR-SR-20260526-RM-02-R01 の研究貢献概要。次期の読み手用の確認票は「Comparison readback checklist.pdf」。
+- 面談の依頼 “May research review preparation” は5月7日09:18 PDT、Michael → Vanessa、初稿の期限は5月13日。添付なし。
+- 自己評価のスレッドは① “May self review draft” 5月13日09:26 PDT、Vanessa → Michael、初稿DOCXを添付。② “Re: May self review draft” 5月14日11:19 PDT、Michael → Vanessa、①を引用しMichael のコメント付きDOCXを添付。
+- “Evidence for the May review” は5月22日09:38 PDT、Vanessa → Michael。根拠一覧XLSXと面談用PPTXを添付する独立の連絡。
+- “May review follow-up papers” は5月27日09:13 PDT、Vanessa → Michael。研究貢献概要PDFと根拠一覧XLSXを添付する独立の連絡。
+- “June comparison readback” は5月27日13:12 PDT、Vanessa → Emily（Cc Joshua）。次期の確認票PDFを添付する独立の連絡。
+
+## 次期のChloeの読解指導引継ぎ
+
+- Vanessa の研究評価とは別に、2025年9月18日の分担を次回も用いる。Chloe は長文の開発記録から根拠句・所在・競合句・疑問を単独で揃え、署名時の処置と分類を Vanessa と一緒に確定する。
+- 次回は未使用の開発記録4件。Chloe の根拠の下見は6月4日11:30 PDTまで、二人の共同確認は同日14:00。固定評価や Vanessa の面談資料は指導に使わない。
+- ① “June inspection reading handoff” 5月28日11:04 PDT、Vanessa → Chloe、引継ぎPDFを添付。② “Re: June inspection reading handoff” 同日15:20 PDT、Chloe → Vanessa。①を引用して日程を了承し、新規添付なし。
