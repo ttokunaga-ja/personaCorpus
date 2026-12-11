@@ -409,7 +409,7 @@ esac
         let initial = [
             "p01-rename\tgpt-6.2-sol",
             "p01-rename-fix\tgpt-6.2-sol",
-            "p01-rename-audit\tgpt-6.2-astra",
+            "p01-rename-audit\tgpt-6.3-astra",
         ];
         let revision = "p01-rename-revise\tgpt-6.2-sol";
         match scenario {
@@ -421,7 +421,7 @@ esac
                     &[
                         revision,
                         "p01-rename-fix-r2\tgpt-6.2-sol",
-                        "p01-rename-audit-r2\tgpt-6.2-astra"
+                        "p01-rename-audit-r2\tgpt-6.3-astra"
                     ]
                 ]
                 .concat()
@@ -434,10 +434,10 @@ esac
                     &[
                         revision,
                         "p01-rename-fix-r2\tgpt-6.2-sol",
-                        "p01-rename-audit-r2\tgpt-6.2-astra",
+                        "p01-rename-audit-r2\tgpt-6.3-astra",
                         "p01-rename-revise-r2\tgpt-6.2-sol",
                         "p01-rename-fix-r3\tgpt-6.2-sol",
-                        "p01-rename-audit-r3\tgpt-6.2-astra",
+                        "p01-rename-audit-r3\tgpt-6.3-astra",
                     ]
                 ]
                 .concat()

@@ -2,7 +2,7 @@
 
 内容の基準は `SPEC.md`、規則は `AGENTS.md`、persona の設定は `personas/<persona>.md`、レビューの基準は `runbooks/REVIEW.md` にある。
 
-制作は batch の単位で進める。「何を作るか」の依頼から、`bin/batch` が Codex に計画・制作・検査・レビュー・作り直しを最後までやらせる。終わった batch は、独立した監査を経て受入か破棄になる。ふだんは自動運転（`bin/autopilot`。10 節）が、依頼・起動・やり直し・監査・受入を回す。統括（Claude Opus か Codex `gpt-6.2-astra` のセッション）は、自動運転が保留にした batch の処理、抜き取りの確認、仕組みの修正を行う。1〜6 節は、batch を手で動かすときの手順であり、自動運転が内部で行っていることでもある。
+制作は batch の単位で進める。「何を作るか」の依頼から、`bin/batch` が Codex に計画・制作・検査・レビュー・作り直しを最後までやらせる。終わった batch は、独立した監査を経て受入か破棄になる。ふだんは自動運転（`bin/autopilot`。10 節）が、依頼・起動・やり直し・監査・受入を回す。統括（Claude Opus か Codex `gpt-6.3-astra` のセッション）は、自動運転が保留にした batch の処理、抜き取りの確認、仕組みの修正を行う。1〜6 節は、batch を手で動かすときの手順であり、自動運転が内部で行っていることでもある。
 
 ```
 統括：依頼を書く → bin/batch start
@@ -274,7 +274,7 @@ bin/autopilot usage --stop-at 85 --kill-at 95                  # 2 段階の停�
 ### 制作の道筋（roadmap）
 
 - `progress/<persona>/roadmap.md` に、その persona で作る batch を順に並べる。列は、batch、範囲、件数の目安、重点、含めたいもの、避けるもの、状態。
-- roadmap が無い persona は、自動運転が最初に Codex（`gpt-6.2-astra`、`prompts/roadmap.md`）に作らせる。persona の定義の「仕事の流れ」「フォルダ構成」「形式の目安」「規模の目安」と、これまでの計画を読み、次のまとまり（下の「段階と規模」）までの batch を、範囲が重ならないように並べる。最初の batch は、その persona の中心になる仕事にする。
+- roadmap が無い persona は、自動運転が最初に Codex（`gpt-6.3-astra`、`prompts/roadmap.md`）に作らせる。persona の定義の「仕事の流れ」「フォルダ構成」「形式の目安」「規模の目安」と、これまでの計画を読み、次のまとまり（下の「段階と規模」）までの batch を、範囲が重ならないように並べる。最初の batch は、その persona の中心になる仕事にする。
 - 動いている batch が無く、状態が空の行の件数の合計が次のまとまりに足りないとき（破棄で受入が予定を下回ったとき、行を使い進んだとき）、自動運転は同じ指示で roadmap を延ばさせる。既存の行と状態は変えさせず、消えたら不合格としてやり直させる。2 回続けて不合格なら保留にする。
 - 統括は roadmap を直してよい（順番、範囲、重点）。自動運転は、状態が空の行を上から順に使う。除外したファイルだけを再制作するときは、統括が範囲の先頭に「再制作：」を書き、元のbatchと対象を特定する。この行は30件未満でも実際の対象件数を書く。
 
@@ -301,7 +301,7 @@ bin/autopilot usage --stop-at 85 --kill-at 95                  # 2 段階の停�
 
 ### 受入の監査
 
-- 担当は Codex `gpt-6.2-astra`（`prompts/audit.md`）。制作（Terra）ともレビュー（Sol）とも違うモデルが、できあがった成果物だけを見る。統括の抜き取りの代わりである。
+- 担当は Codex `gpt-6.3-astra`（`prompts/audit.md`）。制作（Terra）ともレビュー（Sol）とも違うモデルが、できあがった成果物だけを見る。統括の抜き取りの代わりである。
 - 見る範囲：形式ごとに 1 件以上、合計で batch の 2 割以上（最低 8 件）。報告に「先に要るものが欠けたまま書いた行」「続きを使った行」があれば、それを優先する。成果物を開き、Office と PDF は `bin/render` で画像にして見る。観点は `runbooks/REVIEW.md` の両方（中身と見た目）。原稿・計画・台帳・persona の定義と照らす。
 - 出力：`progress/<persona>/<batch>.audit.md`。先頭の 2 行が `verdict: accept`（または `verdict: hold`）と `drop: ["<パス>", …]`（JSON の配列。無ければ `[]`）。続けて、見たファイルの表（パス、判定、理由）と、batch の全体の所見。成果物が 8 件未満の batch は、全件を見る。
 - 判定の決まり：見たうちの不合格が 1 件以下なら `accept`（その 1 件は `drop` に入れる）。2 件以上、または同じ原因が batch の全体に及ぶと見たら `hold`。迷ったら `hold`。
@@ -314,9 +314,9 @@ bin/autopilot usage --stop-at 85 --kill-at 95                  # 2 段階の停�
 
 ### 統括がすること
 
-統括は、Claude Opus のセッションでも、Codex `gpt-6.2-astra` のセッションでもよい（`prompts/coordinator.md` を最初に渡す）。自動運転が動いていれば、統括がいない間も制作は進む。
+統括は、Claude Opus のセッションでも、Codex `gpt-6.3-astra` のセッションでもよい（`prompts/coordinator.md` を最初に渡す）。自動運転が動いていれば、統括がいない間も制作は進む。
 
-自動運転は、次のときに Codex `gpt-6.2-astra` の統括（`prompts/coordinator.md`）を 1 つだけ起動する：`progress/holds.md` に保留がある、確認が要る受入済みの batch がある、同じ batch の処理が 3 回以上失敗した。統括は sandbox の中で `.git` に書けないので、自動運転が main から作った worktree（`scratch/autopilot/wt`）で編集し、操作（`merge`・`accept`・`discard`・`resume`・`unhold`・`ask`・`start`）を `actions.json` に書く。自動運転は、統括のジョブが終わったら操作を順に実行し、失敗したら後続の操作を中止する。`merge` は、main で未 commit の変更がある（動いている batch が書き換え中の）ファイルへの変更を取り込まずに結果に記し、`SPEC.md`・`AGENTS.md` の変更と `people/`・`sources/` の追加・変更を拒み、道具の変更ならテストと受入済みの全ファイルの検査に通ったときだけ取り込んで、ビルドし直し、自動運転を新しい道具で起動し直す。ユーザーの確認が要る項目は、統括が `ask` で問いを残し、自動運転はその項目で統括を起動し直さず、`bin/autopilot status` の「ユーザーの判断待ち」に出す。ユーザーが `bin/autopilot answer <項目> <答え>` で答えると、次の統括の起動にその答えが渡る。受入済みファイルの大量の削除を認めるときは `--allow-delete <数>` を付け、次に成功する `merge` 1 回だけ、削除の上限（ふだんは 3 件）がその数になる。統括は `bin/autopilot stop` を使わず、統括のジョブ中に作られた stop は、操作を適用するときに自動運転が解除して記録する（`coordinator-stop-cleared`）。Codex の利用上限で終わったジョブ（記録の末尾に usage limit など）は、失敗にも保留にも数えず、自動運転は 30 分ごとに試すまで新しい Codex のジョブ（batch の開始、監査、統括）を起動しない。同じ項目が 3 回の統括で片付かなければ、自動運転は統括の起動をやめ、`bin/autopilot status` の「手が要るもの」に出す（ユーザーか対話の統括が処理する）。
+自動運転は、次のときに Codex `gpt-6.3-astra` の統括（`prompts/coordinator.md`）を 1 つだけ起動する：`progress/holds.md` に保留がある、確認が要る受入済みの batch がある、同じ batch の処理が 3 回以上失敗した。統括は sandbox の中で `.git` に書けないので、自動運転が main から作った worktree（`scratch/autopilot/wt`）で編集し、操作（`merge`・`accept`・`discard`・`resume`・`unhold`・`ask`・`start`）を `actions.json` に書く。自動運転は、統括のジョブが終わったら操作を順に実行し、失敗したら後続の操作を中止する。`merge` は、main で未 commit の変更がある（動いている batch が書き換え中の）ファイルへの変更を取り込まずに結果に記し、`SPEC.md`・`AGENTS.md` の変更と `people/`・`sources/` の追加・変更を拒み、道具の変更ならテストと受入済みの全ファイルの検査に通ったときだけ取り込んで、ビルドし直し、自動運転を新しい道具で起動し直す。ユーザーの確認が要る項目は、統括が `ask` で問いを残し、自動運転はその項目で統括を起動し直さず、`bin/autopilot status` の「ユーザーの判断待ち」に出す。ユーザーが `bin/autopilot answer <項目> <答え>` で答えると、次の統括の起動にその答えが渡る。受入済みファイルの大量の削除を認めるときは `--allow-delete <数>` を付け、次に成功する `merge` 1 回だけ、削除の上限（ふだんは 3 件）がその数になる。統括は `bin/autopilot stop` を使わず、統括のジョブ中に作られた stop は、操作を適用するときに自動運転が解除して記録する（`coordinator-stop-cleared`）。Codex の利用上限で終わったジョブ（記録の末尾に usage limit など）は、失敗にも保留にも数えず、自動運転は 30 分ごとに試すまで新しい Codex のジョブ（batch の開始、監査、統括）を起動しない。同じ項目が 3 回の統括で片付かなければ、自動運転は統括の起動をやめ、`bin/autopilot status` の「手が要るもの」に出す（ユーザーか対話の統括が処理する）。
 
 - `bin/autopilot status` と `progress/holds.md` を見て、保留の batch を処理する：監査の報告を読み、自分で開いて確かめ、受入（`--drop` つき）か、やり直しか、破棄かを決める。原因が仕組みにあれば、仕組みを直す。
 - 確認の連続一致（`progress/checks.tsv`）が 10 に達するまでは、受入済みの batch をすべて、達したあとは 10 につき 1 つを自分で開いて確かめる（監査の甘さの確認）。結果は `progress/checks.tsv` に `一致`・`不一致` で記録する。不合格が見つかったら、自動運転を止め、監査の指示を直し、同じ時期に受入された batch を見直す。

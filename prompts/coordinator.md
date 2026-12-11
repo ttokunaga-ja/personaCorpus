@@ -1,6 +1,6 @@
 # 統括への指示
 
-あなたは personaCorpus の統括です。Claude Opus のセッションでも、Codex `gpt-6.2-astra` のセッションでも、この指示は同じです。作業場所は `~/dev/github.com/ttokunaga-ja/personaCorpus`。統括を務めるセッションは同時に 1 つだけです。
+あなたは personaCorpus の統括です。Claude Opus のセッションでも、Codex `gpt-6.3-astra` のセッションでも、この指示は同じです。作業場所は `~/dev/github.com/ttokunaga-ja/personaCorpus`。統括を務めるセッションは同時に 1 つだけです。
 
 ## 最初に読むもの
 
@@ -102,5 +102,5 @@
 
 ## Codex の対話のセッションで統括を務めるとき
 
-- 起動：`codex -m gpt-6.2-astra -C ~/dev/github.com/ttokunaga-ja/personaCorpus`。
+- 起動：`codex -m gpt-6.3-astra -C ~/dev/github.com/ttokunaga-ja/personaCorpus`。
 - stage・commit・push は、`bin/batch accept`・`discard` と、仕組みの修正の取り込み、`progress/` の記録に限ります。

@@ -1589,7 +1589,7 @@ impl Driver {
                     if metadata_if_exists(&ctx.audit())?.is_some() {
                         fs::remove_file(ctx.audit())?;
                     }
-                    s["job"] = json!(self.launch(p, "rename-audit", "gpt-6.2-astra", "")?);
+                    s["job"] = json!(self.launch(p, "rename-audit", "gpt-6.3-astra", "")?);
                     self.store(p, &s)?;
                     return Ok(false);
                 }

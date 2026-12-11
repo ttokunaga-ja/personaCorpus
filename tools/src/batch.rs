@@ -5078,10 +5078,10 @@ fn main_inner(args: &[String]) -> Result<i32> {
                 .position(|s| s == "--model")
                 .and_then(|i| args.get(i + 1))
                 .map(String::as_str)
-                .filter(|m| matches!(*m, "gpt-6.2-sol" | "gpt-6.2-astra"))
+                .filter(|m| matches!(*m, "gpt-6.2-sol" | "gpt-6.3-astra"))
                 .ok_or_else(|| anyhow!("補助ジョブのモデルが不正"))?
         } else {
-            "gpt-6.2-astra"
+            "gpt-6.3-astra"
         };
         let brief = option("--brief")?;
         let output = option("--output")?;
