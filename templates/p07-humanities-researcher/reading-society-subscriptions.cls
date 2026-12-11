@@ -22,8 +22,10 @@
   \textbf{Francs} & \textbf{Objet du versement} \\ \midrule}
 \newenvironment{SubscriptionEntries}{%
   \begingroup\setlength{\extrarowheight}{4pt}\small
-  \begin{longtable}{@{}r@{\hspace{4mm}}p{21mm}p{28mm}r@{\hspace{4mm}}%
-    >{\raggedright\arraybackslash}p{36mm}@{}}%
+  \begin{longtable}{@{}r@{\hspace{4mm}}%
+    >{\raggedright\arraybackslash}p{30mm}%
+    >{\raggedright\arraybackslash}p{28mm}r@{\hspace{4mm}}%
+    >{\raggedright\arraybackslash}p{27mm}@{}}%
     \toprule\AccountColumns\endfirsthead
     \toprule\AccountColumns\endhead
     \bottomrule\endfoot

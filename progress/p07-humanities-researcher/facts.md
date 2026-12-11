@@ -346,3 +346,24 @@
 - 読み合わせ① 2025-09-10 15:40 BST、Judith → Julie、件名「Four committee letters」。Committee letters - Working extract.docx（v0.1）を添付。
 - 読み合わせ② 2025-09-11 14:23 BST、Julie → Judith、件名「Re: Four committee letters」。①を引用し、Committee letters - Julie marks.docx（v0.2）を添付。
 - 2025-09-24 09:19 BST、Judith → Roger Hewitt、件名「Chapter 5 committee papers」。Committee agenda - Source notes.pdf（LHT-20250923-PAP-001 v1.0）と Committee agenda concordance.csv を別々に添付。章稿 v0.3 のPDFは25日に机上で開く。
+
+## 箱14の独語時刻表と冬の訂正刷り
+
+- Archives de Saint-Aubin-sur-Rive の CR/14/B ff.227–230 は、Société de lecture de Saint-Aubin-sur-Rive の書記が出した独語の時刻表3点（ff.227r・228r・229r）と、木曜当番宛の指示（f.230r）。Camille の複写は閲覧用。
+- f.227r は1869年9月1日発行。期間欄は1869年9月6日〜10月3日（両端を含む4週）、木曜18–19時。10月4日〜11月28日の8週は比較できる告知がない。
+- f.228r は1869年11月25日発行。旧冬表の印刷上の期間は1869年11月29日〜1870年1月30日、木曜17–19時。訂正により比較に使う旧表の範囲は1869年11月29日〜1870年1月2日（5週）。
+- f.229r の土台は f.228r と同じ11月25日付の別刷り。左端で留めた訂正紙は1869年12月20日発行。「Vom 3. bis einschließlich 30. Januar 1870」「Donnerstags 5 bis 8 Uhr abends」とあり、「An die Stelle der bisherigen Donnerstagszeile tritt:」によりその期間（4週）は旧表の木曜行を差し替える。
+- f.229r のPDFは1頁目が紙片を伏せた状態、2頁目が紙片を開いた状態。横写真 IMG_4392.jpg は Camille が左の接合部と持ち上がった右端を撮ったもの。
+- f.230r は1869年12月28日、書記 → 木曜当番。1月3日からの週に差し替え、最初に対象となる木曜は1月6日、掲示は30日まで残し、20時の閉室後に鍵を戻す指示。勤務を終えたとの記入はない。
+- 比較は月曜から日曜までの有効週で行い、秋4週・旧冬5週・訂正冬4週を採る。1868年10月の試行（ff.198–199）と翌月への延長案の回付（f.217）は別時期として扱い、欠落の f.212 の内容は補わない。
+- 2025-12-12 10:00–10:50 GMT、York の長机で Judith と Stefan Albrecht が紙片、土台、当番宛の指示を照合。2025-12-18 14:10–14:45 GMT、York で Judith と Roger Hewitt が有効週に比較を絞り、実施は当番記録の照会事項に残した。
+- 第3章§4の差込み「Notices and the Thursday timetable」は LHT-20251211-CHP-001。12月11日の v0.1 は12月20日からの併行を誤記し、15日の赤字紙はその版。19日の v0.2 は時刻表の差替えに修正し、22日の回覧PDFは19日付の v0.2 を継承。
+- 独立の比較論点稿 *Thursday hours - Seasonal comparison.pdf* は LHT-20251216-PAP-001 v1.0。暦の読み合わせと、差込み稿の回覧の両方で Roger に渡す。
+
+## 箱14の開室告知の複写と回覧の連絡
+
+- 複写① 2025-12-02 10:18 GMT（11:18 CET）、Judith → Camille Laurent、件名「Avis sur les heures d'ouverture」。新規の複写依頼、添付なし。
+- 複写② 2025-12-08 09:24 GMT（10:24 CET）、Camille → Judith、件名「Re: Avis sur les heures d'ouverture」。①を引用し、ff.227r・228r・229r・230r のPDF4点と IMG_4392.jpg を別々に添付。
+- 読み合わせ依頼 2025-12-10 14:43 GMT、Judith → Stefan <stefan@langley-history.example>、件名「The winter hours sheets」。Hours - Questions for Stefan.pdf と Berichtigung der Winterstunden f229.pdf を添付。
+- 暦の打合せ 2025-12-16 15:13 GMT、Judith → Roger <roger@langley-history.example>、件名「The dates above the Thursday table」。Thursday hours - Seasonal comparison.pdf と Thursday hours - Notice weeks.png を添付。
+- 章稿回覧 2025-12-22 09:42 GMT、Judith → Roger、件名「Chapter 3 Thursday timetable」。Chapter 3 - Thursday timetable.pdf（v0.2）と Thursday hours - Seasonal comparison.pdf を添付。
