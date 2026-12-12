@@ -200,6 +200,8 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 2. 7 行目から返金予定日（UTC）ごとに A に日付、B に遅延返金件数、C にそのうち予約と突合できた件数、D に決済事業者への提出を確認した件数を入力する。E は提出待ち `=B7-D7`、F は対応する予約が見つからない件数 `=B7-C7`。差分の算出は全対象を照合済みの場合に行い、照合中の値を 0 として扱わない。A は `BRT Date`、B:F は `BRT Count`。
 3. 最終明細の直後に A を `BRT Total Text`、B:F を `BRT Total Count` として列ごとに SUM を入れる。全体にかかる注記は次行の A:F を結合し `BRT Note` を用いる。返金の提出と着金の違いを明記する。A4 横、横 1 ページ・縦自動、1〜6 行を繰り返し、実際の最終行までを印刷範囲にする。 `bin/recalc` で計算結果を保存し、 `bin/render` で全ページを確認する。
 
+- 提出待ち分の再確認には同じ型の管理欄・集計書式を使い、予約突合の見出しと式を提出確認用に置き換える。E4 に照合時点、A に集計の区分、B に件数、C に確認済み提出日（あれば）、D に当該版で提出として数えた件数、E に B−D の提出待ち、F に採否の根拠を記す。原稿の指定に従って訂正セルを示し、件数の列だけを合算する。表題と内部表題を揃え、印刷設定と再計算は共通手順に従う。
+
 ### Identity access and recipients
 
 1. `Access and recipients` シートを開く。B3 に `BRT-AR-YYYYMMDD-連番3桁` の完全な番号、E3 に作成者、B4 に Excel の日付値で発行日、E4 に点検の対象と観察日の UTC 範囲を入れる。番号は発行日ごとの採番を台帳で共有する。シート表題を変える場合はブックの内部表題も揃える。
@@ -269,6 +271,8 @@ Fairfield の勤務前説明では、表紙に対象と管理欄、本文に演�
 - Westbury 発行の案内は `\documentclass{westbury-crew-cutoff}` を指定し、冒頭で `\WCCCrewNotice{題}{完全な文書番号}{発行日}{発行者}` を呼ぶ。値だけを渡すと Reference、Issued、Issued by のラベルが付く。`\WCCSection` で Scope and time basis、Crew cutoff instructions、Questions from the desk を作り、適用範囲、締切を参照する手順と窓口の扱い、連絡先を入れる。
 - 表を使うときは `WCCCrewWindows` に `番号 & 対象時間帯 & 窓口の扱い \\` を実際の明細分だけ入れる。番号を右寄せし、その右に 6 mm の間隔を取る。緑地白字の見出しは次のページでも繰り返す。表全体にかかる注記は最終明細を `\\*` で閉じ、直後の表内に `\WCCCrewNote{注記}` を置く。
 - BRT の回答 PDF は `\BRTUpdate` の管理欄に `CU` の番号、発行日、Claire の氏名を値として渡す。`\BRTSection` で What we checked、What the desk can expect、Reporting window and reply を作る。確認範囲、結果と準備開始時刻の扱い、窓口から連絡してほしい時間帯と回答期限を入れる。合意済みの期限と回答経路は原稿に従う。確認項目が複数ある場合は上記の `BRTEvents` の手順を使う。
+
+Westbury Operations Desk の返金照会概要にも `westbury-crew-cutoff.cls` の管理欄・ヘッダ・フッタを使う。管理番号は `WCC-RQ-YYYYMMDD-連番3桁`。本文は `\WCCSection` で窓口からの申告、BRT の提出確認、Support に依頼する内容を分ける。
 
 ### Palmer の予測・容量確認
 

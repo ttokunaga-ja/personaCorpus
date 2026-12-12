@@ -548,3 +548,18 @@
 - 4 October 10:00 UTC review: Anjali Shah, Daniel Jennings, Sanjay Mehta, Patrick Sutcliffe and Claire Hutchinson. Anjali retains both observations and defers the interval decision because delivered loads differed; the cause of the five-minute coverage difference is undetermined.
 - For the next trial, Patrick and Sanjay read actual intake back by ten-minute UTC interval before comparing recovery points. A mismatch or missing interval holds the comparison; the next date is open. Claire keeps the existing operator wording and no live interval or recovery term changes are authorised.
 - “October archive review for Operations”, standalone, 4 October 12:43 BST, Daniel → Anjali, Claire and Sanjay, attaches October archive review record.pdf (BRT-MT-20241004-001, issued 4 October) and Archive set and coverage checks.xlsx.
+
+## Westbury outstanding refund submissions, 22–23 October 2025
+
+- Follow only the eight awaiting submission at the 21 October 10:00 UTC cutoff. At Matthew's 22 October 12:00 UTC check, six have confirmed submission on 22 October UTC and two have scheduled times only. Matthew's internal BRT-RF-20251022-001 v0.1 counts any time (8 submitted, 0 pending); Daniel's v0.2 corrects that same snapshot to 6 confirmed and 2 pending.
+- Matthew and Daniel check again at 12:00 UTC on 23 October: both remaining confirmations record 23 October UTC as the actual submission date, for eight confirmed and zero pending. Matthew's submission-day export has two aggregate rows: 22 October = 6 and 23 October = 2.
+- Use the existing indicative 3–5 UK working days, with submission day as day zero. For 22 October the working days are 23, 24, 27, 28 and 29, so the window is 27–29 October. For 23 October they are 24, 27, 28, 29 and 30, so the window is 28–30 October. Westbury local dates apply; 25–26 October are the weekend, with the clock change on the 26th.
+- BRT-CU-20251022-001 is Claire's 22 October checkpoint notice. It gives a window for the six confirmed submissions only and promises recheck at 12:00 UTC on the 23rd, with an update by 14:00 UTC.
+- “Westbury Wednesday refund checkpoint” thread, BST: (1) 22 October 14:47, Claire → Stephen, Cc Daniel, attaches Westbury refund checkpoint notice.pdf; (2) 23 October 14:31, “Re: Westbury Wednesday refund checkpoint”, Claire → Stephen, Cc Daniel, quotes (1) and confirms the two newly verified submissions, with no new attachment.
+
+## Westbury post-window refund enquiry and handoff, 30–31 October 2025
+
+- The Westbury desk's day-five check closes at 17:00 GMT on 30 October. At 17:05 GMT the desk hears that arrival is still not visible for one of the two 23 October submissions; the check is a desk follow-up point, not a bank deadline. Stephen documents the enquiry in WCC-RQ-20251030-001.
+- “Westbury refund arrival query” thread, GMT: (1) 30 October 17:17, Stephen → Claire, Cc Daniel, attaches Westbury refund enquiry summary.pdf; (2) 31 October 09:08, “Re: Westbury refund arrival query”, Claire → Stephen, Cc Daniel, quotes (1) and accepts the enquiry in Support, with no new attachment. Claire promises an update by 31 October 15:00 GMT.
+- At the 31 October 10:00 GMT readback, Daniel and Stephen close the submission check for all eight. BRT-MT-20251031-001 and the unchanged departmental PDF record the decision. Claire retains the separate arrival enquiry in the existing Support route, with arrival unverified.
+- Standalone “Westbury refund arrival update Friday”, 31 October 14:42 GMT, Claire → Stephen, Cc Daniel, no attachment. The next Support update is due 3 November at 12:00 GMT; the enquiry remains open.
