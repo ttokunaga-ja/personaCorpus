@@ -189,6 +189,18 @@
 
 評価に使う同一範囲の明細を確定し、直後にA:Bを結合した「集計対象の合計」とC〜Fの実範囲の `SUM`、Gに集計条件を置く。集計行には `OF Total` を適用し、A・Gは左寄せ、Fは右余白付き数値書式を保つ。次行のA:Bに「移動割合」、Cに総移動分÷総所要分の式（合計が43行目なら `=IF(F43>0,C43/F43,"")`）、D:Gに集計式の説明。Cには `OF Percent`、結合セルの左端には `OF Note` を使う。合計と割合は25ptを基準にする。未確定の明細を併記する場合は集計対象行を識別し、分子と分母の双方に同じ採否条件を指定する。必要な注記はA:Gを結合し `OF Note` を指定する。フィルタは最終明細まで、印刷は注記を含む実内容の末尾まで。A4横・幅1頁・縦自動、1〜6行目再掲。`bin/recalc` と `bin/render` で割合、管理番号、列境界と続頁を確認する。
 
+### 2026年9月の若松の管理者説明会と初回送信
+
+| 用途 | 開く型・形式 | 成形時に入れる内容 |
+|---|---|---|
+| 当日投影する演習 | `olta-review.pptx` | `BR`。表紙に開催日と発行情報、本文に接続・権限、2段に演習と実務の確認、表に操作と観察点、図に「送信済みの詳細→新しい下書き→内容確認」を置く。9月3日10:00〜11:00 JST、進行は中川裕太、観察は石田由美子。対象は東浜・大橋・西戸崎の管理者とし、人数は出席記録に従う |
+| 演習後の配付資料 | `olta-extract.cls` | `NT`。`\OFGuideRecord[管理者演習の配付資料]` で発行情報と配布先を入れ、「詳細へ入るところで迷ったとき」「下書きで確認すること」「演習後の連絡」に本文を置く。位置や操作は観察と原稿に従う。同じ拠点で閲覧できる送信済みの元票、引継ぎ3欄、今回入力する希望日を説明する |
+| 管理者へのフォロー | `olta-guidance.docx` | `NT`。「対象と目的」「ご案内する内容」「準備と問い合わせ」に、宛先と確認範囲、本番送信後に確認する表示、実依頼が届いていない場合の再確認条件を記す |
+| 実務の観察表 | `olta-requests.xlsx` | `ST`。下記の「若松の初回送信の観察表」の手順で組む |
+| 質問時に開いた詳細画面・若松の回答・未観察の条件 | PNG・EML・MD | 詳細画面は質問時点の表示を保つ。小野の回答は若松発の返信として保存する。未観察のメモに根拠と次に確認できる条件を記す |
+
+9月2日までの接続・演習用準備は当日の操作と区別する。説明会後の照合では小野が確認した東浜・大橋の初回送信と、西戸崎の実依頼待ちを記録する。対象期間は2026年9月1〜18日。教育履歴、実務での送信、観察できなかった条件を原稿に沿って示す。
+
 ## 組織の識別と管理項目
 
 - 自社ロゴは、下を回って右へ上がる青緑の巡回経路と、右上の黄土の矢印、その右の社名。青緑 `006D77`、黄土 `D69E36`、本文の墨 `283C40` の3色。Officeのテーマにも同じ配色を登録している。淡青緑 `EAF3F3` は主色の背景用濃淡。Word・Excelは図形部分を内部に埋め込み、社名は編集可能な文字。PowerPointのマスターとTeXは図形で持つ。外部画像依存はない。
@@ -299,6 +311,12 @@ for index, row in enumerate(table.rows):
 
 1件の出来事を1行に記す。Aは `OF Number`、B〜Gは `OF Text`。Bは時刻値に `hh:mm` を指定し、左インデント1で照合順と離す。時刻が残っていないときは空欄とし、Gに未確認の理由を記す。予定先と実際に確認できた経過を別セルに入れ、最後の完了箇所を根拠から確認できない場合はそのまま明示する。行高は38ptを目安に折返し量に合わせる。照合順・時刻に合計欄は設けず、必要な注記だけをA:Gの結合セルに `OF Note` で入れる。A6:Gの最終明細をフィルタ範囲、A1:Gの最終記載行を印刷範囲にする。全ページで1〜6行目を再掲する。
 
+### 若松の初回送信の観察表
+
+1. `olta-requests.xlsx` の「拠点確認」を開き、シート名とA2を「初回送信の観察」にする。A6:G6を「照合順」「拠点」「教育履歴」「実務の送信」「確認日」「根拠」「次の確認」に変更する。列幅は順に10、22、17、19、16、23、33、6行目は30pt。共通手順で `ST` の文書番号・版・基準日・作成者を入れる。
+2. 7行目から原稿の確認記録を入れる。Aは `OF Number` を使い、番号書式を `#,##0_0` とする。B・C・D・F・Gは `OF Text`。Bは拠点コードと拠点名を文字列で保持し、左字下げ1で照合順と離す。Cは教育時の操作・演習履歴、Dは実務での送信の状態を記す。Eは確認日を実日付で入れて `OF Date` を指定し、確認日が分からない場合は空欄にする。Fには時点と照会元が追える根拠、Gには未観察の理由と次に確認できる条件を入れる。行高は44ptを目安に、折返しに合わせる。
+3. 明細の後に照合範囲を記す場合は、実内容のある注記だけA:Gを結合して `OF Note` を指定する。注記が1行なら25ptを目安にする。演習と本番の件数は合算せず、観察表には合計行を設けない。フィルタはA6:Gの最終明細まで、印刷範囲はA1:Gの最終記載行まで。A4横・幅1頁・高さ自動で、1〜6行目を各ページに繰り返す。
+
 ### 小坂冷熱サービスの巡回所要時間記録
 
 1. `load_workbook` で `kosaka-round-log.xlsx` を開く。C3（C3:D3）に管理番号、G3（G3:H3）に版、C4（C4:D4）に発行日、G4（G4:H4）に作成者を入れる。C4は日付値と `yyyy-mm-dd`。3〜4行目は24pt高で、入力欄の左字下げと折返しを保つ。
@@ -362,18 +380,22 @@ CSVは原稿の素の列と値だけを出し、ロゴ・管理行を混入さ�
 
 ## 組版見本
 
-今回の見本は `scratch/p08-product-manager/b021/work/templates-0004/examples/`、ページ画像は `scratch/p08-product-manager/b021/work/templates-0004/render/` にある。表内の名前は各フォルダからの相対パス。見本の番号と版、表の明細は組版確認用。成形時は計画・台帳・原稿の値を使う。
+見本は `scratch/p08-product-manager/b022/work/templates-0002/examples/`、ページ画像は `scratch/p08-product-manager/b022/work/templates-0002/render/` にある。下表の名前はそれぞれのフォルダからの相対パス。番号・版・明細は組版確認用。成形時は計画・台帳・原稿の値を使う。36明細の観察表は改ページ確認用に照合項目を増やしたもので、送信数や参加人数の記録には使わない。
 
 | 用途 | `examples/` 内の見本 | `render/` 内の画像フォルダ |
 |---|---|---|
-| 休憩を除く巡回集計（3明細・36明細） | `round-time-3.xlsx`、`round-time-36.xlsx` | `round-time-3/`、`round-time-36/` |
-| 要望と工数の照合（3明細・36明細） | `olta-requests-3.xlsx`、`olta-requests-36.xlsx` | `olta-requests-3/`、`olta-requests-36/` |
-| 回収前提・設問別集計 | `olta-payback-1.xlsx`、`olta-reading-results-1.xlsx` | `olta-payback-1/`、`olta-reading-results-1/` |
-| 依存工程・拠点確認 | `olta-dependencies-1.xlsx`、`olta-sites-1.xlsx` | `olta-dependencies-1/`、`olta-sites-1/` |
-| 現場への聞き直し（照合表3行・36行） | `field-confirmation-3.docx`、`field-confirmation-36.docx` | `field-confirmation-3/`、`field-confirmation-36/` |
-| 会議報告（5レイアウト） | `round-evaluation.pptx` | `round-evaluation/` |
-| 岡本の比較図 | `condition-comparison.png` | `condition-comparison/` |
-| 経営向け要旨 | `executive-brief.tex`、`executive-brief.pdf` | `executive-brief/` |
-| 観察条件の対面合意票（記入枠とスキャンの確認） | `observation-agreement.tex`、`observation-agreement.pdf`、`observation-agreement-scan.pdf` | `observation-agreement/`、`observation-agreement-scan/` |
-
-合意票の見本では、枠の寸法とスキャン時の可読性を印字した記入文で確認する。成形時は原稿に従って記入画像を入れる。
+| 若松の演習投影 | `olta-review.pptx` | `olta-review/` |
+| 演習後の配付 | `exercise-handout.tex`、`exercise-handout.pdf` | `exercise-handout/` |
+| 管理者へのフォロー | `olta-guidance.docx` | `olta-guidance/` |
+| 初回送信の観察表（3・36明細） | `first-send-3.xlsx`、`first-send-36.xlsx` | `first-send-3/`、`first-send-36/` |
+| 操作の照合記録（3・36明細） | `exercise-minutes-3.docx`、`exercise-minutes-36.docx` | `exercise-minutes-3/`、`exercise-minutes-36/` |
+| 確認方針と若松発の拠点確認書 | `olta-report.docx`、`wakamatsu-confirmation.docx` | `olta-report/`、`wakamatsu-confirmation/` |
+| 指標集計（3・36明細）、回収前提、設問別集計 | `metrics-3.xlsx`、`metrics-36.xlsx`、`olta-metrics-payback.xlsx`、`olta-metrics-reading.xlsx` | `metrics-3/`、`metrics-36/`、`olta-metrics-payback/`、`olta-metrics-reading/` |
+| 要望と工数（3・36明細）、依存工程 | `requests-3.xlsx`、`requests-36.xlsx`、`olta-requests-dependencies.xlsx` | `requests-3/`、`requests-36/`、`olta-requests-dependencies/` |
+| 利用状況の出力、経営会議、商談用読み上げ | `olta-extract-record.pdf`、`olta-extract-meeting.pdf`、`olta-extract-sales.pdf` | `olta-extract-record/`、`olta-extract-meeting/`、`olta-extract-sales/` |
+| 若松の依頼受付手順 | `wakamatsu-intake.pdf` | `wakamatsu-intake/` |
+| ひかりの役割表（3・36明細） | `hikari-3.xlsx`、`hikari-36.xlsx` | `hikari-3/`、`hikari-36/` |
+| 小坂の巡回所要時間記録（3・36明細） | `kosaka-3.xlsx`、`kosaka-36.xlsx` | `kosaka-3/`、`kosaka-36/` |
+| 小坂の巡回交代引継ぎ票と短縮受付時間表 | `kosaka-shift-handoff.pdf`、`kosaka-reception-hours.pdf` | `kosaka-shift-handoff/`、`kosaka-reception-hours/` |
+| Daltonの要望書と販売説明 | `dalton-request-brief.pdf`、`dalton-sales.pdf` | `dalton-request-brief/`、`dalton-sales/` |
+| 受領運賃見積 | `fare-quotation.pdf` | `fare-quotation/` |
