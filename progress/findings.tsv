@@ -9135,3 +9135,56 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-12	p01-software-engineer	b022	check	0	source	Documents/申請デスク/R7公開/0805_印刷見出しの折返し確認紙.pdf	body token overlap 0.728 < 0.8
 2026-12-12	p01-software-engineer	b022	check	1	source	Documents/申請デスク/R7公開/0805_印刷見出しの折返し確認紙.pdf	body token overlap 0.715 < 0.8
 2026-12-12	p01-software-engineer	b022	check	2	source	Documents/申請デスク/R7公開/0805_印刷見出しの折返し確認紙.pdf	body token overlap 0.715 < 0.8
+2026-12-12	p14-finance-controller	b024	draft-review	0	D3	OneDrive - Cedar Works/経理財務部 共有/2024-10_取締役会の設備明細_列定義.xlsx	原稿24行目は稼働予定日が未確定なら「未確認」と定めるが、入力例36〜37行目の予定日欄は「—」で、その意味を定義していない。37行目の検査台はさらに償却開始月を2024-10と記すが、固定資産台帳抜粋CW-LL-202409-QFA-01の償却実績は9月までで、柳瀬の「設備取得と償却」は10月を計上見込みとしており、台帳で確認済みとする根拠や見込みの表示がない。
+2026-12-12	p14-finance-controller	b024	draft-review	0	D10	Documents/取締役会/2024/Q3/設備稼働日_静岡確認.xlsx	表題下の管理情報（9〜10行目）には柳瀬への宛先だけがあり、調整表型のF3「確認」に入れる確認者または確認状況がない。D3として、7行目の検査台の10月8日は引渡控えが予定までしか裏づけず、使用記録は名称の総称だけで該当記録を特定できない。
+2026-12-12	p14-finance-controller	b024	draft-review	0	D10	Documents/取締役会/2024/Q3/設備別支払.xlsx	出納CSVの振込3本と支払計42百万円・未払0、保守支払照合の2.4百万円の除外は一致するが、表題下の管理情報（9〜10行目）に調整表型のF3「確認」の値がなく、千田は宛先とだけ記されている。
+2026-12-12	p14-finance-controller	b024	draft-review	0	D10	Documents/取締役会/2024/Q3/設備取得と償却.xlsx	前金充当と取得仕訳の借貸、償却式の227,273円／181,818円は照合できたが、表題下の管理情報（9〜10行目）に調整表型のF3「確認」の値がなく、日下部は宛先とだけ記されている。
+2026-12-12	p14-finance-controller	b024	draft-review	0	D3	Documents/取締役会/2024/Q3/Q3預金残高照合.xlsx	口座別シート7行目の別口当座の6月末17・9月末0百万円を照合した口座残高資料が特定できない。初回作業表と出納CSVは7月16日の振替17を、9月試算表は普通預金488を裏づけるため、別口当座の照合差0の根拠が欠ける。
+2026-12-12	p14-finance-controller	b024	draft-review	0	D10	Documents/取締役会/2024/Q3/Q3資金取引_営業投資財務.xlsx	表題下の管理情報（9〜10行目）では対象期間と柳瀬との読み合わせだけを示し、調整表型のB3「基準日」とF3「確認」に入力する日付・確認状況が明示されていない。
+2026-12-12	p14-finance-controller	b024	draft-review	0	D10	Documents/取締役会/2024/Q3/Q3資金増減.xlsx	表題下の管理情報（9〜10行目）は対象期間と大庭への宛先だけで、調整表型のB3「基準日」とF3「確認」の値がない。D3として、配布用シート12行目の7月末507・8月末497百万円は資金取引から再計算できるものの、関連の預金残高照合は6月末・9月末のみで、両月末の照合残高の出典が特定できない。
+2026-12-12	p14-finance-controller	b024	draft-review	0	D3	Documents/取締役会/2024/Q3/Q3損益_当初予算比較.xlsx	「予算比較」6〜10行のE列は「Q3確定損益／同上」のみで、QPL-01はC列の実績を裏づけるが、B列の当初予算2,420／1,798／270／239／13.25百万円を採った予算資料・版を原稿から特定できない。
+2026-12-12	p14-finance-controller	b024	draft-review	0	D3	Desktop/2024-09_Q3残高照合_作業用.xlsx	「初回照合」6行の普通預金480百万円はC列に「期首残高」とあるだけで、裏づけとなる6月末残高抜粋CW-LL-202406-BS-01への参照がなく、関連のQ3出納CSVにも期首残高はない。
+2026-12-12	p14-finance-controller	b024	draft-review	1	D3	Documents/取締役会/2024/Q3/Q3損益_当初予算比較.xlsx	原稿14行目に予算資料名と版1.0が加わったが、同版の損益明細を参照できず、「予算比較」B6:B10が当初予算から転記されたことを確かめられない。QPL-01で照合できるのはC列の実績で、事実台帳は予算値を示すが原稿14行目の承認・版は裏づけない。
+2026-12-12	p14-finance-controller	b024	draft-review	1	D3	Documents/取締役会/2024/Q3/Q3預金残高照合.xlsx	「口座別」H7に堀口の照会と対象日が加わったが、別口当座の6月末17・9月末0百万円を示す照会結果を参照できない。BS-01とTB-01で確認できるのは普通預金、QBNK-01で確認できるのは7月16日の振替のため、F7の照合残高0をE7の計算残高とは別に確認できない。
+2026-12-12	p14-finance-controller	b024	draft-review	1	D3	Documents/取締役会/2024/Q3/Q3資金増減.xlsx	基準日と確認欄は揃ったが、「配布用」B12・C12の507・497百万円について原稿25行目が挙げる堀口の月末残高照会の結果を参照できない。QCFWORK-01から両額は再計算できるが、QBANKTIE-01の照合対象は6月末と9月末で、7月・8月の照合差0を裏づけない。
+2026-12-12	p14-finance-controller	b024	draft-check	2	source	Documents/取締役会/2024/Q3/Q3資金増減.xlsx	/home/ttokunaga-ja/dev/github.com/ttokunaga-ja/personaCorpus/sources/p14-finance-controller/Documents/取締役会/2024/Q3/Q3資金増減.xlsx.md: No such file or directory (os error 2)
+2026-12-12	p14-finance-controller	b024	draft-check	2	source	Documents/取締役会/2024/Q3/Q3預金残高照合.xlsx	/home/ttokunaga-ja/dev/github.com/ttokunaga-ja/personaCorpus/sources/p14-finance-controller/Documents/取締役会/2024/Q3/Q3預金残高照合.xlsx.md: No such file or directory (os error 2)
+2026-12-12	p14-finance-controller	b024	draft-review	2	D3	Documents/取締役会/2024/Q3/Q3損益_当初予算比較.xlsx	原稿12行目は「同期間の当初予算」とだけ記し、16〜20行目の「予算比較」B6:B10に転記した5科目の元資料・版・明細箇所を特定できない。事実台帳の5値とは一致するが、参照先のCW-LL-202409-QPL-01で照合できるのはC列の確定実績のみで、前回指摘の予算の出典をたどれない。
+2026-12-12	p14-finance-controller	b024	draft-review	0	D10	Outlook 保存/取締役会/2024-10_明日の事前確認用の資金増減表.eml	14〜15行目と21行目が添付・参照するQ3資金増減.xlsxの原稿が計画のパスに存在せず、月別の「配布用」シートを持つ実添付の内容を確定できない。
+2026-12-12	p14-finance-controller	b024	draft-review	0	D10	Documents/取締役会/2024/Q3/Q3キャッシュフロー_配布用.pdf	5行目の派生元Q3資金増減.xlsxの原稿が存在せず、10行目の「配布用」シート1頁から継承する文書番号・版・確認欄、月別表、照合差0、増減図と注記を原稿から確定できない。
+2026-12-12	p14-finance-controller	b024	draft-review	1	D10	Outlook 保存/取締役会/2024-10_明日の事前確認用の資金増減表.eml	14行目の添付名、18行目の月別表への案内、28行目の添付先を確認したが、指定パスのQ3資金増減.xlsx.mdが依然として存在せず、月別表を含む実添付の内容を確定できない。
+2026-12-12	p14-finance-controller	b024	draft-review	1	D10	Documents/取締役会/2024/Q3/Q3キャッシュフロー_配布用.pdf	5行目の派生元Q3資金増減.xlsx.mdが依然として存在せず、8行目で指定する「配布用」シート1頁の管理欄（文書番号・版・基準日・作成・確認）、月別・四半期計、497→488の増減図、照合差0、区分・対象口座の注記を原稿から確定できない。
+2026-12-12	p14-finance-controller	b024	draft-review	2	D10	Outlook 保存/取締役会/2024-10_明日の事前確認用の資金増減表.eml	21行目で案内し29行目で実添付を指定するQ3資金増減.xlsxの原稿が計画の相対パスに依然として存在せず、「配布用」シートの月別表を含む添付内容を確定できない。
+2026-12-12	p14-finance-controller	b024	draft-review	2	D10	Documents/取締役会/2024/Q3/Q3キャッシュフロー_配布用.pdf	5行目の派生元Q3資金増減.xlsxの原稿が依然として存在せず、8行目の「配布用」シートから継承する文書番号・版・基準日・作成・確認、月別・四半期計、497→488の増減図、照合差0と区分・対象口座の注記を確定できない。
+2026-12-12	p14-finance-controller	b024	draft-review	0	D10	Outlook 保存/取締役会/2024-10_28日の取締役会の資金資料.eml	添付欄のQ3キャッシュフロー_配布用.pdfはQ3資金増減.xlsxの「配布用」シートをそのまま出力する指定だが、指定元のQ3資金増減.xlsx.mdがなく、配布PDFを成形して実添付するための原稿が揃わない。
+2026-12-12	p14-finance-controller	b024	draft-review	1	D10	Outlook 保存/取締役会/2024-10_28日の取締役会の資金資料.eml	メール32行目の添付「Q3キャッシュフロー_配布用.pdf」は、PDF原稿5・8行目で元のQ3資金増減.xlsxの「配布用」シートを1頁出力する指定だが、指定パスにQ3資金増減.xlsx.mdがなく、配布PDFを成形して実添付できない。
+2026-12-12	p14-finance-controller	b024	draft-review	2	D10	Outlook 保存/取締役会/2024-10_28日の取締役会の資金資料.eml	メール31行目の添付「Q3キャッシュフロー_配布用.pdf」は、PDF原稿5・8行目で元の「配布用」シートを1頁出力する指定だが、指定先の Documents/取締役会/2024/Q3/Q3資金増減.xlsx.md が存在せず、PDFを成形して実添付できない。
+2026-12-12	p14-finance-controller	b024	build-review	0	V2	OneDrive - Cedar Works/経理財務部 共有/2024-10_取締役会の設備明細_列定義.xlsx	「支払明細」印刷3ページ目のA9「合計」が通常の本文書式で、型の手順が合計ラベルにも指定するCW Totalの薄緑と二重下罫線がない。D9はSUM(D6:D8)で42百万円と表示される。
+2026-12-12	p14-finance-controller	b024	build-review	0	V2	Desktop/2024-09_設備支払の集計_日下部.xlsx	「説明用」シートで型のC6固定と印刷時の1〜5行の繰り返し設定が脱落し、「振込集計」A9の合計ラベルが型指定の左寄せではなく右寄せになっている。両ページの管理欄、照合の空欄、数式と結果42・48.50・▲51.25は原稿と一致する。
+2026-12-12	p14-finance-controller	b024	build-review	0	V5	Documents/取締役会/2024/Q3/Q3財務報告_日下部案.pptx	3枚目の利益差の図に縦の金額軸と目盛がなく、濃緑の端点・淡緑の増減・黄土の減少を区別する凡例がない。一般管理費の増減0.00が販売費＋1.00と同程度の高さの棒で表示される。草案指定の48.50・▲51.25、表2点と全5枚の発表者ノートは原稿と一致する。
+2026-12-12	p14-finance-controller	b024	build-review	0	V1	Desktop/2024-09_Q3残高照合_作業用.xlsx	「初回照合」14行目は原稿と計画が指定する7月16日の振替入金への印がなく、C14の文中に「別口当座からの振替に印」と記述するだけで、A14:C14に通常の明細行と区別できる印がない。B8・B12・B13の数式結果は＋8・▲9・17で一致する。
+2026-12-12	p14-finance-controller	b024	build-review	1	V2	Documents/取締役会/2024/Q3/Q3財務報告_日下部案.pptx	3枚目の縦目盛0〜100・百万円の単位・色の凡例・一般管理費0.00の水平線は確認したが、同スライドの図領域に空のobjプレースホルダ（idx=1）が残り、金額目盛が指定領域の左外にはみ出している。2・4枚目も表の上端が指定領域の上端（2.00インチ）より0.20インチ上にある。
+2026-12-12	p14-finance-controller	b024	build-review	1	V2	Desktop/2024-09_Q3残高照合_作業用.xlsx	初回照合A14:C14に淡黄の塗りと太字が入り、7月16日の振替入金を識別できるが、初回照合の印刷倍率は縦1枚に固定され、型が指定する縦自動になっていない（fitToHeight=1、型は0）。
+2026-12-12	p14-finance-controller	b024	build-review	1	V2	OneDrive - Cedar Works/経理財務部 共有/2024-10_取締役会の設備明細_列定義.xlsx	支払明細A9に薄緑と二重下罫線が付き、D9のSUMは42を返すが、入力例B6:B7・E6:E7と支払明細B6:B8の日付が文字列で、型が指定する日付の実値で入っていない。3シートとも印刷設定が縦1枚固定で、型の縦自動と異なる。
+2026-12-12	p14-finance-controller	b024	build-review	0	V1	Documents/取締役会/2024/Q3/Q3財務報告_大庭指摘.pptx	3枚目の不一致を照会する赤字は右端の「説明用利益 48.50」から離れ、手前の「設備関連費用増」の累計ラベル上方にある。4枚目の三枝・柳瀬宛ての赤字は原稿指定の支払表の横から外れ、合計行の下にある。
+2026-12-12	p14-finance-controller	b024	check	0	source	Documents/取締役会/2024/Q3/Q3財務報告_会議用.pptx	body token overlap 0.426 < 0.5
+2026-12-12	p14-finance-controller	b024	check	1	source	Documents/取締役会/2024/Q3/Q3財務報告_会議用.pptx	body token overlap 0.431 < 0.5
+2026-12-12	p14-finance-controller	b024	check	2	source	Documents/取締役会/2024/Q3/Q3財務報告_会議用.pptx	body token overlap 0.425 < 0.5
+2026-12-12	p09-ux-researcher	b021	draft-review	0	D1	Documents/Participants/2026-02-27 折り返し確認の紙控え整理.txt	本文の「こちらに残す紙の写し」と「組別の観察記録とは別に置く」は残す種類と分離方針だけを示しており、計画で照合する空台車控えの写し・案内と同意の控え・組別観察記録の所在を特定できる保管先や参照名が本文にない。
+2026-12-12	p09-ux-researcher	b021	draft-review	0	D1	Documents/交代申し送り調査/Handover/2026-02-16 折り返し課題 依頼側.docx	「場面の質問」は3組分の全6場面を同じ参加者用の表に載せ、「ご自分の組の行だけをお使いください」と選ばせており、各組に該当する2場面を渡す計画と配布内容が異なる。
+2026-12-12	p09-ux-researcher	b021	draft-review	0	D4	Documents/交代申し送り調査/Handover/2026-02-20 Callback findings draft.docx	Scope 冒頭の観察担当者が「Miho Kaneko」だが、同案件の2月11日観察計画と本人の1月29日保存メールでは金子美穂子は「Mihoko Kaneko」と表記される。
+2026-12-12	p09-ux-researcher	b021	draft-review	0	D4	Documents/交代申し送り調査/Handover/2026-02-23 Receipt and reply crosscheck.xlsx	表題下の宛先「For Miho Kaneko, Jennifer Salazar and Brian Chen」の金子の名が、同案件の2月11日観察計画と本人の1月29日保存メールの「Mihoko Kaneko」と食い違う。
+2026-12-12	p09-ux-researcher	b021	draft-check	0	trace	Documents/Japanese-review/2026-02-20 折り返し応答要旨の対訳.docx	制作の痕跡
+2026-12-12	p09-ux-researcher	b021	draft-review	0	D5	Documents/交代申し送り調査/Handover/2026-02-25 Callback findings revised.docx	Observed handoverの22行目「All six receivers took the call.」は受電した6場面を受電側6人と数えており、継承するScopeと台帳の3組各2場面、および同節30行目の場面数であって人数ではないという注記と食い違う。
+2026-12-12	p09-ux-researcher	b021	check	0	empty-scan	Documents/交代申し送り調査/Handover/2026-02-18 空台車の手元控え.pdf	OCR contains fewer than 20 non-whitespace characters
+2026-12-12	p09-ux-researcher	b021	build-review	0	V1	Pictures/Analysis/2026-02-25 Callback list states.png	中央の「受電済み・要旨未確認」から同じ状態に戻る分岐が図にない。下段の注記には閲覧のみ・読返し不一致で未確認1件のままとあるが、その枠と中央パネルを結ぶ経路がない。
+2026-12-12	p09-ux-researcher	b021	build-review	0	V2	Documents/交代申し送り調査/Handover/2026-02-26 Callback list design review.pptx	3枚目のDiagramレイアウトで、受け手が要旨の一致を確認する条件の説明を型の右側説明欄に置かず、左の図の中段に置いており、右欄が空いている。
+2026-12-12	p09-ux-researcher	b021	build-review	0	V2	Documents/交代申し送り調査/Handover/2026-02-26 折り返し後の確認 現場説明.pptx	4枚目のDiagramレイアウトで、三段階図が型の左側図枠を越えて右側説明欄まで広がり、「一覧を開いて見るだけでは1件のまま」の説明が右欄から図の下に移されている。
+2026-12-12	p09-ux-researcher	b021	build-review	0	V2	Documents/交代申し送り調査/Handover/2026-02-16 折り返し課題 依頼側.docx	別々に印刷して渡す第2組・第3組の用紙（2・3ページ）に、1ページ目の管理欄 CWR-HO-20260216-QST-01・v1.0、2026年2月16日、金子 美穂子が印刷されていない。
+2026-12-12	p09-ux-researcher	b021	build-review	0	V2	Documents/交代申し送り調査/Handover/2026-02-16 折り返し課題 進行控え.docx	1ページ目の「机上の二場面」表直下の「各場面の途中で受電側だけに返答片を渡す」から始まる進行の合図が、型で定める煉瓦色太字の CWR Cue ではなく通常本文で印刷されている。
+2026-12-12	p09-ux-researcher	b021	build-review	0	V2	Documents/Japanese-review/2026-02-20 折り返し応答要旨の対訳.docx	1ページ目のResponses表が汎用Table Gridで、SceneからEnglish summaryまでの4見出しが型指定の黒鉛色地・白太字ではなく白地・濃色文字になり、番号・版・日付の管理段落もCWR MetadataではなくNormal。
+2026-12-12	p09-ux-researcher	b021	build-review	0	V2	Documents/交代申し送り調査/Handover/2026-02-20 Callback findings draft.docx	1ページ目のProvisional tally表が汎用Table Gridで、SceneからRequester noteまでの4見出しが型指定の黒鉛色地・白太字ではなく白地・濃色文字になり、文書番号・版と日付・作成者の管理段落もNormal。
+2026-12-12	p09-ux-researcher	b021	build-review	0	V2	Documents/交代申し送り調査/Handover/2026-02-23 Receipt and reply crosscheck.xlsx	Crosscheckの集計行A14:F18に型指定のCWR Totalの麻色地・上下罫線がなく、ラベルと計算値が白地にばらけている。管理欄B4の2026-02-23も型指定のExcel日付値ではなく文字列。
+2026-12-12	p09-ux-researcher	b021	check	1	empty-scan	Documents/交代申し送り調査/Handover/2026-02-18 空台車の手元控え.pdf	OCR contains fewer than 20 non-whitespace characters
+2026-12-12	p09-ux-researcher	b021	build-review	1	V1	Documents/交代申し送り調査/Handover/2026-02-26 Callback list design review.pptx	3枚目の一致確認条件は右欄に移ったが、左図で「確認済み」へ向かう下向き矢印が未確認のどちらの枠にもつながらず「close list」の直下から始まり、原稿の一致確認による別経路を図からたどれない。
+2026-12-12	p09-ux-researcher	b021	check	2	empty-scan	Documents/交代申し送り調査/Handover/2026-02-18 空台車の手元控え.pdf	OCR contains fewer than 20 non-whitespace characters
