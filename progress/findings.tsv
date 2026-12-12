@@ -9329,3 +9329,38 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-12	p03-security-grc-analyst	b020	check	0	source	Documents/四半期点検/異動引継ぎ/2026-03-19_兼務継続の適用判断.docx	body token overlap 0.313 < 0.5
 2026-12-12	p03-security-grc-analyst	b020	check	1	source	Documents/四半期点検/異動引継ぎ/2026-03-19_兼務継続の適用判断.docx	body token overlap 0.313 < 0.5
 2026-12-12	p03-security-grc-analyst	b020	check	2	source	Documents/四半期点検/異動引継ぎ/2026-03-19_兼務継続の適用判断.docx	body token overlap 0.313 < 0.5
+2026-12-12	p15-recruiter-people-ops	b022	draft-review	0	D3	Documents/人員計画/2026年度/2026-03-10_教材受取と会場準備の時間帯.xlsx	原稿20〜34行目の受取明細と40行目は高橋側と研修回・使用版・時刻が一致すると断定しているが、参照する「高橋さんの表」を特定できず、3月3日要望書28行目には週16人時しかなく、前回判定が根拠とした3月11日10:39の山本返信も現行の原稿にないため、照合の根拠をたどれない。
+2026-12-12	p15-recruiter-people-ops	b022	draft-review	0	D3	Documents/人員計画/2026年度/2026年度_部門別仕事量の根拠_草案.docx	原稿27行目は研修回・使用版・時刻の一致を確認済みとし、41行目で3月11日10:39の山本返信を参照するが、指定パスに返信原稿がなく、3月10日時間帯表は山本側の記録、3月3日要望書は週16人時の記載までで、草案時点の双方確認を裏づける参照先が欠けている。
+2026-12-12	p15-recruiter-people-ops	b022	draft-review	0	D3	Documents/人員計画/2026年度/2026年度_週別負荷集計.csv	原稿24・25行のCSV「根拠」欄は兼務8・16人時の積算だけを記し、確認済み当番表の7・8行を特定できる文書名や番号はCSVに含めない34行目の表外照合にしかないため、受け取ったCSVから両控除の確認記録をたどれない。
+2026-12-12	p15-recruiter-people-ops	b022	draft-review	1	D3	Documents/人員計画/2026年度/2026-03-10_教材受取と会場準備の時間帯.xlsx	原稿26・34行目は10月6〜9日の受取時刻を高橋側と同じ合同確認枠に対応付けるが、参照先の人員要望一覧9・12行は確認中で、3月3日・4日の要望書が裏づけるのは週16人時の内訳まで。B7:B10は山本側の予定で、38行目も高橋に研修回・使用版・時刻の一致を照会しており、高橋側の日別の照合根拠をたどれない。
+2026-12-12	p15-recruiter-people-ops	b022	draft-review	1	D3	Documents/人員計画/2026年度/2026年度_部門別仕事量の根拠_草案.docx	原稿31〜35行目は3月11日10:39の山本返信を引用し、双方で確認した週16人時を控除するが、計画の該当パスに返信原稿がなく引用元を照合できない。3月10日時間帯表38行目は高橋への確認依頼で、3月16日の照合記録は草案より後のため、草案時点の研修回・使用版・時刻の一致を裏づけられない。
+2026-12-12	p15-recruiter-people-ops	b022	draft-review	2	D3	Documents/人員計画/2026年度/2026-03-10_教材受取と会場準備の時間帯.xlsx	原稿30行目が転記元とする高橋の10月5日起点週の引渡し表を原稿群から特定できず、「引渡しの照合」7〜14行のB・C列にある8件の研修回・10月使用版・時刻を確認できない。3月3日の要望書28・32行目が示すのは合同引渡しの週16人時と時刻の照合依頼までで、3月9日のメール17行目も照会のため、各行の「回・版・時刻が一致」の根拠が欠ける。
+2026-12-12	p15-recruiter-people-ops	b022	draft-review	2	D3	Documents/人員計画/2026年度/2026年度_部門別仕事量の根拠_草案.docx	原稿30行目は3月11日の返信引用を外し、時間帯表「引渡しの照合」7〜14行を根拠に週16人時・年度640人時の重複を確定している。同表30行目の高橋側の転記元を確認できず、人員要望一覧9・12行は受領時点で確認中、3月16日の照合記録19行目は草案より後のため、草案時点での控除を裏づける研修回・使用版・時刻をたどれない。
+2026-12-12	p15-recruiter-people-ops	b022	check	0	source	Documents/人員計画/2026年度/2026年度_週別負荷集計.csv	missing source values: 14400, 16000
+2026-12-12	p15-recruiter-people-ops	b022	build-review	0	V3	Documents/人員計画/2026年度/2026年度_三月末の人員計画控え.xlsx	印刷5ページ目「9月の回答と判断」D12で、列幅による折り返しで「佐藤へ回す。」の句点が次行の先頭に送られている。
+2026-12-12	p15-recruiter-people-ops	b022	check	1	source	Documents/人員計画/2026年度/2026年度_週別負荷集計.csv	missing source values: 14400, 16000
+2026-12-12	p15-recruiter-people-ops	b022	check	2	source	Documents/人員計画/2026年度/2026年度_週別負荷集計.csv	missing source values: 14400, 16000
+2026-12-12	p15-recruiter-people-ops	b022	check	0	source	Documents/人員計画/2026年度/2026-03-25_次年度人員計画の選択肢_配布控え.pdf	body token overlap 0.447 < 0.5
+2026-12-12	p15-recruiter-people-ops	b022	check	1	source	Documents/人員計画/2026年度/2026-03-25_次年度人員計画の選択肢_配布控え.pdf	body token overlap 0.447 < 0.5
+2026-12-12	p15-recruiter-people-ops	b022	check	2	source	Documents/人員計画/2026年度/2026-03-25_次年度人員計画の選択肢_配布控え.pdf	body token overlap 0.447 < 0.5
+2026-12-12	p14-finance-controller	b024	check	0	source	Documents/取締役会/2024/Q3/Q3財務報告_会議用.pptx	body token overlap 0.430 < 0.5
+2026-12-12	p14-finance-controller	b024	check	1	source	Documents/取締役会/2024/Q3/Q3財務報告_会議用.pptx	body token overlap 0.429 < 0.5
+2026-12-12	p14-finance-controller	b024	check	2	source	Documents/取締役会/2024/Q3/Q3財務報告_会議用.pptx	body token overlap 0.426 < 0.5
+2026-12-12	p11-account-executive	b025	check	0	source	Desktop/June cash note - Karen markup.docx	body token overlap 0.513 < 0.6
+2026-12-12	p11-account-executive	b025	check	0	source	Documents/Forecast/2025/Q2/June cash outlook briefing.pptx	body token overlap 0.429 < 0.5
+2026-12-12	p11-account-executive	b025	check	1	source	Desktop/June cash note - Karen markup.docx	body token overlap 0.513 < 0.6
+2026-12-12	p11-account-executive	b025	check	2	source	Desktop/June cash note - Karen markup.docx	body token overlap 0.513 < 0.6
+2026-12-12	p11-account-executive	b025	check	2	source	Documents/Forecast/2025/Q2/June cash outlook briefing.pptx	body token overlap 0.437 < 0.5
+2026-12-12	p20-investigative-journalist	b019	check	2	plan	Music/Interviews/2026-04-10 - Coleman return visit.m4a	plan: planned file missing。成形の最終出力：対象の [Coleman return visit.m4a](</home/ttokunaga-ja/dev/github.com/ttokunaga-ja/personaCorpus/people/p20-investigative-journalist/Music/Interviews/2026-04-10 - Coleman return visit.m4a>) は未作成です。原稿と事実の台帳は照合しましたが、この環境では対話を音声化する手段を確認できませんでした。`ffmpeg` は利用できますが、音声生成機能はありません。 音声を書き出していないため、長さ・区間の検証と実聴も未実施です。他のファイルは変更していません。
+2026-12-12	p16-clinical-researcher	b024	draft-review	0	D3	Documents/品質確認/0727_差戻しの根拠照合所見.pdf	「所見」表の2行が挙げる確認票には差異発見から再照合までの時刻と送付判断欄の空欄はあるが、旧本文の版v0.2・v0.4は鈴木の「閲覧当番表の版確認」「会議室案内の差替え指示」にあり、取込11:08・10:58も票の記入欄にない。表は別の出典を示さず、直後に「両票とも時刻は記入欄による」としている。
+2026-12-12	p16-clinical-researcher	b024	build-review	0	V2	Documents/品質確認/0730_判断引渡しの読み合わせ票.pdf	1ページ目の「通常」「離席時」に、確認票の型が各項目に印刷する「確認」「備考」の欄とくすみ紅の区切り罫がなく、手書きの記入が項目文の下に直接置かれている。
+2026-12-12	p16-clinical-researcher	b024	build-review	0	V2	Desktop/0716_補助席の枠取り相談.docx	1ページ目ヘッダの組織名左に、相談書の型にある円形ロゴがない。管理欄の作成日もWord手順指定の2026-07-16ではなく2026年7月16日と印字されている。
+2026-12-12	p16-clinical-researcher	b024	build-review	0	V2	Documents/事務局運営/0721_補助席の朝の受取控え.pdf	1ページ目の印刷表は黒い格子罫で、提出前確認票の型と見本にあるくすみ紅の区切り罫を使っていない。2組の記入と鍵の返却欄の空欄は原稿どおり。
+2026-12-12	p16-clinical-researcher	b024	build-review	0	V2	Documents/事務局運営/0722_閲覧当番表の版確認.docx	1ページ目の管理欄の作成日が2026年7月22日と印字されている。型のREADMEのWord手順1が指定するYYYY-MM-DD形式では2026-07-22。
+2026-12-12	p16-clinical-researcher	b024	build-review	0	V2	Documents/品質確認/0722_閲覧当番表の差戻し確認票.pdf	1ページ目の「表紙と原目録の指定」から「原目録の控え」までの4項目に型のチェック枠がなく、くすみ紅の区切り罫が黒い格子罫に置き換わっている。
+2026-12-12	p16-clinical-researcher	b024	build-review	0	V2	Documents/品質確認/0724_会議室案内の差戻し確認票.pdf	1頁の差異発見・鈴木受取・池田照合などが黒い横罫だけの記入欄で、指定型のチェック枠・確認／備考の区分・くすみ紅の区切り罫がない。送付判断欄は原稿どおり未記入。
+2026-12-12	p16-clinical-researcher	b024	build-review	0	V2	Documents/事務局運営/0724_差戻し控えの保管確認票.pdf	1頁の「対象・確認票番号」「目録の控え・確認結果」が黒い横罫だけの記入欄で、指定型のチェック枠・確認／備考の区分・くすみ紅の区切り罫がない。確認票番号、目録の枚数、試し書きの扱いは原稿どおり読める。
+2026-12-12	p16-clinical-researcher	b024	build-review	0	V2	Documents/事務局運営/0728_補助席の工程別滞留時間.xlsx	「工程別」の印刷2頁目の下端に、指定型の「研究事務局」と頁番号のフッタがない。同シートのXMLにもフッタと1〜6行の印刷見出し反復設定がない。管理欄と注記は両面で読め、数式と保存値・再計算値は原稿と一致。
+2026-12-12	p16-clinical-researcher	b024	build-review	0	V3	Pictures/0729_補助席の判断引渡し図.png	「差異あり？」直下の「あり」ラベルの白地が「発見時刻と差異を控える」枠の上罫に重なり、矢印の右側で罫線が途切れている。在席・不在時の経路と送付判断までの矢印は原稿と一致。
+2026-12-12	p16-clinical-researcher	b024	build-review	0	V2	Documents/事務局運営/0731_8月第1週の補助席割.xlsx	シート「席割」のページ設定が高さ1頁に固定されている（fitToHeight=1）。型 katsuragawa-denominators.xlsx と README の Excel 手順4は高さ自動（fitToHeight=0）を指定している。
+2026-12-12	p16-clinical-researcher	b024	build-review	0	V2	Documents/事務局運営/0729_補助席の振り返り.docx	1ページ目「差戻し2組の経過」の表で、「対象」から「計」までの見出し6セルすべてに本文用の KRC Table Body が適用されており、型の Word 手順3が指定する KRC Table Header の太字見出しになっていない。
