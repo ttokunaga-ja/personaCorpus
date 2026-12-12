@@ -1755,3 +1755,26 @@ fn duplicates_distinguishes_interval_frequency_tables() {
     fixture.put("subset.csv", &table(&[10, 14], &[20, 27]));
     assert!(duplicate_map(&fixture)["monthly.csv"].ends_with("subset.csv"));
 }
+
+#[test]
+fn html_source_compares_local_link_targets_and_labels() {
+    let f = Fixture::new();
+    f.put(
+        "guide.html",
+        "<a href='0723_旧説明.html'>確認の順序</a><a href='../案内/受付一覧.html'>受付</a>",
+    );
+    f.source(
+        "guide.html",
+        "[確認の順序](0723_旧説明.html)\n[受付](../案内/受付一覧.html)",
+        "",
+    );
+    absent(&f, "guide.html", "source");
+    for wrong in [
+        "<a href='0727_旧説明.html'>確認の順序</a><a href='../案内/受付一覧.html'>受付</a>",
+        "<a href='0723_旧説明.html'>確認の順序</a><a href='../案内/受付一覧.html'>別項目</a>",
+        "<a href='0723_旧説明.html'>確認の順序</a>受付",
+    ] {
+        f.bytes("guide.html", wrong.as_bytes());
+        present(&f, "guide.html", "source");
+    }
+}

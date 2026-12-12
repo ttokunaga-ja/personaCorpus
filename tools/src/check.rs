@@ -247,7 +247,7 @@ fn html_source_labels(body: &str, raw: &[u8]) -> Result<String> {
             return Ok(visible);
         }
     }
-    let links = re(r"\[([^\]\n]+)\]\((https?://[^\s()]+)\)");
+    let links = re(r"\[([^\]\n]+)\]\((https?://[^\s()]+|[^\s():/][^\s():]*\.html)\)");
     if !links.is_match(body) {
         return Ok(body.to_owned());
     }
