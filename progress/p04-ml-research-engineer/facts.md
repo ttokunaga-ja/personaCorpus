@@ -495,3 +495,25 @@
 - 1通目 “Reschedule readings for lab review” は8月18日14:22 PDT、Vanessa → Emily・Fatima・Michael。“R184 Reschedule paired readings.pdf” と “Reschedule prediction overlap.csv” を添付。
 - 2通目 “Re: Reschedule readings for lab review” は8月19日09:41 PDT、Emily → Vanessa、Cc Fatima・Michael。1通目の本文を引用し、新規添付なし。Emily は emily@mercer-document.example、Imran は imran@mercer-document.example。
 - 8月20日15:00 PDT、Vanessa・Michael・Fatima・Emily の内部研究会で撤回を確認。Vanessa と Emily が固定評価外で曜日と対象をそろえた置換依頼／空き照会の対を設計し、Fatima が予測を見る前に両文を確認する。8月26日回覧は設計までで、新作例の採点は次回。
+
+## 9月の長文点検記録の昼間再生
+
+- 2026年9月9日13:00 PDTに Brandon Romero と Vanessa Nguyen が机上再生。8月の評価4,000件・費用用10,000件と系列を共有しない2,400原記録を両案で同じ順に用い、開始時は空。9月8日発行の測定条件は MDR-LDI-20260908-RP-01-R01。
+- 仮想PDTは11:00〜15:00の15分枠16個。12:00〜12:15に360件、他の各枠に136件。枠内の到着は開始から floor(900×j/N) 秒（jは0〜N−1）、全体の受付順を LD-0001〜LD-2400 とする。
+- 枠内で本文トークン数1,800・2,600・3,200・3,600を順に反復。冒頭のみは最大2,048本文トークン1回。二度読みは同じ初回の後、3,200超の600件（昼の360件では90件）だけ先頭1,536＋末尾1,024で再推論し、その出力で置き換える。初回出力は再推論対象では内部の中間点。
+- 各案で同じ仮想ワーカー1台。初回3秒、再推論5秒を占有し、中断なし。再推論は初回出力時刻に同じ待ち列の末尾へ入り、登録時刻順、同秒は初回を先、次いで原記録キー順。時刻は実機の計測値ではない。
+- 受付から最終出力までを原記録単位で測る。到着・完了の枠は開始を含み終了を含まない。境界のスナップショットは同秒の処理直前で、未完了は受付済みで最終未出力、待機はそのうち次の推論開始を待つ原記録（実行中を除く）。
+- 時間帯別CSVは案ごとに16到着枠と15:00の排出枠。両案とも受付・最終出力各2,400件。冒頭のみの最終記録は14:59:56、二度読み案は15:00:01（LD-2400）。
+- 12:00枠の両案の最終出力は299／216、12:15枠は197／211、12:30枠は136／205件（冒頭のみ／二度読み）。12:00枠に出力された二度読み案216件には11:45枠到着のLD-0544が1件含まれ、12:00到着群に限ると12:15前に最終出力したのは215件。
+- 12:15直前の未完了は61／145件、待機は60／144件。12:30直前の未完了は0／70件、待機は0／69件。待機図は12:00〜12:45の毎分境界直前を示し、12:45には両案とも待機0件。
+- 12:00枠の到着360件について、最終所要の中央値／p95／最大は冒頭のみ93／174／183秒、二度読み案281.5／817／850秒。中央値は中央2値の平均、p95は昇順の第342値（nearest rank）。二度読み案の同枠到着群の最後の最終出力は12:29:07。
+
+## 昼間再生の端点訂正と研究会
+
+- 9月10日13:54の作業草稿 MDR-LDI-20260910-RM-01-R01 は二度読み案の初回出力のp95 450秒と12:15直前の124件を完了集計として使用。9月11日09:43に Emily が同じ発行情報の控えへ指摘を記入し、9月14日発行の R02 と照合表 MDR-LDI-20260914-AW-01-R01 で保存済みの最終時刻に訂正した。
+- LD-0720は受付12:07:17、初回出力12:11:09、最終出力12:17:05（差356秒）。二度読み案の12:00到着群360件のうち12:15前の初回出力は236件、最終出力は215件。LD-0905の受付12:15:00は次枠に入る。
+- 9月24日13:30〜14:15 PDTに Vanessa、Michael Serrano、Brandon、Emily、Fatima Rahman が研究会。Vanessa と Brandon が報告し、遅れが集中する時間帯を所見とした。応答時間・許容負担・再審議日は未設定、現行の担当者確認と用途保留を継続。議事録と配布PDFは MDR-LDI-20260924-LR-01-R01。
+- “Daytime replay for Wednesday” は9月8日13:40 PDT、Vanessa → Brandon・Emily。Daytime replay conditions.pdf を添付。
+- 別スレッドの1通目 “Endpoint check on noon timings” は9月10日14:06 PDT、Vanessa → Emily、Cc Brandon。Noon timings - working draft.docx を添付。
+- 同スレッド2通目 “Re: Endpoint check on noon timings” は9月11日09:58 PDT、Emily → Vanessa、Cc Brandon。1通目を引用して返信ヘッダをつなぎ、Noon timings - Emily comments.docx を添付。
+- “September inspection replay findings” は9月25日10:02 PDT、Vanessa → Michael・Brandon・Emily・Fatima。Sep 24 - Peak replay discussion.pdf と Arrivals and finishes by window.csv を添付。

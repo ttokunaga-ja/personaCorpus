@@ -24,6 +24,7 @@ Desktop/Mar 6 - Reading room reminder.txt	b31f4341bc6287515bca86d67c5c10919b9830
 Desktop/March bands - Rates only.png	ae855d3802044088995b676296b4ec78b51e59aeb9a8dc5ce23eb9d3dee2fed6	79726	2025-03-14T20:12:00Z
 Desktop/May 11 - Forum and paper tally.txt	b7ab21779fe673c6fe655d41ae18dbfd6e3adbb758db98935be100a52f54a237	671	2026-05-11T23:33:00Z
 Desktop/May 25 - Review speaking notes.txt	b886cb1f0730aae35c2cee2c56f9706be7ad933f51f50c72db2295b3e513ee86	1426	2026-05-25T17:08:00Z
+Desktop/Noon finishes - cumulative trial.png	dda00c811773eff9310bf12203e498e9a06020ee368218566534b6285d08742b	124293	2026-09-15T17:08:00Z
 Desktop/Nov 18 - Questions for Fatima.txt	13ce1bccb3609396db5995135d963209322e2c1c9b6d1feb48e75a8808dfd16d	648	2024-11-18T19:48:00Z
 Desktop/Nov 18 - Questions for Michael.txt	c99162d18d47f86da338f38177a7c99e5baaa18dd907d12241ca8a937ccc81d8	1105	2025-11-18T18:16:00Z
 Desktop/Nov 7 - Cost basis questions.txt	517a3fb69ec95f75ef074b0957305c519e72f3d7907e2e039de539b78da7e806	981	2025-11-07T19:24:00Z
@@ -34,6 +35,7 @@ Desktop/Reading assignment.png	fde9afd6a33eb5723ef02e074c567a2a0c4b3d2b8560cf30a
 Desktop/Sep 11 - First pass notes.txt	c9ab451b522933dbf65420b3058bcddc639d279b7d526f3f3a8f506edb0b7d05	613	2025-09-11T18:26:00Z
 Desktop/Sep 11 - Input window questions.txt	bc942f695823f890f55b3da487cfb2ce1b1e3b945a18b6cdd6bf1deebfb2a659	538	2025-09-11T16:07:00Z
 Desktop/Sep 21 - Review conflict questions.txt	10331b8927681789e014528469fe3aa16e27c4c48d3ffebcbf918cafb3f1fb23	875	2026-09-21T18:04:00Z
+Desktop/Sep 24 - Replay speaking notes.txt	f6faf864d25d888c5ac345f6db14314ada8fdddd5de5f45981c962a7a819ad52	900	2026-09-24T19:53:00Z
 Desktop/Sep 9 - Evaluation set check.txt	f273f9e725ebf2fe2b552de5b681f135798f895f3c9aeeb7d93aa4245a3befb7	683	2026-09-09T18:13:00Z
 Documents/Conferences-and-funding/ADRF San Diego itinerary.docx	d75a986cd02dc02b0cde3b45b1cffd12b627c156efb70be702d374b2805e939b	40274	2026-02-06T22:04:00Z
 Documents/Conferences-and-funding/ADRF San Diego itinerary.pdf	e0102737eb875f7f003eb0b50029677958e826d53ebc2f9c3e27463838f90145	47335	2026-02-06T22:12:00Z
@@ -136,10 +138,12 @@ Documents/Correspondence/April intake rerun for our review.eml	e4566528ef113ca76
 Documents/Correspondence/Dawson application working papers.eml	9a5f346cb86f9f774b15a35fb82765e901acf144f92dd81886711301832f7bcc	120581	2025-11-26T18:21:00Z
 Documents/Correspondence/Dawson inspection evaluation estimate.eml	bfbb57ab6e8d39d816c5b11537085161001fe4000631330564e9c47570e09b7e	39883	2025-11-05T17:42:00Z
 Documents/Correspondence/Dawson reading days and bench scope.eml	48364fbcfa08bbee7a4944b50207e35d865530b30d7c33a50add15e8f33122c2	1215	2025-11-12T17:51:00Z
+Documents/Correspondence/Daytime replay for Wednesday.eml	42333f3f249a98b6a71783297d1685ba677888ac83a54042847a39e7d027b450	51222	2026-09-08T20:40:00Z
 Documents/Correspondence/December inspection runs.eml	d2cda550e8493838e8c07dedb3c270a5a4097b5571330b178b7dc196de502fa0	1010	2025-12-02T17:18:00Z
 Documents/Correspondence/December intake replay setup.eml	b6004da37953546d6f2dec288d8ceed4b71eccd35e8bd83e251ebd13a4b61885	124543	2024-12-03T22:06:00Z
 Documents/Correspondence/December review queue findings.eml	dabda6384d358cdca75e27a4a489e8969f5774b0867ac59726ee565bada91a58	79249	2024-12-19T18:27:00Z
 Documents/Correspondence/December window comparison for filing.eml	743b413225ad736fde9bb7694a433cec38fb8372c4b7c0fedf6e83e499d65448	51783	2025-12-19T18:34:00Z
+Documents/Correspondence/Endpoint check on noon timings.eml	883d6d43c9bc4b6bf524c1cbfa63ec30b30f656db54c398b82045ca84f4da4ba	55944	2026-09-10T21:06:00Z
 Documents/Correspondence/Evidence for the May review.eml	162d5ea684362e1410f28631dbe088695b588a48d62c13c659008fe987608b81	64596	2026-05-22T16:38:00Z
 Documents/Correspondence/February attendee registration.eml	698e1aeec3798814b4bbf922739e0bde5762345d92bad92608a020ac197624e6	53938	2026-02-02T17:14:00Z
 Documents/Correspondence/February methods abstract call.eml	ae5eecb7c170e1a4868d2e33e59c95a0dfa54836a9a7f17659eec400fa4b7cc7	53997	2025-02-03T17:24:00Z
@@ -172,6 +176,7 @@ Documents/Correspondence/Re ADRF travel claim for review.eml	6d8ec097338966a41a7
 Documents/Correspondence/Re Dawson inspection evaluation estimate.eml	bd1c2b8d773f13d92395bdc3dc6f8cac684ff60b278bcb2530f00716218598ff	2246	2025-11-07T21:16:00Z
 Documents/Correspondence/Re December inspection runs.eml	f02d8912541f32929736f8d4f74e37c4dae9d48ef71af0ab349faa037c431d79	1687	2025-12-02T19:42:00Z
 Documents/Correspondence/Re December intake replay setup.eml	a7d26ee3fb6a749c8e2d6f2baddcdbcc6a2b4833a9651eabc7b14439653b8a62	59738	2024-12-10T21:07:00Z
+Documents/Correspondence/Re Endpoint check on noon timings.eml	90394f1c8cc146ce37c06d06624bf38ba45ae1f0e7799971d1f6a5e4b997bfe0	58111	2026-09-11T16:58:00Z
 Documents/Correspondence/Re Friday - check the replay queue.eml	ec8310072528e8937275f567930de0ebdb5ea3cf53e126da258f7275307f706c	1527	2024-08-08T17:51:00Z
 Documents/Correspondence/Re Inspection routing stays on hold.eml	dc821184b21e8a2d5ed2f9a1c320cc539f6df1bbbbc5a59407c1ac27b08a3f4f	926	2026-08-13T16:42:00Z
 Documents/Correspondence/Re Inspection use evaluation for review.eml	c4b538f33d1799f687d12f5e631a0cf5fdeb46265412314b37838c44ec0db2e9	2261	2025-11-24T19:07:00Z
@@ -198,6 +203,7 @@ Documents/Correspondence/Review request - inspection follow-up records.eml	e2fba
 Documents/Correspondence/Review request - purchase record line grouping.eml	18af6fe2bdfb1646941d70172f4ac686ab778607a20a929f75bf052055c3bd1a	904	2026-09-21T17:12:00Z
 Documents/Correspondence/San Diego travel arrangements.eml	dad217d3c58db828c3bf45a549811810c2e50a1e1df973de2c7a69f77c44c091	805	2026-02-04T22:18:00Z
 Documents/Correspondence/Scope examples from Monday.eml	6af395f63240ee5b0c34dcd6db249d00fdc702d7e3071a5979fb9e33fad114e2	45429	2026-01-15T19:12:00Z
+Documents/Correspondence/September inspection replay findings.eml	a5f1b9981cea52a0fa2567c6cc77a1ed1bf20cfd0d702a8cd41cf1a3f90ca233	57008	2026-09-25T17:02:00Z
 Documents/Correspondence/Short intake copy back from Ellis.eml	5c950df9b5c7047fe46cd97f8b7e654f28c4dcad542c7e80855329c893cf55a4	58800	2026-09-08T16:21:00Z
 Documents/Correspondence/Short intake plan for Monday.eml	e73bc28fa767160ae9c1e960721bded05e64112454d6e457c67409f19fdd05a9	983	2024-04-10T17:18:00Z
 Documents/Correspondence/Short intake revision for Ellis.eml	c50eb2b078486179f34a5afd4cb036c6532651ce6067a256c46290847be86b5f	170190	2026-09-17T18:26:00Z
@@ -227,6 +233,7 @@ Documents/Data-descriptions/Reading copy fields.pdf	08d8d28ce978889d5bcc76c2c2b3
 Documents/Data-descriptions/Reading paginated inspection forms.pdf	e2ba80de8176e90dc93aa907858af4fa28d0c4e3baea591a0ed980c212354f51	32392	2026-03-04T19:06:00Z
 Documents/Data-descriptions/Receipt order evidence.pdf	982c078366edc1602022143515d41d44e341620adfabd281fdcf406043cd68e5	44840	2025-06-06T17:16:00Z
 Documents/Data-descriptions/Repeated heading candidate locators.csv	73bef45546e6c955ce10c454ce7606e165474a8dce342811ebbaf8ff68d38afb	2642	2026-03-06T22:38:00Z
+Documents/Data-descriptions/September replay records.pdf	4ebaddb2592c36c24eb6ce0a2711080a3748bd6423c91746bef4a8f6087448c3	40523	2026-09-03T18:24:00Z
 Documents/Data-descriptions/Short intake annotation guide July.docx	da2b7c061b6bc54c29c943e1e32b63927c9e2d31a52f3efe2d5087fa6b12c0bc	41916	2024-07-19T00:06:00Z
 Documents/Data-descriptions/Short intake annotation guide May.docx	e614e796227da05d15f6c39f4d30a7d02420149ea709f916b967b7aa32e54b2a	40855	2024-05-13T22:06:00Z
 Documents/Data-descriptions/Short intake collection notes.pdf	492d40903df04e3a880cbcdd63531e9a28b21044400bb87e018015b1048b3d6d	33500	2024-05-02T22:22:00Z
@@ -278,6 +285,9 @@ Documents/Lab-meetings/2026/Jun 29 - Handoff endpoints.pptx	64633514eeb4f945f966
 Documents/Lab-meetings/2026/Jun 29 - Handoff timing minutes.docx	f7de8540c43af7f35a57c79d12cd47a3c03701efaf7fa3289ec64356a49747ac	40524	2026-06-29T22:27:00Z
 Documents/Lab-meetings/2026/Mar 20 - Extraction review minutes.docx	f9e83f9d5984f6a0cc8fa8882f3424ba497e4eebd2ef949000c0f18e154355dc	40614	2026-03-20T22:24:00Z
 Documents/Lab-meetings/2026/Sep 14 - Ellis revision scope.docx	fefc2076d246d2c67eb26a23a2b572e00fbc02322e6b2a6bdfb7ffdbc4283f99	40154	2026-09-14T22:02:00Z
+Documents/Lab-meetings/2026/Sep 24 - Daytime inspection replay.pptx	263b992c7134b4b5bd36fe2ab0607af113cb56a7b53094f510ef08af7bca11ef	161800	2026-09-24T17:18:00Z
+Documents/Lab-meetings/2026/Sep 24 - Peak replay discussion.docx	b164a1f8ae931c65d8ae121c7a0ee548b047fe7d4658b86255db7af4527cfe7e	40406	2026-09-24T21:34:00Z
+Documents/Lab-meetings/2026/Sep 24 - Peak replay discussion.pdf	9b1d00f0afb90b085b89e5a5a384c5206dcf0690640b7e6d6663a4329b65758e	39026	2026-09-25T16:18:00Z
 Documents/Publications/Revision/Apr 30 - Manuscript handoff checks.md	02b2227a75fed8111e9cbf44d00cfaa1a2d256be7446adbafc54a0ec8bf577b5	1180	2026-04-30T22:42:00Z
 Documents/Publications/Revision/April comparison - Broken axis trial.png	065c500d822c1532426fd34b9ffbd3bc8342b10cf9bed08b9cbdaf756585e9a6	82554	2026-09-11T18:46:00Z
 Documents/Publications/Revision/Case split audit memo.pdf	c20c5c7a325334ac2021c66872f98e5a34e88f451fa73d8d7bd29ce0b55844df	30224	2026-03-24T21:22:00Z
@@ -348,6 +358,7 @@ Documents/Review-notes/Oct 30 - Window results archive.md	8e648adb44b422256a0e9e
 Documents/Review-notes/Sep 10 - April and July comparison.md	f63e5021d9be6d211e26d617bd38654af56b6f9515c713a35bc6d43acdac3eba	801	2026-09-10T21:38:00Z
 Documents/Review-notes/Sep 12 - Match by phrase alone.md	3fa34fc0d76ed543de8c6273c6c6a6a211f23d7b70486453db50686b73310af2	1203	2025-09-12T22:06:00Z
 Documents/Review-notes/Sep 18 - Larger model confidence.md	220bdae3a566505f38d4b6436756337d8b4fcb3d7c71d1afa61b1ce4a79fafc5	932	2024-09-18T23:22:00Z
+Documents/Review-notes/Sep 18 - Replay limits.md	472693fc310698e462f92b42eaeca035d67aa2559365616e9c27f94f02c7a398	1146	2026-09-18T18:34:00Z
 Documents/Review-notes/Sep 21 - Dawson conflict disclosure.md	ced65f92775837927b9cf879931b7b4eaf45fc389ce279264e3b9c69d672e24a	562	2026-09-21T23:28:00Z
 Documents/Review-notes/Sep 23 - Fenwick review schedule.txt	aefe70eeba188707dfdc7e486d3cbee8e09a97d976009db6817737f569fa9ac3	733	2026-09-23T18:06:00Z
 Documents/Review-notes/Sep 3 - Tail-only window trial.md	f5d0f6f22cf4817f9cc1586424b5c3a6786cdea61323e113ceb35ee6dc5c7ad4	1557	2025-09-03T22:57:00Z
@@ -398,6 +409,7 @@ Documents/Staff-notes/Sep 15 - Office hours room change.txt	146a6a15595d1ad413b2
 Documents/Staff-notes/Sep 18 - Chloe coaching review.docx	4bc926cb5fac8c1d8cd1bea46c140f583088402d0f7d766dd6d2a1b1157acd3a	40967	2025-09-18T22:07:00Z
 Documents/Staff-notes/Sep 21 - Review conflict decisions.md	c661ea5be91515ad63afec742598597a24451d627464e06b781d72d3dd8bb19a	834	2026-09-21T21:42:00Z
 Documents/Staff-notes/Sep 22 - Evidence questions.md	be7231be83c45d4e035a42fe7cddde306be2f3fe5d8505dee7fb78121871c375	1292	2025-09-22T18:48:00Z
+Documents/Staff-notes/Sep 22 - Thursday room booking.txt	5a3e129ca662aefc4f6b678db3af78af779b00c7264aefac6d61d571c19a8c1c	302	2026-09-22T22:31:00Z
 Documents/Staff-notes/Sep 29 - Practice material file note.md	274574570557e8586e52c95db24221a0523b23cbd8ece2bccd5fbff582828422	1012	2025-09-29T22:49:00Z
 Documents/Staff-notes/Sep 4 - Practice selection check.md	0d09bcadf839e04af249d578216cbd96b0d998591c32a051de8e88854c7a42a6	796	2025-09-04T18:24:00Z
 Documents/Staff-notes/Sep 5 - Reading slips layout.md	bf989e0a54a0e55d33f2e339ea18d0ea6a5748d9c979b446c01a75e7d70bb693	1135	2025-09-05T22:42:00Z
@@ -502,6 +514,7 @@ Documents/短文受付意図分類/Research-questions/R184 memo - Emily's commen
 Documents/短文受付意図分類/Research-questions/R184 next paired comparison.pdf	512d19ec4738f48604c1243680ca03a495d6a0908e140c565bf9d053f20e0ccf	35503	2026-08-26T18:06:00Z
 Documents/短文受付意図分類/Research-questions/R184 weekday hypothesis - Draft.md	40198f12d6bac4914082e4731cdda449a8a706603df20e0d47e3e5af27e7b5fe	945	2026-08-06T22:16:00Z
 Documents/短文受付意図分類/Research-questions/Short intake intent research plan.pdf	ed238599db261166f5ba4e97894df09d0591dca8818359205677cc3c2195cc49	36996	2024-04-16T17:36:00Z
+Documents/長文点検記録分類/Cost-discussions/Arrivals and finishes by window.csv	84ee2d758cb00ee239d408b775caf89e28ca3c4e2e38638a68316755b5a729fd	1420	2026-09-14T18:06:00Z
 Documents/長文点検記録分類/Cost-discussions/Aug 11 - Inspection use decision.pdf	c5149e768046507a05a2a5626180aea9cc2a479d399aea2f965e504837533090	37140	2026-08-12T17:42:00Z
 Documents/長文点検記録分類/Cost-discussions/Aug 11 - Matched-volume costs.xlsx	257109a0aa04f689657202e190eef7b71e492afac7eee30c6224f2b8ebde4a65	9540	2026-08-11T17:37:00Z
 Documents/長文点検記録分類/Cost-discussions/Aug 11 - Monthly cost review.docx	99669827a33548de60396f5ab45b271fefe79ac15baef7950017c5499cc725a6	40324	2026-08-11T22:21:00Z
@@ -511,18 +524,31 @@ Documents/長文点検記録分類/Cost-discussions/Aug 7 - Monthly cost workshe
 Documents/長文点検記録分類/Cost-discussions/Compute timing by window.pdf	79d6ecca79c4f2bc2c0ff1e6fcb2773bfd95e78fa7f53842673aebc445817e23	32108	2025-12-12T18:22:00Z
 Documents/長文点検記録分類/Cost-discussions/Cost of the two October passes.xlsx	cb9b16bebda80e75e8bd03da0da4bddf75b5ac4ac20a104bb3bc7c2cfe158310	8276	2025-10-13T18:13:00Z
 Documents/長文点検記録分類/Cost-discussions/Day shift rollout option.md	096a2a64da22fcbaafe097b758dfc7dc224c841390b072df69ffb27030eabf25	762	2026-08-17T21:16:00Z
+Documents/長文点検記録分類/Cost-discussions/Daytime replay conditions.pdf	c49046d2458254e8a5ab6a1bc0cd4c6a66164a75824766bcdffc2c15c0205b31	36233	2026-09-08T20:16:00Z
 Documents/長文点検記録分類/Cost-discussions/Dec 4 - Worker timing scratch.md	37bb5c0d2923a200ced8ce44e3fffb5289344b70868ad068401c147649ed27ed	747	2025-12-04T17:27:00Z
+Documents/長文点検記録分類/Cost-discussions/Follow-up measurement questions.pdf	f68ff1b53b6b5199467e859132853182cbf8f704405c90c44afd31fc9b18dc4a	31691	2026-09-23T17:36:00Z
 Documents/長文点検記録分類/Cost-discussions/Incremental token cost notes.md	18375ca93aae36c34e6b1e3c5096ac53dca48f165ce862269b745e8f8c5c9a6f	1769	2025-10-17T22:39:00Z
+Documents/長文点検記録分類/Cost-discussions/Inspection replay timings.csv	6c4815c88942d49c002daa9aa35769620d6bf0eb58c39c65248e3384766a31a6	304896	2026-09-09T23:07:00Z
+Documents/長文点検記録分類/Cost-discussions/Latency by arrival cohort.csv	dd2edd195abaf1bae386453db954c88a0b25bceb44b3450c1251d64653d72110	1215	2026-09-14T20:18:00Z
 Documents/長文点検記録分類/Cost-discussions/Matched input sweep times.tsv	3a63c4e7dc0044c43f328f6c3d4805743b411d4bd770443e9f88eab9c4228c35	670	2025-12-11T22:46:00Z
 Documents/長文点検記録分類/Cost-discussions/Matched input timing conditions.xlsx	ca3d122bb5099bbec53d23b53496bf029fac13bf9bf45e889e88500f34e801bc	11931	2025-12-11T17:02:00Z
 Documents/長文点検記録分類/Cost-discussions/Matched-window comparison notes.md	1ccf211260f389586d0f02cc1f94245f4013da6c9a1060192fc5cd3ec97fba7f	1601	2025-10-15T17:52:00Z
 Documents/長文点検記録分類/Cost-discussions/Matched-window run checklist.pdf	508975c6e7ab68e1062dd55b4f65561342cdf38121c548b43ede5eeb7e55ca1f	39025	2025-10-29T22:08:00Z
 Documents/長文点検記録分類/Cost-discussions/Monthly cost ceiling memo.pdf	2782d1b0c76e1e537dd260203d511298775fb443e79f67f850f63de68051a11c	30429	2026-08-10T18:24:00Z
+Documents/長文点検記録分類/Cost-discussions/Noon timings - revised.docx	ef387f96f8adf17d2769bff4c9bd5e31da65c4404a5a8f67c43970d578bfbb6b	40240	2026-09-14T20:54:00Z
+Documents/長文点検記録分類/Cost-discussions/Noon timings - working draft.docx	9763bc3199d3414c83e7563cb799c4f27e88d07d8330312b22b58583cf3ca5ee	39843	2026-09-10T20:54:00Z
 Documents/長文点検記録分類/Cost-discussions/Nov 10 - Timing boundary.md	0be27fb9df1733262320593b4a10958e76670d46a6f65620eacba61d0784b7a0	1141	2025-11-10T23:08:00Z
 Documents/長文点検記録分類/Cost-discussions/Nov 21 - Missing pair rules.md	1d91ef3d92d21a37a1f2c827ceeeae2aa95821a8bdc1ac7cd19a3b6c53019ad2	1684	2025-11-21T17:37:00Z
 Documents/長文点検記録分類/Cost-discussions/Oct 14 - Window cost review minutes.docx	765443745db7ef955e4bc21e4bce9cc8815463cba2b403fde4d40fd562d2b5a2	39785	2025-10-14T22:24:00Z
+Documents/長文点検記録分類/Cost-discussions/Peak output reconciliation.xlsx	8d900f5a4e7d81e4846183bfd8e06346cdfabad858fc0f89599553bcdb942363	40559	2026-09-14T16:39:00Z
+Documents/長文点検記録分類/Cost-discussions/Replay boundary verification.pdf	3c0fc36733d8ec8d49769432f6d0baac13b98347cf6ee5707984208796d31631	35353	2026-09-16T16:48:00Z
+Documents/長文点検記録分類/Cost-discussions/Replay clock dry run.log	b1006262f5c67ac04aa51dff429373c201aee8f4d06fca1e8122e6fe1e0837d1	1516	2026-09-04T17:43:00Z
 Documents/長文点検記録分類/Cost-discussions/Second-read timeout - Brandon markup.docx	c7d151b49dc013f172cfc98f93bf758cb26ed799e30327bbef6e191a45b717df	41130	2026-08-21T17:56:00Z
 Documents/長文点検記録分類/Cost-discussions/Second-read timeout - Draft.docx	8197bafaa3c3d630fccc5a0c6d0a788a9d574760289e2d65eacfd6838540a149	40429	2026-08-20T21:13:00Z
+Documents/長文点検記録分類/Cost-discussions/Sep 14 - Timing correction.md	1109b6efe3749e9e8961571b6a626df9dcf0030483da27a774c1ae9a9c4bf8b1	1529	2026-09-14T17:08:00Z
+Documents/長文点検記録分類/Cost-discussions/Sep 2 - Peak study scope.md	a6c421f71740db8f8ca14f3720b1f08c492b20139dbf4a0d75c0b75fc2c160d5	1499	2026-09-02T17:37:00Z
+Documents/長文点検記録分類/Cost-discussions/Sep 28 - Replay records index.md	762d21836bdc0476bc6f093adf046b9d2a3c604b9443648d75f10a3ed66cec40	1196	2026-09-28T17:44:00Z
+Documents/長文点検記録分類/Cost-discussions/Sep 9 - Replay run notes.md	74dcaaa16077a6ad01d0e6dc9a66df2f1b8f6baa54d92f50e384890dd62105ba	929	2026-09-09T22:37:00Z
 Documents/長文点検記録分類/Cost-discussions/Timed passes on the same intake mix.tsv	e58babdb7b6ceb105a86454b77e83e4a881e02047c8d68dafde69894d7eaa807	636	2026-08-07T16:47:00Z
 Documents/長文点検記録分類/Long-documents/Aug 21 - Evidence disagreements.csv	31c2565855fc390b758681bdc8fef09f90d8d1903a863e62bc39ab1ba5ea21bc	644	2025-08-21T17:27:00Z
 Documents/長文点検記録分類/Long-documents/August inspection collection scope.pdf	b29b42d09596a64a8bb86b3b6b929b6cf26cd855662656b9d8c1aea5dc655d43	32059	2026-08-04T22:29:00Z
@@ -570,6 +596,7 @@ Downloads/ADRF Abstract Submission Guide.pdf	9a99ce547dd3d346c395a400ca48d0a0d2f
 Downloads/ADRF Attendee Registration.pdf	d790ba9984b046ac80f71e69b1cefe2dbc91eea2e21c1dfc4b7ae99ca042dca4	38467	2026-02-02T17:05:00Z
 Downloads/ADRF Registration Receipt.pdf	7058f38f6635ec4403b01a49e97866342e839705ef001bc135abccb01374505c	48270	2026-02-05T17:16:00Z
 Downloads/Dawson research cost notes.pdf	4916d61a726b90edbd4cbcff732349d030fd558051e4fd092bfa1e29edd01936	28082	2025-11-05T17:18:00Z
+Downloads/Noon timings - Emily comments.docx	3f63a6cc49e0f06259636a43e60c95fbebaa05d50430c79ded76eb4a3f943ed4	40780	2026-09-11T16:43:00Z
 Downloads/Re Short intake split question.eml	9c67b222e29597664dedade9d7d2d30f14b97a25d1fe18c88aea27d8b5cc30d4	1840	2025-01-23T18:08:00Z
 Downloads/Seaward Court Guest Folio.pdf	48e43bc35440bd8b80d9a486cc6ef24a95162fe94fb475d4862629c9ff664966	28842	2026-02-12T17:08:00Z
 Downloads/Short intake final methods comments.pdf	60cee2a630d90db5613577518473f4fd92d62b4ab8aa5d50494fd81bfac4cf11	39012	2026-09-09T17:04:00Z
@@ -610,6 +637,7 @@ Pictures/Charts/May ledger evidence by channel.png	b1a44496f4c47856ca959fe032f6d
 Pictures/Charts/May pilot disagreement by channel.png	86af621a66b6b886b39da91d76b9e7fc5b595999bb9fafa1322daebd0c207d84	66729	2024-05-23T20:20:00Z
 Pictures/Charts/Missed evidence span locations.png	9c56b46a8a4f6a739ad85d8beede50a1426bab33a1b18b90b5d8d7a8e2182ce3	62746	2025-10-09T18:34:00Z
 Pictures/Charts/Monthly cost by record volume.png	94b2e0c51d8ab36705cd6e1b1fe317fe61f3a6ac927fd608ff9c4cd3c738a6b9	142253	2026-08-11T18:18:00Z
+Pictures/Charts/Noon replay queue depth.png	da94a958d592fb3167672cfe081e9d7e6c4cc6518b5731894b4d6b978243781a	141448	2026-09-15T20:25:00Z
 Pictures/Charts/R184 F1 difference by intent.png	7e665ceb502c49d277e065ae0834a3c7357465b7eeda1ded0351060c743a57b1	152405	2026-07-17T21:28:00Z
 Pictures/Charts/Rehearsal handoff tracks.png	354911c72f747443456359116da6e5290184ca74da936e24275f0592061c85b0	137259	2026-06-26T20:20:00Z
 Pictures/Charts/Reply changes by quote boundary.png	84db705378677b0556a8cea0d2170eaf70de7ac79da340a6b39cbb98c849226c	100876	2024-11-13T21:09:00Z
