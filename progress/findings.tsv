@@ -9586,3 +9586,12 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-12	p09-ux-researcher	b021	check	2	source	Documents/交代申し送り調査/Handover/2026-02-25 Callback findings revised.docx	body token overlap 0.350 < 0.5
 2026-12-12	p02-site-reliability-engineer	b029	build-review	0	V1	Documents/Capacity/January overflow evidence index.md	Evidence to keepのCorrected statement欄が指すDocuments/Capacity/Palmer Fare Payments usage revised.pdfが配布先に存在せず監査指摘が未解消で、Finance handoff欄が指すDocuments/Mail/Re January overflow settlement papers.emlも存在しないため、訂正版と精算引渡しの根拠を索引から開けない。
 2026-12-12	p02-site-reliability-engineer	b029	build-review	2	V1	Documents/Capacity/January overflow evidence index.md	Evidence to keepのCorrected statement欄が指すDocuments/Capacity/Palmer Fare Payments usage revised.pdfと、Finance handoff欄が指すDocuments/Mail/Re January overflow settlement papers.emlが配布先に存在せず、訂正後の明細とRichardによるGBP 72.00の精算引き渡しを索引から確認できない。
+2026-12-12	p19-educator-instructional-designer	b019	draft-review	0	D4	Google Drive/My Drive/Staff-administration/2026-02-27_Brookdale rollforward.txt	本文12行目の「Both exports are in Downloads on my Chromebook.」に実在の製品名「Chromebook」があり、前回合格時の一般名詞による表記と異なり、SPEC.md第5節に反する。
+2026-12-12	p19-educator-instructional-designer	b019	draft-review	0	other	My files/Mail/Brookdale quote for the February check.eml	判定なし
+2026-12-12	p19-educator-instructional-designer	b019	draft-review	0	other	My files/授業前の準備/Brookdale make-up plan - Erin notes.docx	判定なし
+2026-12-12	p19-educator-instructional-designer	b019	draft-review	0	other	My files/Mail/Re - Brookdale winter make-up date.eml	判定なし
+2026-12-12	p19-educator-instructional-designer	b019	draft-review	0	other	My files/Mail/Reading for the Brookdale make-up.eml	判定なし
+2026-12-12	p19-educator-instructional-designer	b019	draft-review	0	other	Google Drive/My Drive/Staff-administration/2026-03-12_Brookdale delivery log.pdf	判定なし
+2026-12-12	p19-educator-instructional-designer	b019	check	0	source	Google Drive/Shared drives/Elmwood/Planning/Brookdale make-up plan.docx	body token overlap 0.465 < 0.5
+2026-12-12	p19-educator-instructional-designer	b019	check	1	source	Google Drive/Shared drives/Elmwood/Planning/Brookdale make-up plan.docx	body token overlap 0.465 < 0.5
+2026-12-12	p19-educator-instructional-designer	b019	check	2	source	Google Drive/Shared drives/Elmwood/Planning/Brookdale make-up plan.docx	body token overlap 0.465 < 0.5

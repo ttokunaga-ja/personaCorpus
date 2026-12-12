@@ -49,6 +49,7 @@ Desktop/Faregate watch tally trial.txt	a1e95ec775d484537808855efa328aa26f873406e
 Desktop/Friday duty readback.txt	c15fdef9ab00a655eadfa0f04c3e3fd3b4899a4b1fdca232d75ab56dc110bec0	310	2024-06-21T14:17:00Z
 Desktop/Holiday cover checklist - Emma marks.md	83f3c89209a1c523655d85c779e9b8ae0cad57074332f1c46939b63a4986e059	1207	2026-09-07T09:12:00Z
 Desktop/Holiday cover checklist - draft.md	72dfa8acac3dd52f42a3800480c5c5c110910b30844ee0893a2dcc1788458d69	880	2026-09-04T14:11:00Z
+Desktop/Holiday watch collection.txt	e889e850e22d2895a40d8145f52c325271453dc2c2c42530dbf06e5d579de3cc	785	2026-01-06T08:54:00Z
 Desktop/Identity September filing.txt	7816e3f035ff586163b4df2f69df2cc499b94ac1fcda6e3e753d898a9d57c187	611	2026-09-11T15:21:00Z
 Desktop/Identity Thursday desk pad.txt	9d297d35425fad24763b2d7aa7583de6814455b9991800fa2e6393d22a0cd608	469	2026-09-03T08:47:00Z
 Desktop/Identity export scope.txt	c70b8924b034afe9e4f13b79d3e88a7a20e386014f7411cda2dbb5947b2f7cfc	552	2024-12-02T10:13:00Z
@@ -73,8 +74,11 @@ Desktop/November close wording - Draft.txt	8c967b630cccb0407f18be1f2ae7dd6573fc3
 Desktop/October archive comparison - Draft.md	36c76e11c929e0f6873bfc1d87420d7a4be4ab95ac2f6e1a21d3eecf26afcd2c	865	2024-10-03T11:17:00Z
 Desktop/Old return queue walk.txt	6c78ffb172fbd0157d6874dc6628eda703457fe26c714dbe7dc5be37dcb1602b	950	2025-11-24T10:21:00Z
 Desktop/Operations readout prompt card.txt	88949727d19678ac0a813becc52db82f0354fa5867b7e87c61ac8b68df73566b	359	2026-08-21T10:07:00Z
+Desktop/Overflow meeting prompt.txt	f7e970299aa8fbccc75dd39fd20018b6b97814b1f5a1703479fc97df0315a4b8	516	2026-01-15T13:43:00Z
 Desktop/Overnight page dedup notes.txt	ab9d6b7f6255dc3b27ab74306d7c96c074f7b2f155baed837e6c33382c5b4fc8	499	2024-04-09T07:54:00Z
 Desktop/Page dedup - five-minute trial.md	a8341e8588f0fe77579d18e25e9bb4455afec8eb70a00d5c46198a42be091f61	1006	2024-04-09T10:43:00Z
+Desktop/Palmer usage query - Matthew notes.txt	7a545300b9b471e232598be61d60d05d08ba56d67fbb54384b3e34aac712ab47	1162	2026-01-09T10:37:00Z
+Desktop/Palmer usage query - draft.txt	fb6094fbf468b7efb291c2d9d48654658628ed65ddc0e035992f7f20e23907c2	613	2026-01-09T09:18:00Z
 Desktop/Payments closeout wording - draft.txt	6a6879f3c364235e3fe2edd2c01913572defc5aabfe685d415f55b42adc8f3e5	594	2025-07-08T13:18:00Z
 Desktop/Peak headroom calculation.txt	724eb36b9771466a2e5f32093dadc75d95c3890285ae18eac0469f4d73d9a543	528	2026-08-18T08:19:00Z
 Desktop/Peak reserve sizing notes.txt	9b90b34e9edc7e2f736adf1af098fbf152a017dbb4260512515325937ffc9264	357	2025-04-28T09:22:00Z
@@ -88,6 +92,7 @@ Desktop/Receipt cards - first pass.txt	afc0b42f8455110a227e5fff1243d1d4ec2f629a4
 Desktop/Reconciliation shadow - first pass.md	1e1bfdc39a68615ac62b3dfd0ca84b19e1c78c62163f72f611de822882fe5790	748	2026-08-18T09:32:00Z
 Desktop/Reconciliation shadow stop notes.txt	5742192058fe00cfbdb4c1da773e6a3c2a30bea0c7ba364e8644a517ec162bc6	645	2026-08-18T09:49:00Z
 Desktop/Reserve billing notes.txt	cddde69942053cb9202b063fd67742f39b05768e49f7cff4c8cc3ffc44e62900	521	2025-08-18T08:22:00Z
+Desktop/Reserve clock import notes.txt	0f11a1ae8f71c390e4ce4e1dde013d39f7f86095494629241284dcce650dde47	723	2026-01-07T11:06:00Z
 Desktop/Reserve review prompts.txt	5448af00bec0daa1ab4c3a6134ca35aff16d4322bbe0b9d9e9d125a69be6c80b	348	2025-12-19T09:27:00Z
 Desktop/Review deadline tally - draft.txt	05ee7936347a8a38935916a95f303905f78e93430ed0745f638a5dc391658b75	464	2026-02-23T08:46:00Z
 Desktop/Riderpass training prep.txt	5e674b9098f313ffc4420b34444a4c58ea9ff82c5519dfaea0adba2cef00888b	391	2026-09-15T14:02:00Z
@@ -126,11 +131,14 @@ Documents/Capacity/April peak review decisions.docx	51ce09e638b9b0f281d194d7a2d8
 Documents/Capacity/April sizing handoff.md	b0b61b8577eb3cb8deef66639b4ff85e59a393b01bfff545a96e52b9ba92ae02	1214	2025-04-28T13:21:00Z
 Documents/Capacity/August capacity check prep.md	ecf118c156d1aa89ec7f5a868de766dbbea2737409282c02029cc391454ca13f	1024	2026-08-17T09:20:00Z
 Documents/Capacity/August cost readback.txt	da4e9742b885ca7bc567551fd1afe33dca3e3b4d42277048c20cc2b501b96815	1899	2025-08-18T09:52:00Z
+Documents/Capacity/December reserve payment extract.txt	15b0c9a62e66f23115b9e97860c72380b44dcae01a7416a38d84b0c4276331e1	459	2026-01-16T10:44:00Z
 Documents/Capacity/December reserve reconciliation.xlsx	91473efa2dec6841b31dbbc5aa61d982df1b53946e3fd89a28842a8e70c37ad3	8487	2025-12-19T09:05:00Z
 Documents/Capacity/December review agenda - Richard.md	e2fbac564d8644496033863049a4b9bef47bd4a09e75856372b4c2caa6cf19b9	1172	2025-12-17T11:32:00Z
 Documents/Capacity/Eligible attempt counting.md	3986b3a0f489c10aeea71a60d50a8e1faf40751ed91a606a00c18f6cb7339e86	1012	2025-06-10T10:27:00Z
 Documents/Capacity/Fare Payments actuals 13-15 Jun.csv	a86b745223a467e40b17d3c897c8ba04387f289574f3555be16abdcd4caa92d8	1991	2025-06-16T08:18:00Z
 Documents/Capacity/Fare Payments actuals 20-22 Jun.csv	925fb1b45393436704e8b431e6611cd4e3920f9c5549832beb5daae5054d290e	2026	2025-06-23T08:08:00Z
+Documents/Capacity/Fare Payments clock match.csv	c2cae5302f5c71db5740e9157bd25e13abf66c92d7237ee11e5f9a415193f4b6	459	2026-01-07T10:22:00Z
+Documents/Capacity/January overflow usage check.xlsx	c073483927f6965e5dea39e9d777fe6facbe5b0ebba312e3f2da54d56c5829fc	8644	2026-01-15T11:07:00Z
 Documents/Capacity/January reserve close reminder.md	a9fee3c15500874e51c9dff4bac5ca48e2fa805e795751334970310ac7493112	1369	2025-12-19T16:04:00Z
 Documents/Capacity/June Saturday readiness review.docx	01121e04f02187fcf942fdf3fd6b9b7d879fb01deff458e9dfe9ec5d5caeedf9	40635	2025-06-23T11:28:00Z
 Documents/Capacity/June demand comparison brief.md	3c2931aa28fbdab621ac2df650d1711ac6ae55cdc43769fbcece3c002afcb822	1331	2025-06-09T09:16:00Z
@@ -138,6 +146,7 @@ Documents/Capacity/June weekend demand comparison.xlsx	c6266988e1adb292372456792
 Documents/Capacity/June weekend evidence close.md	d18842b54f9284522f71cad85463b74e2822b2decb0b5389b1746960f9c620cb	1873	2025-06-27T14:24:00Z
 Documents/Capacity/November carryover check.md	f5f236b474775b5c7025e74420bb4037f2e9ecd2da76c5bd6e3519cd85a6cc7b	956	2025-12-09T11:08:00Z
 Documents/Capacity/Overflow reservation savings option.md	f97cb3824c6f3f29d07c4612673b11c658844c4ab971a8b048f1f9acfa80f0e4	873	2025-08-18T10:32:00Z
+Documents/Capacity/Palmer Fare Payments usage revised.pdf	f16f6f5e9362749fecd80cdfc04f611a877c25fb513f1a932daba4e0c8b8cc36	64282	2026-01-15T09:12:00Z
 Documents/Capacity/Palmer shadow window observations.pdf	1a4bb8a71b045304134b1777a133b17f92c6b83ec6716aef50451517b47f8dd3	55567	2026-08-20T10:06:00Z
 Documents/Capacity/Peak capacity for approval.pptx	7d50547f8e7ecdd77a18699e5c1c5ffd403a8c0c0832184762272df62e9379a8	31785	2025-04-28T10:32:00Z
 Documents/Capacity/Peak options with the old cap.xlsx	fc1a12cb8a7f2eff27658eb0e00e0fcae0c37ed427db54bfe2e6973218c0993f	8767	2025-04-28T09:05:00Z
@@ -249,7 +258,9 @@ Documents/Mail/August Fare Payments reserve treatment.eml	bc130ae17dd64fb4bae72a
 Documents/Mail/August closeout findings for duty.eml	96f5abfea5cf3b16b72678a86dbad25dc9b13bd0bfa46417b60b93f92c2d33bc	65408	2025-09-05T13:06:00Z
 Documents/Mail/August closeout sample.eml	c49b3a79b3e0dffe205ae92f22abdcd2ae6dbf602d3f2a695db254a9a66e4de1	919	2025-08-26T08:18:00Z
 Documents/Mail/August shadow review for Operations.eml	8d43bb2ef07d6b9304bd128ad3ed7b6cbca20455fcb0388c2579f2d714c649b4	60619	2026-08-21T12:10:00Z
+Documents/Mail/Billable start on 5 January.eml	efdcd3549a43e428ad7fec0e64fd6c8e387cb008d073c59457f7d58e805425cb	2098	2026-01-09T11:16:00Z
 Documents/Mail/Bristol Friday post collection.eml	37e23ac659291d0bad0cfd2ed61c11f1023946c0a62537579fc1e1894fd5b612	698	2025-06-19T14:32:00Z
+Documents/Mail/Bristol room for Thursday operations.eml	0aa2d1763c9bbcc2b6e4796268f7861ed724e2e2a1f83a4e82a989ae2afd82f0	843	2026-01-13T15:08:00Z
 Documents/Mail/Can Andrew record the Identity exercise decision.eml	e5c4179cbec1a1540ba95893fe75e577eb449f0df8d299074ae1efdd8e6c3181	2279	2024-10-17T11:14:00Z
 Documents/Mail/Can you take the 19 July weekend.eml	22e3d86e6f207e41340babfe309d4013b4d694434f3279165a9e943d15154818	815	2024-06-11T08:22:00Z
 Documents/Mail/Clock change weekend cover.eml	89558cb7b57477af6cf59f2768a12d3abb045d877f366fc1cead462c37afd022	911	2026-03-16T10:18:00Z
@@ -286,6 +297,7 @@ Documents/Mail/Identity figure for the Support brief.eml	b671b4e314cb72a04df1afb
 Documents/Mail/Identity recipient check for review.eml	312791ba41c7eb989cc4a1ee4479eb0fc70aee5da902758d28c10525f3dfb574	12965	2026-09-04T10:02:00Z
 Documents/Mail/January Identity close cover.eml	d01b16bb2f70cbe7a9d758f5a27ea8b3c74961685fe811298433792488a038b4	918	2024-12-13T09:44:00Z
 Documents/Mail/January Identity exercise readout and interval extract.eml	a106c25f9237a4e89fb3d1dbd120831c66e64b1be4dcdb627be82184d5705266	48834	2026-01-20T15:46:00Z
+Documents/Mail/January overflow settlement papers.eml	99d1496b04ab4b4e97c91b0666d6de20015051b5996d9cb9612a3f76c9681dd1	101728	2026-01-16T09:32:00Z
 Documents/Mail/July and August weekend cover.eml	0e189adbd9c986764999620b7b56911eed60d595d3cfff77784c94a7c29ad280	842	2024-06-03T08:18:00Z
 Documents/Mail/June figures for SVC-17.eml	fa41baa4764e41d07fec87d407679a6e6d0d64b0d77c4a2ebd90eb9828ecbbfe	1764	2026-06-02T09:18:00Z
 Documents/Mail/June weekend Fare Payments forecast.eml	110d83592268ad90655ed2a221a1beb779703046ff82f37d7967507f7cfba51d	1228	2025-06-09T13:12:00Z
@@ -300,6 +312,7 @@ Documents/Mail/November trainees cleared for supervised duty.eml	e9e98c3e7d8a039
 Documents/Mail/October Identity exercise baseline for the review file.eml	7a155da84e3e12a2b3cf4308e2b6784a229af6875618a34d0444107c7cfa9501	56724	2024-10-18T14:03:00Z
 Documents/Mail/October archive point first read.eml	7eaef483bec024e5f861e681d458f57c94a9f2d67d095de1d2c86ccaabd4bd67	939	2024-10-03T11:24:00Z
 Documents/Mail/October archive review for Operations.eml	73d6f0cdbabde08e79f6854eb9d366410c39d25e29cc64cc4402e5a1b8e7d0a0	67579	2024-10-04T11:43:00Z
+Documents/Mail/Palmer January usage statement.eml	df858186af6565f2aeaac92ac4b7397609cf6de6eaf7f94a1d09a83bfdd66c6c	87245	2026-01-08T09:28:00Z
 Documents/Mail/Palmer observations for the shadow window.eml	60f4205b5dd0b7a20da93a7bcc8e914aefdc8fa282849e71cd26f51481af300d	77667	2026-08-20T10:24:00Z
 Documents/Mail/Please check the four June Friday exchanges.eml	ff918e67f052990eb584a6c431c7bf7722e2bb1981f8f74fec773987b6397e45	12751	2025-05-09T12:26:00Z
 Documents/Mail/Printer tray on Friday.eml	7b6207fa2a57f27b6c3e49021948bc72f82674836d56bf340aa3211afe5d557a	654	2026-03-24T14:11:00Z
@@ -312,6 +325,7 @@ Documents/Mail/Re 19 August ticket archive witness notes - Daniel.eml	f1448f0341
 Documents/Mail/Re 19 August ticket archive witness notes - Patrick.eml	4cc75b6c3c8bfe401190b2b5c27fc86f0d930131cfe17041cbcc0c72cedbb39e	1947	2024-08-20T08:17:00Z
 Documents/Mail/Re Andrew's checkout entry for CHG-4368.eml	63194168c5979209c719d4ac71207f7591f6e0ce9636ce4cff56f6670e22a165	1551	2025-08-28T08:07:00Z
 Documents/Mail/Re April Identity availability flash.eml	d95218cd5569ee27629573e74d85f1b2f4903b02e4a4829fa4e8f691bee625af	3186	2024-05-02T09:47:00Z
+Documents/Mail/Re Billable start on 5 January.eml	c73ffd2eba6e700f83f65418e95efe4a3a29d6072be9901aab5cc5c9ff2badaa	90186	2026-01-15T09:24:00Z
 Documents/Mail/Re Can Andrew record the Identity exercise decision.eml	c9d50b3d962b486caca377a9d0c19ebdc69b660d0d0ef4bdbf23b79e4ac05a3d	2303	2024-10-18T10:04:00Z
 Documents/Mail/Re Can you take the 19 July weekend.eml	e439a02723d9a49b7905bc4ce2b0e8b7ecf4b45a0ac330fc971de075374feff4	1421	2024-06-11T15:08:00Z
 Documents/Mail/Re Clock change weekend cover.eml	a6c30f765f12b08ec0fcd15391a16ec27168b6ed8b4a53d55fef485b00b02fc9	1750	2026-03-19T11:06:00Z
@@ -325,6 +339,7 @@ Documents/Mail/Re Faregate comparison at the cutback.eml	a48042f15e7971d16ebcfc9
 Documents/Mail/Re Faregate rehearsal slot this Thursday.eml	a85f8f00ca970598e0cb3646f62bc4d4ef52cb0d89ce1185cfa97a231032d288	1536	2025-01-20T10:07:00Z
 Documents/Mail/Re Identity November flash for review.eml	48b274cc132e5252bf42bcd3ce367b574a2a9fab3b5a3e3ee9a8318f55f67ace	53438	2024-12-03T13:41:00Z
 Documents/Mail/Re Identity figure for the Support brief.eml	48c92a484448d2df5cb6fd0aa204f6271cd913622e4c91159670d1c530122a17	1136	2024-12-11T10:14:00Z
+Documents/Mail/Re January overflow settlement papers.eml	ee1cb979d690f2c56f8fbf3f4c93a1620037a3a885d9121ea07ba296dc20b61e	1973	2026-01-16T11:06:00Z
 Documents/Mail/Re June weekend Fare Payments forecast.eml	025660f2e50bd2f5cc64549e33d7a8689cea2772ff31a98ec9da4f8441b29914	86666	2025-06-12T09:44:00Z
 Documents/Mail/Re Observation times on three shadow pairs - Louise.eml	0a18798cb973fc2804b498df311b040d37619fc733fb353df3664bf967e22ab4	1708	2026-08-19T13:07:00Z
 Documents/Mail/Re October archive point first read.eml	2613dbc123083d2281a90e8be2dd0fee2e85e85edb4b1e73cf06aaa2ab54ae64	2815	2024-10-03T12:51:00Z
@@ -419,6 +434,7 @@ Documents/On-call/Identity holiday cover run sheet.md	593c187ebec57ae93d1cfd2054
 Documents/On-call/Identity holiday desk prompts.md	e3a07b69988aa7be98b82c8eef0e84f8b356dd6c81e4465e90a611d537423f96	1588	2026-09-11T09:27:00Z
 Documents/On-call/Identity month-end handover.md	a205af7dffe336b07fba71dbce9e2dd35a1c7a123e200b6d5ff2bb11223558f4	1068	2024-12-12T14:47:00Z
 Documents/On-call/Identity receipt exceptions.md	a89c7ec90e2732b197cddc6e3bc577eee5ed6bc650467eecf9b958f827339fb8	1119	2026-09-09T14:34:00Z
+Documents/On-call/January overflow watch extract.md	b9abd28cfc012a1f2e6146243702387f8251554d3e724b542e5757758be23577	977	2026-01-06T09:36:00Z
 Documents/On-call/June Friday night exchanges.xlsx	8db9704aaf16d7cc54cdfd8d5b77aa1a30b77fe435acc2f65481214c7497b466	8278	2025-05-09T12:07:00Z
 Documents/On-call/June rota update log.md	1b195662522c661d93656ca54916e3eb0ff1a1801ba7d5f31bed928766394b54	1141	2025-05-09T15:19:00Z
 Documents/On-call/March clock change duty.pdf	10364189d452210cb2a0b560af5692de29bc3fea62198da9848f70e76d8daeb6	34950	2026-03-27T14:02:00Z
@@ -432,6 +448,8 @@ Documents/On-call/March weekend rota - draft.xlsx	a0e5c19b99d5448a2f7f17c5c88505
 Documents/On-call/Mutual cover - working option.md	785b2ee524fae1c77bd733b1751c14f11162b5c7e41c760cc0095222dfec0ad3	560	2024-06-07T09:46:00Z
 Documents/On-call/Night paging interview notes.md	be0e455a71e85ad922312dbe4dbbeab83db10d2b6911824a77e44424f333dd98	2433	2024-04-09T09:41:00Z
 Documents/On-call/October duty diary.md	11b8a9cad76a138c864e81048b05a290250408c63c6f52595133a2cf7c33d48d	443	2025-10-27T09:16:00Z
+Documents/On-call/Overflow records review.docx	659fe6290b41a423ceaa7bd06f9e6d53ea976509e5d6d2415ca0dedaaef3dd3f	40365	2026-01-15T15:03:00Z
+Documents/On-call/Overflow timings for Operations.pptx	4c0f318ef339dec9fe11ada24f0af0096a1c82c6b2fc94aedf4f4ecbdc85b2d7	32667	2026-01-15T13:12:00Z
 Documents/On-call/Report cover check before leave.md	b9f3569436506b7b14d8f51614e10e3305822eca85d64bda6c92cc36a3e3256c	1006	2026-06-01T14:41:00Z
 Documents/On-call/Report cover desk exercise.md	59ad9654ea1867d78ab90447ff7db2cdbae5f0c138e8a3d8bf832844063cce59	1275	2026-06-01T12:04:00Z
 Documents/On-call/Report cover readback notes.txt	de6184f9439d95c16d418afd53400c40f77f8c0dfad6f487dcd13a206af72fd7	851	2026-06-01T13:55:00Z
@@ -513,6 +531,7 @@ Documents/Reading-notes/Reading a weekend demand peak.md	6f388a7ae95cd144ccdf102
 Documents/Reading-notes/Reading availability with missing data.md	a6d2dfec087b9574a1b7142cc7e86968f658730ddee112671cefce7ed97cf2f6	1666	2024-05-08T08:16:00Z
 Documents/Reading-notes/Reading the archive load comparison.md	a2b5cbf0bd8920e9c860ed940415f8a38c41b831ee7c1f29ca8bdf4bdc893fac	1556	2024-10-03T14:04:00Z
 Documents/Reading-notes/Refund evidence fields.md	ca77530fdf5cee751b999ee264802b04d604a35642e050907d2df097591e3f9d	1235	2025-10-24T08:44:00Z
+Documents/Reading-notes/Reserve and metered usage.md	5dc4843e70ef0ccdf8369b4c9b29348efc1d86f71c0a5abef344b8430ed93681	1664	2026-01-08T11:24:00Z
 Documents/Reading-notes/SVC-17 June filing note.md	b360dd3a51e93e3020993ef6561085de728116a83b4cf13b50422099a3804f7e	1346	2026-06-12T14:22:00Z
 Documents/Reading-notes/SVC-17 queue evidence questions.md	487e8f774262a91776d636c9c5a8ada24a4943deb9274542c6f91c5ab218b146	1330	2026-06-03T09:24:00Z
 Documents/Reading-notes/Shadow sample denominators.md	2b0d37d590ce0661b0c365d9388f2d26c7504856521d5c1623e4d883ebd83084	778	2026-08-19T10:32:00Z
@@ -660,6 +679,7 @@ Documents/Shared-drive/March duty review.pdf	a1d4dfd7bfc67adbb21425e7cda8355e86f
 Documents/Shared-drive/May archive recovery - review decisions.pdf	1a77f5eb8b1575903dcb3b72b69de7155ec84c24a3ecda1807156c29e881ffb3	33676	2026-05-11T13:49:00Z
 Documents/Shared-drive/Next archive trial conditions.html	4629db6368ddb9dabcc648836c75d9c7886416d067c6d14b2b6a4449c9d600e4	2198	2024-10-04T13:29:00Z
 Documents/Shared-drive/October archive review record.pdf	90c1b009a0cb1ac22864261d5d38a15e9e40e5cd45c89127f379c6b46a6c4a81	36205	2024-10-04T11:25:00Z
+Documents/Shared-drive/Overflow records review.pdf	f66fc8c169c3f867117b0fd928d05982817a1deb25ef3809873eba6e96774ae9	42381	2026-01-15T15:21:00Z
 Documents/Shared-drive/SVC-17 June decision.pdf	a7b9b705ff9944e4ff222349b98c8938bd12bd20685269c02953cbec90f15b59	35260	2026-06-02T13:38:00Z
 Documents/Shared-drive/SVC-17 evidence follow-up.pdf	c3eccc5ab5ed1f33efa42b8061c4ad0855577d372063c5267410afc23a6fdbeb	35934	2026-06-10T11:26:00Z
 Documents/Shared-drive/Saturday readiness agreement.pdf	49ae18706d69d0ba4175183ea088e20ac32d9eaefc76199dcc65ec9bde01307c	50893	2025-06-18T11:23:00Z
@@ -731,7 +751,10 @@ Downloads/Faregate indications by disposition.csv	7cb1700fa90b7424c885f6f7c718f3
 Downloads/Henmere House guest folio.pdf	061b26a9dafde807a7e511b3a39583d97d102437bf690c5a5983c51ab6d63776	34415	2026-09-23T08:04:00Z
 Downloads/Palmer August capacity check.pdf	b2ad7bfdf6974aa4a3c184f290d343badda1968d1f5d501876528de2150f1c52	60547	2026-08-18T09:04:00Z
 Downloads/Palmer Fare Payments peak forecast.pdf	bbb7854f5c567a6310541fd78e3f327295a70ee813cc3de6a0df7f0965efce21	59786	2025-04-25T13:10:00Z
+Downloads/Palmer Fare Payments usage statement.pdf	a92dd4d2d6d30b0486708472fd1373a578f53dcaf312760a28c3a13d31f44bb5	62887	2026-01-08T09:14:00Z
 Downloads/Palmer June weekend forecast.pdf	ed6986c069cec0f5c3c0c3360c26cc3bbf3944ab0ffb9700b1a0acdca608d702	61558	2025-06-12T09:31:00Z
+Downloads/Palmer duty timing extract.csv	66d1980d67f1ea6ac4625e64520859565c5de915c28a12dbd9ea7ae36ed61423	355	2026-01-06T11:41:00Z
+Downloads/Palmer overflow charging terms.html	9ed8517b6af720fcc8dbd5e9f6ff5114bbff6ec3bf0e0cf6eee99a003e4f87ac	1208	2026-01-08T10:06:00Z
 Downloads/Palmer year-end reserve quotation.pdf	4ab48add2ffbab72e37a4446594ca1dc23f081557660764d01bb7bfe6257f53f	64174	2025-12-05T10:20:00Z
 Downloads/RJS archive hourly observations.csv	c0f07087fed792b103b49a269406fae114e81129eb8263848acb962a14af2f2f	543	2024-09-12T08:42:00Z
 Downloads/RJS archive interval findings.pdf	69ea1f7f2983c968c1d82777a0c13508cf24b8db7c7ce70882c2b7d6909ac68d	35294	2024-09-12T09:08:00Z
@@ -773,6 +796,7 @@ Pictures/Reliability-charts/Fare Payments June budget.png	e6c380fc8892c58d69deae
 Pictures/Reliability-charts/Fare Payments June weekend demand.png	e94cf7c21f30d281b0aadd8355066739eece39d4c4d86c5c6091d0804f7a893c	200451	2025-06-16T10:34:00Z
 Pictures/Reliability-charts/Fare Payments Q4 downtime breakdown.png	88f8448dedef1976f29a0568a5a6d3ddfef2ecb6cec187c0ffc5c12a790f8854	71824	2025-01-14T09:38:00Z
 Pictures/Reliability-charts/Fare Payments Saturday readiness.png	ac4dee35820bc3ba94b541ad048f3b3c4ba17ad46f624066469362088c99cb45	96680	2025-06-23T09:38:00Z
+Pictures/Reliability-charts/Fare Payments activation timeline.png	75618c85bc7b4529a7162846e493468e5abac2f4ae578446f6569a539e35cc7d	79838	2026-01-07T14:10:00Z
 Pictures/Reliability-charts/Faregate checkout observation gap.png	a490528787397738ecfa2b779d5bb382baf347042229267d0684f70495eceb73	71868	2025-01-23T11:26:00Z
 Pictures/Reliability-charts/Faregate cutback windows.png	31556c3a10e88d8dd0761619a473d3ce5f0390c9a92ebe7e694adc41a28b12d5	104851	2026-07-20T10:28:00Z
 Pictures/Reliability-charts/Faregate hourly concentration.png	3a50395be5752ed95b295512fe0312caf3f65cc0599b0d5aa5a5fdb2129be127	74430	2026-07-13T11:12:00Z

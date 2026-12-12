@@ -1,0 +1,4 @@
+Booking reference,Event,BRT watch evidence,BRT watch UTC,Palmer duty evidence,Palmer duty UTC,Difference (min)
+PCS-DF-20251205-001,Acknowledgement,Request acknowledgement,2026-01-05T23:10:00Z,REQUEST_ACCEPTED,2026-01-05T23:10:00Z,0
+PCS-DF-20251205-001,Active confirmation,Active confirmation,2026-01-05T23:18:00Z,CAPACITY_ACTIVE,2026-01-05T23:18:00Z,0
+PCS-DF-20251205-001,Release,Release readback,2026-01-05T23:48:00Z,CAPACITY_RELEASED,2026-01-05T23:48:00Z,0

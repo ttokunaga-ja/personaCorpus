@@ -16,6 +16,7 @@
 | Monthly error budget | BRT Reliability Engineering。Daniel が UTC 窓ごとの対象件数・消費量を照合し、月初来の残率を計算 | `brt-error-budget.xlsx` | A4 横。青地白抜きの見出し、橙のブランド罫線、青い上罫線の集計行 |
 | Peak capacity comparison | BRT Reliability Engineering。Daniel が混雑時間帯の同一基準需要に対し、旧上限と承認後の上限を比較 | `brt-capacity-comparison.xlsx` | A4 横。エラーバジェットと共通の段形マークと青・橙。需要・上限・符号付き差分を小数 2 桁で横に並べる |
 | Reserve capacity payment and usage | BRT Reliability Engineering。Daniel が Palmer の見積と利用日別集計を照合し、Richard に支払月と利用月の見込みを示す | `brt-reserve-period-reconciliation.xlsx` | A4 横。段形マーク、橙罫と青地白字の繰返し見出し。支払月・利用月と、それぞれの GBP 金額を別列に置く |
+| Overflow usage check | BRT Reliability Engineering。Daniel が Palmer の利用明細の版ごとに UTC 時刻・請求分数・GBP 金額を Richard と照合 | `brt-overflow-usage-check.xlsx` | A4 横。段形マークと橙罫、青地白字の繰返し見出し。時刻、分、単価、金額、根拠を分ける |
 | Weekend demand comparison | BRT Reliability Engineering。Daniel が Palmer の予測と Fare Payments の実測を同じ UTC 枠で照合 | `brt-weekend-demand-comparison.xlsx` | A4 横。青地白字の繰返し見出しと橙罫。開始・終了、予測・実測、符号付きの差、根拠を分ける |
 | Closeout evidence | BRT Reliability Engineering。Daniel と Matthew が変更時点の確認と後日の観測を同じ変更番号で照合 | `brt-closeout-evidence.xlsx` | A4 横。Night と Follow-up の両シートに段形マーク・青地白字の繰返し見出し・橙罫線。後日の観測日時と記入日時は別列 |
 | Post-incident report deadlines | BRT Reliability Engineering。Daniel が締め日別に初回正式発行を照合し、休日をまたぐ期限を確認 | `brt-report-deadlines.xlsx` | A4 横。段形マーク、橙罫、青地白字の繰返し見出し。Deadlines に英国現地の期限と UTC の照合、UK holidays に適用する休日 |
@@ -45,6 +46,7 @@
 | Service observation | Westbury Coach Cooperative。Stephen が発券・配車窓口の観察事項を BRT に正式な文書で返す場合 | `westbury-service-observation.docx` | A4 縦、独立表紙なし。中央に円と橋のマーク、緑の明朝体の社名・見出し、鈍い金色の罫線 |
 | Crew cutoff notice | Westbury Coach Cooperative Operations Desk。Stephen が乗務締切の時間基準と締切前後の窓口の扱いを通知する直接組版 PDF | `westbury-crew-cutoff.cls` | A4 縦、表紙なし。円と橋のマーク、緑の社名と題を中央に配置し、金色の罫線を引く。フッタに Operations Desk とページ番号 |
 | Demand forecast and capacity assessment | Palmer Capacity Services。Louise が予測値、共通基準、繁忙帯、見積もりの前提を報告する直接組版 PDF | `palmer-capacity-forecast.cls` | A4 縦、独立表紙なし。右上に重ねた菱形と社名。紫のセリフ体の表題、薄紫の管理欄、ページ下部に部門名と頁 |
+| Capacity usage statement | Palmer Capacity Services。Louise が利用区間、課金分数、単価と利用料を BRT に示す直接組版 PDF | `palmer-usage-statement.cls` | A4 縦。Palmer 共通の社名・菱形・紫の題。版を管理欄の下に置き、明細の濃紫の見出しと薄紫の合計を対にする |
 | Storage recovery witness observations | RJS Data Storage Ltd、Patrick。BRT の乗車券保管復旧点検に立ち会い、時計の読み合わせ、復旧点の照合、または間隔の比較観測と追跡事項を記す直接組版 PDF | `rjs-storage-witness.cls` | A4 縦、表紙なし。左上に積層マークと社名、右上に Storage Assurance、青緑の短い太罫と薄緑灰の管理欄。頁番号は下中央 |
 | Staffed desk switch receipt record | Fairfield Ticket Services Ltd。Hannah が演習時に各有人窓口が受け取った時刻と例外を記録し、BRT に返す直接組版 PDF | `fairfield-desk-receipt.cls` | A4 縦、表紙なし。左上に社名、右上に切取線つきの切符マーク。臙脂の題と薄い桜灰の管理欄・繰返し表見出し |
 | Staffed desk shift extract | Fairfield Ticket Services Ltd。Hannah が確認対象の窓口と昼番・遅番の交代枠を抜粋する直接組版 PDF | `fairfield-desk-receipt.cls` の `\FairfieldShiftExtract` | 受付記録と同じ Fairfield の A4 縦書式。管理欄に対象期間、明細に現地の交代時刻と交代前後の担当 |
@@ -233,6 +235,11 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 3. 最終明細の直後で A:C を結合して集計名を `BRT Total Text` で表示し、B:C に同じ上罫線を設定する。D と E はそれぞれ列の SUM と `BRT Total Money`、F は `BRT Total Text`。各利用月の金額は B 列と E 列で照合する。利用日数は予約ごとの明細で確認する。直後の A:F を結合し `BRT Note` で金額の月の取り方や年末当番向けの容量の扱いを補足する。
 4. 明細・集計・注記の行高は 25 pt を目安に、根拠欄や注記の折返しに合わせて広げる。数値と右隣の文字のインデント 1 を保つ。印刷範囲は A1:F の最終使用行まで延ばす。A4 横、横 1 ページ・縦自動で 1〜6 行を繰り返す。集計・注記が単独で次頁に送られる場合は改ページ位置を調整する。`bin/recalc` と `bin/render` で確認する。
 
+### Overflow usage check
+
+1. `Usage check` の B3、E3、B4、E4 に完全な `CP` 番号、作成者、発行日、照合範囲を入れる。行 7 から A に明細の版、B:C に日付付きの Excel UTC 日時値（表示形式 `dd mmm yyyy hh:mm`）、D に `=ROUND((C7-B7)*1440,0)`、E に GBP/分、F に `=ROUND(D7*E7,2)`、G に明細番号と照合根拠を入れる。各版の行で式の参照行を合わせる。A・G に `BRT Text`、B:C に `BRT UTC Time`、D に `BRT Count`、E:F に `BRT Money` を使う。
+2. 比較の最終行は訂正版から元の版を引く。D と F に差分の式を入れ、`BRT Total Count` と `BRT Total Money` の数値形式をそれぞれ `+0;-0;0` と `+0.00;-0.00;0.00` に設定する。比較は版の差なので合計しない。注記は A:G を結合し `BRT Note` を使う。見出しの繰返しは 1〜6 行として、最終使用行まで印刷範囲に含める。行高を折返しに合わせ、`bin/recalc` と `bin/render` で確認する。
+
 ## PowerPoint
 
 `brt-reliability-briefing.pptx` を開き、共通マスターから目的のレイアウトでスライドを追加する。既定の題は青、本文は青灰。図の説明文は図注の欄に置ける。全 5 レイアウトの右下にある `Document reference`（idx 9）に、完全な番号（例 `BRT-RB-20260714-001`）を入力する。表紙の管理欄と全スライドの右下に同じ番号を使う。python-pptx では `slide.placeholders[9].text = reference` で入力し、サイズ・書式は型から引き継ぐ。
@@ -281,6 +288,11 @@ Westbury Operations Desk の返金照会概要にも `westbury-crew-cutoff.cls` 
 - 比較の基準値など表全体にかかる注記は、最終明細を `\\*` で終え、表の中の次行に `\PalmerCheckNote{注記}` を入れる。最終明細と注記を同じページに載せる。
 - 週末の時間帯別予測は `Coverage and rate basis`、`Forecast windows`、`Comparison and limitations` に対象と率の定義、予測の明細、実測との照合条件を書く。`PalmerWindows` に `開始日時 & 終了日時 & 予測率 & 想定条件 \\` を入れる。両端は日付付き UTC、率の単位と集計方法は本文に示す。率は右寄せで、後続の想定条件欄との間に 6 mm の間隔を取る。列見出しは続頁でも繰り返す。短い表と改ページする表の両方で、管理欄と全頁を確認する。
 - 期間入り見積は `Coverage and rate basis` に予約対象・見積総額・支払対象月、`Reservation and usage periods` の `PalmerChecks` に明細番号・両端の日付を含む利用期間・当該期間の GBP 金額を入れる。`Comparison and limitations` に利用可能な条件を記す。管理欄にはラベルを含めず値だけを渡す。後続の BRT 照合では利用日別集計を使い、見積と同じ期間境界を確認する。
+
+### Palmer の利用明細
+
+- `\documentclass{palmer-usage-statement}` と `\PalmerUsageStatement{題}{明細番号}{版}{発行日}{作成者}{提出先}` を使う。新規明細番号は `PCS-US-YYYYMMDD-連番3桁`。同じ明細を差し替える場合は元の番号を維持し、版と発行日を更新する。予約見積番号は、利用明細番号と区別して対象欄に記す。
+- `PalmerUsageLines` に開始日時、終了日時、分数、単価、金額の順で明細を入れ、表の最後に `\PalmerUsageTotal{金額}` を置く。両端は日付付き UTC、単価・金額・合計は小数 2 桁。原稿に訂正の記載がある場合は、明細表の後に `\PalmerNote` で示す。
 
 ### 引継ぎの再受講記録
 

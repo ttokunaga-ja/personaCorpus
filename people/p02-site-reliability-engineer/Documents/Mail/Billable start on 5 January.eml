@@ -1,0 +1,48 @@
+From: Daniel Jennings <daniel@brt-booking.example>
+To: Louise Turner <louise@palmer-capacity.example>
+Cc: Matthew Pickering <matthew@brt-booking.example>
+Date: Fri, 09 Jan 2026 11:16:00 +0000
+Subject: Billable start on 5 January
+Message-ID: <72bc1936-7689-4fdb-85ee-e45b527f4849@brt-booking.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============1706751119443381043=="
+
+--===============1706751119443381043==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Louise,
+
+Matthew and I have checked PCS-US-20260108-001 v1.0 against the duty and Palm=
+er records. The attached clock match shows acceptance at 23:10, active confir=
+mation at 23:18 and release at 23:48 UTC on 5 January, with both records agre=
+eing.
+
+The saved 22 December overflow charging terms for PCS-DF-20251205-001 meter f=
+rom active confirmation to release and exclude the wait after acknowledgement=
+. Could you replace the 38-minute line with 30 minutes for 23:18=E2=80=9323:4=
+8 UTC at GBP 2.40 per minute?
+
+Please could you send a replacement statement by noon GMT on 15 January, so I=
+ can take it to Finance on the 16th?
+
+Thanks,
+Daniel
+
+--===============1706751119443381043==
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Fare Payments clock match.csv"
+Content-Type: text/csv; charset="utf-8"
+MIME-Version: 1.0
+
+Qm9va2luZyByZWZlcmVuY2UsRXZlbnQsQlJUIHdhdGNoIGV2aWRlbmNlLEJSVCB3YXRjaCBVVEMs
+UGFsbWVyIGR1dHkgZXZpZGVuY2UsUGFsbWVyIGR1dHkgVVRDLERpZmZlcmVuY2UgKG1pbikKUENT
+LURGLTIwMjUxMjA1LTAwMSxBY2tub3dsZWRnZW1lbnQsUmVxdWVzdCBhY2tub3dsZWRnZW1lbnQs
+MjAyNi0wMS0wNVQyMzoxMDowMFosUkVRVUVTVF9BQ0NFUFRFRCwyMDI2LTAxLTA1VDIzOjEwOjAw
+WiwwClBDUy1ERi0yMDI1MTIwNS0wMDEsQWN0aXZlIGNvbmZpcm1hdGlvbixBY3RpdmUgY29uZmly
+bWF0aW9uLDIwMjYtMDEtMDVUMjM6MTg6MDBaLENBUEFDSVRZX0FDVElWRSwyMDI2LTAxLTA1VDIz
+OjE4OjAwWiwwClBDUy1ERi0yMDI1MTIwNS0wMDEsUmVsZWFzZSxSZWxlYXNlIHJlYWRiYWNrLDIw
+MjYtMDEtMDVUMjM6NDg6MDBaLENBUEFDSVRZX1JFTEVBU0VELDIwMjYtMDEtMDVUMjM6NDg6MDBa
+LDAK
+
+--===============1706751119443381043==--
