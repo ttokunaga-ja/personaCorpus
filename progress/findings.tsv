@@ -9256,3 +9256,76 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-12	p17-construction-project-manager	b019	check	0	source	Desktop/1009_先行区画の境界_ZP-101 Rev0.pdf	body token overlap 0.569 < 0.8
 2026-12-12	p17-construction-project-manager	b019	check	1	source	Desktop/1009_先行区画の境界_ZP-101 Rev0.pdf	body token overlap 0.602 < 0.8
 2026-12-12	p17-construction-project-manager	b019	check	2	source	Desktop/1009_先行区画の境界_ZP-101 Rev0.pdf	body token overlap 0.572 < 0.8
+2026-12-12	p11-account-executive	b025	templates-review	0	other	README.md	記載された型ファイル18件はすべて実在するが、「見本とレンダリング」の続きページの確認手順は、改ページできない Waverley の表に適用できず、同型の WCS-OPS-YYYYMMDD-NN の採番形式も記載されていない。
+2026-12-12	p11-account-executive	b025	templates-review	0	other	waverley-payment-schedule.cls	4行の見本は1ページに収まるが、37行の見本では WavScheduleItems の tabularx が分割されず、2ページ目の ORD-32 行がフッタと重なり、ORD-34 行がページ下で欠落する。
+2026-12-12	p11-account-executive	b025	draft-check	0	trace	Documents/Forecast/2025/Q2/2025-06-24_Cash review notes.docx	制作の痕跡
+2026-12-12	p11-account-executive	b025	draft-check	0	trace	Documents/Forecast/2025/Q2/2025-06-30_Cash close decision.docx	制作の痕跡
+2026-12-12	p11-account-executive	b025	draft-check	0	trace	Documents/Mail/Waverley/Waverley - July payment schedule.eml	制作の痕跡
+2026-12-12	p11-account-executive	b025	draft-check	0	trace	Downloads/Waverley July payment schedule.pdf	制作の痕跡
+2026-12-12	p11-account-executive	b025	draft-review	0	D10	Desktop/June cash note - working.docx	7〜10行目の表題下には文書番号・版・日付・作成者・宛先があるが、Contract Terms Review型のReview statusに入れる審査段階（Karenとの読み合わせ前の作業稿）がなく、表題のreading notesは文書種別の記載にとどまる。
+2026-12-12	p11-account-executive	b025	draft-check	1	trace	Documents/Mail/Waverley/Waverley - July payment schedule.eml	制作の痕跡
+2026-12-12	p11-account-executive	b025	draft-check	1	trace	Downloads/Waverley July payment schedule.pdf	制作の痕跡
+2026-12-12	p11-account-executive	b025	draft-check	2	trace	Documents/Mail/Waverley/Waverley - July payment schedule.eml	制作の痕跡
+2026-12-12	p11-account-executive	b025	draft-check	2	trace	Downloads/Waverley July payment schedule.pdf	制作の痕跡
+2026-12-12	p11-account-executive	b025	draft-check	0	trace	Documents/Forecast/2025/Q2/June cash outlook briefing.pptx	制作の痕跡
+2026-12-12	p11-account-executive	b025	draft-check	0	trace	Documents/Mail/JDH/RE - JDH - purchasing and payment timing.eml	制作の痕跡
+2026-12-12	p11-account-executive	b025	draft-check	0	trace	Documents/Mail/Waverley/RE - Waverley - July payment schedule.eml	制作の痕跡
+2026-12-12	p11-account-executive	b025	draft-review	0	D10	Desktop/June cash note - Karen markup.docx	表題下の管理欄の指示はv0.2・日付・作成者・確認者を更新するが、型が求めるReview statusの差し替えがなく、元のv0.1の「Working draft, before Karen's read-through」が6月17日10:26のKaren添削後も残る。
+2026-12-12	p11-account-executive	b025	draft-check	1	trace	Documents/Forecast/2025/Q2/June cash outlook briefing.pptx	制作の痕跡
+2026-12-12	p11-account-executive	b025	draft-check	1	trace	Documents/Mail/JDH/RE - JDH - purchasing and payment timing.eml	制作の痕跡
+2026-12-12	p11-account-executive	b025	draft-check	1	trace	Documents/Mail/Waverley/RE - Waverley - July payment schedule.eml	制作の痕跡
+2026-12-12	p11-account-executive	b025	draft-check	2	trace	Documents/Mail/JDH/RE - JDH - purchasing and payment timing.eml	制作の痕跡
+2026-12-12	p11-account-executive	b025	draft-check	2	trace	Documents/Mail/Waverley/RE - Waverley - July payment schedule.eml	制作の痕跡
+2026-12-12	p11-account-executive	b025	build-review	0	V2	Documents/Forecast/2025/Q2/2025-06-25_Cash reconciliation.xlsx	Evidenceシートの印刷2ページ目に型の部門フッタ「Halstead Branch Connect / Account Services」と通しページ番号がなく、XMLでもEvidenceシートのheaderFooterが欠けている。
+2026-12-12	p11-account-executive	b025	build-review	0	V2	Documents/Forecast/2025/Q2/July accounting handoff.docx	1ページ目の「Checks and owners」表が指定のAccount Tableではなく黒い格子のTable Gridで、青緑の見出し帯がない。題直後の番号・日付・差出人・宛先もAccount Metadata書式が適用されず、標準本文の4行になっている。
+2026-12-12	p11-account-executive	b025	check	0	source	Desktop/June cash note - Karen markup.docx	body token overlap 0.519 < 0.6
+2026-12-12	p11-account-executive	b025	check	0	source	Documents/Forecast/2025/Q2/June cash outlook briefing.pptx	body token overlap 0.437 < 0.5
+2026-12-12	p11-account-executive	b025	check	1	source	Desktop/June cash note - Karen markup.docx	body token overlap 0.519 < 0.6
+2026-12-12	p11-account-executive	b025	check	1	source	Documents/Forecast/2025/Q2/June cash outlook briefing.pptx	body token overlap 0.429 < 0.5
+2026-12-12	p11-account-executive	b025	check	2	source	Desktop/June cash note - Karen markup.docx	body token overlap 0.519 < 0.6
+2026-12-12	p11-account-executive	b025	check	2	source	Documents/Forecast/2025/Q2/June cash outlook briefing.pptx	body token overlap 0.429 < 0.5
+2026-12-12	p13-corporate-privacy-counsel	b023	draft-review	0	D3	Documents/Matters/開示相談受付改訂/6月9日_開示相談の演習台本_草稿.docx	29〜35行目の場面3で、講師は演-0624の受話控えだけを渡し、当番に既存受付記録との照合結果を述べさせるが、照合相手の既存受付記録の演-0624・5月28日午前の電話という記載は「講師だけの事実」に残り、当番が記録を開く、または提示を受ける手順がないため、自分で経路・時期の一致を確かめられない。
+2026-12-12	p13-corporate-privacy-counsel	b023	draft-review	0	D10	Documents/社内研修/6月9日_開示相談演習の観察表.xlsx	11行目に共有先と版はあるが、型のF4:H4「確認者・版」に必要な確認者または確認の状態がない。加えてD4として、No.3・6・9の照合結果「演-0624への転記違い」は元の受話控えが演-0624で、当番欄に演-0642と誤記された経緯を逆に示す。
+2026-12-12	p13-corporate-privacy-counsel	b023	draft-review	0	D10	Documents/相談控え/2026/6月10日_平野さんと窓口応答の確認.docx	表題下9〜11行目にCON-014の番号・版・作成日・作成者・宛先・打合せ参加者はあるが、WordのTD Metadata管理行で求めるこの文書の確認者または確認の状態がなく、29行目の高田による確認予定は別文書の応答例を指す。
+2026-12-12	p13-corporate-privacy-counsel	b023	draft-review	0	D4	Documents/Matters/開示相談受付改訂/6月10日_開示相談の窓口応答例.docx	末尾31行目の「演-0642から演-0624への転記違い」は転記の向きが逆で、台帳・6月5日の突合せ手控え・6月10日の確認記録では元の受話控えが演-0624、当番欄への誤転記が演-0642、訂正先が演-0624。
+2026-12-12	p13-corporate-privacy-counsel	b023	draft-review	1	D10	Documents/相談控え/2026/6月10日_平野さんと窓口応答の確認.docx	CON-014の表題下9行目の「確認：参加者への共有前」は共有の段階だけを示し、TD Metadataに入れるこの記録の確認者や確認済み・確認待ち等の状態が分からない。25行目で高田が確認するとした対象は別文書の応答例。
+2026-12-12	p13-corporate-privacy-counsel	b023	draft-review	0	D10	Documents/Matters/開示相談受付改訂/6月9日_開示相談の演習台本_増田さん赤字.docx	原稿16〜21行目の差分を草稿9行目の管理行に適用するとTDS-LG-202606-REV-011の版は0.2になるが、確認欄は「試読前」のままで、6月5日10:40〜11:10の試読を受けた13:44の赤字版の確認欄に入れる値がない。
+2026-12-12	p13-corporate-privacy-counsel	b023	build-review	0	V2	Documents/Matters/開示相談受付改訂/6月1日_増田さんの窓口相談.docx	1頁の「文書番号」から「宛先」までの管理行が、相談控えの型で指定された TD Metadata（9pt）ではなく本文の Normal（10.5pt）で組まれている。
+2026-12-12	p13-corporate-privacy-counsel	b023	build-review	0	V2	Documents/相談控え/2026/6月2日_増田さんと平野さん_開示相談.docx	1頁の「文書番号」から「宛先」までの管理行が、相談控えの型で指定された TD Metadata（9pt）ではなく本文の Normal（10.5pt）で組まれている。
+2026-12-12	p13-corporate-privacy-counsel	b023	build-review	0	V2	Documents/Matters/開示相談受付改訂/6月5日_受付番号の突合せ手控え.docx	1頁の「文書番号」から「宛先」までの管理行が、相談控えの型で指定された TD Metadata（9pt）ではなく本文の Normal（10.5pt）で組まれている。
+2026-12-12	p13-corporate-privacy-counsel	b023	build-review	0	V3	Pictures/6月9日_開示相談の分岐図.png	上段の「受付の参照先を探す」から「本人との結び付き」への斜めの矢印が、段間の注記「受付を一件に絞っただけではどちらも確定しない」の「絞った」の「っ」に重なっている。
+2026-12-12	p13-corporate-privacy-counsel	b023	build-review	0	V3	Documents/社内研修/6月9日_開示相談演習の観察表.xlsx	観察表の全2印刷頁で、A列の幅が7と狭く、A3の管理欄「文書番号」が「文書番」と「号」に分断されている。型のA列幅は13で、入力済み見本では同じラベルが1行で表示される。全9明細とC16・F16の数式および結果9・2は原稿と一致した。
+2026-12-12	p06-life-science-researcher	b021	draft-review	0	D10	Documents/Conferences/2026-03-10_Forum rehearsal notes.docx	10行目の表題下Captionは議事録自身の番号・日付・氏名を備えるが、前回の状態値「Final」が「R00 — Internal meeting record」に変わり、版番号と社内議事録という種別だけで文書の状態を指定していない。
+2026-12-12	p06-life-science-researcher	b021	draft-review	0	D10	Documents/Conferences/Forum question prompts.docx	10行目の表題下Captionは質疑資料自身の番号・日付・氏名を備えるが、前回の状態値「Rehearsal draft」が「R00 — Internal rehearsal copy」に変わり、版番号と社内リハーサル用という用途だけで文書の状態を指定していない。
+2026-12-12	p06-life-science-researcher	b021	build-review	0	V1	Documents/Conferences/Forum projection file index.csv	4列6明細は原稿と一致するが、Relative location列の明細2・3・6の指定先（Documents/Conferences/Forum rehearsal - shortened.pptx、Documents/Conferences/Forum projection.pdf、Documents/Conferences/Forum answer rehearsal.docx）に実ファイルがなく、索引から取り出せない。
+2026-12-12	p06-life-science-researcher	b021	build-review	0	V1	Documents/Conferences/Forum rehearsal closeout.docx	本文と担当表は原稿と一致するが、Projection handoff節のDocuments/Conferences/Forum projection.pdfとDocuments/Correspondence/2026-03-24_CMRF-26-041 projection copy.emlが欠け、単独添付と保存版をバイト照合できない。Filing表でもLauren行のDesktop/Forum handout - Lauren markup.pdf、Melissa行のDocuments/Conferences/Forum rehearsal - shortened.pptxとDocuments/Conferences/Forum answer rehearsal.docxが指定先にない。
+2026-12-12	p06-life-science-researcher	b021	build-review	2	V1	Documents/Conferences/Forum projection file index.csv	4列6明細は原稿と一致するが、Relative location列の明細2・3・6が指す Documents/Conferences/Forum rehearsal - shortened.pptx、Documents/Conferences/Forum projection.pdf、Documents/Conferences/Forum answer rehearsal.docx が指定先に存在せず、取り出せない。
+2026-12-12	p06-life-science-researcher	b021	build-review	2	V1	Documents/Conferences/Forum rehearsal closeout.docx	全1頁の本文と担当表は原稿と一致するが、Projection handoff節の Documents/Conferences/Forum projection.pdf と Documents/Correspondence/2026-03-24_CMRF-26-041 projection copy.eml が欠け、単独添付を復号して保存版とバイト照合できない。Filing表ではLauren行の Desktop/Forum handout - Lauren markup.pdf、Melissa行の Documents/Conferences/Forum rehearsal - shortened.pptx と Documents/Conferences/Forum answer rehearsal.docx が指定先にない。
+2026-12-12	p14-finance-controller	b024	check	1	source	Documents/取締役会/2024/Q3/Q3財務報告_会議用.pptx	body token overlap 0.425 < 0.5
+2026-12-12	p20-investigative-journalist	b019	draft-review	0	D3	Documents/Stories/Housing-repairs/2026-04-15 - Postvisit source check.xlsx	HoldsのH4（9〜10行目のうち10行目）「4件の署名から利用再開までの平均」は理由にR-02・06の連絡なしを含むが、C10の出典はSources No.5のみで、同資料はR-09の口頭受付と初回利用日不明までしか裏づけず、R-02・06の根拠であるNo.9（返答用紙p.1と録音03:21–04:10）をH4の出典からたどれない。
+2026-12-12	p20-investigative-journalist	b019	build-review	0	V2	Documents/Stories/Housing-repairs/April housing handoff.docx	1ページ目で型の文書種別ラベル「RECORDS SCOPE MEMO」と、題の下の管理欄ラベル「Document no.」「Date」「Prepared by」が欠落し、番号・版と日付は値だけ、作成者は「From:」で表示されている。
+2026-12-12	p20-investigative-journalist	b019	build-review	0	V2	Documents/Stories/Housing-repairs/2026-04-07 - Use update desk guide.pdf	1頁右上が住人向けの「Resident notice」で、左下も住人向け案内の協会名になっているが、原稿と同じ当番向けの2025年10月3日版は「Repairs records」と「Association file copy」を使っており、本書の宛先欄も「Association desk volunteers」と明記されている。
+2026-12-12	p20-investigative-journalist	b019	build-review	0	V2	Documents/Stories/Housing-repairs/Return visit sample memo.docx	1頁上部で型の「RECORDS SCOPE MEMO」が本文の題に置き換わり、題もTitle段落に入っていないうえ、「Document no.」「Date」「Prepared by」の管理欄ラベルが欠落している。
+2026-12-12	p20-investigative-journalist	b019	build-review	0	other	Music/Interviews/2026-04-10 - Coleman return visit.m4a	音声入力を利用できず実聴未了（Music/Interviews/2026-04-10 - Coleman return visit.m4a）。
+2026-12-12	p20-investigative-journalist	b019	build-review	0	V1	Documents/Stories/Housing-repairs/2026-04-15 - Postvisit source check.xlsx	原稿冒頭で指定された宛先「For Leslie Crawford.」がSources・Holdsのセルと全5ページの印刷面に欠けている。
+2026-12-12	p20-investigative-journalist	b019	build-review	1	other	Music/Interviews/2026-04-10 - Coleman return visit.m4a	音声入力を利用できず実聴未了（Music/Interviews/2026-04-10 - Coleman return visit.m4a）。
+2026-12-12	p20-investigative-journalist	b019	build-review	2	other	Music/Interviews/2026-04-10 - Coleman return visit.m4a	音声入力を利用できず実聴未了（Music/Interviews/2026-04-10 - Coleman return visit.m4a）。
+2026-12-12	p20-investigative-journalist	b019	check	0	source	Documents/Stories/Housing-repairs/Use after repair - Richard.docx	body token overlap 0.447 < 0.5
+2026-12-12	p20-investigative-journalist	b019	check	1	source	Documents/Stories/Housing-repairs/Use after repair - Richard.docx	body token overlap 0.447 < 0.5
+2026-12-12	p20-investigative-journalist	b019	check	2	source	Documents/Stories/Housing-repairs/Use after repair - Richard.docx	body token overlap 0.447 < 0.5
+2026-12-12	p07-humanities-researcher	b018	templates-review	0	other	montclair-ledger-copy.cls	MontclairPrintedLedgerに同じ葉の明細を28行入れると自動改頁する3頁目で列見出しと頁番号だけが繰り返され、READMEが各頁に求める複写番号・発行日・担当者・請求記号と葉の管理欄が欠ける。
+2026-12-12	p07-humanities-researcher	b018	templates-review	1	other	reading-society-letterprint.cls	見本1頁目の本文第2〜3行で、原稿の仏語 registre が自動分綴で行末 reg- と次行 istre に分かれる。クラスに仏語の分綴指定がない。
+2026-12-12	p07-humanities-researcher	b018	templates-review	2	other	reading-society-letterprint.cls	独語見本の折返し確認1頁目で開き引用符「„」（U+201E）が和文フォントで組まれ、後続語との間に余白が入り、第3・第5段落では「„」だけが行末に残って「zweite」が次行へ送られる。
+2026-12-12	p03-security-grc-analyst	b020	draft-review	0	D4	Documents/四半期点検/異動引継ぎ/2026-03-03_発令控えの照合手順.pdf	「受付時の点検表」第3項は確認記入日の出典を人事の点検控えとし、紙票分を分ける注記がないため、21・22の確認記入日は山田が3月13日に記入し山口は3月24日に反映を確認したとする紙票照合記録・台帳と整合しない。
+2026-12-12	p03-security-grc-analyst	b020	draft-review	0	D10	Documents/四半期点検/異動引継ぎ/2026-03-10_受け手確認方法_初回.xlsx	管理欄に「確認依頼先・宛先：山口 久美子」とあるが、前回確認できた確認者の明記がなく、chukyo-checklist.xlsxのF4:H4「確認者」に入れる値や未記入の指定が原稿にない。
+2026-12-12	p03-security-grc-analyst	b020	draft-review	0	D10	Documents/四半期点検/異動引継ぎ/2026-03-12_受領根拠の照会先.xlsx	管理欄の「確認依頼先・宛先：山口 久美子、松本 秀一」は机上照会の宛先を示しており、前回明記されていた山口を確認者とする記載がなく、chukyo-evidence.xlsxのF4:H4「確認者」の値を特定できない。
+2026-12-12	p03-security-grc-analyst	b020	draft-review	0	D3	OneDrive - 中京文書/管理会議/2026-03-31_異動時引継ぎの未解消事項.pptx	2枚目の図下で3月31日14:00の完了22件の出典として挙げる「受け手確認方法 CD-IM-202603-CHK-02 四半期締め v1」の原稿がなく、初回表・紙票・月別締めCSVで件数は再計算できるものの、会議の参照先として示した締め版で確認方法別の内訳をたどれない。
+2026-12-12	p03-security-grc-analyst	b020	draft-review	0	D3	OneDrive - 中京文書/自分の控え/2026-03-31_異動引継ぎの保存先.xlsx	「保存先」のE9（締め表）、E12（兼務継続の適用判断v1）、E13（配布用の会議記録PDF）の各指定先に対応する原稿がなく、No.3とNo.7を一緒に開く手順やNo.6から符号23の確定判断をたどる手順が成立しない。E13の保存先には実在製品名「OneDrive」が再び本文に入っている（D4）。
+2026-12-12	p03-security-grc-analyst	b020	draft-review	1	D3	OneDrive - 中京文書/管理会議/2026-03-31_異動時引継ぎの未解消事項.pptx	2枚目の完了22件は差し替えた出典で検算できるが、3枚目の符号23「佐々木さんが3月19日10:30確認」は同じ行の兼務通知と松本の業務確認では裏づけられず、その日時と判断を記録する適用判断v1の原稿がないため、会議前に使う判定根拠をたどれない。
+2026-12-12	p03-security-grc-analyst	b020	draft-review	1	D3	OneDrive - 中京文書/自分の控え/2026-03-31_異動引継ぎの保存先.xlsx	「保存先」E9の月別CSV、E12の確認項目PDF、E13の会議記録DOCXは開けるが、H9・H12・H13が照会を案内する方法別締めXLSX・適用判断v1・配布PDFは原稿がなく、H12・H13の照会先メールも原稿がないため、配布版や確定判断の控えを一覧からたどれない。
+2026-12-12	p03-security-grc-analyst	b020	draft-review	2	D3	OneDrive - 中京文書/管理会議/2026-03-31_異動時引継ぎの未解消事項.pptx	2枚目の完了22件は初回表・3月24日の読み合わせ控え・月別締めCSVで検算できる。3枚目の符号23と発表者メモは10:30の記載を外した後も3月19日の確定判断をANS-01 v1に求めているが、その原稿がない。CHK-06の確認内容・根拠欄は空欄で、IDX-01の符号23は照会先、ANS-01 v0は試案のため、会議前に確定判断の根拠をたどれない。
+2026-12-12	p03-security-grc-analyst	b020	draft-review	2	D3	OneDrive - 中京文書/自分の控え/2026-03-31_異動引継ぎの保存先.xlsx	保存先E9・E12・E13の月別CSV・確認項目PDF・会議記録DOCXは開けるが、H9の方法別締めXLSX、H12の適用判断ANS-01 v1、H13の配布PDFと、それらの照会先である3月19日13:19便・3月31日16:16便の原稿がなく、確定版と配布版をたどれない。A17が根拠とする3月31日16:38の繰越票受領返信も原稿がない。H13末尾「このWord」は本文に残る実在製品名（D4）。
+2026-12-12	p03-security-grc-analyst	b020	check	0	source	Desktop/兼務継続_適用判断案_山口さん赤字.docx	body token overlap 0.498 < 0.6
+2026-12-12	p03-security-grc-analyst	b020	check	0	source	Documents/四半期点検/異動引継ぎ/2026-03-19_兼務継続の適用判断.docx	body token overlap 0.313 < 0.5
+2026-12-12	p03-security-grc-analyst	b020	check	1	source	Documents/四半期点検/異動引継ぎ/2026-03-19_兼務継続の適用判断.docx	body token overlap 0.313 < 0.5
+2026-12-12	p03-security-grc-analyst	b020	check	2	source	Documents/四半期点検/異動引継ぎ/2026-03-19_兼務継続の適用判断.docx	body token overlap 0.313 < 0.5
