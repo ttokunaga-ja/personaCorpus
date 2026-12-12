@@ -451,3 +451,23 @@
 - Vanessa の研究評価とは別に、2025年9月18日の分担を次回も用いる。Chloe は長文の開発記録から根拠句・所在・競合句・疑問を単独で揃え、署名時の処置と分類を Vanessa と一緒に確定する。
 - 次回は未使用の開発記録4件。Chloe の根拠の下見は6月4日11:30 PDTまで、二人の共同確認は同日14:00。固定評価や Vanessa の面談資料は指導に使わない。
 - ① “June inspection reading handoff” 5月28日11:04 PDT、Vanessa → Chloe、引継ぎPDFを添付。② “Re: June inspection reading handoff” 同日15:20 PDT、Chloe → Vanessa。①を引用して日程を了承し、新規添付なし。
+
+## 6月24日の誤振分け引継ぎの模擬観測（2026年）
+
+- 6月19日の相談を受け、6月22〜23日に Brandon Romero と Vanessa Nguyen が別の模擬24案件を用意した。6月8日の800文書、独立した次回の分類評価、実窓口の計測とは別。6月23日の閾値資料の控えを作った時点で観測はまだ始めていない。
+- 6月24日（PDT）の3枠は日程変更／進捗照会／見積依頼。各8件で順に RH-01〜08／RH-09〜16／RH-17〜24。誤着先→正しい担当役は confirmation queue → scheduling、cancellation desk → status desk、work intake → estimates。
+- 各枠の初回到着は09:10／10:40／13:10、以降8分おき。枠終了は10:20／11:50／14:20。各枠のケース順に到着→検知の分は共通で 2, 3, 2, 4, 3, 2, 4, 3。
+- 検知→転送の分は枠順に (3,4,2,5,3,4,6,2)／(4,3,5,2,4,3,5,3)／(5,2,4,6,3,5,4,2)。転送は24件とも送信側の控えに残る。
+- 転送→受領の分は (2,空,3,4,2,5,空,4)／(3,空,4,2,5,2,空,6)／(4,空,5,6,3,4,空,3)。空欄は RH-02・07・10・15・18・23。受け手側の同一キーの受領印が観測終了まで確認できなかった6件で、終了時に実際に未受領だったかは不明。
+- Vanessa が開始時刻と進行を控え、Brandon が観測票に記入し、正しい担当役の受領印を Emily が6月25日にケースキーで照合した。手順PDFは MDR-CA-20260623-RP-01-R01、記入済み観測票は MDR-CA-20260624-AW-01-R01。
+- 1通目 “Wednesday handoff rehearsal” は6月23日13:24 PDT、Vanessa → Brandon・Emily、Handoff rehearsal brief.pdf を添付。2通目 “Re: Wednesday handoff rehearsal” は24日15:02 PDT、Brandon → Vanessa・Emily、1通目を引用し Brandon handoff worksheet.xlsx を添付。
+- 上の2通の Message-ID は順に `<9a45f359-2f32-4b15-95f8-767ae625b664@mercer-document.example>`、`<e8bb335c-270d-4e8c-9ce4-0ec37d9fc249@mercer-document.example>`。2通目の In-Reply-To と References は1通目を使う。
+
+## 6月の引継ぎ端点の訂正と研究会（2026年）
+
+- 6月25日の初稿は受領印なし6件だけに転送時刻を代入し、検知からの24件の中央値を6分とした作業値。Emily が同日指摘し、18件だけの受領所要と未観測6件に分けた。検知→受領の観測18件は4〜12分、中央値8分。各枠の受領観測6件ずつの中央値は日程5.5／進捗8／見積9分。
+- 受領時刻と、それを使う到着→受領・検知→受領の差は6件とも空欄。経過図に限り観測終了を検知からの分で打ち、転送点、受領点、観測終了点を区別する。観測終了を受領時刻や受領時間の下限として扱わない。
+- 内部の初稿は MDR-CA-20260625-RM-01-R01、Issued June 25。Emily のコメント付き控えも発行情報と著者 Vanessa を保持。改稿は同系列 R02、Issued June 30。6月30日の回覧報告 MDR-CA-20260630-RM-01-R01 は別文書。
+- 6月29日14:00〜14:40 PDT、Vanessa、Michael Serrano、Brandon、Emily が研究会。誤着に気付いた記録を起点、正しい担当役の受領印を終点にし、到着を別欄、転送を中間点、依頼者への訂正と最終処理を区間外とした。
+- 研究会資料は MDR-CA-20260629-LM-01-R01、議事録は MDR-CA-20260629-LR-01-R01。Michael は模擬24件全体の復旧時間としての報告を見送り、Brandon に実窓口での受領記録と負担の検討、Emily に回覧の未観測表示の確認を頼んだ。用途採用・設定変更の決定は行っていない。
+- 独立した回覧 “June handoff rehearsal findings” は6月30日11:26 PDT、Vanessa → Michael・Brandon、Cc Emily。Handoff rehearsal findings.pdf と Handoff intervals by window.tsv を添付する。

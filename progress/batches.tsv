@@ -401,10 +401,11 @@ p04-ml-research-engineer	b020	2026-12-10	27	2	1	0	0	accepted	4537.38
 p10-management-consultant	b018	2026-12-10	34	7	7	1	0	accepted	15257.92
 p08-product-manager	b020	2026-12-10	28	6	5	0	0	accepted	8559.20
 p01-software-engineer	b022	2026-12-10	27	4	9	1	0	done	14153.72
-p13-corporate-privacy-counsel	b022	2026-12-10	27	4	1	2	0	done	9615.38
-p15-recruiter-people-ops	b022	2026-12-10	34	9	8	5	0	done	19493.00
-p17-construction-project-manager	b019	2026-12-10	36	0	0	0	0	failed	1559.65
+p13-corporate-privacy-counsel	b022	2026-12-10	27	4	1	2	0	done	16691.20
+p15-recruiter-people-ops	b022	2026-12-10	34	9	8	4	0	done	20891.99
+p17-construction-project-manager	b019	2026-12-10	36	10	9	7	0	done	21331.94
 p02-site-reliability-engineer	b027	2026-12-10	30	3	2	0	0	accepted	9861.86
 p12-support-success-lead	b022	2026-12-10	29	0	6	0	0	accepted	7479.50
 p03-security-grc-analyst	b020	2026-12-10	34	9	4	3	0	done	15183.79
-p04-ml-research-engineer	b021	2026-12-12	29	1	4	0	0	done	4575.60
+p04-ml-research-engineer	b021	2026-12-12	29	1	4	0	0	accepted	4575.60
+p12-support-success-lead	b023	2026-12-12	28	7	5	4	0	done	5083.89
