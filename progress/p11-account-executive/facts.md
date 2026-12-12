@@ -237,6 +237,17 @@
 - スレッド「Aldridge - first-site proposal for review」：①2026-08-19 14:21 Michelle → Ahmed（商用提案PDFと縮小範囲DOCXを実添付、名簿担当と購買手順を8月26日までに照会）、②08-26 15:06 Ahmed → Michelle（Re:、①の質問を引用、両方を引き続き確認中、新規添付なし）。
 - 2026-08-19 16:18、Michelle → Donald、Cc Denise「Aldridge - reasons for carrying 40%」（独立、添付なし）。縮小案を先方が社内検討できるため確度40%。予算の書面承認・購買手順・契約条件が未確定で、旧USD 180,000は戻さず、8月26日時点も発注書・開始日なし。
 
+## 1拠点案の名簿の差戻しと購買回付前の確認
+
+- 2026年9月は Denver（MDT）。8月の縮小範囲 HBC-ALD-20260814-SVC-01 v1.0 の1拠点・200席案を前提に、9月23日10:00〜10:30にAhmed・Divya・Michelleが机上確認。実名簿を使わず、8月の価格提示、RFP例外6件と§11.2は今回の確認対象外。
+- Aldridge中央が原簿を照合し、Ahmedは提出と形式不備の窓口、Divyaは受領後の形式・拠点・版の照合を担う。所属差異は原簿を訂正できるAldridge側担当へ戻し、訂正理由・確認者・元版と改訂版を付けてAhmedが再提出する。
+- 机上例は全3行・提出版01。R-01は提出と中央がSITE-Aで一致、中央照合済み。R-02は提出SITE-A・中央SITE-Bで訂正担当未指定のため停止。R-03は提出拠点空欄・中央SITE-AでAhmedへの形式差戻し可。照合済みの印はR-01のみ。
+- 9月28日時点の未決事項は、所属訂正担当の指名と本人の引受け、購買の一次受取人と回付順の2件。前者の書面確認後に実名簿の受領を再検討し、両方の書面確認を購買への回付条件とする。9月30日も未決2件、実名簿受領・取込み・購買回付は各0件。
+- 確認会の投影PPTXと手元PDFは HBC-ALD-20260922-BRF-01 v1.0。購買前の確認書DOCXとPDFは HBC-ALD-20260929-SVC-01 v1.0、別添の未決事項表XLSXは HBC-ALD-20260928-IMP-01 v1.0。
+- 独立した顧客メールは、9月15日09:18 Ahmed → Michelle「Who should handle the first site roster」（添付なし）、9月22日13:31 Michelle → Ahmed、Cc Divya「Materials for the Aldridge roster review」（手元PDFと机上例CSVを実添付）の順。
+- 「Aldridge follow-up on the return owner」は①9月23日15:03 Michelle → Ahmed、Cc Divya（9月28日12:00までの確認を依頼）、②9月28日11:32 Ahmed → Michelle、Cc Divya（Re:、①の照会を引用）。両通とも添付なし。
+- 「Aldridge pre-purchase roster conditions」は①9月29日13:36 Michelle → Ahmed、Cc Divya（確認書PDFと未決事項XLSXを実添付）、②9月30日09:48 Ahmed → Michelle、Cc Divya（Re:、①の依頼を引用し2点の添付の受領を返す、新規添付なし）。
+
 # Hollis Medical Supply Inc
 
 - 時刻・日付は Denver（America/Denver、8月と2025年3月18日はMDT）。Lawrence Sutton（Hollis IT部長）は lawrence@hollis-medical.example。Halstead関係者は michelle、divya、jonathan、donald、denise @ halstead-branch.example。
