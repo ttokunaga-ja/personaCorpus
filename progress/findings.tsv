@@ -9364,3 +9364,4 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-12	p16-clinical-researcher	b024	build-review	0	V3	Pictures/0729_補助席の判断引渡し図.png	「差異あり？」直下の「あり」ラベルの白地が「発見時刻と差異を控える」枠の上罫に重なり、矢印の右側で罫線が途切れている。在席・不在時の経路と送付判断までの矢印は原稿と一致。
 2026-12-12	p16-clinical-researcher	b024	build-review	0	V2	Documents/事務局運営/0731_8月第1週の補助席割.xlsx	シート「席割」のページ設定が高さ1頁に固定されている（fitToHeight=1）。型 katsuragawa-denominators.xlsx と README の Excel 手順4は高さ自動（fitToHeight=0）を指定している。
 2026-12-12	p16-clinical-researcher	b024	build-review	0	V2	Documents/事務局運営/0729_補助席の振り返り.docx	1ページ目「差戻し2組の経過」の表で、「対象」から「計」までの見出し6セルすべてに本文用の KRC Table Body が適用されており、型の Word 手順3が指定する KRC Table Header の太字見出しになっていない。
+2026-12-12	p11-account-executive	b025	check	1	source	Documents/Forecast/2025/Q2/June cash outlook briefing.pptx	body token overlap 0.437 < 0.5
