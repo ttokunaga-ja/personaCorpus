@@ -470,3 +470,31 @@
 - 「Maintenance deputy authority」1. 10月22日09:34 BST、Siobhan → Kenneth・Japan Finance 権限台帳担当（Cc Nicholas）、再照会PDF HRA-WHI-DIAG-NTE-2025-009 v1.0 を実添付、27日回答希望。2. 10月27日09:12 GMT、Kenneth → Siobhan・同台帳担当（Cc Nicholas）、「Re: Maintenance deputy authority」で1の確認項目を引用し閲覧のみ・有効日と別の代行未定と回答。新規添付なし。
 - 「Facilities receiving record」1. 10月24日09:16 BST、Neha → Japan Finance 08受領当番（Cc Kenneth・Siobhan）、F-R41 を29日までに照会、添付なし。2. 10月29日09:23 GMT、08受領当番 → Neha（同Cc）、「Re: Facilities receiving record」で1を引用し受領・開封記録が見つからず F-R14 は別件と回答。新規添付なし。
 - HRA-WHI-DIAG-BRF-2025-014 は11月5日 Nicholas の v0.1、7日 v1.0。7日09:00〜09:25 GMT、Kenneth・Nicholas・Siobhan・Neha・Connor が再確認。両部門は未達のまま従来経路を継続し、Siobhan は根拠がそろった部門だけを Kenneth に再提示。次の適用日は未定。
+
+## Denton の締め診断の提案と契約
+
+- 2025年11月3日に Angela が月次締めは通常9営業日と申告し、目標を6営業日とした。診断中の9日は依頼時点の申告値で、後の比較に用いる営業日の境界と時刻は未確定。
+- HRA-DEN-CLOSE-EST-2025-001 v0.2（11月6日、Connor）は税別。証拠確認 GBP 14,000、読合せと工程診断 GBP 23,000、演習・引継ぎ GBP 12,000 で診断 GBP 49,000。立会い GBP 14,000 と定着確認 GBP 9,000 を加える支援案は GBP 72,000。
+- 審査稿 HRA-DEN-CLOSE-BRF-2025-001 は11月7日の Nicholas v0.2 と11月10日の Elizabeth 赤字 v0.3。Elizabeth は6日を目標と示し、契約する診断と未承認の支援 GBP 23,000 を切り分け、試行の着手判断を Angela に戻すよう指摘。
+- DPF-FIN-AGR-2025-001 v1.0 は11月14日発効。同日、Denton Prepared Foods Ltd の Angela Wilkins（Finance Director）と Holt & Reeves Advisory Ltd の Elizabeth Hargreaves（Partner）が署名。固定報酬は GBP 49,000 税別。
+- 診断期間は11月17日〜1月16日、12月22日週を休止として8稼働週。対象は仕入先勘定・在庫カットオフ・パック回付、納入物は工程図・机上演習・試行前の確認事項。試行は Denton が運営し、追加支援は別途書面承認。
+
+## Denton の締め担当の読合せと日程の机上演習
+
+- 11月24日10:00 GMT、Angela・Nicholas・Neha と Accounts Payable、Stock Finance、パック担当が現行順序を読合せ。顧客からローカルに渡したのは6つの記録参照とその条件で、原帳簿や時刻履歴は渡していない。
+- 買掛の口座一覧と在庫の受領参照は並行して準備できる。買掛照合には対象月・口座・月末残高のそろった仕入先明細、在庫照合には締め対象日・受領参照・署名のそろった GRNI（Goods Received Not Invoiced）抜粋が要る。
+- 12月10日11:30 GMT の読合せで、パック担当は表紙などを先に組み、保留時は理由と再確認担当を見える位置に置くと確認。照合完了控え2件を受けてから回付し、Angela の承認は回付と別の段階に残す。
+- 12月17日10:00 GMT の演習は Angela・Nicholas・Neha・Connor と3担当。HRA-DEN-CLOSE-BRF-2025-004 は12月12日 Neha の v0.2、12月17日の v1.0 でパックの組立・回付・承認を分割。
+- 演習の仮のD6では、買掛完了10:00、在庫完了10:30または11:20、回付枠11:00。11:20のケースだけ回付を次の枠に送る。時刻・枠は教材の前提で、顧客の正式日程や観測値ではない。
+
+## Denton の診断納入と試行担当の引継ぎ
+
+- 2026年1月16日10:00 GMT、Angela・Nicholas・Neha・Connor と買掛・在庫・パック担当の引継ぎ会。Angela が買掛と在庫の2工程を指名し、Denton 側の着手判断と正副の指名を引き取った。パック回付・承認経路は維持し、日程と日数の境界は別途決める。
+- 試行前に Angela が、両工程の正副担当、確認資料へのアクセス、在庫の署名権限、保留の連絡先を確認する。保留と完了は各照合担当からパック担当へ伝える。Holt の診断終了は1月16日。
+
+## Denton の診断契約と納入のメール
+
+- 以下は順にすべて新規件名、時刻は GMT。Angela・Nicholas・Connor のアドレスは既出の Denton 窓口と Holt のもの。Cc は elizabeth@holt-reeves.example、joanne@holt-reeves.example、neha@holt-reeves.example を使用。
+- 11月3日09:17 Angela → Nicholas「Month-end close review」、添付なし。11月12日11:22 Nicholas → Angela（Cc Elizabeth、Joanne）「Diagnostic offer for Denton」、診断提案 PDF を実添付。
+- 11月14日14:19 Angela → Nicholas（Cc Elizabeth、Joanne）「Signed close agreement」、署名済みスキャン PDF を実添付。
+- 1月16日14:16 Nicholas → Angela（Cc Neha、Connor）「Close diagnostic handover」、試行前確認 PDF と工程図 PNG を実添付。

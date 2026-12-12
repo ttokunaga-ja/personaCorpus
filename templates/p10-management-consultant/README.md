@@ -1,6 +1,6 @@
 # 経営コンサルタントの文書の型
 
-Whitfield Components Ltd 日本事業の支払診断・実行案・試行、Marston Carton Packaging Ltd の2工場の原価診断、Pioneer Trade Distribution Inc の購買診断・削減実績の報告・月次点検の引継ぎ、Meadowbank Care Cooperative の購買調査と契約に使う。本文は英語、Holt の日付は `07 Oct 2024` の形式。Nicholas の PC の時刻は Europe/London。受領した記録の時刻とタイムゾーンは原資料に従う。Office の型は開いて別名保存する。
+Whitfield Components Ltd 日本事業の支払診断・実行案・試行、Marston Carton Packaging Ltd の2工場の原価診断、Pioneer Trade Distribution Inc の購買診断・削減実績の報告・月次点検の引継ぎ、Meadowbank Care Cooperative の購買調査と契約、Denton Prepared Foods Ltd の月次締め診断と試行に使う。本文は英語、Holt の日付は `07 Oct 2024` の形式。Nicholas の PC の時刻は Europe/London。受領した記録の時刻とタイムゾーンは原資料に従う。Office の型は開いて別名保存する。
 
 | 型 | 組織と用途 | ファイル | 見た目 |
 |---|---|---|---|
@@ -397,7 +397,7 @@ Nicholas が 2026 年 9 月 18 日に Meera に渡す報告では、削減実績
 
 ### Excel — 発注遅延と削減実績の月次点検
 
-`holt-pioneer-monthly-checks.xlsx` を開き、`Order timing` と `Savings checks` を使う。文書番号は `HRA-PIO-BUY-MCK-<年>-<3桁>`。管理欄の記入例は `HRA-PIO-BUY-MCK-2026-001 v1.0`、`18 Sep 2026`、`Nicholas Hargreaves`。各シートの A2 に表題と対象期間、A4 に番号と版、D4 に日付型の値、F4 に作成者を入れる。管理値行は34 pt。印刷フッタ左に番号・日付・作成者を ` | ` でつなぎ、Liberation Sans 9 pt、紫灰 `302435` を設定する。フッタ右は型のページ番号を使う。
+`holt-pioneer-monthly-checks.xlsx` を開き、`Order timing` と `Savings checks` を使う。文書番号は `HRA-PIO-BUY-MCK-<年>-<3桁>`。管理欄の記入例は `HRA-PIO-BUY-MCK-2026-001 v1.0`、`17 Sep 2026`、`Nicholas Hargreaves`。各シートの A2 に表題と対象期間、A4 に番号と版、D4 に日付型の値、F4 に作成者を入れる。管理値行は34 pt。印刷フッタ左に番号・日付・作成者を ` | ` でつなぎ、Liberation Sans 9 pt、紫灰 `302435` を設定する。フッタ右は型のページ番号を使う。
 
 6行目の見出しを保ち、7行目から実データの行を作る。次のスタイル名に `Holt ` を付け、値を入れた後に `cell.style` で指定する。実データ行の未確認欄にも列の書式を指定する。数値は右寄せ、文字は左インデント1で折り返す。行高は32 ptから始め、根拠の長さに応じて広げる。
 
@@ -422,6 +422,45 @@ Nicholas が 2026 年 9 月 18 日に Meera に渡す報告では、削減実績
 - `Savings checks` は A:B と G:H をそれぞれ結合し `Holt Total Label`。C〜E は `Holt Total Amount`。C に `=SUMIFS(C7:C10,F7:F10,"Confirmed",E7:E10,"<>")`、D に同じ条件を D 列に適用した式、E に集計した C−D を入れる。F は `=IF(C11=0,"",E11/C11)` と `Holt Total Share`。G:H は `Realised / verified basis` とし、注記に確認済みの対象範囲を書く。
 
 集計行は高さ25 pt以上。注記は次行の A:H を結合して `Holt Note` を適用し、27 pt以上とする。フィルタを `A6:H<明細最終行>`、印刷範囲を `A1:H<集計・注記を含む最終行>` にする。A4横、横1ページ・縦自動。続頁で6行目を繰り返し、管理番号の末尾と隣接欄、連番や金額の次に来る文字列、集計のラベル、続頁の見出しを全ページで点検する。
+
+## Denton の締め診断と顧客側試行の準備
+
+| 型 | 組織と用途 | ファイル | 見た目 |
+|---|---|---|---|
+| Diagnostic fee comparison | Holt & Reeves。Connor が診断のみと実行支援を加えた見積りを比較し、Nicholas が Elizabeth の審査に使う | `holt-cost-diagnosis.xlsx` | A4横。共通ロゴ、濃い紫灰の見出し、右寄せの GBP 3列、淡い茶灰の集計帯 |
+| Partner review / close sequencing exercise | Holt & Reeves。Elizabeth が診断契約の審査を行い、Neha が Denton の担当者と締めの順序を組み替える | `holt-diagnosis.pptx` | 16:9、共通の5レイアウト。費用案・審査の指摘と、工程・受渡しを別の資料で扱う |
+| Close handoff diagram | Holt & Reeves。Neha が Accounts Payable、Stock Finance、パック担当の受渡しを示す | `holt-diagnosis.pptx` の `Process Figure` に合わせて描く PNG | 白地、紫灰の文字、淡い茶灰の担当枠、茶赤の受渡し矢印 |
+| Trial readiness note | Holt & Reeves。Neha が Angela と Finance に試行着手前の点検を渡す | `holt-client-note.cls` | A4縦。共通ロゴ、茶赤の節見出し、宛先付き管理欄、受渡物・成立条件・担当の3列 |
+| Diagnostic engagement agreement | Denton Prepared Foods Ltd Finance が発行し、Angela と Holt 側の承認者が署名する | `denton-engagement.cls` | A4縦。緑灰のトレーマークと社名、淡緑の発行欄、番号付き条項と左右の署名欄 |
+
+### Holt の提案・演習・配布資料
+
+案件符号は `DEN-CLOSE`。費用比較は `EST`、審査稿・演習は `BRF`、配布資料は `NTE`。管理欄の番号・版・日付・作成者は計画と台帳に従う。6営業日は目標、9営業日は診断依頼時の現状値。2025年11月14日に合意した対価は8週の診断に対する GBP 49,000。比較表では実行支援の提案額、契約の固定報酬、顧客が担当する試行を区別する。
+
+**費用比較。** `Equipment payback` を `Fee comparison` に改名し、`Yield comparison` を除く。A2、A4、D4、F4、印刷フッタ左は既存の Marston 用手順と同じ設定。6行目の列見出しは下表に差し替える。文字見出しは `Holt Text Header`、数値見出しは `Holt Number Header`。幅は A:H の順に 8 / 28 / 16 / 16 / 16 / 18 / 21 / 32 を目安とする。
+
+| 列 | 見出しと値 | 明細スタイル |
+|---|---|---|
+| A | Ref.。明細番号 | `Holt Index` |
+| B | Fee line。診断または追加支援の内訳 | `Holt Text` |
+| C | Diagnosis (GBP)。診断のみ | `Holt GBP` |
+| D | With support (GBP)。実行支援込み | `Holt GBP` |
+| E | Increment (GBP)。両案が同じ費用基準で比較できる行の D − C | `Holt GBP` |
+| F | Treatment。含む／見積り中／対象外など | `Holt Text` |
+| G | Owner。確認する担当 | `Holt Text` |
+| H | Basis / condition。根拠または条件 | `Holt Text` |
+
+明細は7行目から値と書式を入れ、行高は30 ptから調整する。未提示の金額は空欄のまま数値書式を適用し、対象外でゼロの場合と区別する。比較可能な行の E は `=IF(COUNT(C7:D7)=2,D7-C7,"")`。集計が可能な案は明細の次行で A:B を結合し `Holt Total Label`、加算可能な C・D の列合計に `Holt Total GBP`、両案の合計が揃えば E は合計の差額に同じ書式を指定する。見積りが未完の案は合計を空欄にし、F:H を結合して `Holt Total Label` で理由を記せる。集計行は25 pt以上。注記は次行の A:H を結合して `Holt Note`、行高27 pt以上。印刷範囲は A1:H の最終行まで、A4横、横1ページ・縦自動で、続頁も6行目を繰り返す。列幅を変えたら版付き番号、GBP の桁、A→B と E→F の間隔を全ページで確認する。
+
+**審査稿と机上演習。** 審査稿は `Cover`・`Headline and Body`・`Evidence Table` で判断依頼、診断範囲と追加支援の境界、価格の根拠、Elizabeth の指摘を示す。演習は `Two Columns` で先にできる準備と署名を待つ照合を対にし、`Process Figure` でパック回付への受渡しを示す。演習の仮定、担当者の判断、Angela が引き取る試行前の確認を区別する。工程図は 1300 × 380 px を目安に、箱に担当と渡す記録を併記し、並行する準備と署名・照合の関門が矢印で読めるようにする。
+
+**試行前の配布資料。** `holt-client-note.cls` の宛先に Angela と Finance の対象担当を指定する。準備と着手条件、受渡物と担当、保留時の連絡、Angela が着手前に確認することの各節に本文を置く。表は `holttable` に `Handoff`、`Check`、`Owner / evidence` を渡し、実データを追加する。中央列に短い判定語を置き、長い証拠や担当名は右列に入れる。試行は顧客側の担当とし、1月22日以降の日程や観測値はこの段階の資料に入れない。
+
+### Denton 発行の署名原紙
+
+`\documentclass{denton-engagement}` を指定する。クラスは `denton-close-calendar.cls` の A4縦、Liberation Sans、深緑灰 `243D36`・緑灰 `53705E`・淡緑 `E8EFE9` を共用する。`\dentoncontrol{番号と版}{発行日}{発行者}` に値を渡し、`\dentontitle{表題}` で管理欄を印刷する。合意書の番号は `DPF-FIN-AGR-<西暦4桁>-<連番3桁>`。記入例は `DPF-FIN-AGR-2025-001 v1.0`、`14 Nov 2025`、`Angela Wilkins`。続頁の下端にも番号・日付・ページが出る。
+
+`dentonterms` 内で `\dentonclause{条番号}{見出し}` に続けて本文を入れる。両社と発効日、診断の対象と8週の期間、納入物と役割、GBP 49,000 の報酬、顧客側試行と追加支援の扱いを明記する。末尾で `\dentonsignatures{顧客署名者・役職}{署名日}{筆跡}{Holt署名者・役職}{署名日}{筆跡}` を使う。筆跡は署名画像を `\includegraphics[height=8mm]{ファイル}` で指定する。印刷原紙を確認する場合は筆跡の引数を空にできる。型のディレクトリを `TEXINPUTS` に追加し、末尾を `:` として `bin/tex` で組む。署名を載せた原紙を `bin/scan` に通して保存し、社名・番号・署名両欄がスキャン後も読めることを確認する。
 
 ## Denton の月次締め試行
 
