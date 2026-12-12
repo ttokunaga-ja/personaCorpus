@@ -498,3 +498,25 @@
 - 11月3日09:17 Angela → Nicholas「Month-end close review」、添付なし。11月12日11:22 Nicholas → Angela（Cc Elizabeth、Joanne）「Diagnostic offer for Denton」、診断提案 PDF を実添付。
 - 11月14日14:19 Angela → Nicholas（Cc Elizabeth、Joanne）「Signed close agreement」、署名済みスキャン PDF を実添付。
 - 1月16日14:16 Nicholas → Angela（Cc Neha、Connor）「Close diagnostic handover」、試行前確認 PDF と工程図 PNG を実添付。
+
+## Pioneer の S011 商業貸方の照合と請求候補からの取下げ
+
+- S011/T4 は bin liners、USD 19.50/case（PTD-BUY-TRM-2025-001 Rev. 1）。BN-S011-104 の10月27日記録にある USD 1.10/case 相当はモデル照会の前提で、10月30日の書面単価と別。追加条件の承認参照・対象期間・承認済み貸方額は未確認。
+- 2026-01-28 の回答で Meera が提示できた書面は T4 の単価のみ。同日15:15〜15:35 GMT、Meera・Nicholas・Deepa は Finance の一覧と受領欄を別々に確認することにした。
+- 2月2日の Finance 抜粋は S011 の追加商業貸方が対象。未決一覧は同日時点で該当参照なし、通知受領欄は2025-10-01〜2026-02-02で該当参照なし。計上参照は確認できず、検索外の不存在や金額ゼロを意味しない。
+- HRA-PIO-BUY-BRF-2026-007 は1月26日 Nicholas v0.1（USD 5,500 を条件付きの社内請求候補に仮置き、未送付）、2月5日 Elizabeth 赤字 v0.2、2月6日 Nicholas v1.0（候補から除外する提案）。
+- 2月6日14:00〜14:35 GMT、Meera・Nicholas・Deepa。S011 の追加分を仕入先への請求候補から外し、Finance へ未収計上依頼を出さない。USD 5,500 はモデル残差、1月12日締めの5.6%は固定。新証拠の評価は承認・対象期間・通知・計上を照合した別の日付で行う。
+- 条件・証憑対応表は Deepa の「S011 terms and evidence」。Finance の検索範囲の説明は HRA-PIO-BUY-NTE-2026-002 v1.0、取下げの保管用記録は HRA-PIO-BUY-NTE-2026-003 v1.0。
+
+## Pioneer の次回仕入先交渉に使う書面条件と記録用紙
+
+- 2026-02-20 14:00〜14:40 GMT、Meera・Nicholas・Neha・Deepa。Meera は、品目・単位、単価とは別の貸方の計算根拠と通貨、開始日・終了日と適用事象、双方の承認参照、通知発行期限・受領窓口を今後の交渉で書面確認すると決めた。今回の取引条件や遡及適用の合意はない。
+- Buying は書面と通知の受領参照を渡し、Finance は通知・転記を区別して照合する。2月25日の読合せは Meera・Neha・Nicholas。承認済みで通知なし、通知ありで適用期間未確認の2ケースを使い、終了日・通知受領・転記参照を別欄にすることを確認。
+- HRA-PIO-BUY-EV-2026-003 は Neha の用紙、2月17日 v0.2 から2月27日 v1.0 へ改訂。Meera 発行の PTD-BUY-EXC-2026-001 Rev. 1 は3月6日発効の条件確認要領で、既存の緊急申請要領とは別文書。同日に要領 PDF と記録用紙 DOCX を Buying の控えとして渡す。
+
+## Pioneer の S011 照会と書面条件の送付メール
+
+- 2026-01-27 14:08 GMT「S011 approval and credit trail」、Deepa → Meera（Cc Nicholas）、添付なし。01-28 14:16 GMT「Re: S011 approval and credit trail」、Meera → Deepa（Cc Nicholas）、元の質問を引用、添付なし。
+- 02-02 14:24 GMT「S011 records for the evidence check」、Meera → Deepa（Cc Nicholas）。Buying メモ抜粋と Finance 検索抜粋の CSV 2点を実添付する独立送付。
+- 02-04 13:34 GMT「S011 evidence comparison」、Deepa → Meera（Cc Nicholas）。条件・証憑対応表 XLSX と Finance 検索範囲 PDF を実添付する独立送付。
+- 03-06 14:12 GMT「Written terms pack for Buying」、Meera → Nicholas（Cc Neha、Deepa）。条件確認要領 PDF と交渉記録用紙 DOCX を実添付する独立送付。
