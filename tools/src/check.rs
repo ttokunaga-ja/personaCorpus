@@ -495,6 +495,27 @@ fn pdf_scope_crosses_blocks(separated: &str, joined: &str, candidate: &str) -> b
     }
     crosses
 }
+// A printed asset field needs both the manuscript field and an independent
+// mention of the same tag in the record. Keep checking other scope matches.
+fn equipment_scope(prefix: &str, candidate: &str, body: &str) -> bool {
+    let Some(tag) = candidate.strip_prefix("scope ") else {
+        return false;
+    };
+    if prefix.lines().last() != Some("Equipment ")
+        || !re(r"^[A-Z]+-[A-Za-z]+-[0-9]+$").is_match(tag)
+    {
+        return false;
+    }
+    let field = format!("Equipment scope: {tag}");
+    body.lines().any(|line| line.trim_end() == field)
+        && body.lines().any(|line| {
+            line.trim_end() != field
+                && line
+                    .split(|c: char| !c.is_alphanumeric() && c != '-')
+                    .any(|word| word == tag)
+        })
+}
+
 fn scan_scope_cell(candidate: &str, manuscript: &str) -> bool {
     let Some(parts) = re(r"(?i)^scope {8,}([\w-]+)$").captures(candidate) else {
         return false;
@@ -3296,6 +3317,7 @@ fn inspect(
                         _ => (),
                     }
                     let mut scan_sheet_source = None;
+                    let mut equipment_record = None;
                     match source_for_output(source_root, &rel, &mut Vec::new(), Some((p, cfg))) {
                         Err(e) => fail(&mut r, "source", format!("Error: {e}")),
                         Ok((scfg, body)) => {
@@ -3304,6 +3326,9 @@ fn inspect(
                             } else {
                                 body
                             };
+                            if !scan && ext == "pdf" && body.contains("Equipment scope: ") {
+                                equipment_record = Some(body.clone());
+                            }
                             if scan
                                 && ext == "pdf"
                                 && scfg
@@ -3426,6 +3451,12 @@ fn inspect(
                         if m.start() > rel.len()
                             && let Some(sheet) = &scan_sheet_source
                             && scan_scope_cell(m.as_str(), sheet)
+                        {
+                            continue;
+                        }
+                        if let Some(record) = &equipment_record
+                            && m.start() > rel.len()
+                            && equipment_scope(&traced[..m.start()], m.as_str(), record)
                         {
                             continue;
                         }
@@ -4436,6 +4467,21 @@ mod shortened_pdf_tests {
 #[cfg(test)]
 mod print_scope_tests {
     use super::*;
+
+    #[test]
+    fn equipment_scope_requires_matching_asset_in_both_records() {
+        let body = "Equipment scope: CE-Reader-2  \nRecords for CE-Reader-2.";
+        let valid = |prefix, candidate, source| equipment_scope(prefix, candidate, source);
+        assert!(valid("Equipment ", "scope CE-Reader-2", body));
+        assert!(!valid("Other ", "scope CE-Reader-2", body));
+        assert!(!valid("Equipment ", "scope CE-Reader-3", body));
+        assert!(!valid(
+            "Equipment ",
+            "scope CE-Reader-2",
+            "Equipment scope: CE-Reader-2"
+        ));
+        assert!(!valid("Equipment ", "scope 42", "Equipment scope: 42\n42"));
+    }
 
     #[test]
     fn printed_scope_field_needs_a_gutter_and_a_workbook_value() {
