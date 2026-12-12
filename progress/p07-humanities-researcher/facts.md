@@ -367,3 +367,19 @@
 - 読み合わせ依頼 2025-12-10 14:43 GMT、Judith → Stefan <stefan@langley-history.example>、件名「The winter hours sheets」。Hours - Questions for Stefan.pdf と Berichtigung der Winterstunden f229.pdf を添付。
 - 暦の打合せ 2025-12-16 15:13 GMT、Judith → Roger <roger@langley-history.example>、件名「The dates above the Thursday table」。Thursday hours - Seasonal comparison.pdf と Thursday hours - Notice weeks.png を添付。
 - 章稿回覧 2025-12-22 09:42 GMT、Judith → Roger、件名「Chapter 3 Thursday timetable」。Chapter 3 - Thursday timetable.pdf（v0.2）と Thursday hours - Seasonal comparison.pdf を添付。
+
+## Montclair の合冊本と巻別の貸出・受戻し
+
+- 2026-01-22 09:00–10:15 GMT（10:00–11:15 CET）、Judith Morris と Isabelle Chevalier が Montclair 閲覧室で現蔵本 MRA Liv. 27 と MRC/01 f.11v・MRC/06 f.9v を開く。23日に MRC/08 f.9r の比較用複写も受け取る。
+- 現蔵本 MRA Liv. 27 は『Les Haltes du bocage』の二巻合冊。IMG_4621 は第一巻の終葉から第二巻の標題紙へ移る箇所の綴じ、IMG_4622 は閉じた本の小口。現蔵本と貸出個体の同一性、合冊した時期は確認できない。
+- 1865-01-12、MRC/01 « Cahier des prêts » f.11v l.6 は『Les Haltes du bocage, t. I』と照合印 57/I、l.7 は書名の反復記号と « t. II »・57/II。両行とも « Remis à » は Salle de Brévaux（l.7 は反復記号）。
+- MRC/06 « Retours au bureau » f.9v l.5 は 57/II、予定22日・実日欄空白、右外余白に « R. 15 janv. »。l.8 は 57/I、予定・実日とも22日、右外余白に « R. 22 janv. »。年は1865年、受戻し側は貸出元の預り所。
+- 27日10:00–10:40 GMT（11:00–11:40 CET）、Judith と Isabelle が通話。l.5 の印の掛かり先と l.8 の欄内・欄外の日付の一致を確かめ、下巻の受戻しを15日、上巻を22日と読む。両巻一括の旧図を退け、巻別図では15日の受戻し後から22日の受戻し前までの日付差7日を示す。
+- MRC/08 « Accusés de réception » f.9r l.4 は1865-01-18 の『Les Haltes du bocage』、空欄の « Reçu par » に対応する右外余白に « reçu au dépôt »。巻・保管番号・差出元がなく、巻別図と照合CSVに接続しない。CSV は確認した貸出2件・受戻し2件のみで、1行は1巻の1事象。
+- 2026-01-23 交付の閲覧用複写 MRA-20260123-COP-001 は MRC/01 f.11v、-002 は MRC/06 f.9v、-003 は MRC/08 f.9r。Isabelle が Judith に渡す。転載は含まない。
+- LHT-20260126-EVD-002「Les Haltes du bocage: loan and return」は Judith の Isabelle 宛検討稿。26日の v0.1 は22日一括とした暫定稿、28日の v0.2 は巻別2行の根拠表に改訂。29日の閲覧用PDFは28日付 v0.2 を書き出した同版。
+- 閲覧① 2026-01-21 10:18 GMT、Judith Morris <judith@langley-history.example> → Isabelle Chevalier <isabelle@montclair-reading.example>、件名「Lecture des deux tomes」。添付なし。
+- 閲覧② 2026-01-21 11:24 GMT（12:24 CET）、Isabelle → Judith、件名「Re: Lecture des deux tomes」。①を引用し22日の閲覧枠と現蔵本の撮影を確認。添付なし。
+- 複写送付 2026-01-23 09:28 GMT（10:28 CET）、Isabelle → Judith、件名「Extraits des deux tomes」。新規便に MRA-20260123-COP-001〜003 のPDFを番号順に添付。
+- 読み合わせ前 2026-01-26 15:22 GMT、Judith → Isabelle、件名「Questions pour demain」。新規便に英語の照会紙PDFと検討稿 v0.1 DOCX を添付。
+- 検討稿返送 2026-01-29 09:32 GMT、Judith → Isabelle、件名「Note et relevé par tome」。新規便に v0.2 の閲覧用PDFと4行の巻別照合CSVを別添。

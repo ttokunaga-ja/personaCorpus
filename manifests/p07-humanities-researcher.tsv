@@ -8,8 +8,10 @@ Desktop/14 August - Table annotations.pdf	30ab9d548c0a75e5d3d499ddf39d89d78aa175
 Desktop/17 August - Publication schedule.txt	43ce6bf9e09c6601b1cb9e5589b28edbac32d63db27da9f7dabbe38099f97f64	593	2026-08-17T14:08:00Z
 Desktop/17 November - Citation worksheet.pdf	84b0e2aeb0b8ff4c8069451e3885192d7b54a04c98fbad50378b8ce1a682aa40	49445	2025-11-17T11:53:00Z
 Desktop/20 December - Calendar query.txt	f661695c5683d12dafa51b0c9a92e91931c4ac469480c0b408c65cffbedcc4fd	787	2024-12-20T15:38:00Z
+Desktop/21 January - Haltes reading slip.txt	5cbe39d951c727afae9852f402635a8bece5a9b893d1a4693c45378602551754	445	2026-01-21T09:56:00Z
 Desktop/23 December - Chapter 3 filing.txt	875ceb3273b588f439107c399257932417e9df14c33aecf69c6c9dabc4b5cc62	747	2025-12-23T10:28:00Z
 Desktop/25 April - Roger meeting notes.txt	18bf82a84902a7af25b7b13903d0bcbe194a38a910181ea0bf4cd98e34ce2b0f	740	2024-04-25T08:22:00Z
+Desktop/27 January - Haltes desk copy.pdf	0b26b1f09ba8f0218e29205ffa30dde783328924d35e461a0a55cbcf7348988a	209823	2026-01-27T11:17:00Z
 Desktop/27 November - Room papers to file.txt	00a5b6b7f0a7c6777f89b25d7cbe475991da52bf5af84db3b336f2134b10d658	664	2024-11-27T16:13:00Z
 Desktop/28 August - Montclair desk slip.pdf	422b81c72ffeb3953a84f1c20d70f27ba74e0e378888aac0a9dc22cce531fd8d	41176	2025-08-28T09:54:00Z
 Desktop/29 April - Seminar prompt notes.txt	ec65b3f91317c1be2b080142864de9879e6679827c5c0cc4a99d9d0f6015c435	1117	2025-04-28T15:34:00Z
@@ -36,6 +38,7 @@ Desktop/Committee dates - Sort trial.txt	b072063f90a1ffc2ea61dca68650d2dd851ce67
 Desktop/Copy quote - Cost per leaf.txt	2d1e20e4511c6b1e0ebf9ca3f7f1185b77ddd89f91a6f3c025d5eb5587618941	997	2025-05-14T13:12:00Z
 Desktop/Dues tally - Surname trial.txt	033d050b8e6d7810d2221fa8d876919d1ae2e1f81c552125122bfc33b3baf196	608	2026-01-14T09:16:00Z
 Desktop/Edward - Submission checklist.txt	25d853446dfc402a252e1549b85248ac86331ef090315d35c588d4bf9d8c527c	701	2025-02-11T16:02:00Z
+Desktop/Haltes - Filing notes.txt	4dc61ae8543a22267b6141018c595aeae269fd58606e799719155b4bcbc60228	782	2026-01-30T15:42:00Z
 Desktop/Henderson cost queries.txt	94ed68a9e3f14ed644b11c705b7d931dd6258969954ad53bb76ea35f682317de	1222	2025-05-06T08:28:00Z
 Desktop/Hours draft - Margin copy.pdf	8e9ee6f02adc6cf9d37deef8e29d38b38ca030dc61c1f70675797eaf0e6bdbbb	632033	2025-12-15T09:12:00Z
 Desktop/Julie - Folios 085r and 186r.txt	8821120ae1ee0ef4878fff606fbb5a064cde34b246dc0254290b49ddcc83e8c0	646	2024-10-23T15:12:00Z
@@ -67,6 +70,7 @@ Documents/Administration/20 May - Henderson budget.xlsx	b85d401cab1b96b778fd1eaf
 Documents/Administration/25 June - Ledger stand booking.txt	a656af1f6bbcc38a7afe2f48862c20f8290295ddd1c809e08d36590f57dbeab7	261	2026-06-24T15:34:00Z
 Documents/Administration/27 May - Henderson budget.xlsx	72aa550b26868933762ffc861f2a8b57b14b9d480a5c02a6c68281d5814b0ea2	7109	2025-05-27T12:36:00Z
 Documents/Administration/27 May - Short visit decisions.txt	894545a8d7297e5411f27d1286848a590d1669395760ae346b5bd945778341c2	1198	2025-05-27T14:16:00Z
+Documents/Administration/30 January - Reading room key.txt	12945d4844e711d565e12a293f339be892fabd8245a8989cd72eb4953b436e0b	197	2026-01-30T09:18:00Z
 Documents/Administration/4 December - Desk lamp in the small room.txt	53321a29e25f37785b1c8c099cc7a30d77d14ef33bad73bb3bc6d6a9376b568e	223	2025-12-04T15:16:00Z
 Documents/Administration/9 September - Thursday room key.eml	3037953fb890efe3cb67a027fae1cac0b7803749b33992cc6f84c0af1d6c3ffc	711	2025-09-09T10:32:00Z
 Documents/Administration/Copy charges for the August report.pdf	f192c6908c0ec417396d285cba6f68037a0f8ec174dd8d64873f2794081eb95b	180243	2026-08-06T10:17:00Z
@@ -302,20 +306,33 @@ Documents/Circulation-ledgers/08 f11r et 09 f17v - Destinations.pdf	3e40102b37e8
 Documents/Circulation-ledgers/13 August - Susan reading notes.docx	fb302ebe550958f4f4c410289559d4a6ed2a5da4fdcd69a50aa51ab9a3d0106a	40222	2024-08-13T10:26:00Z
 Documents/Circulation-ledgers/14 August - Return to the leaves.md	fa573de93d37cc93c2116bf217fc4e46829b5569bf1b94110a917276d5c78f9a	2244	2025-08-14T10:42:00Z
 Documents/Circulation-ledgers/19 August - Scope with Roger.txt	b4e85bc4694770fe173387bc030150f071d7bf757c1cb56fae5aff5f4ecfa1a7	1307	2024-08-19T13:48:00Z
+Documents/Circulation-ledgers/22 January - Montclair desk notes.txt	e33afeb7a7809836c776ae5faff464e67adefce45769bcf7cd1dd4fd5438edd8	681	2026-01-22T10:32:00Z
 Documents/Circulation-ledgers/23 August - Unresolved lookups.txt	81199cfdc8b3e3d3d95478263d1241ad5a814fe3781ae9941e00bf18c07a0e64	687	2024-08-23T10:14:00Z
 Documents/Circulation-ledgers/25 June - Ledger destination review.docx	c7801435b249761582258e57521b6cd956073a337baa7bdd6371d0a363dde13b	39631	2026-06-25T10:26:00Z
+Documents/Circulation-ledgers/27 January - Return marks.txt	2b07b9d9320dfd2175a70df6eba504d3074077c981453051e01528d930e04490	1111	2026-01-27T10:54:00Z
 Documents/Circulation-ledgers/7 August - Montclair table notes.txt	361c1d83c7f1b407edf9b883b69d88fee1b332780ba3b44593515635c84a1fae	1419	2024-08-07T10:19:00Z
 Documents/Circulation-ledgers/7 August - Reading table notes.txt	70355233446ec358233ac74088fb9bd4cc7bd498632db319ad045e83af2bcfaf	2267	2025-08-07T10:09:00Z
 Documents/Circulation-ledgers/Accusés de réception f2v.pdf	d6ae724b5f3df498a1c890ef435ba1fff859803712737e2a50b7d7a53092597a	186247	2024-08-07T12:35:00Z
+Documents/Circulation-ledgers/Accusés de réception f9r.pdf	50ff277968f0ce59a4cf2a79457e060775567ce94a8138b38fcb3e18f1a1c9be	261228	2026-01-23T09:14:00Z
 Documents/Circulation-ledgers/Accusés de réception ff6v-7r.pdf	d02865a64d998664e05d8b3b55d8aa8aaa4eec522c93dec5c57f62bad8d2e36b	574748	2025-08-04T08:20:00Z
 Documents/Circulation-ledgers/Bordereau de remise f2r.pdf	3f13f294cd0630fbb83f490801dcfe4111ceaa5bbe95c14a268efd06116a4ab4	146616	2024-08-07T12:21:00Z
 Documents/Circulation-ledgers/Bureau des dépôts ff2v-3r.pdf	2d0785491f324eb393dba01c9362f5f8ffb22640533ea9f47f7265ea34b980da	288712	2024-08-07T12:17:00Z
 Documents/Circulation-ledgers/Bureau slip comparison v0.1.docx	7077fa37d5834cdb1d0a81b3a4986c0a6d6a551e7d686e003940084efd363699	39646	2024-08-20T09:48:00Z
 Documents/Circulation-ledgers/Cahier des prêts - Titre et f2r.pdf	353dc194c632420bc671dc4b1b6750097d7a2d1050dd500c9800db483420c8e3	215864	2024-08-07T12:08:00Z
+Documents/Circulation-ledgers/Cahier des prêts f11v.pdf	3b65c15f591faf3cf085a791a9fcd855c8e8f3140f644ab31a6fc36fd9d87b1b	137810	2026-01-23T09:04:00Z
 Documents/Circulation-ledgers/Cahier des prêts ff8v-9r.pdf	2377890f87a4b51c76145afebacc780aff7811ff9dc92152c8339981a36949ec	302460	2025-08-04T08:17:00Z
 Documents/Circulation-ledgers/Circulation ledger - Destination index.csv	208ddda4f145cabbb6d97b2c5a87e4289f868df55ce1b3901ae861a372b0f448	21348	2026-06-22T10:41:00Z
 Documents/Circulation-ledgers/Dépôts - Sorties et entrées.pdf	75a9395a46eeb6572d7a210c94769594939c28ff45e14af20ad4b86180413260	234246	2024-08-07T12:12:00Z
 Documents/Circulation-ledgers/Envois - Titre et f4r.pdf	8dc9787d58f1546ced0d98c7e827c52861835425de2231d6e4d26a5bae159035	412285	2024-08-07T12:41:00Z
+Documents/Circulation-ledgers/Haltes - Binding observations.docx	fe91cb65073a324642ba1c12cb1f5539fdb3918577e04fff0869bc70c1ef7814	39473	2026-01-26T09:42:00Z
+Documents/Circulation-ledgers/Haltes - Catalogue check.md	3f7e52420b954b6ed384b7106717496c4bc561c8707083b65e93e8c09f98ee60	926	2026-01-28T13:36:00Z
+Documents/Circulation-ledgers/Haltes - Handover register.csv	4f7983d87be264532127975f5b326ec20beb926373169d00673abff6b6148ae0	909	2026-01-28T09:38:00Z
+Documents/Circulation-ledgers/Haltes - Limits for chapter use.pdf	6263221aa831b911d48bb913fbbe482fc2ed513a563df5cdc3f07e5c0d82b22c	47747	2026-01-29T15:08:00Z
+Documents/Circulation-ledgers/Haltes - Reading note v0.1.docx	97ee538e59b6b88d7fbf93db546ff5b9574e289590c9fcf3d401b81a3a232907	39514	2026-01-26T15:05:00Z
+Documents/Circulation-ledgers/Haltes - Reading note v0.2.docx	239d4ef614b2a649aaf0255d59a5109afa75bea01e28e57d0ce88f609a778431	40060	2026-01-28T16:16:00Z
+Documents/Circulation-ledgers/Haltes - Reading note v0.2.pdf	002cca9b326d42cbc95fb96ec413740c832567ae20bf58eefadd1c5c326b97a0	51084	2026-01-29T09:12:00Z
+Documents/Circulation-ledgers/Haltes - Reading questions.pdf	a54975e4928a29ce84f7e8a68477716e0c72606f746295d68f025f6f10283a4b	48090	2026-01-26T11:27:00Z
+Documents/Circulation-ledgers/Haltes - Unassigned receipt.md	346874e1ea2ab64287e8309d36b5ad0a47577db509b20b4ff966826192117b83	842	2026-01-23T13:12:00Z
 Documents/Circulation-ledgers/Ledger destinations - Reading rules.docx	23ec0d666b2b039f81245ce418bb005c2a855258cf31294ac6133d4ac2387650	39572	2026-06-03T14:16:00Z
 Documents/Circulation-ledgers/Ledger reader locations.csv	fe47bc76334c80927c7cda200d8ba8d1ceb3070592ce969b9901e83d079f8cb0	5213	2025-08-12T10:28:00Z
 Documents/Circulation-ledgers/Ledger surnames - Susan comments.docx	cfad6bae40b873c916cccfe548032e7314cbf5a155b0ae11cadfa4383a14f59d	41013	2025-08-07T13:02:00Z
@@ -337,6 +354,7 @@ Documents/Circulation-ledgers/Registres - les dépôts de lecture.pdf	a7f86f6493
 Documents/Circulation-ledgers/Registres - remise au bureau de prêt.pdf	1e9a455facb33a3a8c320eeb1bdba6fdb9b4049901827472fb2e52b9d574744c	438425	2026-06-11T08:07:00Z
 Documents/Circulation-ledgers/Remis and reçu - Source wording.md	2d0ffec63b6a179392ec02e55abbf4705e5ccc4b14c9445da7fb147fc78b5677	2044	2024-08-12T09:18:00Z
 Documents/Circulation-ledgers/Retours au bureau f4v.pdf	c85351c57dc558863ffe3ecc3a75954867e6699ae9fdb2fed7505f765f29572e	244831	2024-08-07T12:26:00Z
+Documents/Circulation-ledgers/Retours au bureau f9v.pdf	c69a4d938c9f7df92566b1b4777cf3a71d353d4a9c61d05873fbc09dfa4824b6	219207	2026-01-23T09:09:00Z
 Documents/Circulation-ledgers/Return dates - Reading note.pdf	043cf5e21a0f75871871b51f7bc40aaa7f61b1e3ae4cae831a4fc8890b34b108	48910	2024-08-15T14:36:00Z
 Documents/Grants-and-talks/22 September - Seminar Q&A notes.txt	762e97ce5dbab2da3fc6082e0de728da7197601c96da04aa7e319693a160288c	1838	2026-09-22T09:22:00Z
 Documents/Grants-and-talks/26 August - Publication schedule.pdf	6945e7b69834ea2907763a65b225bc6181ac1ec0eb08a0db084c76683fd6e82b	273035	2026-08-26T10:19:00Z
@@ -386,20 +404,25 @@ Documents/Letters/2 July - Feuillet 184, recto et verso.eml	b6f959c6735912e1157d
 Documents/Letters/2 September - Faces à copier au carton 14.eml	9f0fd2650a1543f1dc1fbaf025b60d14b91d57a806fc9752f2ef45eea4a15f3e	992	2025-09-02T09:32:00Z
 Documents/Letters/21 August - Reader index and line register.eml	f398bb12bd5520032bc91d16d5025ed9b23f9228b7b1a1a052d23ef818aa6fb1	108280	2025-08-21T13:06:00Z
 Documents/Letters/21 February - Reader's report on Dues and participation.eml	85526220533d2a44158046810b2e74d8fbe1e0f34222d5d0f821d9631b61104f	65029	2025-02-21T10:24:00Z
+Documents/Letters/21 January - Lecture des deux tomes.eml	ec5a1e851573b7b84eb6c46e66b07f3ea4b10ae8a585d34457efd23457a6c62c	1027	2026-01-21T10:18:00Z
+Documents/Letters/21 January - Re Lecture des deux tomes.eml	a79b773c2d86d8de586ad8fb9f44935b3bbaa9eb6b327e018092ab2bca861e49	1779	2026-01-21T11:24:00Z
 Documents/Letters/21 May - Reading societies application.eml	1bf43b998bd6a0d1e07fb68052367344200ada230ae0a49f4db633e67d30c7de	98116	2025-05-21T09:02:00Z
 Documents/Letters/21 November - Chapter 3 rooms and keys.eml	9e8204e3d8e6abe24f53cd000a13005d6fd02d16672c069ac79f4b58f8f1dba7	310949	2024-11-21T15:56:00Z
 Documents/Letters/22 August - Proposition de consultation.eml	c4067bf29d88a9089debab773a4e3daeaae8c7e44edc07e3935dc9824749f894	147235	2024-08-22T08:36:00Z
 Documents/Letters/22 December - Chapter 3 Thursday timetable.eml	db2dc866341a5a0af0a7cf49779537a1091cd64925df4998cc6ac9c4ff76ede6	160690	2025-12-22T09:42:00Z
 Documents/Letters/22 October - Re Seven passages for Thursday.eml	374dfa3270d0066bf014fc29289c546f8388c92f5692c77a2e73b091a5007d76	60626	2024-10-22T13:48:00Z
+Documents/Letters/23 January - Extraits des deux tomes.eml	973da12bc304ca72a14819c709f5929baddd40c04a3500d4848b14ebb570b8b2	847970	2026-01-23T09:28:00Z
 Documents/Letters/23 June - Could we check the destinations on Thursday.eml	b2537e2afb76d49fcffbc9a9121c76c55ae0a590bfcbd005a93ae2be12ddc1e0	167470	2026-06-23T09:16:00Z
 Documents/Letters/23 October - Re Reprises de vues du carton 14.eml	9cd2205e6abee4f17986763c11592b20af1709f65f98c4c32eb4dfaeeca71d68	1630	2025-10-23T10:07:00Z
 Documents/Letters/23 October - Reprises de vues du carton 14.eml	a52ed78ce29814bf69b7e4ffb78a04fca3d67c4d37e9383be8a35b9daa8d8739	77852	2025-10-23T08:36:00Z
 Documents/Letters/24 October - Les huit reprises.eml	39ba65734cfbd2d36c4a92ee2decacadb51299a3f78c79c5870c3715bf4095d2	3772686	2025-10-24T10:38:00Z
 Documents/Letters/24 September - Chapter 5 committee papers.eml	d4daf29a121f0a5aed7276aaf64f64e0063a869d3c52a2aa14398953309683d2	74751	2025-09-24T08:19:00Z
+Documents/Letters/26 January - Questions pour demain.eml	1ff68c2661f8174e8b934af5fc64c474981713f2cabb6d466cf81ee1695ff6db	120063	2026-01-26T15:22:00Z
 Documents/Letters/27 August - Interim report and chapter sheet.eml	2ff726b68955d13d0a37f4f18a600af8ab94ede1719dd16171e69c71ab59ff14	248136	2026-08-27T13:16:00Z
 Documents/Letters/27 February - Revised chapter and response.eml	dac2d96ffdff9896a21f20e5b43b7fedb8d9f670202f6f5f5a032310b7ff4ee8	155890	2025-02-27T15:05:00Z
 Documents/Letters/27 May - Henderson funding decision.eml	02428eb8bea04daea8f9925b9b31abffcbe450b0b8f7246b8caa2438a5a7f76c	42671	2025-05-27T09:06:00Z
 Documents/Letters/28 May - Consultation et commande.eml	a3e7da08d8341ef4fadd87b55d2b8b8502ff3a5a871f0d07a4d7cc9276177fcf	68057	2025-05-28T11:04:00Z
+Documents/Letters/29 January - Note et relevé par tome.eml	f8aa9d069a942b8fe4731d51bf01401417c8306dbb03b50270994a502886c768	73397	2026-01-29T09:32:00Z
 Documents/Letters/29 May - Re Consultation et commande.eml	b96b6aef7c492e21613a2b47f5738578522bf243b576a6a61ec9dd8178d43340	2124	2025-05-29T10:07:00Z
 Documents/Letters/29 May - Re Henderson funding decision.eml	f3f745b2da6ec1455be230b41a65b5400ae6b6a2c1813bef06aef4ebe42a8ded	63210	2025-05-29T13:38:00Z
 Documents/Letters/29 October - Chapter 2 - Two changes after the French check.eml	803fcf0cde54f45d200109a7cf3f21b25663026313c0fcb4a14bc0e1f07d15b2	143966	2024-10-29T15:41:00Z
@@ -434,11 +457,14 @@ Documents/Letters/Deux feuillets à vérifier et des renvois.eml	c9894ccbaca00dd
 Documents/Letters/Re - Deux feuillets à vérifier et des renvois.eml	86704b2491af4db91c986654b3d070ac0eb71985ea13e02772dc8cc055728177	2788	2025-07-24T09:44:00Z
 Documents/Reading/French/Delmas - Salle de Saint-Aubin pp41-43.md	d095a87cddb544bb4f4ffd410bce8cd919cb6a16f0158dcc74bd13bffc34e59c	1974	2025-06-06T09:18:00Z
 Documents/Reading/French/Lenoir - Lecteurs du samedi pp67-70.md	6d47bcc691a97faaa838e3932c862b263528b1c5fcf7d19caf51483c82fa9cac	1896	2025-06-12T09:36:00Z
+Documents/Reading/French/Morris - Attendu and repris.md	30c8b6bf02fe5095334fc59eec08a8e50c9edbebde5101725db905d9bc84723e	775	2026-01-26T10:36:00Z
 Documents/Reading/French/Morris - Pour et par procuration.md	9e8cfe28518ac53ac721818033a2aaf15eab8f2c83b242e198ddc1b6a23edbd8	1121	2025-08-08T10:18:00Z
+Documents/Reading/French/Morris - R. in the margin.md	3064c1d4d8415e5c7f84f65fbcf997cad5f498c35a840bd851573ed514183cfc	703	2026-01-27T14:04:00Z
 Documents/Reading/French/Morris - Relieur et instituteur.md	75539ab9852704dde49762b903b78a071b71748a3b2ccaff0dd51af057961681	1118	2025-08-05T08:44:00Z
 Documents/Reading/French/Morris - commande et remise.md	03f12e757fcfcefe8fdc1835f53b23b9616c2ef099b6ce2eab1fd731d10daa7a	1302	2024-12-10T10:34:00Z
 Documents/Reading/French/Morris - cotisation and droit d'entree.md	a79ac0ee28c51501da09a1b3444045b82dbff666c59b976fdac9162f57e39857	1014	2024-05-09T09:34:00Z
 Documents/Reading/French/Morris - pour avis et reçu.md	248762a23dbe526a17fb5a708b7dd1783cbc3308c43bba3671be436e5d86cce4	1114	2025-09-11T10:34:00Z
+Documents/Reading/French/Morris - t. and ditto marks.md	63825a4b3072229d6e67b415b75c7a25522db4f98adec199066d03f8e747fc39	1188	2026-01-23T11:07:00Z
 Documents/Reading/French/Perrin - décider et arrêter.md	1e8c28f6a32054a6cb46a5445147bd3346263d3f713773fb5aa28721d9b6a4bb	2463	2025-09-11T10:07:00Z
 Documents/Reading/French/Perrin - faire circuler.md	182d9124b5de0c7a24582270f8c9695f83fbbd7da236d1b6060d78067453a1af	1788	2025-09-11T09:26:00Z
 Documents/Reading/French/Trésorier - Acompte, solde et remise.txt	1f0e9af66eafd751f972d3b76210230ca9d1d8ce6dcbfba720e8fb6f58c11eaf	1359	2026-01-13T11:32:00Z
@@ -476,12 +502,16 @@ Pictures/Archive-visits/IMG_0516.jpg	d0fc34f029a3fed6d498bdf5483ac97191689a75d9e
 Pictures/Archive-visits/IMG_0519.jpg	ad735e878d81f5fa630fa8e310c4547af940b6bcfeb35cf019aa08a60693d917	92351	2024-08-07T08:39:00Z
 Pictures/Archive-visits/IMG_0523.jpg	153dc0f8a4ab56f80eccb2a38d67fa055b980d3ee8fcc596670521d4786f2796	414692	2024-08-07T09:42:00Z
 Pictures/Archive-visits/IMG_4392.jpg	d4df403cef2315d34c739d2c0dd7879b718a3d945db0dee0f8c58e9a5b22cace	415417	2025-12-08T08:59:00Z
+Pictures/Archive-visits/IMG_4621.jpg	6a88823d78b6c4042051550552102238e68c4e32e57efd7bef3837cc8705710f	399693	2026-01-22T09:16:00Z
+Pictures/Archive-visits/IMG_4622.jpg	fb2ae55e693fea9a150e729c914a1315dc89f96fe27a4d5fbffa45f416db263c	460654	2026-01-22T09:19:00Z
 Pictures/Reading-diagrams/7 August - Garnier card.jpg	44b7e2d5cf2674a60d76469386aa0fcb8665568efcec21c8340d7db78533c872	553495	2025-08-07T09:46:00Z
 Pictures/Reading-diagrams/7 August - Lefèvre and Besson.jpg	04cd8d4451487e5504df95e027bb847aa06badea6200aa017166a768a901a4b5	840213	2025-08-07T09:32:00Z
 Pictures/Reading-diagrams/Besson and Garnier - Pen strokes.png	2903662300ea448b8d4a1bbb63246e139a427797cca177dfe6e6015406fb9295	641407	2025-08-11T09:21:00Z
 Pictures/Reading-diagrams/Bureau des dépôts - Facing leaves.png	b224033914b26e7eb865d1a0afa03b01ac21e862b0da4ab2f6b04e067a9b2108	196272	2024-08-09T10:24:00Z
 Pictures/Reading-diagrams/Committee letter routes.png	c957e919cfb8c5fd8448c3663aceb7b29e344bede986ebc89fbe4b1871fb78ff	305776	2025-09-15T13:39:00Z
 Pictures/Reading-diagrams/Dues and attendance - Source diagram.png	eea8b0b551dba95e45388d8cc1682168c0d7166e7ca4b4fb0079987cb0ea0782	160545	2024-06-13T13:44:00Z
+Pictures/Reading-diagrams/Haltes - Loan sketch.png	d79a08a9887768b23fa773ca9d0c9e45f9665be90a6432d315dad13b26878081	30866	2026-01-21T09:18:00Z
+Pictures/Reading-diagrams/Haltes - Tome locations.png	7b4bea9d466d212fd4ef1c55b7d28a5d9825d9d811a6030c43ebf2f0b2b14ef2	140416	2026-01-28T11:02:00Z
 Pictures/Reading-diagrams/IMG_0427.jpg	7b67f4c42ff5eb2796d885548a5b5cf1a0469c854e4e6c7ad318cf04097ef60a	541469	2024-11-12T16:11:00Z
 Pictures/Reading-diagrams/Les Veillées - Ledger route diagram.png	bfcd091a6d8a58316de03cb91a6db124bd600a1faa885c93565af5601061b47f	99261	2026-06-22T14:12:00Z
 Pictures/Reading-diagrams/Lesebuch - edition lines.jpg	b9e44b4a9d87ba27faf290b310501e3860adffad570309dc4594fb58378b780e	65427	2024-12-10T11:11:00Z

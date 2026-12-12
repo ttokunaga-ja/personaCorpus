@@ -9131,3 +9131,7 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-12	p07-humanities-researcher	b017	build-review	0	V2	Documents/Circulation-ledgers/Haltes - Reading note v0.2.docx	1頁§1の根拠表の列見出し4セル（TomeからLeaf, line and evidenceまで）が9ptの黒系の通常字で、型が指定するLHT Table Header（10ptの葡萄色太字）が適用されていない。
 2026-12-12	p07-humanities-researcher	b017	check	2	plan	Documents/Letters/29 January - Note et relevé par tome.eml	plan: planned file missing。成形の最終出力：対象のメールは未作成です。指定された添付のうち `Haltes - Reading note v0.2.pdf` が所定の場所に存在せず、実ファイルを添付できませんでした。CSV は存在します。 PDF は今回の対象行ではないため作成していません。メールも不完全な状態では保存していません。
 2026-12-12	p16-clinical-researcher	b023	coordinator	0	other	OneDrive - かつら川臨床研究/研究会議/0714_結果表の印刷予行_確認記録.docx	統括の抜き取りで不合格
+2026-12-12	p18-manufacturing-quality-engineer	b019	build-review	0	V2	Documents/部内の用事/高さ測定の実習教材.docx	2頁「読値・判定・訂正の扱い」の「安定後の表示が23.900」行で、未記入指定の「訂正・所見欄」に「空欄」と印字されている。
+2026-12-12	p01-software-engineer	b022	check	0	source	Documents/申請デスク/R7公開/0805_印刷見出しの折返し確認紙.pdf	body token overlap 0.728 < 0.8
+2026-12-12	p01-software-engineer	b022	check	1	source	Documents/申請デスク/R7公開/0805_印刷見出しの折返し確認紙.pdf	body token overlap 0.715 < 0.8
+2026-12-12	p01-software-engineer	b022	check	2	source	Documents/申請デスク/R7公開/0805_印刷見出しの折返し確認紙.pdf	body token overlap 0.715 < 0.8
