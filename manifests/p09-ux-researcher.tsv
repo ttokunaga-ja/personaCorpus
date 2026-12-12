@@ -36,6 +36,9 @@ Desktop/2025-11-25 Owner label width.png	11111ed418a23f3946d5a1249d6dce82be23ee4
 Desktop/2025-12-03 Stop prompt scratch.txt	eb82f18bc269629a29b9527dcfa18c3f6a14f3cdfb5991ea8a0f3ceaf13df1fe	467	2025-12-03T15:42:00Z
 Desktop/2025-12-05 Harbor Gate debrief.txt	26fd056156cd7cc932144022dc2b9effc1c3f23451934d19e27a1c699b7bbd9f	428	2025-12-05T16:49:00Z
 Desktop/2025-12-12 Desk read notes.txt	7e52370bd2d3267ef01ce8f40dcbaeb6688605a6053187f4cbe9b63f0241f301	986	2025-12-12T17:57:00Z
+Desktop/2026-01-06 Observer position notes.txt	58c2a339218ae1f1472a523870459edc9848957f6a8750008ea311e8e0c04adf	814	2026-01-06T22:38:00Z
+Desktop/2026-01-08 H aisle first impressions.txt	980971995c181ad7ab7bb805fe89f45607ddb798b541e20acebc613552ee8ba4	891	2026-01-09T02:58:00Z
+Desktop/2026-01-14 H aisle tally draft.csv	0256cb7d91f87286405a62fff9cb2f808c4a0046579e374edf8f71ac3963b523	379	2026-01-14T16:34:00Z
 Desktop/2026-04-13 Follow-up quota notes.txt	490e48e9bf572bb4de694e2eb4d1521568f6d2dfd64aeedcc898be0c6983b057	814	2026-04-13T14:35:00Z
 Desktop/2026-05-05 Report version count notes.txt	839648ea51f0ae93aded8fd19c43f1376caf4da9e1489739f7180bb2dbae2606	524	2026-05-05T15:22:00Z
 Desktop/2026-05-07 Report evidence map draft.png	69f83ae1f8ddad76e8d0ec501110d0534c19f283d353b8253519c4d75d0fff53	63968	2026-05-07T20:41:00Z
@@ -105,6 +108,7 @@ Documents/Methods-diary/2025-11-04 Recording consent rehearsal.md	c4dea871792347
 Documents/Methods-diary/2025-11-21 Inquiry wording notes.md	c487db409c24f1bf58f2fd0b42fcc0fdf1afe6bdf3678d1328bd2d55c337bcd9	1066	2025-11-21T21:10:00Z
 Documents/Methods-diary/2025-11-26 Marunishi records closeout.md	b260698eba467a72e6a84186d4833584d98b5193e141c24184c5a53f1482c293	1893	2025-11-26T20:25:00Z
 Documents/Methods-diary/2025-12-15 Stop identity and task.md	f8f96fb1b170c8b30fe81b612fb5c1c46a7360f317eee35fd8f92d28cb1f6879	1094	2025-12-15T22:04:00Z
+Documents/Methods-diary/2026-01-15 Label question notes.md	af940f36c94713e57b2611a299e8624224e76053f5a1861be7eee5c28c596bcd	1460	2026-01-15T15:36:00Z
 Documents/Methods-diary/2026-05-15 Report counterexample notes.md	e416ce2823b5e263b22568bbda665d6e352a3a2d29250d50c4103592299d095f	1437	2026-05-15T15:43:00Z
 Documents/Methods-diary/2026-06-19 Training retest debrief.md	d0ac9e27d5b5018de4a1332b328dd98fc646046f4881a4cbda5b2cdd5d195bee	1368	2026-06-19T19:22:00Z
 Documents/Methods-diary/2026-08-07 Hold readout exclusions.md	2a1ff01f251074944f741ff3d3c940f712a02d6143f34986261b85e0948f41f8	1013	2026-08-07T19:28:00Z
@@ -177,6 +181,26 @@ Documents/Night-shift/2025-07-17 Handoff slip examples.pdf	0cea19ba1f40a5e19fb76
 Documents/Night-shift/2025-07-17 Ronald call notes.txt	75cdf868fdd6b24c90adafe40ade604c8874adfce588a7e616a69db8af06fcf0	874	2025-07-17T18:52:00Z
 Documents/Night-shift/2025-07-18 Kenton handoff follow-up.txt	52d13e4c5a04c20ca62134b6f69bbbc84035a65d038971a899b1b444267890e7	1133	2025-07-18T20:26:00Z
 Documents/Night-shift/2025-07-18 Re Handoff slip examples for Kenton.eml	8288d3ed4494fa838bd1798e2bcadb8887b86a7ce8a3a904f9d953356d3ce132	1756	2025-07-18T13:54:00Z
+Documents/Night-shift/2026-01-05 H aisle label change.eml	b7b59827be7029ae4b4368d782ae692f9699ad830368ca0ab95dfedad24f9511	1013	2026-01-05T15:32:00Z
+Documents/Night-shift/2026-01-05 Re H aisle label change.eml	218a86bbe5622da3274902ac5c8e873818fd52e9c107e565ec2464c927480ef2	1503	2026-01-05T20:18:00Z
+Documents/Night-shift/2026-01-06 H aisle visit guide draft.docx	dbce2c35a96690e331fdfdb0a27f709d409c828c1c93bf974befabe42278ec68	45871	2026-01-06T17:25:00Z
+Documents/Night-shift/2026-01-07 H aisle guide Patrick edits.docx	3c5b693e1c7783f929782130365e70d9dd7d6b21b5bf8957c28985a5fdb6d827	46736	2026-01-07T16:16:00Z
+Documents/Night-shift/2026-01-08 H aisle first walk notes.txt	55bfa1e1b41758eb7e4eab24184e235cc9354973eff89da14c68c59198534cbe	1683	2026-01-09T02:49:00Z
+Documents/Night-shift/2026-01-09 H aisle layout.png	f722d9b38c41400094fba2be64919bdda87761e188081ab7cbe1dd8579b443ee	130018	2026-01-09T20:44:00Z
+Documents/Night-shift/2026-01-09 H aisle paper row log.csv	8fbaa32e57819b48395e0e1757c9cbe189eb9d608041f191a2f2a5ea0099a5a4	816	2026-01-09T17:08:00Z
+Documents/Night-shift/2026-01-09 H aisle pencil sketch.pdf	8958dfc808113ec89ea0f1fc2f096c69d8a01085323d02a16ceddd431c2c3c7d	188749	2026-01-09T15:14:00Z
+Documents/Night-shift/2026-01-12 Tuesday crosscheck notes.docx	fc712a88365789f9db6690e4ed0485002f328808c3129a7ff55b6f051b455d71	46173	2026-01-12T21:29:00Z
+Documents/Night-shift/2026-01-13 H aisle second walk notes.txt	86d0dacf704c3affedd8f088175d4bf30408e3901440ef5c7ff52ad20308019f	914	2026-01-14T02:51:00Z
+Documents/Night-shift/2026-01-14 Brian crosscheck notes.txt	c7db14d27fd0e35031b74c909581b8a288f33489cbd829d46a29c508e1bf5352	1115	2026-01-14T17:42:00Z
+Documents/Night-shift/2026-01-14 Shelf label crosscheck.xlsx	dd36e3939cd61d720e3b59f7c4a11acd19df9b91b3b219cb36486ebad97009ad	14812	2026-01-14T21:17:00Z
+Documents/Night-shift/2026-01-15 Label exception wording.docx	6f2dbd5912edc2947aa9222064e309aed3da919d86d49cc68a197134446fe298	46025	2026-01-15T20:06:00Z
+Documents/Night-shift/2026-01-16 Label rule review notes.txt	f4e3da97acdcb0cd70dc53649381f21cb402330fee644a720612b9aa5614fad9	1337	2026-01-16T17:32:00Z
+Documents/Night-shift/2026-01-20 Night handoff rehearsal.txt	2d55e42c08c4508ce1445bad43d7b6e4ff4c4efe4ad9af33dddca04850a88529	1283	2026-01-20T20:40:00Z
+Documents/Night-shift/2026-01-21 Shelf labels at handoff.pptx	eb49843b0ea2853d77bac75b116b6e81ae49add60a0fe8eec2e4a4970465f68c	34711	2026-01-21T17:06:00Z
+Documents/Night-shift/2026-01-22 Kenton shelf label report.docx	df4fea459ed6423869023049b3717aa18a561d17cd8b4e4270daee6328f21c9f	46654	2026-01-22T20:04:00Z
+Documents/Night-shift/2026-01-22 Ronald floor review.txt	400da8238e44292013968303795ef40f4cff65a9ee2fa0c3ab682e39bb724cf4	1003	2026-01-22T19:28:00Z
+Documents/Night-shift/2026-01-22 Shelf label handoff materials.eml	ee9eb7d26d3da8e49756b60cb0d5d3a2f5f7ec9c9ea91ce52a754fb6f378c140	115065	2026-01-22T20:38:00Z
+Documents/Night-shift/2026-01-23 Re Shelf label handoff materials.eml	72cf7e5393e0edbb8f5bab045d98f5ce7e8c3033368d19880cf2f838d9f96abe	1637	2026-01-23T14:54:00Z
 Documents/Participants/2024-06-04 Dispatch capture permissions.docx	d7dfcbd1d60dc609aaf7a474ac9d3c59f6e3298a5ab2bccef58121cfe8408657	45620	2024-06-04T16:12:00Z
 Documents/Participants/2024-09-03 Kenton capture permissions.docx	f9f2d26aaa6b0608e2eede86bc27c5ecb1508f6979aff71dec72b3901ae3497b	46016	2024-09-03T19:15:00Z
 Documents/Participants/2024-11-08 Kenton visit record limits.docx	823218951ef0dc21b10d6eef11ee992cd65abb446b1c64de4e90801088d65d7b	45880	2024-11-08T16:04:00Z
@@ -200,6 +224,8 @@ Documents/Participants/2025-09-04 新人研修の観察案内.pdf	82d7a74cb470cd
 Documents/Participants/2025-09-10 一問訂正 記録許可控え.csv	33dc2e2619e0b9078f4790d27ada1fb13c15abf23d099c7c62a588326bd9abbd	695	2025-09-11T00:48:00Z
 Documents/Participants/2025-10-17 Handoff reserve slot closeout.txt	0e47c49bf1010ae3ac035d2c0fdc8e176e0a61b2904f294869cbb6acd8a2d86e	901	2025-10-17T20:29:00Z
 Documents/Participants/2025-11-19 丸西試行 記録許可控え.csv	474b0d3e0207778f4444afd2e0cb090d7f8f995fb008799a7fda86ed3ef4a933	456	2025-11-20T00:12:00Z
+Documents/Participants/2026-01-08 H aisle capture permissions.txt	c2cae2a45ccb2d6f09e77857c82fe21c27a2e7331da29edced69c9de5e545156	762	2026-01-09T01:55:00Z
+Documents/Participants/2026-01-14 H aisle records check.txt	42defdf2cf4b8ab134f01aa6b13f5f01bd9f4105e5780ee0b83c5581ae76d886	765	2026-01-14T15:19:00Z
 Documents/Participants/2026-06-15 Tsubasa retest permissions.docx	7d28ec41ec65f1a880b232bee4df3c04f9552b6b2d40f09209e12f07265152bb	45774	2026-06-15T15:25:00Z
 Documents/Participants/2026-07-20 Dispatch recording register.xlsx	805549c16f4a4d3ed1359cd87a37484a096711b952c6958127e8032094d4870d	15285	2026-07-20T16:40:00Z
 Documents/Participants/2026-09-16 Audio retention rules.docx	db2846cc6e4d466bafe5e00d6a0675980a3ed00623712c7f9ef95a935834813f	45864	2026-09-16T18:08:00Z
@@ -290,6 +316,7 @@ Documents/Team-and-expenses/2025-11-17 Stapler from the front desk.eml	e7560b38b
 Documents/Team-and-expenses/2025-12-04 Spare adapters in the supply drawer.eml	826936cffe622d14ab1a6e7da6eae0a962cc1a4223c7e37df37db9a00a177311	740	2025-12-04T19:24:00Z
 Documents/Team-and-expenses/2025-12-18 Leave the display on the room input.eml	e03a381d3f1a45b90fdf481baf1265bea285f5ea24f2d08dae39745179b70005	826	2025-12-18T19:24:00Z
 Documents/Team-and-expenses/2026-01-05 Lake Room key notes.txt	d8fb68947b8125792f56afab25f35b9010869907bdc0c44c24ffcc2e184c949d	656	2026-01-05T15:04:00Z
+Documents/Team-and-expenses/2026-01-07 Borrowed clipboard.txt	e5d954a7a4c43eeec98db510e98f9f1a3798095a6bd62ba691b169762956f1df	182	2026-01-07T22:48:00Z
 Documents/Team-and-expenses/2026-01-22 Lake Room no-show log.txt	f11ce6e645e51c4fb644337750298d392fb8446f2e26a93d2ba1cced4040c51c	470	2026-01-22T20:37:00Z
 Documents/Team-and-expenses/2026-01-30 January room charges.pdf	d490e4456db7b4aefc6df860704fef6573a8cacbf1efa00d29de70ccaf67605d	153552	2026-01-30T16:20:00Z
 Documents/Team-and-expenses/2026-02-02 Room costs for January.xlsx	569cac72470cb4ee7635c74f611456249c9a8eecb5c6a736fe4a676f57eb09f7	14704	2026-02-02T20:48:00Z
@@ -520,6 +547,7 @@ Downloads/Overnight Dispatch Windows.pdf	287ea31445f0cf53b8771ffb105bf5da6804d8c
 Downloads/Round Trip Stop Observations.pdf	d1b9132cc7a131536b636c512cf1a7135513c1824659154cee6681c254bb670b	47776	2025-12-08T17:42:00Z
 Library/CloudStorage/Carver/2024-12-18 Local date desk reference.pdf	85d5ca465970d258a1f6a76ae653072fbea9a08093ff19932bc3f56b156bb38d	63408	2024-12-18T15:18:00Z
 Library/CloudStorage/Carver/2025-08-18 Withdrawal readback card.pdf	edd6beaf83191b0158ecb4be04bf4cbc0726ed44c64d78b507c2c1df4abe4168	41484	2025-08-18T18:31:00Z
+Library/CloudStorage/Carver/2026-01-22 Kenton shelf label report.pdf	826622979a7c4ce14ae5ca9048885d4825221b5a2ac8aa92e9a32c0378a1e9ab	48214	2026-01-22T20:23:00Z
 Library/CloudStorage/Carver/2026-02-04 Stop exception case brief.pdf	dfc9dfcd003951a18cc5785825f94173076da54766d1bb5e71018790db9cd937	41833	2026-02-04T20:03:00Z
 Library/CloudStorage/Carver/2026-08-12 Oakridge hold reason report.pdf	9b03d1bdc554a25b42e49e00f812ae84175063db3e5f28f2a63b5f7b92828281	38757	2026-08-12T18:34:00Z
 Pictures/Analysis/2024-04-18 R-214 screen callouts.png	9dcc8e7e4c83ef7abb88b7ed2576018ee09e343be641b58c702bd37bf1ac5a00	58838	2024-04-18T15:26:00Z
@@ -555,3 +583,5 @@ Pictures/Field-visits/2024-09-04 Count area notice.jpg	5e1d8842fcc4ed48cd7e22b66
 Pictures/Field-visits/IMG_0412.jpg	a580f667e512fc94bc4ee9bc295393c361194044da824a1683221ef19e2e8307	397561	2024-09-05T01:24:00Z
 Pictures/Field-visits/IMG_0476.jpg	d190b321416b4d76e4df366a14ff07b22b334862cd3483105075ddfeaa559551	705217	2024-11-08T01:41:00Z
 Pictures/Field-visits/IMG_0489.jpg	8af9cb5f26c19d6f8e610d2383f9f76aecd50c250cf59baeb647e6c6ab26a722	344292	2025-07-11T00:56:00Z
+Pictures/Field-visits/IMG_0506.jpg	61b4a114b0ef7538b7c112ad663a0486f5745139bc463c6c5ea32390db9998d5	373902	2026-01-09T01:56:00Z
+Pictures/Field-visits/IMG_0507.jpg	f3c26df5176abab05267331e09a3da1bd86dbe7b734d0dbb5f2288997f5ab421	650839	2026-01-09T01:58:00Z

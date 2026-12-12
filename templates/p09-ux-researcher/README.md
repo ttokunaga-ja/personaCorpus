@@ -13,6 +13,7 @@
 | 日英質問対照 | Carver、Jennifer・金子。並べた質問を読み合わせ、言い直しや採否を照合 | `carver-prompt-review.xlsx` | Letter 横。日英の列を同幅に取り、黒鉛色の列見出しと煉瓦色の管理ラベルを配置 |
 | 予定時間帯の現地日付照合 | Carver、Jennifer と金子。発地の出発と着地の予定帯の両端を現地日付で照合し、読み合わせの正答根拠を引く | `carver-local-date-key.xlsx` | Letter 横、Carver の共通ロゴと管理欄。3つの現地日時を左寄せで並べ、判定と根拠を右に置く |
 | 再開手掛かりの分類照合 | Carver、Brian と Jennifer。2人の初回コードと場面ごとの確定理由を照合 | `carver-field-coding.xlsx` | Letter 横。日英質問対照と同じ Carver の紙面で、場面・初回2列・確定・一致判定・行動根拠を6列で示す |
+| 棚札・現物・紙票の照合 | Carver、Brian と Jennifer。間口ごとに差し替え前の棚札・現物識別・開いた紙票を照合する | `carver-shelf-label-crosscheck.xlsx` | Letter 横、共通ロゴと管理欄。見えた全札と開いた行を別列に置き、確定根拠と再訪を右欄に残す |
 | 引渡し数量の単位換算 | Carver、Jennifer と Brian。夜勤の引渡し小計を単位換算し、現場観察と机上確認を区分 | `carver-count-unit-crosscheck.xlsx` | Letter 横。共通ロゴと管理欄、黒鉛色の6列見出し。箱数・封入数・ばら実数・小計は右寄せ、照合根拠は右端で折り返す |
 | 読み上げ順の項目表 | Carver、Jennifer。Amanda の観察を Jeremy に渡す際、期待順・観察順・判定・修正観点を項目別に整理 | `carver-reading-order.xlsx` | Letter 横。黒鉛色の6列見出し。先頭の期待順は右寄せ、直後の項目名は1字下げ |
 | 並べ替え後の便番号照合 | Carver、Brian と Jennifer。読み上げ配車点検でフォーカス位置・選択便・初読便を別々に照合する | `carver-sort-crosscheck.xlsx` | Letter 横、共通ロゴと管理欄、黒鉛色の6列見出し。右端に折り返しの根拠欄 |
@@ -83,6 +84,13 @@
 
 - 明細は `CWR Text`、根拠列は `CWR Note`。一致欄は初回2列を比べる式で Agree または Review を表示する。集計は明細の次の行から始め、A列に初回一致数または確定コードの件数を `COUNTIF` で入れ、B列にラベルを書く。行全体に `CWR Total` を適用し、B列だけ `CWR Text` の位置揃えをコピーする。ラベルの行数に合わせて高さを調整する。
 - 列幅は A〜F が14、21、21、20、18、44。根拠は折り返して内容に合わせて行高を調整する。A6:F最終明細行にフィルター、印刷は A1:F最終使用行、B7 で固定。印刷時は幅1頁・高さ自動、1〜6行繰返し。集計を含め `bin/recalc` と `bin/render` で確認する。
+
+### 棚札・現物・紙票の照合
+
+`carver-shelf-label-crosscheck.xlsx` のシート `Shelf label crosscheck` を開く。共通管理欄は案件 `NS`、用途 `DEC`。6行目の Location、Visible shelf labels、Stock mark、Open paper row、Finding、Basis and follow-up の下に、最初の訪問で確認した間口1か所につき1行を置く。A〜E列は `CWR Text`、F列は `CWR Note`。二重札の行では読めた両方の番号をB列に、再訪結果は同じ行のF列に書く。
+
+- 明細直後に `COUNTA` で対象か所数、E列の `Match` と `Two labels` を個別に `COUNTIF` で出す。各式をA列、ラベルをB〜Fの結合セルに入れ、行全体に `CWR Total` を適用してB列に `CWR Text` の位置揃えを使う。注記があれば次の行のA〜Fを結合し `CWR Note` で書く。
+- 列幅は14、22、16、20、17、47を目安にし、札が2枚あるセルと根拠欄は折り返して行高を調整する。フィルターは A6:F最終明細行、印刷範囲は A1:F最終使用行、ペインは B7。Letter 横・幅1頁・高さ自動で1〜6行を繰り返し、`bin/recalc` と `bin/render` で判定、集計、注記を確認する。
 
 ### 引渡し数量の単位換算
 
