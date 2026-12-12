@@ -53,6 +53,7 @@ Desktop/Joint report - figure unit check.txt	fba378efb89ecff528ad49d1e6a15366106
 Desktop/Joint report - shared axis trial.png	e4d04889ecd2ae2772ca42bf095e876ce32ccec0b825bdb4029d22fba480a71c	99582	2026-08-21T18:32:00Z
 Desktop/Joint report - storage page markup.pdf	79b2721750a85dd23e127442b6a6371e6c74935a18a58519901344defb3c73b0	1193658	2026-09-09T15:38:00Z
 Desktop/July repeatability review with Robert.pptx	0116fb9bc26a430b4bc9ffb1ae30d25314ed9ae7fc0d1ad12cda682a289e846b	57589	2024-07-26T14:14:00Z
+Desktop/March counter tie-out.txt	6f032f89c37dcecd2ee8589fd33c107220aa11153c448a1e8fc8602be1df8128	539	2026-04-21T15:08:00Z
 Desktop/Mason visit checklist.txt	71be574169ea1d4b344bd8db4bcdf3987edf6a81646ac62b1e98a01af4c44f1b	500	2024-10-21T20:20:00Z
 Desktop/October reader bookings - draft totals.xlsx	33d78d1c2861d5b34c6b15a6c18ead11c54a2223ea4c72cf517ed94b34bb5a6e	8879	2025-11-18T16:23:00Z
 Desktop/October reader counts by run date.png	1add85e45e99a600f251f2a95b12b0b4e6b75f841a223975cc1d57e07b84e4d2	101219	2024-10-23T18:15:00Z
@@ -65,6 +66,8 @@ Desktop/Reader handoff summary - proof.xlsx	e5c04a634b623b94ddaf8d9d1529f7073d7c
 Desktop/Reader hours by quarter.png	ba6d5de4d62cf4766f130a5518f0aa8a5202d47e7f9209db054ba8793eaceee2	93787	2026-01-12T16:12:00Z
 Desktop/Reader interval review notes.txt	1a43a0b31fe83858c5b025c59668ac8d48ab29c6dedcf8626d30b1eaea5de872	888	2025-11-05T14:24:00Z
 Desktop/Reader materials - review draft.docx	d4917fe63539c66357a1596fea3bc69884cd5056302ad9899d01277b0b7b4a06	40893	2024-11-13T14:35:00Z
+Desktop/Reader return - Anthony markup.pdf	c9b388e18cb598aa24f140c1c22f99585efb64a12858e79f0a1cf765d5db5f9d	95847	2026-04-23T13:16:00Z
+Desktop/Reader return - Melissa draft.docx	21fe8b8edd6bedb11f14a00b6e147e0909f05766cece314586071e38427b9a36	40404	2026-04-22T19:05:00Z
 Desktop/Reader summary - Anthony markup.pdf	53c874d98ea977b7d8b1ef5b2865d015b617b0c0c10edaf3f873681d86428f19	366958	2024-11-08T16:28:00Z
 Desktop/Reader summary range notes.txt	628a1328e48cf3c3e4a9596fa94aece341d1827ece9346361fd9cc24e60920e1	533	2024-11-07T20:35:00Z
 Desktop/Repeat cutoff scratch.txt	331ac7981a3a79c3ad9eacc470049557205e78e55964f5eb4dff5f74b3aeea84	376	2024-09-13T18:46:00Z
@@ -204,6 +207,11 @@ Documents/Correspondence/2026-04-08_April pairing sheet and call time.eml	12dc01
 Documents/Correspondence/2026-04-14_Caldwell export before the call.eml	bf9d384e418a06526d48bee9148f65d7a392a188ca4ebe3e86dd3b7ffe6b529a	2608	2026-04-14T15:12:00Z
 Documents/Correspondence/2026-04-16_Angela's notes on the low band.eml	ccab0731554a8bc93341c8c13881cd78a233ac51d935bb924ae84f351b52fdb5	53459	2026-04-16T14:07:00Z
 Documents/Correspondence/2026-04-17_Re Angela's notes on the low band.eml	9467f3ce8b074f0b2d1576e2cb5fcbd734a48ffe5e25a173ca7e2b09beccfa7b	21216	2026-04-17T15:04:00Z
+Documents/Correspondence/2026-04-20_West noticeboard clips.eml	048ae35c1ed1627692c8504dcd89d4b8c657be4312b4cd1b0fca53d73fc485a7	752	2026-04-20T18:23:00Z
+Documents/Correspondence/2026-04-22_CE-Reader-2 spring service records.eml	f6e36164f1d4248af7d2ded3aa3ae0f55fec5a9757d24d81a9c2b3a1db3abc73	51970	2026-04-22T17:21:00Z
+Documents/Correspondence/2026-04-23_Reader handback signature.eml	5c9b7a50267706dfbb947fd29503474daf986a887a6ee02bdeb154d9e84148db	135925	2026-04-23T13:34:00Z
+Documents/Correspondence/2026-04-28_April reader review for the bench.eml	6be2391c5ead4e92f83c9ea32fb6e968120726e5285d535b5ede4d279f3ebbfb	67642	2026-04-28T13:06:00Z
+Documents/Correspondence/2026-04-28_Re April reader review for the bench.eml	c61d89d097a02da03f3700d0cdbbab514411f42957bcdab5a6f7390a777b8522	1335	2026-04-28T18:31:00Z
 Documents/Correspondence/2026-06-24_Spare clipboard clips.eml	79eff1994fa8d3fe2737bdb9809e49dee93ec436d52a5b58913aebfaeb359863	636	2026-06-24T17:17:00Z
 Documents/Correspondence/2026-08-11_Budget options for Thursday.eml	bb36a855cd9da3b86316cac13623dc78c47b5020a85ecaa7cf5a468422346df5	73066	2026-08-11T18:08:00Z
 Documents/Correspondence/2026-08-12_Leave the copier trays clear at noon.eml	96eda4bdb731a4b8548bed6295ae1f9c068a60c05e543a7c463e69af8de293c8	752	2026-08-12T13:23:00Z
@@ -216,13 +224,21 @@ Documents/Correspondence/2026-09-16_East sink after lunch.eml	a34cc04ea711e39d1d
 Documents/Correspondence/2026-09-21_Readings behind the 48-hour proposal.eml	2865c7aabbcdc82b726a438d2ff560c2f24c9a64c2587e614551e090e29d8b44	87827	2026-09-21T17:38:00Z
 Documents/Correspondence/2026-09-23_Exchange intervals for the next cycle.eml	db41a2e95ea5a412ccf9a8a3a7474f5d3c2a56c842be4aba3fc3519858d8091f	54915	2026-09-23T18:04:00Z
 Documents/Equipment/Calibration/2024-11-06_Reader return visit note.txt	5c73017abca803d1c920dad63fbb750cdcfa5a562044907d6304c839ecce230b	391	2024-11-06T19:40:00Z
+Documents/Equipment/Calibration/April equipment verification.pdf	8c2f8487a94ff8b7c7b7c78ab41679bb45a45920ce611daa5a074a7cb44c354f	31938	2026-04-24T13:42:00Z
+Documents/Equipment/Calibration/April reader operating decision.pdf	66fb4fe06730bac08c76c07ffa517c384e3ca1a1f3350b67d4e8af081a2ac580	38776	2026-04-27T17:48:00Z
+Documents/Equipment/Calibration/April service file index.csv	040fae89448f40d2be59945efa4ed99cbd137ca2ef112fea675db21bc0fe06f3	856	2026-04-29T14:24:00Z
+Documents/Equipment/Calibration/April service indication check.xlsx	f0e65f2a42822621c4a1f9f80163bdd79d86301a57abd89eb5af742f7d02dab3	9570	2026-04-23T19:02:00Z
 Documents/Equipment/Calibration/CE-Reader-2 calibration history.xlsx	f8d323bd6f63602c7db0022a30ae922c2b0d550e69c45eddaed8eec2202ba476	9224	2026-01-08T15:42:00Z
 Documents/Equipment/Calibration/CE-Reader-2 service interval decision.pdf	091648a9fe6f1ab1f7b4fc563c974cf2ca841b37f7adcc1e4176412087df8aee	39399	2026-01-27T18:24:00Z
 Documents/Equipment/Calibration/Calibration range check.pdf	bfef4b285e7428394f1903102bee81f43583c70737693b519de95d037974c0bb	32497	2026-01-09T19:02:00Z
 Documents/Equipment/Calibration/January reader review filing index.csv	49107a98d3bb607a2f6d67f30e2acb7beb6050c596eba1ff653ce039e8a38fc0	1968	2026-01-30T20:08:00Z
+Documents/Equipment/Calibration/MLM-2026-0422-SV-018.pdf	4d0573e405bfaa341dd8fbc9e3205b146ffae3905c7790a4f06d58d6ab139851	36460	2026-04-22T17:06:00Z
 Documents/Equipment/Calibration/October calibration certificate check.xlsx	4542042103b6da72da1162ca1f14f676933b42f35e9fde8636ea6e4e5e91df75	12709	2024-10-22T19:18:00Z
+Documents/Equipment/Calibration/Reader active hours January to March.xlsx	ace698818dde7058c206ee5b6747b693e58991653e641dd0d654d69eecb570fe	9304	2026-04-23T17:26:00Z
 Documents/Equipment/Calibration/Reader hours July to December.xlsx	a97a4d34154e0c9836220f68bc2d39af933dc6ce02438dde8ef43f4d11a7a131	13269	2026-01-07T18:46:00Z
 Documents/Equipment/Calibration/Reader interval - Mason call draft.docx	b5134d8a67b251b3705a8990e0545f270e6b3ac68d8bad2c8e21163104ff17ad	41099	2026-01-20T18:18:00Z
+Documents/Equipment/Calibration/Reader return review.docx	919ca7685593fe12fec4e6a53be2f022d176af03f9c3e2540f6321fb29f4da94	40499	2026-04-24T15:08:00Z
+Documents/Equipment/Calibration/Reader return review.pdf	6d0ba6ad39ee402362442d06c0b5bd1f2b17cd4cf06ffb9b8b463dcdd8be5012	39631	2026-04-24T15:24:00Z
 Documents/Equipment/Calibration/Reader service calendar - April hold.xlsx	0492518da188daa11651c071150cfd0d0ce6216ef5afbd7b4edeb140a0505beb	8883	2026-01-28T16:06:00Z
 Documents/Equipment/Calibration/September hold register.xlsx	a9ccd4bb1407001a536b294f5d44767b75e457114a71a4babf8cd39b5a618414	9000	2024-08-15T13:20:00Z
 Documents/Equipment/Calibration/September reader openings.xlsx	ac59249d50e29edc69d46f67d20a912879d7d594c2a473f860e3cc2cadcf51b1	8910	2024-08-01T18:24:00Z
@@ -319,6 +335,11 @@ Documents/Lab-book/2026/01/Jul-Dec reader usage closeout.pdf	020ba864d5b0dca14af
 Documents/Lab-book/2026/02/05_Storage walk with Katherine.pdf	1dca9771deb5f261fcb794068d825359a423b232102f3fd283b9fd52d53f38bd	156702	2026-02-05T14:35:00Z
 Documents/Lab-book/2026/02/12_Opening date spot check.csv	fd0feec6d37ca5d07ed4978522cb365e9c71ec975ee4c75f0d22777b30efaea6	582	2026-02-12T15:14:00Z
 Documents/Lab-book/2026/04/14_Comparison bench sheet.pdf	0998bc869cbe792f314adf549aa4f5cd69de1060b3c99b055b0a9854fe0170e8	719197	2026-04-14T19:43:00Z
+Documents/Lab-book/2026/04/20_Mason bench preparation.txt	12b92f2740bc5fb37bf9ba4ff091d870eba8adabdcd2b1ec14ff9089415847c3	471	2026-04-20T14:18:00Z
+Documents/Lab-book/2026/04/22_Mason handback.pdf	3c6bca5b8d1a0d03bcf213c1d426649df938892eb95de99d756e014cafa304f9	98468	2026-04-22T15:38:00Z
+Documents/Lab-book/2026/04/22_Reader desk log.txt	d1cba10a6209a80207d5591a7d4299c1045f23c5dfa6e2511e0707df6a8b2ff3	314	2026-04-22T15:51:00Z
+Documents/Lab-book/2026/04/23_Quarter counter check.pdf	469e5a461873061ae5aa21e238a3142e71cf54f46bc13295a6ef7f3e4e24412c	208953	2026-04-23T14:46:00Z
+Documents/Lab-book/2026/04/29_Reader service close note.txt	96d879eb5835f6e2a01ebf5c473344911fe45ef3cf0aea517697b726f62ee034	788	2026-04-29T19:07:00Z
 Documents/Lab-book/2026/07/21_A-24 bench observations.txt	39818e7734eef97569bebb3c07fce059800dc254e642719f883dd13affe3dfa2	627	2026-07-21T16:26:00Z
 Documents/Lab-book/2026/07/21_A-24 handoff sheet.pdf	a0035f4955213964d5b43f043b99ae83c826585256641f1c392477ca5ef4fe0a	156512	2026-07-21T13:16:00Z
 Documents/Lab-book/2026/07/21_A-24 measurement sheet.pdf	b6fcdc434d7bc0da1f5bdd1f3cd1436639ecda23b28859c444406e45527c7c49	670259	2026-07-21T16:03:00Z
@@ -361,6 +382,8 @@ Documents/Lab-share/2025-12-15_Handoff review minutes.docx	ffe0166d35cef4cee6202
 Documents/Lab-share/2025-12-22_Timing inquiry cases.pptx	1ccde25ee15b80fd23db846e0526e222838553c855619364415d2733e5e6168b	35012	2025-12-22T14:44:00Z
 Documents/Lab-share/2025-12-22_Timing inquiry minutes.docx	ccd8686f9c52c9c4d25ffb3c381a75e2ec98ba174397b475686cb13df256b99a	40846	2025-12-22T16:20:00Z
 Documents/Lab-share/2026-01-27_Mason service call minutes.docx	3543d2b2bd28f63f0db9fa935188b5cdcaa6ed0a6af93141f3ea8ad350ae1abb	40778	2026-01-27T16:18:00Z
+Documents/Lab-share/2026-04-27_Reader return briefing.pptx	55bff24b2434aee22cd4fba45f6ebd8b860724502eca42b3150d5580a70775af	32925	2026-04-27T13:07:00Z
+Documents/Lab-share/2026-04-27_Reader review minutes.docx	140d77dd9be6295dc64a0c020d384823607878584a8ca04c2370a867ba71c3c0	40681	2026-04-27T15:02:00Z
 Documents/Lab-share/2026-07-27_A-24 readout.pptx	a6eea9f35a82a1558459dc97eb09c7db9d055cced6f0b024ad805c1a35c75559	35748	2026-07-24T18:26:00Z
 Documents/Lab-share/2026-08-13_Budget review minutes.docx	dcdf189e2be86e6d9a9a57bad9062a360e390f5c36bba5d13ad1713347062a78	40956	2026-08-13T15:11:00Z
 Documents/Lab-share/2026-09-09_Joint report figure review.docx	7d242969fd1d403ff3aba84cfa7c478a7acd3a4094dcba947cbcf77cd262438f	41459	2026-09-09T15:12:00Z
@@ -520,7 +543,9 @@ Downloads/2026-04-14_Caldwell method readings.csv	9cc250b1859da92d731b3680ebe52a
 Downloads/CAS-2025-0115-CMP-001.pdf	6d791405272982d360aa786659069e462deb2a39ea6df2d818f332f0224c731c	74537	2025-01-15T16:08:00Z
 Downloads/CAS-2026-0416-CMP-001.pdf	e24518526a3cce5ae75c393645870225fefd30ff441a063ec9c1163eb5b43b98	38323	2026-04-16T13:41:00Z
 Downloads/CE-Reader-2_2024-10-21.csv	79e850c30feefcb6cd2d47828b829b7c40c5cb3763ad321a9a794ed1cee5c512	343	2024-10-22T12:18:00Z
+Downloads/CE-Reader-2_2026-04-22_Service.csv	a6ac0ca4b761f1a1d36530cdb15f5bb0439e3795389a1ff7ba16a1aa13538854	404	2026-04-22T15:10:00Z
 Downloads/CE-Reader-2_MonthlyHours_2025-12.csv	27ad829f41e7323cd2bb9f288f635961c104bdbd30197719f0006668498e6617	293	2026-01-05T14:26:00Z
+Downloads/CE-Reader-2_MonthlyHours_2026-03.csv	d1dc0d598315cc4e361c5a49345542f87b3c0d547c52fbe94da2a168d4a1af22	176	2026-04-21T13:14:00Z
 Downloads/Fairmont certificate - 141A.pdf	911e90c4fbd8cb053acfac5e3ab575edbab9aeb238b1d58a4302fc4289296f05	28677	2025-02-04T14:02:00Z
 Downloads/Fairmont certificate - 141B.pdf	57cb7224455829c810b3807a8f146d325db46a6d6115a86e55ddcd2259471368	29056	2025-02-04T14:04:00Z
 Downloads/Fairmont certificate - 147C.pdf	875e9453431a1bf7b058e7c31225026fba1e2011775207b4e21960d1df45105a	28833	2025-02-04T14:07:00Z
@@ -547,3 +572,5 @@ Pictures/Cultures/IMG_0412.jpg	4fc081ee7aaf3708cb07d41e79a8af7e187a753512ebd9594
 Pictures/Cultures/IMG_0567.jpg	0d65159ed5674d60a93e22092923070f4b4e894a95c26cc737780e910cbcbb26	371798	2026-04-14T12:48:00Z
 Pictures/Instrument-checks/2024-10-21_Reader tag and serial.jpg	54f0a39c0afe5c84751fdfff56248367e6afcd6573adec990c2ccdbdd873736c	317655	2024-10-21T18:15:00Z
 Pictures/Instrument-checks/2024-10-22_As-found display.jpg	fce04607c538b7e96659eed1001f831abfdd3b0edade23e71039c5cc694d6588	361723	2024-10-22T13:43:00Z
+Pictures/Instrument-checks/2026-04-22_Reader asset tag.jpg	e91d3d85b2d66d4aca4e89d186a3f4bd010d084c61eb1781510f814029c97aad	546264	2026-04-22T13:39:00Z
+Pictures/Instrument-checks/2026-04-22_Reference meter tag.jpg	96786299b26865a8bc8825a340ef8851392195640ceee6457717a397c2e08559	271166	2026-04-22T13:36:00Z

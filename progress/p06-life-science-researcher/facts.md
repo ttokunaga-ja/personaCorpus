@@ -438,3 +438,25 @@
 - Mar 20 export of BRF-007-R01 is Forum projection.pdf, one visible slide per page, eight pages with neither presenter notes nor the two hidden examples. The internal page check on Mar 23 uses that export and confirms eight pages. Retain the shortened PPTX and Anthony's question aid internally.
 - Projection correspondence in chronological order, three separate messages: Mar 2 at 09:18 EST Justin Serrano → Melissa Watkins, “Forum projection instructions”, with the actual Forum Projection Instructions.pdf; Mar 24 at 10:12 EDT Melissa → Justin, “CMRF-26-041 projection copy”, with only the actual Forum projection.pdf; Mar 25 at 09:46 EDT Justin → Melissa, “CMRF-26-041 projection receipt”, confirms that eight pages loaded and asks for no changes, with no attachment.
 - Internal rehearsal correspondence: Mar 4 at 11:12 EST Melissa → Lauren Brooks and Anthony Mendoza, “Forum first run in the review room”, no attachment; Mar 19 at 15:04 EDT Melissa → Robert Nguyen, Cc Lauren and Anthony, “Second Forum run and release scope”, with the actual Forum run timings.xlsx.
+
+## CE-Reader-2 spring service and signed handback
+
+- Apr 22, 2026, Philadelphia EDT (UTC−04:00). CE-Reader-2, serial LXR-4187, was booked 09:30–11:30. Christopher finished service at 11:12; Lauren signed for return at 11:25 on BCE-CE-2026-LAB-011-R00.
+- Elapsed from 09:30: 102 min to Mason completion, 13 more min to signed handback, 115 min to operational return. The last 5 min of the scheduled window followed handback. No study measurement took place during service or the handback gap.
+- Mason's certificate is MLM-2026-0422-SV-018, issued by Christopher Apr 22 at 13:06. The Mason reference meter tag is REF-217. Scope is equipment service and verification.
+- Reference 5.00 ng/mL, inclusive band ±0.05 ng/mL. As-found 09:49/09:50/09:51 at 5.02/5.03/5.04, as-left 11:07/11:08/11:09 at 4.99/5.00/5.01. Mean deviations +0.03/0.00 ng/mL, largest absolute deviation 0.04 ng/mL. Anthony's check workbook is BCE-CE-2026-TBL-015-R00.
+- Reservation availability showed 11:12. Melissa used it as the provisional return in BCE-CE-2026-REV-009-R00 on Apr 22; Anthony marked it Apr 23 and Melissa issued R01 Apr 24 using Lauren's 11:25 entry. The review PDF carries R01.
+
+## First-quarter reader counters and April operating review
+
+- Jan–Mar 2026 whole local months recorded 6,000/5,580/6,180 active minutes (100.0/93.0/103.0 h); total 17,760 min (296.0 h). Exclude setup, idle reservations and service, including 15 and 25 idle minutes that inflated the first March check to 6,220 min.
+- Lauren's quarter check is BCE-CE-2026-LAB-012-R00. Anthony's hours workbook is BCE-CE-2026-TBL-014-R00; his Apr 24 equipment verification is BCE-CE-2026-QCF-003-R00.
+- Apr 27 10:00–10:25 EDT: Melissa, Lauren, Anthony and Robert review the April return and quarter evidence (BCE-CE-2026-MIN-009-R00). Robert confirms the signed Apr 22 return and retains six months; October 2026 is for planning with no appointment fixed.
+- Melissa issues BCE-CE-2026-DEC-004-R00 on Apr 27. It applies to equipment only. Lauren replaces the desk copy Apr 28 and keeps the marked draft; Anthony checks the service index by Apr 29.
+
+## Correspondence for the April reader visit
+
+- Apr 22 13:21 EDT, Christopher → Melissa, Cc Anthony and Lauren, “CE-Reader-2 spring service records”, new thread with Mason certificate PDF MLM-2026-0422-SV-018 and service CSV attached.
+- Apr 23 09:34 EDT, Lauren → Melissa and Anthony, “Reader handback signature”, new thread with signed handback scan LAB-011-R00 attached.
+- Apr 28 09:06 EDT, Melissa → Lauren and Benjamin, Cc Anthony and Robert, “April reader review for the bench”, opens the thread with DEC-004-R00 PDF and separate TBL-014-R00 XLSX attached.
+- Apr 28 14:31 EDT, Lauren → Melissa and Benjamin, Cc Anthony and Robert, “Re: April reader review for the bench”, quotes the desk-copy request and confirms replacement, with no attachment.
