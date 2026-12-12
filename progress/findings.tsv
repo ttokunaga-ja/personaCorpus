@@ -9365,3 +9365,20 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-12	p16-clinical-researcher	b024	build-review	0	V2	Documents/事務局運営/0731_8月第1週の補助席割.xlsx	シート「席割」のページ設定が高さ1頁に固定されている（fitToHeight=1）。型 katsuragawa-denominators.xlsx と README の Excel 手順4は高さ自動（fitToHeight=0）を指定している。
 2026-12-12	p16-clinical-researcher	b024	build-review	0	V2	Documents/事務局運営/0729_補助席の振り返り.docx	1ページ目「差戻し2組の経過」の表で、「対象」から「計」までの見出し6セルすべてに本文用の KRC Table Body が適用されており、型の Word 手順3が指定する KRC Table Header の太字見出しになっていない。
 2026-12-12	p11-account-executive	b025	check	1	source	Documents/Forecast/2025/Q2/June cash outlook briefing.pptx	body token overlap 0.437 < 0.5
+2026-12-12	p20-investigative-journalist	b019	check	2	plan	Music/Interviews/2026-04-10 - Coleman return visit.m4a	plan: planned file missing。成形の最終出力：対象の録音 [Coleman return visit.m4a](</home/ttokunaga-ja/dev/github.com/ttokunaga-ja/personaCorpus/people/p20-investigative-journalist/Music/Interviews/2026-04-10 - Coleman return visit.m4a>) は未作成です。 原稿と事実の台帳は照合しました。利用可能な音声生成手段を再確認しましたが、前回試した `ffmpeg` の音声合成以外に、指定された二人の自然な対話を作れる手段は見つかりませんでした。録音を書き出していないため、長さ・区間の検証と実聴も未実施です。 stage・commit・push はしていません。
+2026-12-12	p12-support-success-lead	b023	check	0	duplicate	Documents/ナレッジ改訂/0727_案内前の役割確認_印刷用表示.html	normalized 5-word Jaccard >= 0.8: Documents/ナレッジ改訂/案内前の役割確認.html
+2026-12-12	p12-support-success-lead	b023	check	0	duplicate	Documents/ナレッジ改訂/0727_補償の照会_印刷用表示.html	normalized 5-word Jaccard >= 0.8: Documents/ナレッジ改訂/国内当番_補償の照会と保留中の連絡.html
+2026-12-12	p12-support-success-lead	b023	check	1	duplicate	Documents/ナレッジ改訂/0727_案内前の役割確認_印刷用表示.html	normalized 5-word Jaccard >= 0.8: Documents/ナレッジ改訂/案内前の役割確認.html
+2026-12-12	p12-support-success-lead	b023	check	1	duplicate	Documents/ナレッジ改訂/0727_補償の照会_印刷用表示.html	normalized 5-word Jaccard >= 0.8: Documents/ナレッジ改訂/国内当番_補償の照会と保留中の連絡.html
+2026-12-12	p12-support-success-lead	b023	check	2	duplicate	Documents/ナレッジ改訂/0727_案内前の役割確認_印刷用表示.html	normalized 5-word Jaccard >= 0.8: Documents/ナレッジ改訂/案内前の役割確認.html
+2026-12-12	p12-support-success-lead	b023	check	2	duplicate	Documents/ナレッジ改訂/0727_補償の照会_印刷用表示.html	normalized 5-word Jaccard >= 0.8: Documents/ナレッジ改訂/国内当番_補償の照会と保留中の連絡.html
+2026-12-12	p01-software-engineer	b022	build-review	0	V1	Pictures/操作確認/0728_R7申請詳細_狭い幅のプレビュー.png	左のSD-7483の印刷面で、標準幅と大島の同条件の紙面では罫線なしの受付番号・申請内容・確認先・添付の各行が、狭い幅だけ枠付きの2つの表に置き換わっており、左右余白の変更で見出しの収まりを比較する同じR7印刷面を再現していない。
+2026-12-12	p02-site-reliability-engineer	b029	draft-review	0	D10	Documents/Capacity/Fare Payments clock match.csv	原稿10〜12行のdifference_minutesは3件とも両方の控えから0分と確認できるが、差分列には固定値の0だけがあり、PRODUCTION.md「原稿」でCSVにも求める両時刻から差分を算出する式がない。
+2026-12-12	p02-site-reliability-engineer	b029	draft-review	0	D10	Documents/On-call/Overflow records review.docx	表題直下9〜12行に文書番号・版・会議日時・参加者・記録者はあるが、brt-reliability-meeting.docxの管理欄に必要なIssued（発行日）の値が原稿にない。
+2026-12-12	p02-site-reliability-engineer	b029	draft-review	0	D4	Documents/Mail/Re Billable start on 5 January.eml	Date ヘッダーが「Fri, 15 Jan 2026 09:24:00 +0000」だが、計画・台帳の2026年1月15日09:24 GMTは木曜（Thu）。
+2026-12-12	p02-site-reliability-engineer	b029	build-review	0	V2	Documents/On-call/Overflow timings for Operations.pptx	2枚目のFigureレイアウトで、UTC時系列は独立した図形として描かれているが、図を入れるidx 1のPicture Placeholder 2が未使用の空欄として残っている。
+2026-12-12	p02-site-reliability-engineer	b029	build-review	0	V2	Documents/On-call/Overflow records review.docx	1ページ目Evidence reviewedの表と2ページ目Decisions and actionsの表がTable Gridの白地・濃色見出しで、型と見本のRecord tableの青地・白字見出しになっておらず、表題直下の管理情報もRecord metadataではなくNormalで組まれている。
+2026-12-12	p02-site-reliability-engineer	b029	check	0	source	Documents/Capacity/Palmer Fare Payments usage revised.pdf	body token overlap 0.469 < 0.5
+2026-12-12	p02-site-reliability-engineer	b029	build-review	0	V2	Documents/Shared-drive/Overflow records review.pdf	1頁の表題直下で、型のWord手順が指定する管理欄2段落（1段落目に番号と発行日、2段落目に記録者）が、Document・Version・Issued・Meeting・Present・Recorded byを1項目ずつ並べる6段落に変わっている。
+2026-12-12	p02-site-reliability-engineer	b029	check	1	source	Documents/Capacity/Palmer Fare Payments usage revised.pdf	body token overlap 0.469 < 0.5
+2026-12-12	p02-site-reliability-engineer	b029	check	2	source	Documents/Capacity/Palmer Fare Payments usage revised.pdf	body token overlap 0.469 < 0.5
