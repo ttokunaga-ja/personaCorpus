@@ -1927,7 +1927,8 @@ impl Batch {
         let heading = re(
             r"(?i)^[ \t]{0,3}#{1,6}[ \t]+(?:(?:今回の)?添付(?:ファイル)?|添付元|attachments?)(?:[ \t]+#+)?[ \t]*$",
         );
-        let bullet = re(r"^\s*[-*]\s+");
+        let bullet = re(r"^\s*(?:[-*]|[0-9]+[.)])\s+");
+        let image_path = re(r"(?i)`([^`\n]+\.(?:jpe?g|png))`");
         let mime_entry = re(r"(?i)\(actual MIME attachments?(?:[;)])");
         let attachments = re(&format!(
             r#"(?:[\w. -]+/)*[^/`\[\],;:：\n]+?\.(?:{})(?:$|[\s`\],;（(])"#,
@@ -1948,6 +1949,15 @@ impl Batch {
             let mut source_column = None;
             let manuscript = fs::read_to_string(&source).unwrap_or_default();
             let prerequisites = prerequisites(row);
+            for capture in image_path.captures_iter(&manuscript) {
+                if candidates.contains(&capture[1])
+                    && text(&row["関連"])
+                        .split([',', '、', ';', '；', '\n'])
+                        .any(|p| p.trim().trim_matches('`') == &capture[1])
+                {
+                    dependencies.insert(capture[1].to_owned());
+                }
+            }
             for link in markdown_link.captures_iter(&manuscript) {
                 let mut target = Path::new(relative)
                     .parent()
@@ -1992,7 +2002,9 @@ impl Batch {
                 if let Some(c) = declaration.captures(line) {
                     in_attachment = true;
                     lines.extend(c[1].split('、').map(str::to_owned));
-                } else if heading.is_match(line) {
+                } else if heading.is_match(line)
+                    || (in_attachment && trimmed.starts_with("今回の実添付は"))
+                {
                     in_attachment = true;
                 } else if in_attachment && (bullet.is_match(line) || mime_entry.is_match(line)) {
                     lines.push(line.to_string());

@@ -388,6 +388,13 @@ fn attachment_declarations_schedule_email_after_attachment_review() {
             format!("- {}", FIRST.rsplit('/').next().unwrap()),
         ),
         ("添付（今回）：記録外.csv、記録.txt", String::new()),
+        ("## 添付", format!("1. 記録.txt — {FIRST}")),
+        (
+            "## 添付",
+            format!(
+                "今回の実添付は資料、記録の順。\n\n1. 資料.pdf — 資料.pdf\n2. 記録.txt — {FIRST}"
+            ),
+        ),
         ("## 添付元", format!("- {FIRST}")),
         ("## 添付", format!("- 記録.txt — `{FIRST}`")),
         (
@@ -424,6 +431,25 @@ fn attachment_declarations_schedule_email_after_attachment_review() {
         let email_build = stage_for("build", email);
         assert!(attachment_review < email_build, "{heading}");
     }
+}
+
+#[test]
+fn embedded_photo_finishes_review_before_handout() {
+    let f = Fixture::new();
+    f.planned();
+    let photo = "Pictures/共通 見本/中央.jpg";
+    let handout = "Documents/教材.docx";
+    let mut rows = rows_named(&f, &[handout.into(), photo.into()]);
+    rows[0]["関連"] = json!(photo);
+    f.set_plan(&rows, true);
+    f.overrides(json!({handout: {"body": format!(
+        "測定子を下ろし、平らな頂面の中央印に当てる。手順の補助写真は `{photo}`。"
+    )}}));
+    f.run("ok", true);
+    let builds = f.contexts("build");
+    assert_eq!(builds.len(), 2);
+    assert_eq!(builds[0]["rows"][0]["パス"], photo);
+    assert_eq!(builds[1]["rows"][0]["パス"], handout);
 }
 
 #[test]
