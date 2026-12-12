@@ -383,3 +383,19 @@
 - 複写送付 2026-01-23 09:28 GMT（10:28 CET）、Isabelle → Judith、件名「Extraits des deux tomes」。新規便に MRA-20260123-COP-001〜003 のPDFを番号順に添付。
 - 読み合わせ前 2026-01-26 15:22 GMT、Judith → Isabelle、件名「Questions pour demain」。新規便に英語の照会紙PDFと検討稿 v0.1 DOCX を添付。
 - 検討稿返送 2026-01-29 09:32 GMT、Judith → Isabelle、件名「Note et relevé par tome」。新規便に v0.2 の閲覧用PDFと4行の巻別照合CSVを別添。
+
+## 第6章 “Limits of comparison” の規約引用校読
+
+- 六節の J1–J4 は月例読書会の1887年4月規約、Y1–Y2 は York の会員制読書室の1874年2月規則。J/Y 番号は校読用の抜粋番号で、引用の典拠には資料名・年月・見出しと該当箇所を使う。
+- J1（例会日の閲覧）「例会日ニハ会員ノ紹介アル客ヲシテ書籍ヲ閲覧セシムル事。」。J2（館外貸出）「書籍ノ館外貸出ハ会員ニ限ル事。」。J1の条件は例会日と会員の紹介、J2は会員に限る。
+- J3は係の段の「受付係」に続く「例会日ニ受ケタル紹介票ハ／書記ニ渡ス事。」。／は紙面の折返し。旧訳 “Members must hand the introduction slips received on meeting days to the secretary.” の主語を “The reception attendant” に戻す。
+- J4は「返本係」に続く「書記不在ノ折ニ限リ返本ハ次会マデ／室内ニ留置ク事。」。旧訳 “Members must keep returned books in the room until the next meeting.” を “Only in the secretary’s absence shall the returns attendant keep returned books in the room until the next meeting.” と改める。
+- Y1（Evening visitors）“A visitor in the evening shall be accompanied by a member, who shall sign for the visitor.”。Y2（Books taken out）“Books may be taken out only by members whose subscriptions are paid.”。署名は同伴会員、納付済みの資格は館外貸出の会員に掛かる。
+- LHT-20260216-EVD-001「規約引用 日英訳稿」は Judith Morris の阿部宛。2月16日 v0.1 は1頁J1–J3／2頁J4・Y1–Y2。19日の傍注スキャンは v0.1 の紙。19日 v0.2 は同じ対訳に阿部の Word コメントを付けた版。24日 v0.3 は Judith がJ3・J4を改訳した版。
+- 2026-02-24 09:00–09:45 GMT（18:00–18:45 JST）、Judith と阿部がオンラインで J4→J3→残る4節を校読。引用にJ3・J4の係の見出しを含め、J4は書記不在の条件から次会までの期限を含む文末までを一続きで残す。
+- 日英対照 LHT-20260225-PAP-001 v1.0 は Judith の阿部・Roger 向けの独立PDF。章差込み LHT-20260225-CHP-001 は Judith の Roger 宛で、25日 v0.1 から、26日10:00–10:25 GMT の確認を経て v0.2 に改稿。同日PDFは v0.2 の同版。
+- 打診 2026-02-16 09:31 GMT、Judith → 阿部、件名「第6章の規約引用」。添付なし。
+- 送付① 2026-02-17 08:51 GMT、Judith → 阿部、件名「規約訳稿を送ります」。新規便に規約引用 日英訳稿 v0.1.docx を添付。
+- 返信② 2026-02-19 09:08 GMT（18:08 JST）、阿部 → Judith、件名「Re: 規約訳稿を送ります」。①を引用し、2月19日 阿部さんの傍注.pdf と規約引用 阿部校 v0.2.docx を添付。阿部の Word コメントは同日09:02 GMT（18:02 JST）。
+- 差込み送付 2026-02-26 15:29 GMT、Judith → Roger Hewitt <roger@langley-history.example>、件名「Chapter 6 quotation insert」。新規便に Chapter 6 - Rule quotations v0.2.docx を添付。
+- 対照送付 2026-02-27 08:52 GMT（17:52 JST）、Judith → 阿部、件名「規約引用の対照を送ります」。新規便に第6章 規約引用の日英対照.pdf を添付。

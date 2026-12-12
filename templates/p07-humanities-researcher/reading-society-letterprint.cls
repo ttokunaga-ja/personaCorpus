@@ -12,7 +12,9 @@
 \pagestyle{empty}
 \setlength{\parindent}{1.2em}
 \setlength{\parskip}{4pt plus 1pt}
-\AtBeginDocument{\color{LetterInk}}
+\setlength{\emergencystretch}{1em}
+% Preserve the source spelling in French and German facsimiles.
+\AtBeginDocument{\language=\l@nohyphenation\relax\color{LetterInk}}
 \newcommand{\LetterHeading}[3]{%
   \begin{center}\large\MakeUppercase{#1}\par\vspace{3pt}%
   \rule{24mm}{0.45pt}\end{center}%

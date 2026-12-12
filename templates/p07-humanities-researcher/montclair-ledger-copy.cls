@@ -20,15 +20,17 @@
 \fancyfoot[R]{\small\thepage}
 \renewcommand{\headrulewidth}{0pt}
 \AtBeginDocument{\color{MontclairInk}\raggedright}
+\newsavebox{\MontclairHeadingBox}
 \newcommand{\MontclairHeading}[5]{%
-  \noindent\colorbox{MontclairPaper}{%
+  \sbox{\MontclairHeadingBox}{\colorbox{MontclairPaper}{%
     \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
       {\Large\bfseries\color{MontclairOchre}#1\par}%
       \smallskip
       \begin{tabularx}{\linewidth}{@{}p{0.38\linewidth}XX@{}}
         \textbf{Copie n\textsuperscript{o}} #2 & \textbf{Émise le} #3 & \textbf{Préparée par} #4 \\
-        \multicolumn{3}{@{}l@{}}{\textbf{Cote et feuillets} #5}
-      \end{tabularx}}}\par\medskip}
+        \multicolumn{3}{@{}p{\linewidth}@{}}{\textbf{Cote et feuillets} #5}
+      \end{tabularx}}}}%
+  \par\noindent\usebox{\MontclairHeadingBox}\par\medskip}
 \newcommand{\MontclairFacsimile}[1]{%
   \par\noindent\includegraphics[width=\linewidth,height=0.67\textheight,keepaspectratio]{#1}\par}
 \newcommand{\MontclairColumns}{%
@@ -42,8 +44,9 @@
     >{\raggedright\arraybackslash}p{32mm}%
     >{\raggedright\arraybackslash}p{55mm}%
     >{\raggedright\arraybackslash}p{61mm}%
-    >{\raggedright\arraybackslash}p{72mm}@{}}%
+    >{\raggedright\arraybackslash}p{\dimexpr\linewidth-165mm-6\tabcolsep\relax}@{}}%
   \MontclairColumns\endfirsthead
+  \multicolumn{5}{@{}l@{}}{\usebox{\MontclairHeadingBox}}\\[\medskipamount]
   \MontclairColumns\endhead
   \hline\endlastfoot
 }{\end{longtable}\endgroup}

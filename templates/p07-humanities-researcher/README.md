@@ -15,7 +15,7 @@
 | Subscription count review | Langley Historical Trust。Judith と Julie が受領明細を再集計し、第2章の表の見出しと式を照合する | [langley-subscription-review.xlsx](langley-subscription-review.xlsx) | A4横。受領明細と見出し照合の2シート。淡い葡萄色の列見出しと繰返し管理欄 |
 | Chapter progress | Langley Historical Trust。Judith と Roger が章単位の進捗、確認残、次の作業を照合する | [langley-chapter-progress.xlsx](langley-chapter-progress.xlsx) | A4横。組織名・管理欄と7列の見出しを各頁に反復。章番号と確認残は右揃え |
 | Grant budget | Langley Historical Trust。Frances Dixon と Judith が見積根拠、申請額、採否と短縮後の対応を照合する | [langley-grant-budget.xlsx](langley-grant-budget.xlsx) | A4横、淡い葡萄色の7列。番号・助成先・列見出しを各頁に反復し、申請額と採択額を右寄せで並べる |
-| Research paper | Langley Historical Trust。Judith が章の論点、仏英対訳、編集者への著者回答、比較研究会の配布稿や引用の相互点検手順を直接PDFに組む | [langley-research-paper.cls](langley-research-paper.cls) | A4縦。セリフ体、番号付きの節、典拠注、自動頁番号。対訳は出典と注を添えた左右2列 |
+| Research paper | Langley Historical Trust。Judith が章の論点、仏英・日英対訳、編集者への著者回答、比較研究会の配布稿や引用の相互点検手順を直接PDFに組む | [langley-research-paper.cls](langley-research-paper.cls) | A4縦。セリフ体、番号付きの節、典拠注、自動頁番号。対訳は出典と注を添えた左右2列 |
 | Person index | Langley Historical Trust。Judith と Stefan が付録の人物同定を整理し、Judith と Susan が貸本台帳の利用者の記入を原欄から引く | [langley-person-index.cls](langley-person-index.cls) | A4縦のテキストPDF。淡い葡萄色の帯、索引語・典拠・同定注の3列。列見出しを各頁に繰り返す |
 
 ## 社外の組織と史料の型
@@ -83,7 +83,7 @@
 - **Peer review report** は `\ReviewHeading{章題}{査読番号}{発行日}{編集者}{査読者表示}`、`\section`、`\ReviewPoint{指摘番号と論点}{査読意見}`。匿名なら査読者欄には `Anonymous reader` と置く。節見出しの直後にその節の最初の `\ReviewPoint` を置く。節見出し・最初の指摘見出し・本文冒頭は同じ頁に組まれる。2件目以降も指摘見出しと本文冒頭は同じ頁に組まれ、長い本文は頁をまたげる。欧文の曲線引用符とアポストロフィは Liberation Sans で組む。改頁の見本では2頁目の Minor points と R06、全頁の社名・守秘表示・頁番号を確認する。
 - **仏英対訳資料** は `\documentclass{langley-research-paper}` を指定し、`\ResearchHeading{題}{発行番号}{日付}{著者}{回覧先など}` に続けて、`\ParallelPassage{請求記号・葉・行}{前後を含む仏文}{対応する英訳}{訂正理由と参照先}` を箇所ごとに使う。各対は左が仏文、右が英訳、下が注。対の途中で改頁しないため、1つの対が1頁に収まる分量にする。長い引用は文の対応が追える切れ目で分け、葉と行の範囲を明示する。書簡の依頼者、宛先、支払いの受け手、会費か寄付か、参加条件に関わるかを前後の文から記す。
 - **Inventaire sommaire** は `\ArchiveHeading{題}{目録番号}{発行日}{作成者}{窓口・範囲など}`。必要に応じて `ArchiveTable` 環境に `行番号 & 請求記号 & 記述 & 葉数 & 閲覧・複写条件 \\` の順で行を加える。数値2列は右寄せ、次の文字列まで4 mmの間隔があり、改頁後は列名が繰り返される。欄外の補足には `\ArchiveNote{補足}`。欠落の所在は記述できるが、所在や欠落だけから葉の中身を推定しない。
-- **Correspondance imprimée** は `\LetterHeading{会名}{発信日}{呼び掛け}`、実文、`\LetterClosing{結語}{発信者または役職}`。通常の活字刷り用。手書き史料が必要な行は imagegen skill に従って紙面の画像を作り、その画像をスキャン原紙として扱う。
+- **Correspondance imprimée** は `\LetterHeading{会名}{発信日}{呼び掛け}`、実文、`\LetterClosing{結語}{発信者または役職}`。仏語・独語とも自動分綴を無効にし、通常は語間で折り返す。原紙の分綴と行末を再現する箇所では、原紙のハイフンと改行を `.tex` に明示する。手書き史料が必要な行は imagegen skill に従って紙面の画像を作り、その画像をスキャン原紙として扱う。
 - 目録・書簡のスキャンは原紙を組んでから `bin/scan --gray --quality 78 <原紙.pdf> <配布用.pdf>` を通す。全頁の文字、余白、傾きと各葉の所在を確認する。
 
 ## 2025年4月29日の比較研究会
@@ -149,9 +149,15 @@
 - 表題紙・欄見本の閲覧用複写は **Extrait du registre de circulation**。後述の `\MontclairHeading` と `\MontclairFacsimile` を使い、複写番号、日付、担当者、請求記号と掲載箇所を渡す。複写の管理欄と、史料そのものの表題・記入欄が同じ紙面で見分けられるようにする。活字の原紙は元の欄順と記入例を組んで載せ、手書きの原紙は imagegen skill に従う。`bin/scan --gray --quality 78` を通し、表紙と見開きの各頁を確認する。
 - Downloads の目録 HTML は Montclair 名義の仏語ページ。黄土色の印と砂色の見出しを使い、請求記号・冊名・閲覧範囲を引けるようにする。仏語の解題 MD には目録の記述と、表紙や欄から判断した記録者側の見方を記す。閲覧写真 JPG は綴じと見開きを撮ったものとして扱い、欄配置 PNG は記入者から見た左右と記入順を示す。2024年8月の問いは、貸し手・預り先・受取人のどこから記録が作られたかと、引渡しを確認するために次に開く史料に絞る。
 
+## 2026年2月後半の第6章規約校読
+
+- Judith の日英訳稿は **Translation draft**（EVD）。Word の成形手順4に従い、題、管理欄、校読範囲、条文と訳の対照、第6章での引用範囲を入れる。阿部 由紀子が返した Word のコメントは対象の語句に付ける。阿部の傍注を残す紙面は、対応する版の条文と折返しが分かるよう原紙を組み、傍注を対象行の余白に置いてスキャンする。
+- 日英の対照 PDF は **Research paper**（PAP）。`\ResearchHeading` の後に `\ParallelPassage[日本語原文][English translation]{出典と条項}{日本語}{英訳}{適用対象と訳の注}` を使う。英語が原文の箇所は左右の見出しを `[日本語訳][English original]` とする。左右の見出しを省略すると仏英対訳の見出しが入る。条項ごとに義務・許可・例外の適用対象を典拠注から追えるようにする。
+- 読合せは **Research discussion**（BRF）。表紙に番号・日付・作成者と読合せ相手を入れ、2段で原文と訳、表で適用対象を照合する。旧訳は訳稿の版と対応が取れる形で保管し、語順を試した手書き訳は JPG、訳語の根拠は Markdown に置く。
 ## 2026年6〜7月の回覧経路と年記の再確認
 
-- Montclair の複写は `\MontclairHeading{題}{複写番号}{日付}{複写担当者}{台帳の請求記号と葉}` で仏語の管理欄を入れる。原紙画像を載せる場合は `\MontclairFacsimile{画像パス}` を使い、葉が変わる位置で改頁し管理欄にその葉を示す。手書きの原紙画像は imagegen skill の手順に従う。活字で組む原紙には `MontclairPrintedLedger` 環境を使い、行番号、原紙の日付、書名、原記載の回覧先、台帳の備考を並べる。次頁にも列見出しが入り、右寄せの行番号と次の文字列の間は5 mm空く。原紙の内容と葉順を確認し、組んだ PDF に `bin/scan --gray --quality 78` を通す。
+- Montclair の複写は `\MontclairHeading{題}{複写番号}{日付}{複写担当者}{台帳の請求記号と葉}` で仏語の管理欄を入れる。型が各欄のラベルを印刷するので、引数には値を渡す。原紙画像を載せる場合は `\MontclairFacsimile{画像パス}` を使い、葉が変わる位置で改頁し管理欄にその葉を示す。手書きの原紙画像は imagegen skill の手順に従う。活字で組む原紙は、葉ごとに改頁して `\MontclairHeading` を置き、その直後の `MontclairPrintedLedger` 環境に行番号、原紙の日付、書名、原記載の回覧先、台帳の備考を並べる。同じ葉の明細は一つの環境にまとめる。自動改頁した継続頁はその葉の管理欄と列見出しを繰り返す。右寄せの行番号と次の文字列の間は5 mm空く。全頁で番号全文・日付・担当者・請求記号と葉、明細の欄間、頁順を確認し、組んだ PDF に `bin/scan --gray --quality 78` を通す。
+
 - 6月25日の照合では台帳9冊の117回覧先記録を扱い、同定不能14記録は原表記と典拠を残す。対応 CSV は1記録1行。台帳の請求記号、葉・行、原表記、照合結果が追える形にする。作業図 PNG は裏付けのある接続と途切れている箇所を示す。CSV・作業図・確認依頼 EML はそれぞれの形式で保存する。
 - 訂正前の Word は Chapter manuscript を開き、対象段落の run に校閲コメントを付ける。7月8日の訂正後の直接 PDF は Research paper を使う。箱14・184葉の LA-042 の年記を1864年から1867年へ訂正した根拠を典拠注へ入れ、書き直した因果説明の2段落を直前・直後の文脈と一緒に載せる。Desktop の作業用ページは確認中の葉と箇所をすぐ引けるようにし、数字の読みと判断根拠は TXT に残す。
 

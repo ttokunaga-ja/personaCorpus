@@ -38,20 +38,20 @@
     \end{tabularx}\par}%
   \vspace{8pt}}
 \newcommand{\SourceNote}[1]{\par{\small\itshape #1\par}}
-\newcommand{\ParallelPassage}[4]{%
+\NewDocumentCommand{\ParallelPassage}{O{Texte français} O{English translation} m m m m}{%
   \par\medskip\noindent
   \begin{minipage}{\linewidth}
-    {\large\bfseries\color{LangleyPlum}#1\par}
+    {\large\bfseries\color{LangleyPlum}#3\par}
     \smallskip
     \begingroup
       \setlength{\tabcolsep}{0pt}%
       \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X%
         @{\hspace{8mm}}>{\raggedright\arraybackslash}X@{}}
-        \textcolor{LangleyPlum}{\bfseries Texte français} &
-        \textcolor{LangleyPlum}{\bfseries English translation} \\[3pt]
-        #2 & #3
+        \textcolor{LangleyPlum}{\bfseries #1} &
+        \textcolor{LangleyPlum}{\bfseries #2} \\[3pt]
+        #4 & #5
       \end{tabularx}\par
     \endgroup
-    \smallskip\SourceNote{#4}%
+    \smallskip\SourceNote{#6}%
   \end{minipage}\par}
 \endinput
