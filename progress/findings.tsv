@@ -9068,3 +9068,7 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-12	p12-support-success-lead	b023	check	1	source	Documents/ナレッジ改訂/0723_案内前の役割確認_印刷用表示.html	missing source values: 723
 2026-12-12	p12-support-success-lead	b023	check	2	source	Documents/ナレッジ改訂/0721_国内当番の案内入口.html	body token overlap 0.546 < 0.8
 2026-12-12	p12-support-success-lead	b023	check	2	source	Documents/ナレッジ改訂/0723_案内前の役割確認_印刷用表示.html	missing source values: 723
+2026-12-12	p16-clinical-researcher	b023	build-review	0	other	Documents/Study-評価物質の低用量観察研究/2026結果/0715_印刷見本の保管と引継ぎ.pdf	1頁「保管する3点」と入力後の再点検手順は原稿どおりだが、指定の3パスがいずれも欠品で、前回指摘した3版の開き分けができない。欠品は OneDrive - かつら川臨床研究/研究会議/0714_結果表の配布見本.pdf、Documents/Study-評価物質の低用量観察研究/2026結果/0708_結果表の空表_改頁修正.xlsx、Documents/Study-評価物質の低用量観察研究/2026結果/0702_結果表の初回刷り.pdf。
+2026-12-12	p16-clinical-researcher	b023	build-review	0	V1	Documents/メール保存/低用量観察/0701_結果表の印刷予行をお願いします.eml	復号した本文が所属署名で終わり、原稿本文で署名に続く「添付：なし」の行が欠けている。MIME添付は原稿の指定どおり0件。
+2026-12-12	p16-clinical-researcher	b023	build-review	0	V1	Documents/事務局運営/0706_小会議室の鍵は受付に戻してください.eml	復号した本文が所属署名で終わり、原稿本文で署名に続く「添付：なし」の行が欠けている。MIME添付は原稿の指定どおり0件。
+2026-12-12	p16-clinical-researcher	b023	build-review	2	other	Documents/Study-評価物質の低用量観察研究/2026結果/0715_印刷見本の保管と引継ぎ.pdf	1頁「保管する3点」と入力後の再点検手順は原稿と一致。指定の保存先に3点とも欠品しており、会議配布用・数値入力前の改頁修正版・比較用の初回刷りを開き分けられない。欠品はOneDrive - かつら川臨床研究/研究会議/0714_結果表の配布見本.pdf、Documents/Study-評価物質の低用量観察研究/2026結果/0708_結果表の空表_改頁修正.xlsx、Documents/Study-評価物質の低用量観察研究/2026結果/0702_結果表の初回刷り.pdf。

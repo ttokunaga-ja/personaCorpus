@@ -60,6 +60,17 @@
 \newcommand{\EastbrookDutyHandover}[4]{%
   \renewcommand{\EastbrookUnit}{Engineering and operations}%
   \EastbrookHeading{Repair duty handover}{#1}{Handover no.}{Record date}{#2}{Duty period}{#3}{Prepared by}{#4}}
+\newcommand{\EastbrookCostGuide}[4]{%
+  \renewcommand{\EastbrookUnit}{Records desk}%
+  \EastbrookHeading{Renewal cost entry guide}{#1}{Guide no.}{Issued}{#2}{Records covered}{#3}{Prepared by}{#4}}
+\newcommand{\EastbrookContractSchedule}[5]{%
+  \renewcommand{\EastbrookUnit}{Engineering and operations}%
+  \EastbrookHeading{Contract price schedule}{#5}{Extract no.}{Schedule date}{#2}{Renewal ref.}{#1}{Material basis}{#4}%
+  \EastbrookField{Work segment}{#3}}
+\newcommand{\EastbrookStoresSlip}[6]{%
+  \renewcommand{\EastbrookUnit}{Stores}%
+  \EastbrookHeading{#1}{#2}{Slip no.}{Record date}{#3}{Renewal ref.}{#4}{Work segment}{#5}%
+  \EastbrookField{Recorded by}{#6}}
 
 \newcommand{\EastbrookTableStyle}{%
   \renewcommand{\arraystretch}{1.26}%
@@ -94,4 +105,23 @@
     >{\raggedright\arraybackslash}p{3.14in}@{}}
   \hline\rowcolor{EastbrookPale}\EastbrookColumn{No.}&\EastbrookColumn{Repair ticket}&
   \EastbrookColumn{Intake reference}&\EastbrookColumn{Status / next action}\\\hline\endhead
+}{\hline\end{longtable}}
+\newenvironment{EastbrookPriceItems}{%
+  \EastbrookTableStyle
+  \begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.04in}%
+    >{\raggedleft\arraybackslash}p{.68in}@{\hspace{.14in}}%
+    >{\raggedright\arraybackslash}p{.51in}%
+    >{\raggedleft\arraybackslash}p{1.02in}@{\hspace{.18in}}%
+    >{\raggedright\arraybackslash}p{1.66in}@{}}
+  \hline\rowcolor{EastbrookPale}\EastbrookColumn{Pay item}&\EastbrookColumn{Qty.}&
+  \EastbrookColumn{Unit}&\EastbrookColumn{Amount (USD)}&\EastbrookColumn{Basis / note}\\\hline\endhead
+}{\hline\end{longtable}}
+\newenvironment{EastbrookStoresItems}{%
+  \EastbrookTableStyle
+  \begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.42in}%
+    >{\raggedleft\arraybackslash}p{.71in}@{\hspace{.18in}}%
+    >{\raggedright\arraybackslash}p{.75in}%
+    >{\raggedright\arraybackslash}p{2.16in}@{}}
+  \hline\rowcolor{EastbrookPale}\EastbrookColumn{Stock item}&\EastbrookColumn{Qty.}&
+  \EastbrookColumn{Unit}&\EastbrookColumn{Transaction note}\\\hline\endhead
 }{\hline\end{longtable}}

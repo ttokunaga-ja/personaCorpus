@@ -23,6 +23,9 @@ Allegheny Civic News Cooperative の調査報道デスク、Mapleton Falls Borou
 | Water main work summary | Eastbrook Water District、Engineering and operations が作る区間単位の紙の工事概要。Russell が写しを交付する | `eastbrook-water-records.cls` | Letter 縦。地区の共通書式。区間と原記録の管理欄、工事項目・範囲・数量・単位の明細、原記録番号とページを下端に置く |
 | Leak intake procedures | Eastbrook Water District、Russell Thompson が受付抄録の記入単位と照合欄を説明する電子 PDF | `eastbrook-water-records.cls` | Letter 縦。曲管のマークと Records desk、淡い水色の管理欄、青緑の小見出し |
 | Repair duty handover | Eastbrook Water District、Engineering and operations の修理当番が再訪と引継事項を記録する紙票。Leslie は紙面をスキャンして保存する | `eastbrook-water-records.cls` | Letter 縦。曲管のマークと青緑の上下罫。当番枠の管理欄、修理票・受付参照・引継事項の繰返し見出し |
+| Renewal cost entry guide | Eastbrook Water District、Russell Thompson が契約費内訳の欄と支給区分を説明する電子 PDF | `eastbrook-water-records.cls` | Letter 縦。Records desk の管理欄、青緑の節見出し |
+| Contract price schedule | Eastbrook Water District、Engineering and operations が作成した区間別の契約内訳の電子抜粋 | `eastbrook-water-records.cls` | Letter 縦。抜粋番号、電子抜粋日、更新番号、材料区分、区間を上段に置く。金額は右揃えで、下端に抜粋番号とページ番号を置く |
+| Stores issue and return slips | Eastbrook Water District、Stores の払出・返納の紙控え | `eastbrook-water-records.cls` | Letter 縦。票番号、原票日、更新番号、区間と数量欄。取引の種類ごとに綴りをスキャンする |
 | Staff travel claim | Allegheny Civic News Cooperative、Leslie から Wayne への旅費申請と Wayne の返却 | `acn-staff-claim.docx` | Letter 縦。社内マストヘッド、申請番号と版、走行・駐車・申請額の三節 |
 | Reporting mileage and expenses | 同組織、Leslie が Wayne に出す日別の走行・実費の検算 | `acn-staff-mileage.xlsx` | Letter 横。Summary に旅程と金額の9列、上段に番号・作成者・日付・換算率 |
 | Staff travel records | 同組織、Wayne の提出案内と精算明細、Leslie の旅程変更票 | `acn-staff-travel.cls` | Letter 縦。社内マストヘッド、Staff and grants のフッタ、用途ラベル、内訳を組める横罫の表 |
@@ -194,6 +197,14 @@ TZ=America/New_York pdfinfo "$pdf"
 - 受付要領は `\EastbrookIntakeGuide{要領番号}{発行日}{適用する窓口・記録}{作成者}` で組む。地区が発行するときの番号は `EWD-INT-YYYYMMDD-連番3桁`（同日内の通番）。`\EastbrookSection` で `Logging a report`（一報ごとの受付番号と受付日時・地区）、`Linking a repair ticket`（原票で照合できるときの修理票番号、再訪の記録、不明欄の扱い）、`Scope of the extract`（抄録の範囲と除く個人識別欄）の各節に本文を入れる。電子 PDF として組版し、Russell の氏名と計画の発行日時でスタンプする。
 - 当番引継票は `\EastbrookDutyHandover{引継票番号}{原票の日付}{当番の時間帯}{原記録の作成者}` で組む。新規の原票番号には `EWD-OPS-YYYYMMDD-連番3桁`（同日内の通番）を使う。修理票番号は引継票番号と別に原票の表記で転記する。`\EastbrookSection{Open work and revisits}` の下で `EastbrookHandoverItems` に `通番 & 修理票番号 & 受付番号 & 状況・引継事項 \\` の順で実明細を組む。再訪の行には確かめた元の修理票番号を置く。請けた通報の対応先が未確認なら修理票欄は空欄にし、状況欄に記録する。`\EastbrookSection{Shift notes}` には次の当番が確認する事項を置く。通番の右に 0.18 in を空け、各ページに列見出しを繰り返す。引継票に漏水や修理の合計を作らない。紙票として組版した PDF を `bin/scan "$pdf" "$scan"` に通し、原記録の作成者と計画上の保存日時でスタンプする。
 - 両帳票とも、管理欄は印刷済みのラベルを含めず値だけを渡し、既存番号があれば全文を使う。日付は英語の月・日・年で組む。`bin/render` で短い文書と複数ページの文書を確認し、番号全文・隣接欄・各節の本文と引継票の行が読めるようにする。スキャン後は `pdfinfo` で面数、`pdftotext` でテキスト層が空であることを確認する。
+
+### Eastbrook の工事費内訳と倉庫票
+
+- 工事費の記入要領は `\EastbrookCostGuide{要領番号}{発行日}{対象記録}{作成者}` を使う。本文を `\EastbrookSection` で Contract amount、Material basis、Stores records に分ける。番号は `EWD-CST-YYYYMMDD-連番3桁`。
+- 契約内訳は区間ごとに `\clearpage` で紙面を替え、`\EastbrookContractSchedule{更新番号}{電子抜粋日}{区間}{材料区分}{抜粋番号}` を置く。第2引数の `Schedule date` は電子抜粋日（今回の両内訳では `March 4, 2026`）。台帳登録日・承認日・支払日はそれぞれ別の日付として扱う。材料区分は原表の `District-furnished` または `Contractor-furnished`。第5引数は抜粋文書自身の番号 `EWD-CST-YYYYMMDD-連番3桁` の全文（地区支給は `EWD-CST-20260304-002`、請負側調達は `EWD-CST-20260304-003`）。同じ文書の各区間に同じ抜粋番号を渡す。型は抜粋番号を `Extract no.` 欄と各ページのフッタに印字し、第1引数の更新番号を `Renewal ref.` 欄に印字する。各引数には値だけを渡す。
+- `EastbrookPriceItems` の列は支払項目・数量・単位・契約内訳金額（USD）・区分注記。列見出しは継続ページにも入る。地区が払出した品目の契約内訳金額は空欄にし、請負額の合計は契約に含む項目について表示する。電子 PDF として組版し、作成部署名と計画の保存日時でスタンプする。
+- 倉庫票は `\EastbrookStoresSlip{帳票名}{票番号}{原票日}{更新番号}{区間}{記録部署}` と `EastbrookStoresItems` を使う。列は品目・数量・単位・取引の記載。控えの原票番号と順序を保ち、返納ゼロの締め控えは数量ゼロの根拠を明記する。紙は取引の種類ごとに一つの画像PDFへまとめ、原稿にある紙面の綴じ跡や印影を残す。原票の作成日と控えの保存時刻は区別する。
+- Miguel の材料区分表は `acn-source-check.xlsx` の Tax basis を別名保存し、`Material basis` に改名して Sources と Holds を除く。1〜6行の書式、C3 の LOG 番号、F3 の作成者、C4 の日付、横向きの印刷設定を継承する。A〜H 列は No.、Renewal ref.、Schedule / page、Material basis、Contract USD、Main ft、District allocation USD、Evidence / hold。E・G は `Desk USD`、A・F は `Desk Number`。D の地区支給は淡い黄 `#FFF0CC`、請負側調達は淡い青 `#DEEAF4` とし、色と同時に区分名を表示する。配賦額の裏付けがないセルは空欄とし、列Hで理由を読めるようにする。合算金額や順位は付けない。
 
 ## 記入見本の確認
 

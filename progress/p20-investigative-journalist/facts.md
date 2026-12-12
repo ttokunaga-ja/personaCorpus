@@ -376,3 +376,24 @@
 - 件名 “Two fixed details for the library page” は①02-13 10:46 EST Leslie → Francesca（固定部の JPG 2枚と v0.1 DOCX）、②02-17 10:19 Francesca → Leslie（Re:、①を引用、赤字 v0.2 DOCX のみ添付）。
 - 件名 “Library floor notes for Thursday” は02-18 11:34 EST Leslie → Richard Espinoza、Cc Francesca・Veronica Huang。開室前・開室中の図 PNG 2点を添付し、v0.3 の校正用PDFは会議で紙を渡す。
 - 02-19 14:00–14:25 EST、Leslie・Richard・Francesca・Veronica の机上読みで固定部2枚を常設説明候補、図2点を観察時刻付き資料にする。Richard は掲載判断を留保し、Leslie と Keith Sandoval は決定・据付・検収を示す記録の所在を次に追う。
+
+## Eastbrook の更新契約内訳と倉庫の払出・返納
+
+- Leslie の2026年3月2日付追加照会 ACN-INV-20260302-REQ-001 は、初回請求 ACN-INV-20250211-REQ-001 の2024年更新台帳12件（EWR-2401〜2412）を対象とする。今回の電子交付は3月4日、紙の受領は Leslie と Russell が3月5日14:00 ESTに地区窓口で行った。
+- 3月4日付 EWD-RLS-20260304-001 の交付目録には、Russell の記入要領 EWD-CST-20260304-001、地区支給内訳 EWD-CST-20260304-002（4頁）と請負側調達内訳 EWD-CST-20260304-003（8頁）、払出4面、返納3面と締め控え1面が載る。契約内訳の頁に示す Schedule date は電子抜粋の2026年3月4日で、台帳登録日、承認日、支払日とは別。
+- 地区支給の内訳は p.1 EWR-2403 Dock Lane 280 ft／USD 50,400、p.2 EWR-2407 Millbank Road 225 ft／USD 45,000、p.3 EWR-2408 Oak Terrace 350 ft／USD 66,500、p.4 EWR-2412 Canal Street 450 ft／USD 85,500。金額は請負額で、地区支給の管材行の金額は空欄。
+- 請負側調達の内訳は p.1〜8 の順に EWR-2401、2402、2404、2405、2406、2409、2410、2411。Main ft／請負USD は同順に 300／72,000、330／69,300、265／60,950、340／69,700、350／73,500、384／80,640、465／102,300、260／56,160。8件とも管材を有額の請負項目に含む。
+- 払出の綴りは地区支給の内訳と同じ頁順。WI-4193（2024-09-30）、WI-4067（2024-05-15）、WI-4081（2024-06-04）、WI-4254（2024-12-04）の順に18 ft の直管を17・14・22・26本、継手を3・2・4・5個払出。
+- 返納綴りの p.1〜3 は同順で WR-4193（2024-10-09）、WR-4067（2024-05-21）、WR-4081（2024-06-10）。全長直管を1・1・2本受戻し、Oak Terrace では継手も1個受戻し。p.4 は Canal Street の WC-4254（2024-12-11）、直管・継手とも返納なしの締め控え。
+- 直管の返納差引は Dock Lane／Millbank Road／Oak Terrace／Canal Street の順に16・13・20・26本。Dock Lane の288 ft は16本×18 ft の倉庫数量で、工事概要と内訳の Main 280 ft は別の値。支給品の区間配賦額は受領資料からは出せない。
+- 件名 “Eastbrook renewal cost schedules” は①2026-03-02 09:48 EST Leslie → Russell（追加照会PDFを添付）、② “Re: Eastbrook renewal cost schedules” 03-04 09:46 EST Russell → Leslie（①を引用、記入要領・内訳PDF2点・交付目録を実添付）。
+- 件名 “Value fields on the Eastbrook slips” は①03-10 16:22 EDT Leslie → Russell、② “Re: Value fields on the Eastbrook slips” 03-12 09:16 EDT Russell → Leslie（①を引用）。両便とも添付なし。Russell は今回渡した資料に更新番号別の金額配賦欄も配賦表もないと回答。
+
+## Eastbrook の倉庫写真と単価順位の撤回
+
+- 2026年3月9日の試算は契約額÷Main ft。最初の4行の値は Dock Lane 180、Oak Terrace と Canal Street が同率190、Millbank Road 200 USD/ft。3月10日14:00〜14:35 EDTの Leslie・Miguel の机上照合で、管材を含む請負額と含まない請負額の順位を記事から外す方針とした。
+- 3月11日13:30 EDTに Leslie と Russell が倉庫入口横の見学場所で保管中の8 IN・DI・18 FTの表示と未使用のボルト付き継手を確認した。Leslie の写真は表示13:37、継手13:42、反射の強い手元控え13:44。いずれも特定区間の使用品とは照合していない。
+- 記事稿 ACN-INV-20260309-DRF-001 は3月9日 Leslie の v0.1、3月13日 Veronica 赤字 v0.2、3月16日 Leslie の v0.3。削る旧稿の文は “Four sections came in at the lowest cost per foot.” と直後の順位。改稿では契約額と確認済み倉庫数量を別の根拠で示す。
+- Miguel の材料区分表は ACN-INV-20260312-LOG-001 v1.0。Leslie の3月16日メモと同版PDFは ACN-INV-20260316-MEM-001 v1.0、本文に3行の根拠対照表を置き、12件の色分け表は別添 XLSX とする。
+- 机上回覧の順は①件名 “Eastbrook cost basis for the desk”、03-16 15:03 EDT Leslie → Richard、Cc Miguel・Veronica（机上メモPDFと材料区分XLSXを実添付）、②件名 “Desk decision on Eastbrook renewal costs”、03-17 10:18 EDT Richard → Leslie、Cc Miguel・Veronica（新規便、添付なし）。
+- 3月17日の Richard の判断は、4件の地区支給と確認できた数量を机上稿に残し、順位と掲載は留保。区間別の金額計上を確認する記録の所在を追い、金額の推計は行わない。
