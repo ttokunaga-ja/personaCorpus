@@ -471,3 +471,27 @@
 - 6月29日14:00〜14:40 PDT、Vanessa、Michael Serrano、Brandon、Emily が研究会。誤着に気付いた記録を起点、正しい担当役の受領印を終点にし、到着を別欄、転送を中間点、依頼者への訂正と最終処理を区間外とした。
 - 研究会資料は MDR-CA-20260629-LM-01-R01、議事録は MDR-CA-20260629-LR-01-R01。Michael は模擬24件全体の復旧時間としての報告を見送り、Brandon に実窓口での受領記録と負担の検討、Emily に回覧の未観測表示の確認を頼んだ。用途採用・設定変更の決定は行っていない。
 - 独立した回覧 “June handoff rehearsal findings” は6月30日11:26 PDT、Vanessa → Michael・Brandon、Cc Emily。Handoff rehearsal findings.pdf と Handoff intervals by window.tsv を添付する。
+
+## 8月のR184日程変更の対照読解
+
+- 2026年8月5日、Fatima と Vanessa は7月16日14:20 PDTの固定比較から、参照 Reschedule の100通を採点IDで両 Top-1 予測と一対一で突合した。本文1通を単位とし、固定参照・予測・採点は更新しない。
+- R173のみ見落とし5／R184のみ見落とし16／双方見落とし4／双方正答75。R173 は9/100、R184 は20/100が見落とし。正誤が動いたのは21通（新たに16通、解消5通）で、FNの純増は11通。双方見落とし内の予測先の違いは正誤の移動に含めない。
+- 8月11日、見落としを含む25通に加え、双方正答75通から、予約対象・日時表現の役割・言い回しが近い12通を選んだ。対を付けた見落としは R184のみ6／R173のみ3／双方3。残る13通の見落としも読み、双方正答の未読63通は読解表に入れない。
+- 各ファイルの読解IDは突合後に振った RD-01〜RD-100。R173のみ見落としは RD-08・32・43・67・95、双方見落としは RD-04・38・81・93。
+- R184のみ見落としは RD-02・11・14・19・23・27・30・35・49・51・58・63・69・76・86・98。上の3群にないIDは双方正答で、両予測とも Reschedule。
+- R173のみ見落としでは RD-43 が Cancel request、RD-95 が Job status、残り3通が Schedule check。R184 の予測は5通とも Reschedule。
+- R184のみ見落としでは RD-14・35・76・98 が Cancel request、RD-51・86 が Job status、残り10通が Schedule check。R173 の予測は16通とも Reschedule。
+- 双方見落としの予測は R173／R184 順で、RD-04 が Schedule check／Schedule check、RD-38 が Job status／Job status、RD-81 が Cancel request／Schedule check、RD-93 が Schedule check／Cancel request。
+- 12組の読解ID（焦点→双方正答）は、R184のみが RD-11→17、27→46、35→59、51→73、58→64、76→89、R173のみが RD-08→21、32→54、43→61、双方が RD-04→05、38→65、81→71。各略記の右側も RD- を付ける。
+- RD-27 “The lift inspection is booked for Tuesday. Could we make that Thursday instead?”／RD-46 “Could you move the lift inspection from Tuesday to Thursday?”。どちらも点検の希望枠が木曜で、前者は “that” と “instead”、後者は “move” が置換を支える。
+- RD-58 “Could you give me the next open slot instead of my current booking?”／RD-64 “Could you move my current booking to the next open slot?”。曜日名も具体的な元・希望日時もなく、現在の予約を次の空きへ置換する依頼。
+- RD-81 “Please cancel the old slot and put the same visit down for Friday.”／RD-71 “Please move the booked visit to Friday and release the old slot.”。金曜に同じ来訪を移す要求で、旧枠の取消しはその手順。
+- RD-32 “The meter visit is set for Wednesday. Please switch it to Monday.”／RD-54 “Please move our Wednesday meter visit to Monday.”。希望枠を月曜へ置き換える対で、曜日名を含む変更を R184 が拾った例。
+- 2026年8月13日14:00 PDT、小会議室Bで Vanessa・Fatima・Emily が読解。8月19日に Vanessa が曜日語だけで純増を説明する旧仮説を撤回した。参照は7月改訂の判定基準 MDR-STI-20240513-GD-01-R02。選んだ対照は診断用で、特徴の因果や母集団での頻度は推定しない。
+- 仮説の撤回メモは MDR-STI-20260819-RM-01-R01（Issued August 19, 2026）。Emily のコメント付き控えは文面・番号・発行日を保持し、別の改訂版番号を発行しない。
+- 回覧用の例集は MDR-STI-20260818-RM-01-R01（Issued August 18, 2026）。別添の4行集計とともに Mercer 内部だけで扱い、7月に認められた口頭発表の資料・範囲は更新しない。
+- “July Reschedule reading pull” は8月3日09:26 PDT、Vanessa → Fatima の依頼。8月5日午前までの突合を頼む。独立メールで添付なし。
+- “Aug 13 - Room change” は8月13日09:03 PDT、Imran → Vanessa・Fatima・Emily。14:00枠を維持して小会議室Bへ変更。独立メールで添付なし。
+- 1通目 “Reschedule readings for lab review” は8月18日14:22 PDT、Vanessa → Emily・Fatima・Michael。“R184 Reschedule paired readings.pdf” と “Reschedule prediction overlap.csv” を添付。
+- 2通目 “Re: Reschedule readings for lab review” は8月19日09:41 PDT、Emily → Vanessa、Cc Fatima・Michael。1通目の本文を引用し、新規添付なし。Emily は emily@mercer-document.example、Imran は imran@mercer-document.example。
+- 8月20日15:00 PDT、Vanessa・Michael・Fatima・Emily の内部研究会で撤回を確認。Vanessa と Emily が固定評価外で曜日と対象をそろえた置換依頼／空き照会の対を設計し、Fatima が予測を見る前に両文を確認する。8月26日回覧は設計までで、新作例の採点は次回。
