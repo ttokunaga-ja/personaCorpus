@@ -531,3 +531,20 @@
 - “Faregate counts for Friday”: July 15 at 10:06 BST, Daniel → Matthew, standalone request. “Thursday duty board in the small room”: July 20 at 09:12 BST, Andrew → Daniel, standalone room note.
 - “Faregate comparison at the cutback” thread, July 17 BST: (1) 13:00 Matthew → Daniel with faregate_incident_windows.csv and faregate_cutback_minutes.csv; (2) 14:16 Daniel → Matthew, “Re: Faregate comparison at the cutback”, quotes (1) and withdraws the draft.
 - “Faregate follow-up papers”: July 24 at 14:24 BST, Daniel → Anjali and Matthew, standalone closeout with Faregate investigation addendum.pdf and Faregate cutback sensitivity.xlsx attached.
+
+## RJS archive trial booking and matched-load plan, 24 September 2024
+
+- Daniel joins the 10:00 BST call. Patrick Sutcliffe and Sanjay Mehta confirm the isolated windows for 1 October at 15 minutes and 3 October at 10 minutes, both 09:00–11:00 UTC; at 08:50 UTC both check isolation and an empty archive queue.
+- Both windows are planned at 120 issued requests/min, 90 read enquiries and 30 write requests. Count actual requests issued by the load source in half-open UTC intervals; do the coverage comparison at the common end reference, 11:00 UTC.
+- “RJS archive witness booking”, standalone, 24 September 11:11 BST, Patrick → Sanjay, Cc Daniel, attaches RJS archive witness booking.pdf (RJS-WS-20240924-001, issued 24 September).
+
+## October ticket archive trial coverage and intake readback, 1–4 October 2024
+
+- 1 October: A-4621 starts 10:45, finishes 10:52 and is restorable through 10:43 UTC. 3 October: A-4657 starts 10:50, finishes 10:56 and is restorable through 10:48 UTC.
+- Both sets are eligible at 11:00 UTC; the separate coverage ages are 17 and 12 minutes. The trial target is 15 minutes inclusive, so 17 is over and 12 is within. Age uses the coverage marker; write completion determines eligibility.
+- Actual intake: 1 October 120/min throughout; 3 October 120/min up to 10:40 UTC, then 80/min to 11:00. In each ten-minute interval the plan is 1,200; normal actuals are 900 reads + 300 writes, each of the two reduced intervals 600 + 200. Day totals are 14,400 and 13,600, with the second 800 below plan.
+- First-read thread, BST, 3 October: (1) “October archive point first read”, 12:24, Sanjay → Anjali, Cc Daniel, no attachment; (2) “Re: October archive point first read”, 13:51, Daniel → Sanjay and Anjali, quotes (1) and attaches Archive intake variance.csv.
+- BRT-RP-20241003-001 identifies Daniel’s 3 October workbook; Patrick issues the witness observations as RJS-WS-20241004-001 on 4 October.
+- 4 October 10:00 UTC review: Anjali Shah, Daniel Jennings, Sanjay Mehta, Patrick Sutcliffe and Claire Hutchinson. Anjali retains both observations and defers the interval decision because delivered loads differed; the cause of the five-minute coverage difference is undetermined.
+- For the next trial, Patrick and Sanjay read actual intake back by ten-minute UTC interval before comparing recovery points. A mismatch or missing interval holds the comparison; the next date is open. Claire keeps the existing operator wording and no live interval or recovery term changes are authorised.
+- “October archive review for Operations”, standalone, 4 October 12:43 BST, Daniel → Anjali, Claire and Sanjay, attaches October archive review record.pdf (BRT-MT-20241004-001, issued 4 October) and Archive set and coverage checks.xlsx.

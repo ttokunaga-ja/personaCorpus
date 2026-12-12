@@ -1,0 +1,63 @@
+From: Daniel Jennings <daniel@brt-booking.example>
+To: Sanjay Mehta <sanjay@brt-booking.example>,
+ Anjali Shah <anjali@brt-booking.example>
+Date: Thu, 03 Oct 2024 13:51:00 +0100
+Subject: Re: October archive point first read
+Message-ID: <4bd2be4b-f96e-4e8d-b352-f4376c41c125@brt-booking.example>
+In-Reply-To: <9f5d7481-4576-4b85-92c2-921605bb67de@brt-booking.example>
+References: <9f5d7481-4576-4b85-92c2-921605bb67de@brt-booking.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============6118598755598276273=="
+
+--===============6118598755598276273==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Sanjay and Anjali,
+
+I've checked the issued-request export against the planned intake. On 3 Octob=
+er the two windows from 10:40 to 11:00 UTC each contain 800 requests, or 80 p=
+er minute, against the planned 1,200 per window. The preceding 10:30 window h=
+as 1,200. I've attached the three-window extract.
+
+We should keep the 12-minute observation: it is the age of the point Sanjay r=
+eported at 11:00 and is within the 15-minute target for that run. But we cann=
+ot treat the two runs as having the same actual load, so I suggest we revisit=
+ the interval decision at tomorrow's meeting. The five-minute difference betw=
+een the observations does not establish its cause.
+
+Thanks,
+Daniel
+
+On 3 October 2024 at 12:24 BST, Sanjay Mehta wrote:
+> Hi Anjali,
+>
+> Patrick's readback for today's 10-minute interval reaches 10:48 UTC. A-4657=
+ had completed by the 11:00 UTC reference, so the observed point is 12 minute=
+s old and within the 15-minute trial target on this run.
+>
+> For the 15-minute interval on 1 October, the eligible set covered through 1=
+0:43 UTC: 17 minutes old at the same 11:00 reference, two minutes over target.
+>
+> The intake-side export is still to be checked. I'll send the figures for th=
+e actual issued requests when available.
+>
+> Thanks,
+> Sanjay
+
+--===============6118598755598276273==
+Content-Type: text/csv
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Archive intake variance.csv"
+MIME-Version: 1.0
+
+d2luZG93X3N0YXJ0X3V0Yyx3aW5kb3dfZW5kX3V0YyxwbGFubmVkX3JlcXVlc3RzLGFjdHVhbF9y
+ZXF1ZXN0cyxhY3R1YWxfbWludXNfcGxhbm5lZCx3aW5kb3dfbm90ZQoyMDI0LTEwLTAzVDEwOjMw
+OjAwWiwyMDI0LTEwLTAzVDEwOjQwOjAwWiwxMjAwLDEyMDAsPUQyLUMyLDEwLW1pbnV0ZSB3aW5k
+b3c7IHN0YXJ0IGluY2x1c2l2ZSBhbmQgZW5kIGV4Y2x1c2l2ZQoyMDI0LTEwLTAzVDEwOjQwOjAw
+WiwyMDI0LTEwLTAzVDEwOjUwOjAwWiwxMjAwLDgwMCw9RDMtQzMsMTAtbWludXRlIHdpbmRvdzsg
+c3RhcnQgaW5jbHVzaXZlIGFuZCBlbmQgZXhjbHVzaXZlCjIwMjQtMTAtMDNUMTA6NTA6MDBaLDIw
+MjQtMTAtMDNUMTE6MDA6MDBaLDEyMDAsODAwLD1ENC1DNCwxMC1taW51dGUgd2luZG93OyBzdGFy
+dCBpbmNsdXNpdmUgYW5kIGVuZCBleGNsdXNpdmUK
+
+--===============6118598755598276273==--

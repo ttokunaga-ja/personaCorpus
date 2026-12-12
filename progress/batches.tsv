@@ -373,7 +373,7 @@ p12-support-success-lead	b020	2026-12-10	33	7	4	0	0	accepted	19568.14
 p10-management-consultant	b017	2026-12-10	35	5	8	0	0	accepted	37669.01
 p17-construction-project-manager	b017	2026-12-10	34	6	8	1	0	accepted	24324.10
 p02-site-reliability-engineer	b022	2026-12-10	30	3	2	5	2	accepted	6016.85
-p18-manufacturing-quality-engineer	b019	2026-12-10	33	5	6	0	0	failed	32482.77
+p18-manufacturing-quality-engineer	b019	2026-12-10	33	5	6	2	0	done	40319.75
 p15-recruiter-people-ops	b020	2026-12-10	32	1	11	0	0	accepted	10943.53
 p07-humanities-researcher	b016	2026-12-10	29	1	5	0	0	accepted	37950.04
 p11-account-executive	b023	2026-12-10	30	18	2	1	0	accepted	14597.81
@@ -392,7 +392,7 @@ p15-recruiter-people-ops	b021	2026-12-10	29	2	10	0	0	accepted	10555.79
 p20-investigative-journalist	b018	2026-12-10	32	2	6	2	0	done	20656.74
 p02-site-reliability-engineer	b025	2026-12-10	28	4	1	1	0	accepted	6324.89
 p04-ml-research-engineer	b019	2026-12-10	28	8	5	1	1	accepted	10514.05
-p09-ux-researcher	b020	2026-12-10	32	2	7	3	0	done	17625.66
+p09-ux-researcher	b020	2026-12-10	32	2	7	3	0	done	22563.36
 p17-construction-project-manager	b018	2026-12-10	34	7	11	0	0	accepted	12699.09
 p19-educator-instructional-designer	b018	2026-12-10	33	3	6	0	0	accepted	20296.76
 p02-site-reliability-engineer	b026	2026-12-10	26	1	4	0	0	accepted	5285.23
@@ -400,10 +400,10 @@ p11-account-executive	b024	2026-12-10	28	3	5	1	0	done	10298.99
 p04-ml-research-engineer	b020	2026-12-10	27	2	1	0	0	accepted	4537.38
 p10-management-consultant	b018	2026-12-10	34	6	0	0	0	failed	2899.98
 p08-product-manager	b020	2026-12-10	28	6	5	0	0	accepted	8559.20
-p01-software-engineer	b022	2026-12-10	27	4	9	5	0	done	10137.69
+p01-software-engineer	b022	2026-12-10	27	4	9	1	0	done	12758.14
 p13-corporate-privacy-counsel	b022	2026-12-10	27	4	1	2	0	done	9615.38
-p15-recruiter-people-ops	b022	2026-12-10	34	9	8	12	0	done	9873.07
+p15-recruiter-people-ops	b022	2026-12-10	34	9	8	10	0	done	15272.97
 p17-construction-project-manager	b019	2026-12-10	36	0	0	0	0	failed	1559.65
-p02-site-reliability-engineer	b027	2026-12-10	30	3	0	0	0	failed	2040.95
+p02-site-reliability-engineer	b027	2026-12-10	30	3	2	0	0	accepted	9861.86
 p12-support-success-lead	b022	2026-12-10	29	0	6	0	0	accepted	7479.50
-p03-security-grc-analyst	b020	2026-12-10	34	9	4	5	0	done	12157.09
+p03-security-grc-analyst	b020	2026-12-10	34	9	4	5	0	done	12996.97
