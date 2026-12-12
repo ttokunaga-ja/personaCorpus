@@ -517,3 +517,24 @@
 - 別スレッドの1通目 “Endpoint check on noon timings” は9月10日14:06 PDT、Vanessa → Emily、Cc Brandon。Noon timings - working draft.docx を添付。
 - 同スレッド2通目 “Re: Endpoint check on noon timings” は9月11日09:58 PDT、Emily → Vanessa、Cc Brandon。1通目を引用して返信ヘッダをつなぎ、Noon timings - Emily comments.docx を添付。
 - “September inspection replay findings” は9月25日10:02 PDT、Vanessa → Michael・Brandon・Emily・Fatima。Sep 24 - Peak replay discussion.pdf と Arrivals and finishes by window.csv を添付。
+
+## 9月の曜日をそろえた日程変更と空き照会
+
+- 2026年9月24〜25日、Vanessa と Emily が固定評価の外で36対を作った。各対で既存予約の文脈・予約対象・希望曜日をそろえ、依頼を既存枠の置換（Reschedule）または空きだけの質問（Schedule check）にする。8月26日の設計 MDR-STI-20260826-RP-01-R01 と短文受付の7月改訂基準を参照。
+- 変更側の表現で WP-01〜12 は Move verb（移動を明示する動詞）、WP-13〜24 は Replacement phrase（instead などの置換句）、WP-25〜36 は Slot instruction（既存予約を特定して希望枠への割付を指示）。A/B 列は奇数対が変更／照会、偶数対が照会／変更。Fatima へ渡す本文と導入スライドには割付・群・予測を出さない。
+- 9月24日発行の草案と9月25日の Emily のコメント付き控えは同じ MDR-STI-20260924-RM-01-R01。翌朝のコメント後に発行した設計書は別文書の MDR-STI-20260925-RP-01-R01。
+- 9月28日11:20 PDTに Fatima が予測を開く前に両文の読みと根拠句を確定。照会文が既存枠の変更とも読める WP-02・11・14・23・26・35 を対ごと除外。各群とも候補12・除外2・採用10。除外文は読解時の表記で保管し、今回の照合用に直さない。
+- 除外理由は WP-02 が “switch if there’s room” の条件付き変更、WP-11 が “instead” による既存枠の置換、WP-14 が “Would Friday work for that visit?” による変更の打診、WP-23 が “put me down if it’s free” の条件付き割付、WP-26 が “hold that slot for us” の枠確保、WP-35 が “what openings can you move us into?” の移動の依頼。
+- 共有する例の本文（変更／照会）。WP-05 “Our meter visit is booked. Please move it to Thursday.”／“Our meter visit is booked. Is there any availability for it on Thursday?”。WP-14 “Our lift inspection is booked. We’d like Friday instead.”／“Our lift inspection is booked. Would Friday work for that visit?”。
+- 共有する例の本文（変更／照会）。WP-17 “The gauge check is already booked. Could we have Monday instead?”／“The gauge check is already booked. Is there an opening for it on Monday?”。WP-21 “We have a valve inspection on the calendar. Tuesday in place of our current slot, please.”／“We have a valve inspection on the calendar. Are any Tuesday slots open for it?”。
+- 共有する例の本文（変更／照会）。WP-28 “We have a pump inspection booked. Please put that visit down for Friday.”／“We have a pump inspection booked. Could you tell me whether there is an opening for it on Friday?”。
+- “Weekday pairs for Monday reading” は9月25日15:26 PDT、Vanessa → Fatima の独立メール。9月28日11:20までの読解を依頼し、Sep 28 - Pair reading exercise.pptx と Weekday wording pairs.xlsx を添付。
+
+## 曜日対の固定予測と9月30日の研究会
+
+- 9月28日午後、Joshua が WP キーを採点IDや案件キーと混ぜずに採用30対60本文を引き渡し、Emily が7月16日固定の R184 に本文だけを通す。A を全行の変更側に置いた誤表示は WP-28 で気付き、WP＋A/B で突合し直してから集計。7月の結果と8月の読解記録には足さない。
+- 結果は「両文正答／同一ラベル／逆転／その他の片側誤り／その他」の順に排他的に決める。Move verb は8／1／1／0／0、Replacement phrase は6／3／1／0／0、Slot instruction は5／3／1／1／0。全体19／7／3／1／0、母数は採用30対。
+- 同一 Schedule check は WP-04・16・17・27、同一 Reschedule は WP-21・31・36。逆転（変更→Schedule check、照会→Reschedule）は WP-09・19・28。その他の片側誤りは WP-33（変更→Reschedule、照会→Job status）。除外6対とこれらの11対以外は両文正答。
+- 9月30日14:00〜14:45 PDT、Vanessa・Michael・Fatima・Emily が研究会で WP-17・21 の同一ラベルと WP-28 の逆転を別に読む。次は Vanessa が希望日の記載、Emily が変更を求める動詞を単独で変える案を出し、Fatima が予測前に読む。実施日は未定。
+- 同日の議事録 Word と PDF は MDR-STI-20260930-LR-01-R01（Issued September 30, 2026）。19/30は採用した作例対の所見で、受付全体への推定・固定評価のF1・対外発表資料には使わない。
+- “Weekday pair review decisions” は9月30日16:02 PDT、Vanessa → Michael・Emily・Fatima の独立メール。Sep 30 - Weekday pair decisions.pdf と R184 results by request wording.csv を別々に添付。
