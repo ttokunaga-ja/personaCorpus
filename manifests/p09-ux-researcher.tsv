@@ -39,6 +39,9 @@ Desktop/2025-12-12 Desk read notes.txt	7e52370bd2d3267ef01ce8f40dcbaeb6688605a60
 Desktop/2026-01-06 Observer position notes.txt	58c2a339218ae1f1472a523870459edc9848957f6a8750008ea311e8e0c04adf	814	2026-01-06T22:38:00Z
 Desktop/2026-01-08 H aisle first impressions.txt	980971995c181ad7ab7bb805fe89f45607ddb798b541e20acebc613552ee8ba4	891	2026-01-09T02:58:00Z
 Desktop/2026-01-14 H aisle tally draft.csv	0256cb7d91f87286405a62fff9cb2f808c4a0046579e374edf8f71ac3963b523	379	2026-01-14T16:34:00Z
+Desktop/2026-02-10 Callback endpoint notes.txt	dd9b1c0980c337067342f413d3c07efa93fe4e3b5d6592f16544da0e0093b58e	944	2026-02-10T15:22:00Z
+Desktop/2026-02-20 Callback close tally.csv	f2dec7384d60a6b579f3d129a84e4040f185e64efa0fce392b064cf3884a6f3a	337	2026-02-20T17:12:00Z
+Desktop/2026-02-23 Phone badge sketch.png	b446e14cb1fa83dd4dd84689f2eb28ea5918eda2efb00aed95584a843a31ac7a	54587	2026-02-23T20:26:00Z
 Desktop/2026-04-13 Follow-up quota notes.txt	490e48e9bf572bb4de694e2eb4d1521568f6d2dfd64aeedcc898be0c6983b057	814	2026-04-13T14:35:00Z
 Desktop/2026-05-05 Report version count notes.txt	839648ea51f0ae93aded8fd19c43f1376caf4da9e1489739f7180bb2dbae2606	524	2026-05-05T15:22:00Z
 Desktop/2026-05-07 Report evidence map draft.png	69f83ae1f8ddad76e8d0ec501110d0534c19f283d353b8253519c4d75d0fff53	63968	2026-05-07T20:41:00Z
@@ -87,6 +90,7 @@ Documents/Japanese-review/2026-01-29 停車メモ 引用の日英照合.docx	c59
 Documents/Japanese-review/2026-01-29 停車メモ 引用対応表.csv	65a96ab4e18e8ecc2c01f748da40d9ec0a6f92d1beaa2e1eb9b6fa8be7755582	8829	2026-01-29T14:34:00Z
 Documents/Japanese-review/2026-01-30 Quote scope review slides.pptx	8e24bd230193037f7dd1b06e9f8a92d631905f214f464c191af7bca96fbffb6e	34077	2026-01-30T19:20:00Z
 Documents/Japanese-review/2026-01-30 Stop note quote approval.docx	7cbeb5c619963be711a2972d36e861970b268bd765903339696c5acfaa48f601	45579	2026-01-30T20:38:00Z
+Documents/Japanese-review/2026-02-20 折り返し応答要旨の対訳.docx	c7b8fd8b12e1a612dc72fbaf923783276942541b93cdc57d705bfd5adf233643	47700	2026-02-20T16:45:00Z
 Documents/Japanese-review/2026-09-15 聞いた相手と返事の主語.txt	52cf694f31bd725f3cacb54461e75d0a60e7ad80fe56a8389582e5bcf4a2e422	905	2026-09-15T13:18:00Z
 Documents/Methods-diary/2024-07-09 Pilot opener rehearsal notes.txt	397dceb72abe191d29b29439b2f30c31955e3a5b74c80088190ed4ddf4ee68eb	679	2024-07-09T21:42:00Z
 Documents/Methods-diary/2024-07-12 Pilot prompt version notes.md	4c3dc8c6170d87d24ebfe73a395a53baedbb5a3322805980097e1dd57c002e8e	735	2024-07-12T20:28:00Z
@@ -109,6 +113,7 @@ Documents/Methods-diary/2025-11-21 Inquiry wording notes.md	c487db409c24f1bf58f2
 Documents/Methods-diary/2025-11-26 Marunishi records closeout.md	b260698eba467a72e6a84186d4833584d98b5193e141c24184c5a53f1482c293	1893	2025-11-26T20:25:00Z
 Documents/Methods-diary/2025-12-15 Stop identity and task.md	f8f96fb1b170c8b30fe81b612fb5c1c46a7360f317eee35fd8f92d28cb1f6879	1094	2025-12-15T22:04:00Z
 Documents/Methods-diary/2026-01-15 Label question notes.md	af940f36c94713e57b2611a299e8624224e76053f5a1861be7eee5c28c596bcd	1460	2026-01-15T15:36:00Z
+Documents/Methods-diary/2026-02-25 Call receipts in coding.txt	2e4a291e3cda620ef3f400680af553a1734abb3bb363a61113dc6fdb884f2dde	1525	2026-02-25T15:04:00Z
 Documents/Methods-diary/2026-05-15 Report counterexample notes.md	e416ce2823b5e263b22568bbda665d6e352a3a2d29250d50c4103592299d095f	1437	2026-05-15T15:43:00Z
 Documents/Methods-diary/2026-06-19 Training retest debrief.md	d0ac9e27d5b5018de4a1332b328dd98fc646046f4881a4cbda5b2cdd5d195bee	1368	2026-06-19T19:22:00Z
 Documents/Methods-diary/2026-08-07 Hold readout exclusions.md	2a1ff01f251074944f741ff3d3c940f712a02d6143f34986261b85e0948f41f8	1013	2026-08-07T19:28:00Z
@@ -226,6 +231,11 @@ Documents/Participants/2025-10-17 Handoff reserve slot closeout.txt	0e47c49bf101
 Documents/Participants/2025-11-19 丸西試行 記録許可控え.csv	474b0d3e0207778f4444afd2e0cb090d7f8f995fb008799a7fda86ed3ef4a933	456	2025-11-20T00:12:00Z
 Documents/Participants/2026-01-08 H aisle capture permissions.txt	c2cae2a45ccb2d6f09e77857c82fe21c27a2e7331da29edced69c9de5e545156	762	2026-01-09T01:55:00Z
 Documents/Participants/2026-01-14 H aisle records check.txt	42defdf2cf4b8ab134f01aa6b13f5f01bd9f4105e5780ee0b83c5581ae76d886	765	2026-01-14T15:19:00Z
+Documents/Participants/2026-02-12 丸西の折り返し確認 参加案内.eml	bb34bb3e0121d2897d5d4e7b6efbc2a51fccc954eec6192eff2b55edc59c3dee	139107	2026-02-12T22:22:00Z
+Documents/Participants/2026-02-12 折り返し確認のご案内.docx	0bc3ef8ad190dc8fb8af89470d6ab24f066f840ad540d1d61eb5b7b3cdbd2c08	46075	2026-02-12T21:48:00Z
+Documents/Participants/2026-02-12 折り返し確認のご案内.pdf	e385ff5de1d0a4c4011304e4601afc2e2c8c5c5546c6cf9666404fb3f15ceac8	99896	2026-02-12T22:03:00Z
+Documents/Participants/2026-02-19 折り返し確認 記録の許可.csv	55e7df76cc62b6b23dbd0fc1a9d3bc572c2b3d4a40a4f603887ad505fa92cf68	1037	2026-02-19T23:56:00Z
+Documents/Participants/2026-02-27 折り返し確認の紙控え整理.txt	83b5892d7a487b1483e455b5893811c637610609a501b08763efeee10994ff8b	2406	2026-02-27T19:18:00Z
 Documents/Participants/2026-06-15 Tsubasa retest permissions.docx	7d28ec41ec65f1a880b232bee4df3c04f9552b6b2d40f09209e12f07265152bb	45774	2026-06-15T15:25:00Z
 Documents/Participants/2026-07-20 Dispatch recording register.xlsx	805549c16f4a4d3ed1359cd87a37484a096711b952c6958127e8032094d4870d	15285	2026-07-20T16:40:00Z
 Documents/Participants/2026-09-16 Audio retention rules.docx	db2846cc6e4d466bafe5e00d6a0675980a3ed00623712c7f9ef95a935834813f	45864	2026-09-16T18:08:00Z
@@ -322,6 +332,7 @@ Documents/Team-and-expenses/2026-01-30 January room charges.pdf	d490e4456db7b4ae
 Documents/Team-and-expenses/2026-02-02 Room costs for January.xlsx	569cac72470cb4ee7635c74f611456249c9a8eecb5c6a736fe4a676f57eb09f7	14704	2026-02-02T20:48:00Z
 Documents/Team-and-expenses/2026-02-03 January room charges for close.eml	e341397964db131ca75030c50edccd3a00b4469415969c2f3e3002da5b50acba	231996	2026-02-03T15:16:00Z
 Documents/Team-and-expenses/2026-02-03 Re January room charges for close.eml	e5b2e59565bed88260d41861ef8a3855c083cf35c80020047304773c7daa9fd1	1180	2026-02-03T17:08:00Z
+Documents/Team-and-expenses/2026-02-13 Small room cable.txt	e047acc6ee0801378aad69341428c752dd01d9fc80c9a53ab03d4fa5f04763a5	319	2026-02-13T20:18:00Z
 Documents/Team-and-expenses/2026-05-04 Six reports for our May review.eml	ea887c271f3c14d5c789e1581b7092c0bf9e93f0c30ff0a1a5c8de96bcb09772	963	2026-05-04T14:12:00Z
 Documents/Team-and-expenses/2026-05-06 Brian report evidence notes.txt	bd1a39a3119182b6544c21edc3b82dab4547d06dc1f0ab6c150de44acc435218	802	2026-05-06T19:46:00Z
 Documents/Team-and-expenses/2026-05-07 May self review - first pass.docx	1c236bc2e6f356f52a87abcb23c59192c12efda5539b9c199021a7c3dbbff1c7	45950	2026-05-07T16:28:00Z
@@ -435,6 +446,25 @@ Documents/交代申し送り調査/Handover/2025-11-25 Handoff owner desk review
 Documents/交代申し送り調査/Handover/2025-11-25 Inquiry owner for the next paper pass.eml	90f7111f84e720bf924b917e8ace9eb32e7844621c722d3e87bf7578ff7b4076	85207	2025-11-25T20:32:00Z
 Documents/交代申し送り調査/Handover/2025-11-25 Inquiry ownership note.docx	039ccceec0cc99cc93c27e40b36a91d54d426dbf52815033b53bc75866e2226a	46333	2025-11-25T17:30:00Z
 Documents/交代申し送り調査/Handover/2025-11-26 Re Inquiry owner for the next paper pass.eml	4a5ff3db149ea071c4f6e467d5b728b44f39297f79fd4eca9570ead7c95d2017	1491	2025-11-26T16:04:00Z
+Documents/交代申し送り調査/Handover/2026-02-09 折り返し後の申し送り.eml	70aa5bc7b70bd833ea91b1a6ef0e0c2a8643cfd9bdc496c69154efe3f47252bd	1921	2026-02-09T22:35:00Z
+Documents/交代申し送り調査/Handover/2026-02-11 Callback observation plan.docx	bf94a6dc7b0614a7fc8c9487e82ffdcb3433a4a2f40823a5d5245481302b8fb9	46485	2026-02-11T17:16:00Z
+Documents/交代申し送り調査/Handover/2026-02-16 折り返し課題 依頼側.docx	40bd4e1d93a587215cd97ea4f6e8e01cb41fa05c493a745b7f9ad23ee6738b0c	46535	2026-02-16T16:28:00Z
+Documents/交代申し送り調査/Handover/2026-02-16 折り返し課題 受電側.docx	235af9c5f9a1ab2ff8ad1e8567619fcccf1adefb77ef926be1cedcafa432cf7f	46226	2026-02-16T16:56:00Z
+Documents/交代申し送り調査/Handover/2026-02-16 折り返し課題 進行控え.docx	daab664b0252e02c2458e4ecf741ac74f7a4132bc28121d4e3c626e8cbd6c032	47017	2026-02-16T22:27:00Z
+Documents/交代申し送り調査/Handover/2026-02-17 折り返し観察 積込と受領.txt	e19b98311966e628ad47ed321d3b30e166f806215eba909462a8e45514a53d76	1515	2026-02-17T23:43:00Z
+Documents/交代申し送り調査/Handover/2026-02-18 折り返し観察 仕分けと返却.txt	094029cd3a8b75bd91c52370acfbc207966013b103e6b434319c876935f79cf6	1790	2026-02-18T23:37:00Z
+Documents/交代申し送り調査/Handover/2026-02-18 空台車の手元控え.pdf	b43f9d2dae49249da0a83336ecbf74c4a9f27759adc5d066b63aa2ba60c42104	166687	2026-02-18T23:49:00Z
+Documents/交代申し送り調査/Handover/2026-02-19 折り返し観察 封印と容器.txt	ecf28dd6cbb1113640a59424f2dfbbcf1069cfd81e80581eacb6cbe379264962	1433	2026-02-19T23:40:00Z
+Documents/交代申し送り調査/Handover/2026-02-20 Callback findings Brian edit.docx	29493ff97724b07c0de0e662a3776927602f930b8725af7a0a0e771e8d05b006	48124	2026-02-20T20:06:00Z
+Documents/交代申し送り調査/Handover/2026-02-20 Callback findings draft.docx	97e4144c65fb508c964d34859d0742b22fae25da6559ddc93d16b5ee17dcbf09	46693	2026-02-20T17:43:00Z
+Documents/交代申し送り調査/Handover/2026-02-23 Receipt and reply crosscheck.xlsx	3319fbc6d54def43d66647e71bb1cb65c901793ae053a999c671f1ba37a23717	14993	2026-02-23T17:34:00Z
+Documents/交代申し送り調査/Handover/2026-02-24 和田さん 折り返し読み合わせ.txt	8eb5998ac9345440a3c7d60d1bd7777a82b2879fc0631671361e57b28a310513	1703	2026-02-24T23:51:00Z
+Documents/交代申し送り調査/Handover/2026-02-25 Callback findings revised.docx	73b74fdd16229fa63d08fa5484c1dd3b928e1333ef708cc88d180e00a89d28f6	47133	2026-02-25T16:45:00Z
+Documents/交代申し送り調査/Handover/2026-02-26 Callback list design review.pptx	3670f238b50e6d667b6773f580a6067a2791f03c2c8d85d9b3ea111d5bc647c1	33156	2026-02-26T16:20:00Z
+Documents/交代申し送り調査/Handover/2026-02-26 Re 折り返し後の確認 読み合わせ資料.eml	573094e9ba0a8e7fb78081c6e4e810f10a33f46e9d094b017ca0d5a0f54f3077	3746	2026-02-26T23:27:00Z
+Documents/交代申し送り調査/Handover/2026-02-26 折り返し後の確認 現場説明.pdf	ec3adc7506a31fcb0f93fbd12ac371fb532ba7c6faf8fb4fa0d4a14650201970	156067	2026-02-26T21:46:00Z
+Documents/交代申し送り調査/Handover/2026-02-26 折り返し後の確認 現場説明.pptx	ca37ce0e1c3287e1bfcfccae1a1eba79a2038afe0910415e7e576b029b48e09a	36399	2026-02-26T21:20:00Z
+Documents/交代申し送り調査/Handover/2026-02-26 折り返し後の確認 読み合わせ資料.eml	1352bbdc7f7e909ce5511c63bb78ac7361e696cf7b640c905f824c498bdcc24b	216165	2026-02-26T22:12:00Z
 Documents/配車の見通し調査/Findings/2024-12-13 Dispatch outcome questions.txt	686bee539f176b5019cd883b4ae5fbabd113f56200ea20b700374ce51416b562	1185	2024-12-13T20:28:00Z
 Documents/配車の見通し調査/Findings/2024-12-16 Outcome scope decision.docx	eab643122d03ce971dce8f382643333ea3b825a566bd59c8ec1b734645dc1382	46056	2024-12-16T21:05:00Z
 Documents/配車の見通し調査/Findings/2024-12-17 Local date desk reference.docx	66c34d315ed79e505b9f12ff2ec3e565ba884b6b90ecede440807977a6ba1b20	46058	2024-12-17T20:06:00Z
@@ -570,6 +600,8 @@ Pictures/Analysis/2025-09-15 Review link variants.png	8c0b3b09a0b693546b1b6890e2
 Pictures/Analysis/2025-11-13 Marunishi list proof.png	809cbe9bacdaf19e2f7c592f1d7fef2a9254741d64b74961f7b74f03dc532078	103057	2025-11-13T20:12:00Z
 Pictures/Analysis/2025-11-21 Two sides of the handoff.png	062cf0ae8bb698d18d257d2fef26f55c3e33650898d8ca61c7d7e2b62996709d	179589	2025-11-21T17:45:00Z
 Pictures/Analysis/2025-12-15 R-726 note placement.png	7318412123e01ab559c7c2e0dbc0f2e63ab59cb1ab5a38cb503dd2754dff6ed9	97567	2025-12-15T19:46:00Z
+Pictures/Analysis/2026-02-23 Callback evidence by scene.png	daff81e0a31e23b2a68d675bbca7eea52e69b97a45cb814b69580e5d6800e441	104814	2026-02-23T19:40:00Z
+Pictures/Analysis/2026-02-25 Callback list states.png	e323c064fea20c7b2fd89609ec481d48a91d72c555248adb6e4a3f1a5b953ab3	165501	2026-02-25T20:28:00Z
 Pictures/Analysis/2026-06-16 Training save and submit flow.png	e85ff2e53ed4a29b23106c1571a7db771d9104b64c075ab44fbfe261386293b7	66172	2026-06-16T19:08:00Z
 Pictures/Analysis/2026-07-14 R-476 Held and stop 02.png	0f83bc7490a510fe3fd3219ef4d57a3145848030ae50a68134a506c63d7f16ad	45587	2026-07-14T16:35:00Z
 Pictures/Analysis/2026-07-14 UX-184 screen return paths.png	0e28725eb007b027cd96877b3a023655e3fe46d6d070155a5ff2ed200779a644	94050	2026-07-14T19:20:00Z

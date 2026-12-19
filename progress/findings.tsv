@@ -9636,3 +9636,11 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-12	p16-clinical-researcher	b025	check	0	source	Documents/Study-評価物質の低用量観察研究/2026結果/0821_追加入力の受領手順_確認稿.pdf	body token overlap 0.342 < 0.5
 2026-12-12	p16-clinical-researcher	b025	check	1	source	Documents/Study-評価物質の低用量観察研究/2026結果/0821_追加入力の受領手順_確認稿.pdf	body token overlap 0.330 < 0.5
 2026-12-12	p16-clinical-researcher	b025	check	2	source	Documents/Study-評価物質の低用量観察研究/2026結果/0821_追加入力の受領手順_確認稿.pdf	body token overlap 0.333 < 0.5
+2026-12-12	p17-construction-project-manager	b019	draft-review	0	D10	Documents/海田西配送棟増築/施工記録/1003_西配送棟_基準工程と更新見込.xlsx	原稿17行は「工程比較」の確認者欄を空欄とし、型が氏名を求めるG3の値がない。前回は「工程比較」「平日軸」ともに岡本哲夫と明記されていた。
+2026-12-12	p17-construction-project-manager	b019	draft-review	0	D10	Documents/共通/積算相談/1006_西配送棟_追加班の工数照合.xlsx	原稿17行が「投入工数」の確認者欄を空欄と指定し、27行の「工程に効く日数」に継承する管理項目にも確認者がなく、型のG3に入れる氏名がない。13行の坂本は照合先として記載されている。
+2026-12-12	p17-construction-project-manager	b019	draft-review	0	D10	Documents/共通/積算相談/1006_西配送棟_追加班概算.xlsx	原稿17行が「概算明細」の確認者欄を空欄とし、30行の「投入と工程」に継承する管理項目にも確認者がない。前回は両シートのG3が坂本修一郎だったが、現稿13行では回覧先としてのみ記載されている。
+2026-12-12	p17-construction-project-manager	b019	check	0	empty-scan	Documents/海田西配送棟増築/引渡し準備/1003_X5_Y3北側_仕切り候補の柱面.jpg	OCR contains fewer than 20 non-whitespace characters
+2026-12-12	p17-construction-project-manager	b019	check	0	source	Documents/海田西配送棟増築/引渡し準備/1028_立会い位置図_ZP-102 Rev0.pdf	body token overlap 0.701 < 0.8
+2026-12-19	p17-construction-project-manager	b019	check	1	source	Documents/海田西配送棟増築/引渡し準備/1028_立会い位置図_ZP-102 Rev0.pdf	body token overlap 0.701 < 0.8
+2026-12-19	p17-construction-project-manager	b019	check	2	source	Documents/海田西配送棟増築/引渡し準備/1028_立会い位置図_ZP-102 Rev0.pdf	body token overlap 0.701 < 0.8
+2026-12-12	p19-educator-instructional-designer	b019	draft-review	0	D4	Google Drive/My Drive/Staff-administration/2026-02-27_Brookdale rollforward.txt	原稿14行目の「on my work Chromebook」に実在製品名「Chromebook」がある。前回合格時は一般名詞の「work laptop」で、今回は本文の製品名に関するSPEC.md第5節に抵触する。
