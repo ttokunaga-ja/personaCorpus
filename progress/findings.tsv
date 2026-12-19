@@ -9645,3 +9645,7 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-19	p17-construction-project-manager	b019	check	2	source	Documents/海田西配送棟増築/引渡し準備/1028_立会い位置図_ZP-102 Rev0.pdf	body token overlap 0.701 < 0.8
 2026-12-12	p19-educator-instructional-designer	b019	draft-review	0	D4	Google Drive/My Drive/Staff-administration/2026-02-27_Brookdale rollforward.txt	原稿14行目の「on my work Chromebook」に実在製品名「Chromebook」がある。前回合格時は一般名詞の「work laptop」で、今回は本文の製品名に関するSPEC.md第5節に抵触する。
 2026-12-19	p17-construction-project-manager	b019	coordinator	0	other	Desktop/1031_西配送棟_手元の引継ぎメモ.txt	統括の抜き取りで不合格
+2026-12-19	p11-account-executive	b025	build-review	0	V3	Desktop/June cash note - Karen markup.docx	1頁目の変更履歴表示で、Document欄の削除日付「June 16, 2025」の直後に挿入した文書番号「HBC-SALES-20250616-FCT-02 v0.2」が空きなく連結し、挿入日付「June 17, 2025」だけが次行に落ちるため、新旧の版と日付を管理欄で対にして読めない。
+2026-12-19	p11-account-executive	b025	check	1	source	Desktop/June cash note - Karen markup.docx	body token overlap 0.507 < 0.6
+2026-12-19	p11-account-executive	b025	build-review	2	V3	Desktop/June cash note - Karen markup.docx	1頁目の変更履歴表示のDocument欄。旧日付「June 16, 2025」と新文書番号の間に空白は入ったが、旧版v0.1と新版v0.2が同じ行に続き、新版の日付「June 17, 2025」は年「2025」だけが次行の左端に落ちる。新旧を版と日付の組で読める配置になっていない。
+2026-12-19	p20-investigative-journalist	b019	build-review	0	V2	Documents/Stories/Housing-repairs/Handrail use notice.pdf	スキャン1頁で、前回判定が復元を確認した協会型の右上「Repairs records」と左下「Association file copy」の両方が欠け、右下のページ表示だけが残っている。
