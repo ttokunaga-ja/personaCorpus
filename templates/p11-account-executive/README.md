@@ -28,6 +28,7 @@ Office の型は通常の DOCX・XLSX・PPTX。開いて別名で保存する。
 | Pilot Results | Hollis Medical Supply Inc の Lawrence。IT が確認した試行の対象と週次利用結果を Halstead に送る | `hollis-pilot-result.cls` | LuaLaTeX、縦、表紙なし。左上に段違いの青い正方形と社名、右上に INFORMATION TECHNOLOGY。淡青の表見出し、右寄せの席数、IT Operations のフッタ |
 | Purchasing Comparison | Redfield Site Services LLC の Rebecca。仕入先の価格と必須購入条件を照合し、購買判断の根拠を残す | `redfield-comparison.xlsx` | 横。左上に傾いた2本の帯と社名。えんじ色のセリフ体と列見出し、淡い砂色の管理欄と銅色の明細罫 |
 | Support Request | Merritt Equipment Repair Inc の Nasrin。候補日、用途、希望時間を Halstead へ渡す | `merritt-support-request.cls` | LuaLaTeX、Letter 縦。紺の社名と Operations Planning、黄土色の罫、砂色の反復表見出し |
+| Supplier Payment Schedule | Waverley Commercial Storage Inc の Tracy が、注文に対応する支払予定週を仕入先に書面で知らせる | `waverley-payment-schedule.cls` | LuaLaTeX、Letter 縦。倉庫の搬入口を表す濃緑の図形と社名、右上に Operations、砂色の反復表見出し。本文はセリフ体 |
 
 CSV は利用明細を出力した時点の列定義、EML は差出人と宛先が分かるメール、訪問 JPG は許可された掲示物の写真として扱う。
 
@@ -183,6 +184,12 @@ PowerPoint 上では表プレースホルダーから表を作る。python-pptx 
 - `HBTerms` 環境に `\HBTerm{条件}{値}{適用の説明}` を必要な数だけ入れる。集計は最後に `\HBTotal{条件}{値}{適用の説明}` を置く。集計に付随する注記は `\HBTotalWithNote{条件}{値}{適用の説明}{注記本文}` で作る。注記は列全体に折り返し、集計帯と同じページに載る。独立した補足は表の後に `\HBNote{本文}` で置く。数値列は右寄せで、次の列との間に12 ptの余白が入る。
 - 短期延長ではプリアンブルで `\renewcommand{\HBDocumentType}{SERVICE EXTENSION}` を指定する。対象の開始日・終了日、既存席数、延長料を明示し、契約金額の適用範囲は集計に付随する注記に入れる。
 - `bin/tex <入力.tex> <出力.pdf>` で組み、`bin/render` で見出し、改ページ、番号と金額を確認する。
+
+Waverley の支払日程は `\documentclass{waverley-payment-schedule}` を使う。題・ロゴ・社名・上罫は濃緑 `34483A`、本文は墨緑 `303630`、表見出し帯は砂色 `EAE6DA`。本文は Liberation Serif、題・ページヘッダ・列見出し・フッタは Liberation Sans。各ページのフッタに Supplier correspondence と通しページ番号を置く。
+
+1. 冒頭に `\WavSchedule{題}{日程の参照番号}{発行日}{発行者}{宛先}` を置く。参照番号は `WCS-OPS-YYYYMMDD-NN` とし、発行日と当日の2桁の連番を用いる（例 `WCS-OPS-20250623-01`）。各引数には値だけを入れる。Reference、Issued、From、To は型が印刷する。
+2. `WavScheduleItems` 内で `\WavScheduleItem{項目}{日程情報}` を必要な数だけ並べる。Halstead の注文参照、予定週の開始・終了、状態を示し、変更の可能性は表の下に短く記す。発行者が通知できるのは予定週までとする。
+3. 表は行の間で自動改ページし、続きページにも Item と Schedule information の見出しを載せる。列間の余白は12 pt。4行の見本と37行の見本を組み、各ページの列見出しと明細、フッタとの余白、最終行と表下の注記を確認する。
 
 Halstead の回答は `\documentclass{halstead-rfp-response}` と `\HBResponse{題}{文書番号}{発行日}{作成者}{顧客名}` を使う。クラスの検索パスに `halstead-renewal.cls` も置く。原稿に従って回答範囲と留保を節にし、`HBExceptions` 環境には `\HBException{要求番号と項目}{回答状態}{留保または回答参照}` を並べる。続きページに表見出しを繰り返す。表外の補足には `\HBNote{本文}` を使う。
 

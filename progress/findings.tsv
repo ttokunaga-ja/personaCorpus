@@ -9649,3 +9649,6 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-19	p11-account-executive	b025	check	1	source	Desktop/June cash note - Karen markup.docx	body token overlap 0.507 < 0.6
 2026-12-19	p11-account-executive	b025	build-review	2	V3	Desktop/June cash note - Karen markup.docx	1頁目の変更履歴表示のDocument欄。旧日付「June 16, 2025」と新文書番号の間に空白は入ったが、旧版v0.1と新版v0.2が同じ行に続き、新版の日付「June 17, 2025」は年「2025」だけが次行の左端に落ちる。新旧を版と日付の組で読める配置になっていない。
 2026-12-19	p20-investigative-journalist	b019	build-review	0	V2	Documents/Stories/Housing-repairs/Handrail use notice.pdf	スキャン1頁で、前回判定が復元を確認した協会型の右上「Repairs records」と左下「Association file copy」の両方が欠け、右下のページ表示だけが残っている。
+2026-12-19	p14-finance-controller	b024	check	0	source	Documents/取締役会/2024/Q3/Q3キャッシュフロー_配布用.pdf	body token overlap 0.406 < 0.5
+2026-12-19	p14-finance-controller	b024	check	1	source	Documents/取締役会/2024/Q3/Q3キャッシュフロー_配布用.pdf	body token overlap 0.406 < 0.5
+2026-12-19	p14-finance-controller	b024	check	2	source	Documents/取締役会/2024/Q3/Q3キャッシュフロー_配布用.pdf	body token overlap 0.406 < 0.5

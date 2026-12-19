@@ -571,3 +571,18 @@
 - 9月17日10:00 MDT、MichelleとDonaldが評価票の更新率目標90%・実績88%（2ポイント差）を確認。評価票の分子・分母は手元の数値に含まれず、商談確認対象8社から求めない。翌月から更新予定の60日前に確認担当と期限を置き、Michelleが9月24日までにDonaldへ記載例1件を示す。
 - 同日14:00 MDT、MichelleとKarenが9月出張の地上移動費1件USD 410をカード利用行と照合。明細付き領収書の添付がないため申請を保留。社内の紙控えは提出状態を確かめる経費表紙で、領収書や承認済み精算の記録ではない。
 - 2026-09-17のスレッド「September travel - missing detail for the USD 410」①14:32 MDT Karen → Michelle、②15:06 MDT Michelle → Karen（Re:、依頼部分を引用）。いずれも添付なし。9月21日12:00 MDTまでに明細の入手可否を知らせる扱いで、9月18日時点も未提出・保留。
+
+## 2025年6月締めの入金見通しと7月の経理引継ぎ
+
+- この節は2025年、日時はDenverのMDT。06-16の初稿 HBC-SALES-20250616-FCT-01 v0.1 はJDHの年額USD 232,000をMay、Waverleyの年額USD 54,000をJulyの入金予定に、既存契約の開始月だけで仮置きした。両金額は契約年額としてのみ残す。
+- 読み合わせメモ HBC-SALES-20250616-FCT-02 はMichelleの06-16 14:27 v0.1、Karenの06-17 10:26 v0.2。開始月による推定を取り消し、購買処理、支払予定、実際の着金確認を別欄にする。
+- JDHの6月17日は JDH-PO-20250418-01 の購買処理日。Janetは6月19日に処理日を回答し、6月24日の再照会への返信でも支払予定週は得られなかった。6月末の支払予定日は未定。
+- Waverleyの WCS-OPS-20250623-01 はTracyが06-23 10:04に発行し、HBC-WAV-20250505-ORD-01 に対する支払予定を7月14〜18日とした。予定週までの案内で個別日・金額は記載しない。先行開放の引継ぎ日は既存の6月13日。
+- 06-24 11:00、MichelleとKarenの照合で両件の年額を入金予定額から外した。照合表 HBC-SALES-20250625-FCT-01 v1.0 はJDHを日付未定、Waverleyを7月の予定として区別する。両件の請求額・着金額は6月締め時点の資料では未確認。
+- 部長説明 HBC-SALES-20250626-FCT-01 は06-26の予行版 v0.1 と06-30の発行版 v1.0。発行版PPTXと回覧PDFは同版。06-30 15:00の報告はMichelle・Donald・Karenで行い、JDHは日付未定、Waverleyは書面に基づく7月の予定と確認した。
+- 経理引継ぎ HBC-SALES-20250630-FCT-01 v1.0 はWordと添付PDFが同版。7月3日のJDHの予定週の確認はMichelleからJanetへ、両件の着金照合はKaren。Waverleyの予定週明けの照合は7月21日。予定が動いた場合は予定欄を更新し、着金結果と区別する。
+- 「JDH - purchasing and payment timing」は①06-18 09:08 Michelle → Janet、②06-19 09:34 Janet → Michelle（Re:、①の問いを引用）。両通とも添付なし。
+- 「JDH - can AP give us a payment week」は新規の再照会①06-23 08:48 Michelle → Janet（回答目安6月25日）、②06-24 09:12 Janet → Michelle（Re:、①の問いを引用）。両通とも添付なし。
+- 「Waverley - July payment schedule」は①06-18 10:16 Michelle → Tracy（回答目安6月25日、添付なし）、②06-23 10:19 Tracy → Michelle（Re:、①の書面依頼を引用、`Waverley July payment schedule.pdf` を実添付）。
+- 06-30 15:36 Michelle → Donald（Cc Denise）「June close - two signed accounts」は独立。回覧用の `June cash outlook briefing.pdf` と照合用の `2025-06-25_Cash reconciliation.xlsx` を実添付。
+- 「July receipt checks for JDH and Waverley」は①06-30 15:48 Michelle → Karen（`July accounting handoff.pdf` を実添付）、②同日16:22 Karen → Michelle（Re:、①の担当依頼を引用、添付なし）。
