@@ -576,3 +576,26 @@
 - Settlement thread, GMT. (1) 16 January 09:32, “January overflow settlement papers”, Daniel → Richard, attaches Palmer Fare Payments usage revised.pdf and January overflow usage check.xlsx. (2) 16 January 11:06, “Re: January overflow settlement papers”, Richard → Daniel, replies without quoting and attaches December reserve payment extract.txt.
 - Correction thread Message-IDs in order: `<72bc1936-7689-4fdb-85ee-e45b527f4849@brt-booking.example>`, `<06502d20-dd54-425e-93b8-c3f0e5436ac9@palmer-capacity.example>`.
 - Settlement thread Message-IDs in order: `<529e619a-b4e1-43f2-8ad3-d78148953c64@brt-booking.example>`, `<172c7997-e0ef-421a-bc9f-480a6a2ba620@brt-booking.example>`.
+
+## Fare Payments duty handover receipt check, 16–19 September 2025
+
+- Sample one row per exchange. Times here are 2025 UTC, in order of scheduled slot, dispatch, timed reply and next check. The rota export shows scheduled times in BST (UTC+1).
+- 16 September 09:00: Matthew → Andrew, settlement-summary arrival. Sent 08:53; Andrew replied 09:02 and owned the 11:00 check.
+- 16 September 15:00: Andrew → Carys, receipt delivery tally. Sent 14:54; Carys replied 15:00 and owned the 16:00 check.
+- 17 September 09:00: Carys → Daniel, second reconciliation summary arrival. Sent 08:55; Daniel replied 09:01 and owned the 10:30 check.
+- 18 September 15:00: Daniel → Carys, attempt to hand over the three CHG-4368 night evidence searches. Sent 14:54; no reply. Daniel retained and performed the 15:30 check. Count the three unresolved evidence lines as one sampled exchange.
+- On 18 September Daniel's provisional 4 of 4 wrongly used 15:30 as the fourth reply. Carys marked it as a next check on 19 September. BRT-HR-20250919-001 counts the three recorded replies across four rows and keeps the fourth reply cell blank.
+- On 19 September at 09:00 UTC Anjali reviewed the sample with Daniel, Carys and Andrew, revised the count to 3 of 4 and authorised the 22–25 September trial. BRT-CD-20250919-001 v1.0 is her issued DOCX and its unchanged PDF export.
+- Andrew interviewed Daniel and Carys separately from the count at 09:15 UTC on 19 September. Daniel said he made the 18 September 15:30 check; Carys read the outgoing entry as information and supplied no dated reply. Date both accounts as interview information.
+- Daniel found none of the three 20 August night records on 18 September at 15:30 UTC or on 26 September at 08:30 UTC. The night outcome stays pending and Daniel retains the searches, next due 3 October 09:00 UTC unless evidence arrives sooner. AM-1 and V-1 retain their original dates and scope.
+- Standalone, 16 September 09:18 BST, “Friday handover receipt check”, Anjali → Daniel and Carys, Cc Andrew and Matthew. Standalone, 19 September 11:38 BST, “Friday receipt check papers”, Daniel → Anjali, Andrew, Carys and Matthew, attaching September receipt correction.pdf and Fare Payments receipt check.xlsx as separate files.
+
+## Fare Payments next-check ownership trial and adoption, 22–26 September 2025
+
+- 22–25 September each had a 14:30 UTC trial slot. Keep the next check with the outgoing engineer until the incoming engineer records a timed reply with name, item and next check; any check due while waiting stays with the outgoing engineer.
+- 22 September Andrew → Daniel, receipt delivery tally. Sent 14:26 UTC; replied 14:30; Daniel took the 15:00 check. 23 September Daniel → Matthew, second reconciliation summary arrival. Sent 14:25 UTC; replied 14:30; Matthew took the 15:10 check.
+- 24 September Matthew → Carys, settlement-summary watch. Sent 14:27 UTC; Matthew initialled his 14:33 check during the wait; Carys replied at 14:36 and took the 15:00 follow-up. Matthew held the check from the 14:30 slot up to the reply six minutes later.
+- 25 September Carys → Andrew, receipt delivery tally. Sent 14:28 UTC; replied 14:30; Andrew took the 15:15 check. The four delays past the scheduled minute were 0, 0, 6 and 0 minutes, all with timed replies.
+- Standalone, 24 September 16:28 BST, “Duty entry for 24 September”, Carys → Daniel and Matthew, refers to Matthew's initialled 14:33 UTC entry and Carys's 14:36 reply. No attachments.
+- At the 25 September 15:00 UTC duty read-through Daniel presented to Andrew, Matthew and Carys; Andrew drew the order on the board and Daniel photographed it. The practice was still under trial at the meeting.
+- Anjali adopted the practice at the 26 September 09:30 UTC review with Daniel, Andrew and Carys, after checking the continuity of responsibility in the 24 September duty record. Daniel published the guidance at 10:05 UTC that day; Daniel's CHG-4368 evidence search remained a separate assignment.
