@@ -460,3 +460,23 @@
 - Apr 23 09:34 EDT, Lauren → Melissa and Anthony, “Reader handback signature”, new thread with signed handback scan LAB-011-R00 attached.
 - Apr 28 09:06 EDT, Melissa → Lauren and Benjamin, Cc Anthony and Robert, “April reader review for the bench”, opens the thread with DEC-004-R00 PDF and separate TBL-014-R00 XLSX attached.
 - Apr 28 14:31 EDT, Lauren → Melissa and Benjamin, Cc Anthony and Robert, “Re: April reader review for the bench”, quotes the desk-copy request and confirms replacement, with no attachment.
+
+## Forum travel — registration, business dates and hotel folio
+
+- All May 2026 travel and claim times use EDT (UTC−04:00). Justin Serrano issues CMRF-REG-2641 for Melissa Watkins, Bennett Cell Evaluation Inc, on May 1 at 09:06, one presenter registration at USD 260.
+- The Baltimore Forum runs May 6–7. May 6 check-in is due at 10:10 and the 10:40 oral slot CMRF-26-041 retains the March presentation title. The May 7 methods roundtable runs 09:00–11:30. Bennett business ends at 11:30, and Melissa moves to the smaller room for her personal extension that afternoon.
+- Estrel Rail receipt ER-5826, issued May 1 at 11:28, is one Philadelphia–Baltimore open-return fare of USD 110. Melissa uses the May 5 outbound and May 8 return. The May 7 and 8 return choices carry the same fare.
+- Harrow Quay Hotel folio HQ-5824 covers check-in May 5 to checkout May 8. May 5 and 6 are USD 250 + 30 tax each (USD 560 business total), and May 7 is USD 125 + 15 tax (USD 140 personal).
+- The May 8 08:37 terminal slip and itemized folio both show the same USD 700 card tender (card ending 4826, HQ-5824). The hotel guest balance is USD 0. The slip corroborates that hotel transaction and adds USD 0 to the expense calculation.
+
+## Forum travel — source tie-out, claim and approval
+
+- Intake workbook BCE-CE-2026-TBL-016-R00 includes four source face amounts totaling USD 1,770, with the slip flagged. TBL-016-R01 reconciles USD 1,770 − 700 duplicate = 1,070 unique gross, then 1,070 − 140 personal = 930 claimed (260 registration + 110 rail + 560 business lodging).
+- Melissa and Joseph Fernandes check the folio and fare together May 12, 10:00–10:20. Joseph initials his May 13 readback JF before director approval. Claim reference TR-26-058 identifies the one application and subsequent approval.
+- On May 14 Melissa submits TR-26-058 for USD 930 at 09:24 using BCE-CE-2026-REV-010-R00. Robert Nguyen approves USD 930 at 14:36 against Bennett's internal Cell Evaluation research expenses. The May 15 R01 DOCX and its PDF preserve the submitted amounts and record that decision. No reimbursement posting reference is in Melissa's file by May 22.
+
+## Forum travel — saved correspondence
+
+- May 1 09:14 Justin Serrano → Melissa Watkins, “Forum registration statement”, attaches the actual Forum registration statement.pdf.
+- Folio thread: (1) May 11 14:22 Joseph Fernandes → Melissa Watkins, “Forum folio and card slip”; (2) May 12 08:48 Melissa → Joseph, “Re: Forum folio and card slip”, quoting the original. No attachments in this thread.
+- Claim and approval are separate messages: (1) May 14 09:24 Melissa → Joseph, Cc Robert Nguyen, “Forum expense claim TR-26-058”, with the actual Forum expense justification.docx and separate Forum receipt and itinerary.xlsx; (2) May 14 14:36 Robert → Joseph, Cc Melissa, “Approval for TR-26-058”, without attachments.

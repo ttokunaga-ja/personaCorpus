@@ -19,6 +19,7 @@ Bennett Cell Evaluation Inc の Cell Evaluation Laboratory が、非臨床の測
 | Quality deviation report | Bennett、Anthony が逸脱の根拠・採否・原記録の保管先を確定して発行する | `bennett-deviation-report.cls` | US Letter 縦。共通ヘッダとアイリスの節見出し。文書番号・判定日・発行者・状態を淡藤の枠に置く。左下は QUALITY DEVIATION REPORT、右下はページ番号 |
 | Quality confirmation | Bennett、Anthony Mendoza が測定集計の照合結果と確認範囲を発行する | `bennett-quality-confirmation.cls` | US Letter 縦。Bennett の社章・節見出し、淡藤の番号・確認日・確認者・ラン欄、QUALITY CONFIRMATION とページ番号のフッタ |
 | Laboratory operating decision | Bennett、Melissa が作成し、Robert が承認した業務上限、判断根拠、適用範囲を発行する | `bennett-operating-decision.cls` | US Letter 縦。共通ヘッダ、アイリスの節見出し、淡藤の番号・決定日・作成者・承認者欄。左下は LABORATORY OPERATING DECISION、右下はページ番号 |
+| Research administration expense worksheet | Bennett、Melissa の費目振分けと Joseph Fernandes の原明細照合に使う手記入用紙 | `bennett-expense-check.cls` | US Letter 縦。研究事務名入りの Bennett 共通ヘッダ、淡藤の出張者と出張参照欄、手書き用の記入線 |
 
 ## 社外から受け取る型
 
@@ -30,12 +31,22 @@ Bennett Cell Evaluation Inc の Cell Evaluation Laboratory が、非臨床の測
 | Supply record | Fairmont Culture Materials Inc、Deborah Sanders が調製原簿の写し・対象出荷行・返品承認・受領控えを提出 | `fairmont-supply-record.cls` | US Letter 縦。証明書と同じ社章・赤錆色と砂色を使い、SUPPLY RECORDS の行と文書ごとの表題、参照番号・記録日・発行者欄を置く |
 | Applicant budget guidance | Whitmore Science Fund、Monica Robinson が費目の説明と改訂提出物を申請者に案内する | `whitmore-budget-guidance.cls` | US Letter 縦。右上に二重のアーチと社名、金色の横罫、左に大きなセリフ体の表題。本文は Liberation Serif、社名・管理欄・フッタは Liberation Sans。深緑 `#1D5748`、墨緑 `#293A31`、金 `#AD843F` |
 | Forum program notice | Cell Measurement Research Forum の事務局 Justin Serrano が募集・提出・口頭枠の扱いを案内する | `forum-program-office.cls` | US Letter 縦。Liberation Sans、濃青の事務局名と見出し、その下の赤橙の横罫。表題の下に発行日と担当者、フッタに団体名と頁番号 |
+| Harrow Quay guest records | Harrow Quay Hotel のフロントが宿泊者に渡す宿泊明細とカード利用控え | `harrow-quay-folio.cls` | 宿泊明細は US Letter 縦で深緑の細罫と税別明細、カード控えは狭幅・単色・等幅文字の原票を切り出す |
+| Estrel Rail passenger receipt | Estrel Rail の発券窓口が旅客に渡す区間・有効期間・運賃の控え | `estrel-rail-receipt.cls` | US Letter 縦。紺の発行元名と銅色の横罫、乗車区間の表、旅程単位の運賃欄 |
 
 Mason は `MLM-YYYY-MMDD-SV-NNN`、Caldwell は `CAS-YYYY-MMDD-CMP-NNN`、Whitmore の費目説明は `WSF-YYYY-MMDD-BUD-NNN`。年月日には発行日、連番には発行側の番号を使う。Caldwell の宛先は管理欄の直後に置く。
 
 Fairmont の型の標準採番は `FCM-YYYY-MMDD-COC-NNN`。発行済みの証明書は原記録の番号が優先する。2025年2月4日発行の4通には `FM-250204-17`、`FM-250204-18`、`FM-250204-19`、`FM-250204-20` を使う。PDF の Certificate no.、Bennett の照合表、差戻しのメールでも同じ番号を転記する。発行日と調製日はそれぞれの欄に入れる。CSV や写真は取得元の形式と対応する日付を保つ。
 
 Forum の募集要領は `\ForumNotice{title}{issued date}{program contact}` の後、`\ForumSection{heading}` で募集内容、提出方法、口頭枠の連絡を組む。連絡先が原稿にある場合は提出方法の節に記す。
+
+### Forum 出張精算
+
+- 登録明細は Forum program notice の同じヘッダを使い、登録番号・参加者・所属、登録費と USD 合計、会期と口頭枠を組む。
+- 宿泊明細は `\HarrowFolio{folio}{issued}{guest}{stay}` と `HarrowCharges` で宿泊日別の室料・税・金額を組み、明細の後に請求合計・カード利用額・宿泊明細の残高を置く。カードの紙の控えは `\HarrowCardSlip{printed lines}` の狭幅部分を切り出してから `bin/scan` に通す。
+- 鉄道の控えは `\EstrelReceipt{booking}{issued}{passenger}` と `EstrelJourney` で往路と復路の有効期間を分け、運賃は表の下に予約単位で表示する。
+- 振分け紙と Joseph の確認紙は `\BennettExpenseSheet{title}{traveler}{trip reference}` と `\BennettExpenseBlank{field}` で原稿にある項目だけを印刷し、手書きで記入してスキャンする。
+- 照合ブックは Laboratory records の `Equipment review` シートの書式を使い、管理欄・社章・反復見出しを保つ。完成版は `Receipt detail` と `Itinerary` の各シートに実際の列見出しと明細を入れ、USD の入力・計算列を右寄せにする。宿泊日別内訳を合計する範囲では宿泊明細の総額を別行で再加算せず、カード控えの記載額と計上額を区別する。各シートのフッタは左に `RESEARCH ADMINISTRATION`、右にページ番号を置き、印刷範囲を実際の範囲に揃える。
 
 ## Bennett の共通書式
 
