@@ -201,6 +201,17 @@
 
 9月2日までの接続・演習用準備は当日の操作と区別する。説明会後の照合では小野が確認した東浜・大橋の初回送信と、西戸崎の実依頼待ちを記録する。対象期間は2026年9月1〜18日。教育履歴、実務での送信、観察できなかった条件を原稿に沿って示す。
 
+### 2026年9月25日の評価面談と2テーマの引継ぎ
+
+| 用途 | 開く型・形式 | 成形時に入れる内容 |
+|---|---|---|
+| 自己評価の下書き | `olta-report.docx` | `RP`。4節を「評価対象」「記録率の確認」「未記録分の照会」「次期の目標と引継ぎ」にし、対象と確認結果、当時の判断者への照会、全件記録の目標と担当分担を記す |
+| 面談の算定対象 | `olta-requests.xlsx` | `RQ`。「要望と工数」を「採否根拠の照合」に変更し、採否1件ごとの記録の有無と参照先を入れる。集計の作り方は「採否根拠の照合と担当範囲」を参照 |
+| 面談の説明 | `olta-review.pptx` | `BR`。表紙に面談日と発行情報、本文と表に算定対象50件・記録済み47件・照会する3件と記録率94%、2段または図に次期の記録手順と承認の境界を入れる |
+| 原田が迷った場合の相談例 | `olta-extract.cls` | `NT`。`\OFGuideRecord[引継ぎの相談例]` を使い、「原田が整理する範囲」「石田に相談する例」「福田の承認が必要な判断」の3節を埋める。配布先は原田。相談例は判断の境界を示し、未記録3件の理由は照会結果が得られるまで保留する |
+| 共有フォルダの担当範囲表 | `olta-requests.xlsx` | `RQ`。「採否根拠の照合と担当範囲」の手順でシートを組み、原田・石田・福田の作業を追えるようにする |
+| 受渡しのボード写真と初回確認 | JPG・EML | ボードには2テーマと承認の境界を示す。初回確認のメールには引継ぎ事項、照会先、回答を待つ条件を記す |
+
 ## 組織の識別と管理項目
 
 - 自社ロゴは、下を回って右へ上がる青緑の巡回経路と、右上の黄土の矢印、その右の社名。青緑 `006D77`、黄土 `D69E36`、本文の墨 `283C40` の3色。Officeのテーマにも同じ配色を登録している。淡青緑 `EAF3F3` は主色の背景用濃淡。Word・Excelは図形部分を内部に埋め込み、社名は編集可能な文字。PowerPointのマスターとTeXは図形で持つ。外部画像依存はない。
@@ -324,6 +335,12 @@ for index, row in enumerate(table.rows):
 3. 同じ集計範囲の明細を合算するときは、最終明細の次の行でA:Cを結合し、左寄せで「記録分の合計」と書く。ラベルとD〜Gの `SUM` に `KS Total` を指定し、24pt高を基準にする。移動割合を記す場合は移動分の合計÷所要分の合計で求める。注記は内容のある場合にA:Hを結合し、`KS Note` で入れる。
 4. フィルタはA6:Hの最終明細まで、印刷範囲はA1:Hの実内容の末尾まで。A4横、固定倍率82%で全8列を紙幅内に収める。用紙に合わせる設定は使わず、繰返し1〜6行、固定位置D7を維持する。数式を `bin/recalc` で計算し、`bin/render` で全頁の受付条件、管理番号、見出しの再掲、頁番号を確かめる。合計を入れた場合は最終頁の「記録分の合計」とD〜Gの値まで確認する。
 
+### 採否根拠の照合と担当範囲
+
+- 「採否根拠の照合」の列は「照合順」「採否記録の参照先」「テーマ・要望」「採否」「根拠の記載」「根拠の参照先」「照会先・扱い」。列幅は順に10、23、27、12、17、25、28、6行目は30pt。共通手順の管理欄を埋め、明細のAは `OF Number` と `#,##0_0`、B〜Gは `OF Text` を使う。採否の記録1件につき1行、行高は40ptを基準に記載量に合わせる。根拠欄の値は「記録あり」「未記録」とし、未記録の行はFを空欄にしてGに当時の判断者への照会を記す。
+- 算定対象の全件版では、明細直後に算定対象・根拠の記録あり・未記録・記録率を各1行で置く。A:Bを結合してラベルを左寄せにし、Cに算定値を置く。各行は25ptで `OF Total` を指定する。A列の明細の `COUNT` を分母、E列の「記録あり」の `COUNTIF` を分子とし、分母から分子を引いて未記録件数を出す。記録率は分子÷分母を `0.0%` で表示する。照会用の抜粋は範囲を注記する。2025年11月の研修12件は算定対象外。50件・47件・3件を確認できる版を9月25日の面談用とする。
+- 「担当範囲」の列は「順」「テーマ」「原田が整理すること」「石田に相談する条件」「福田の承認範囲」「引継ぎ資料」「次の確認」。列幅は順に9、22、26、26、23、18、22、6行目は30pt。Aは `OF Number` と `#,##0_0`、B〜Gは `OF Text`。48ptを基準に折返し量で調整する。テーマごとに1行を作り、合計行は設けない。巡回計画見直しと店舗権限分離の要望整理を原田へ渡し、投資と公開の承認は福田が持つ。
+
 ## PowerPointで説明資料を作る
 
 `Presentation(型のパス)` で開き、実レイアウトを選ぶ。index 0は表紙、1は見出しと本文、2は2段、3は表、4は図。型はスライド0枚で、例文はない。題のplaceholderはidx=0、本文・図表領域はidx=1、2段右はidx=2。表紙題34pt、その他題28pt、本文20pt、表・図18pt以上。表紙副題へ文書番号・版・日付・作成者・対象四半期を入れる。
@@ -380,22 +397,22 @@ CSVは原稿の素の列と値だけを出し、ロゴ・管理行を混入さ�
 
 ## 組版見本
 
-見本は `scratch/p08-product-manager/b022/work/templates-0002/examples/`、ページ画像は `scratch/p08-product-manager/b022/work/templates-0002/render/` にある。下表の名前はそれぞれのフォルダからの相対パス。番号・版・明細は組版確認用。成形時は計画・台帳・原稿の値を使う。36明細の観察表は改ページ確認用に照合項目を増やしたもので、送信数や参加人数の記録には使わない。
+見本は `scratch/p08-product-manager/b023/work/templates-0002/examples/`、ページ画像は `scratch/p08-product-manager/b023/work/templates-0002/render/` にある。表の名前はそれぞれのフォルダからの相対パス。番号・版・明細は組版確認用。成形時は計画・台帳・原稿の値を使う。
 
 | 用途 | `examples/` 内の見本 | `render/` 内の画像フォルダ |
 |---|---|---|
-| 若松の演習投影 | `olta-review.pptx` | `olta-review/` |
-| 演習後の配付 | `exercise-handout.tex`、`exercise-handout.pdf` | `exercise-handout/` |
-| 管理者へのフォロー | `olta-guidance.docx` | `olta-guidance/` |
-| 初回送信の観察表（3・36明細） | `first-send-3.xlsx`、`first-send-36.xlsx` | `first-send-3/`、`first-send-36/` |
-| 操作の照合記録（3・36明細） | `exercise-minutes-3.docx`、`exercise-minutes-36.docx` | `exercise-minutes-3/`、`exercise-minutes-36/` |
-| 確認方針と若松発の拠点確認書 | `olta-report.docx`、`wakamatsu-confirmation.docx` | `olta-report/`、`wakamatsu-confirmation/` |
-| 指標集計（3・36明細）、回収前提、設問別集計 | `metrics-3.xlsx`、`metrics-36.xlsx`、`olta-metrics-payback.xlsx`、`olta-metrics-reading.xlsx` | `metrics-3/`、`metrics-36/`、`olta-metrics-payback/`、`olta-metrics-reading/` |
-| 要望と工数（3・36明細）、依存工程 | `requests-3.xlsx`、`requests-36.xlsx`、`olta-requests-dependencies.xlsx` | `requests-3/`、`requests-36/`、`olta-requests-dependencies/` |
+| 自己評価の下書き | `olta-report.docx` | `olta-report/` |
+| 面談の採否根拠照合（照会3明細・全50明細） | `review-basis-3.xlsx`、`review-basis-50.xlsx` | `review-basis-3/`、`review-basis-50/` |
+| 面談の投影（5レイアウト） | `olta-review.pptx` | `olta-review/` |
+| 担当範囲表 | `handoff-scope-2.xlsx` | `handoff-scope-2/` |
+| 原田への相談例 | `olta-extract-guide.tex`、`olta-extract-guide.pdf` | `olta-extract-guide/` |
+| 打合せ記録、引継ぎ案内、若松発の拠点確認書 | `olta-minutes.docx`、`olta-guidance.docx`、`wakamatsu-confirmation.docx` | `olta-minutes/`、`olta-guidance/`、`wakamatsu-confirmation/` |
+| 指標集計（3・36明細）、回収前提、設問別集計 | `metrics-record-3.xlsx`、`metrics-record-36.xlsx`、`metrics-payback-3.xlsx`、`metrics-reading-3.xlsx` | `metrics-record-3/`、`metrics-record-36/`、`metrics-payback-3/`、`metrics-reading-3/` |
+| 要望と工数（3・36明細）、依存工程、初回送信の観察 | `requests-effort-3.xlsx`、`requests-effort-36.xlsx`、`requests-dependencies-3.xlsx`、`requests-stores-3.xlsx` | `requests-effort-3/`、`requests-effort-36/`、`requests-dependencies-3/`、`requests-stores-3/` |
 | 利用状況の出力、経営会議、商談用読み上げ | `olta-extract-record.pdf`、`olta-extract-meeting.pdf`、`olta-extract-sales.pdf` | `olta-extract-record/`、`olta-extract-meeting/`、`olta-extract-sales/` |
 | 若松の依頼受付手順 | `wakamatsu-intake.pdf` | `wakamatsu-intake/` |
-| ひかりの役割表（3・36明細） | `hikari-3.xlsx`、`hikari-36.xlsx` | `hikari-3/`、`hikari-36/` |
-| 小坂の巡回所要時間記録（3・36明細） | `kosaka-3.xlsx`、`kosaka-36.xlsx` | `kosaka-3/`、`kosaka-36/` |
+| ひかりの役割表（3・36明細） | `hikari-store-roles-3.xlsx`、`hikari-store-roles-36.xlsx` | `hikari-store-roles-3/`、`hikari-store-roles-36/` |
+| 小坂の巡回所要時間記録（3・36明細） | `kosaka-round-log-3.xlsx`、`kosaka-round-log-36.xlsx` | `kosaka-round-log-3/`、`kosaka-round-log-36/` |
 | 小坂の巡回交代引継ぎ票と短縮受付時間表 | `kosaka-shift-handoff.pdf`、`kosaka-reception-hours.pdf` | `kosaka-shift-handoff/`、`kosaka-reception-hours/` |
 | Daltonの要望書と販売説明 | `dalton-request-brief.pdf`、`dalton-sales.pdf` | `dalton-request-brief/`、`dalton-sales/` |
 | 受領運賃見積 | `fare-quotation.pdf` | `fare-quotation/` |
