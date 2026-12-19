@@ -597,13 +597,13 @@ impl Fixture {
             &self.root.join(format!("bin/{name}")),
             &format!(
                 "#!/bin/sh\nexec {} {} \"$@\"\n",
-                shell_words::quote(env!("CARGO_BIN_EXE_corpus")),
+                shell_words::quote(env!("CARGO_BIN_EXE_personaCorpus")),
                 shell_words::quote(name)
             ),
         );
     }
     pub fn command(&self, args: &[&str], mode: &str) -> Command {
-        let mut c = Command::new(env!("CARGO_BIN_EXE_corpus"));
+        let mut c = Command::new(env!("CARGO_BIN_EXE_personaCorpus"));
         c.arg("batch")
             .args(args)
             .current_dir(&self.root)

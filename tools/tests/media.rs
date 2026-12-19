@@ -5,7 +5,7 @@ use std::{
     process::{Command, Output},
 };
 fn run(command: &str, args: &[&str]) -> Output {
-    let out = Command::new(env!("CARGO_BIN_EXE_corpus"))
+    let out = Command::new(env!("CARGO_BIN_EXE_personaCorpus"))
         .arg(command)
         .args(args)
         .output()
@@ -109,7 +109,7 @@ fn pdf_scan_render_and_stamp() {
         b"D:20260306094210Z"
     );
     let bytes = fs::read(&source).unwrap();
-    let invalid = Command::new(env!("CARGO_BIN_EXE_corpus"))
+    let invalid = Command::new(env!("CARGO_BIN_EXE_personaCorpus"))
         .args([
             "stamp",
             string(&source),
@@ -337,7 +337,7 @@ fn tex_local_inputs_and_failure() {
     )
     .unwrap();
     let bad = work.path().join("bad.pdf");
-    let result = Command::new(env!("CARGO_BIN_EXE_corpus"))
+    let result = Command::new(env!("CARGO_BIN_EXE_personaCorpus"))
         .args(["tex", string(&source), string(&bad)])
         .output()
         .unwrap();
@@ -433,7 +433,7 @@ fn checker_findings(path: &Path) -> Vec<Vec<String>> {
         .timestamp();
     filetime::set_file_mtime(file, filetime::FileTime::from_unix_time(stamp, 0)).unwrap();
     let report = root.join("report.tsv");
-    let out = Command::new(env!("CARGO_BIN_EXE_corpus"))
+    let out = Command::new(env!("CARGO_BIN_EXE_personaCorpus"))
         .args([
             "check",
             persona,
@@ -623,7 +623,7 @@ fn stamp_checks_created_abbreviation_against_persona_timezone() {
         "--created",
     ];
     let stamp = |created: &str| {
-        Command::new(env!("CARGO_BIN_EXE_corpus"))
+        Command::new(env!("CARGO_BIN_EXE_personaCorpus"))
             .args(args)
             .arg(created)
             .output()
@@ -1202,7 +1202,7 @@ fn media_rejects_bad_arguments_without_outputs() {
             vec![string(&missing), string(&out)],
             vec![],
         ] {
-            let result = Command::new(env!("CARGO_BIN_EXE_corpus"))
+            let result = Command::new(env!("CARGO_BIN_EXE_personaCorpus"))
                 .arg(tool)
                 .args(args)
                 .output()
@@ -1218,7 +1218,7 @@ fn media_rejects_bad_arguments_without_outputs() {
     let source = work.path().join("report.pdf");
     pdf(&source);
     for (option, value) in [("--dpi", "0"), ("--max-pages", "-1"), ("--max-pages", "0")] {
-        let result = Command::new(env!("CARGO_BIN_EXE_corpus"))
+        let result = Command::new(env!("CARGO_BIN_EXE_personaCorpus"))
             .args(["render", string(&source), string(&out), option, value])
             .output()
             .unwrap();
@@ -1234,7 +1234,7 @@ fn media_rejects_bad_arguments_without_outputs() {
         .save(&image)
         .unwrap();
     for quality in ["0", "101"] {
-        let result = Command::new(env!("CARGO_BIN_EXE_corpus"))
+        let result = Command::new(env!("CARGO_BIN_EXE_personaCorpus"))
             .args([
                 "scan",
                 string(&image),
@@ -1255,7 +1255,7 @@ fn media_rejects_bad_arguments_without_outputs() {
         ("scan", &image, &image),
         ("office-pdf", &source, &out.with_extension("pdf")),
     ] {
-        let result = Command::new(env!("CARGO_BIN_EXE_corpus"))
+        let result = Command::new(env!("CARGO_BIN_EXE_personaCorpus"))
             .args([tool, string(input), string(output)])
             .output()
             .unwrap();
@@ -1270,7 +1270,7 @@ fn media_rejects_bad_arguments_without_outputs() {
         let input = work.path().join(format!("valid.{extension}"));
         fs::write(&input, "converter fixture").unwrap();
         for path in [None, Some("")] {
-            let mut command = Command::new(env!("CARGO_BIN_EXE_corpus"));
+            let mut command = Command::new(env!("CARGO_BIN_EXE_personaCorpus"));
             command.args([
                 tool,
                 string(&input),
@@ -1288,7 +1288,7 @@ fn media_rejects_bad_arguments_without_outputs() {
             );
         }
     }
-    let result = Command::new(env!("CARGO_BIN_EXE_corpus"))
+    let result = Command::new(env!("CARGO_BIN_EXE_personaCorpus"))
         .args(["scan", string(&image), string(&out.with_extension("txt"))])
         .output()
         .unwrap();
@@ -1302,7 +1302,7 @@ fn media_rejects_bad_arguments_without_outputs() {
         work.path().join("nested/../report.pdf"),
         work.path().join("./report.pdf"),
     ] {
-        let result = Command::new(env!("CARGO_BIN_EXE_corpus"))
+        let result = Command::new(env!("CARGO_BIN_EXE_personaCorpus"))
             .args(["scan", string(&source), string(&output)])
             .output()
             .unwrap();
@@ -1317,12 +1317,12 @@ fn media_rejects_bad_arguments_without_outputs() {
         fs::read(render.join("photo.png")).unwrap(),
         fs::read(&image).unwrap()
     );
-    let result = Command::new(env!("CARGO_BIN_EXE_corpus"))
+    let result = Command::new(env!("CARGO_BIN_EXE_personaCorpus"))
         .args(["recalc", string(&bad)])
         .output()
         .unwrap();
     assert_eq!(result.status.code(), Some(1));
-    let result = Command::new(env!("CARGO_BIN_EXE_corpus"))
+    let result = Command::new(env!("CARGO_BIN_EXE_personaCorpus"))
         .args([
             "stamp",
             string(&bad),
@@ -1384,7 +1384,7 @@ shutil.copyfile(%r,out)
             let source = &source;
             let temp_parent = &temp_parent;
             handles.push(scope.spawn(move || {
-                let out = Command::new(env!("CARGO_BIN_EXE_corpus"))
+                let out = Command::new(env!("CARGO_BIN_EXE_personaCorpus"))
                     .args(["office-pdf", string(source), string(&output)])
                     .env("PATH", path)
                     .env("TMPDIR", temp_parent)

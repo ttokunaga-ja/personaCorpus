@@ -75,7 +75,7 @@ impl Fixture {
         p
     }
     pub fn cli(&self, tool: &str, args: &[&str]) -> Output {
-        let mut cmd = Command::new(env!("CARGO_BIN_EXE_corpus"));
+        let mut cmd = Command::new(env!("CARGO_BIN_EXE_personaCorpus"));
         cmd.arg(tool).args(args);
         for n in ["root", "personas", "progress", "manifests"] {
             cmd.arg(format!("--{n}"))

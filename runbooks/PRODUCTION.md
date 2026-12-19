@@ -2,7 +2,7 @@
 
 内容の基準は `SPEC.md`、規則は `AGENTS.md`、persona の設定は `personas/<persona>.md`、レビューの基準は `runbooks/REVIEW.md` にある。
 
-制作は batch の単位で進める。「何を作るか」の依頼から、`bin/batch` が Codex に計画・制作・検査・レビュー・作り直しを最後までやらせる。終わった batch は、独立した監査を経て受入か破棄になる。ふだんは自動運転（`bin/autopilot`。10 節）が、依頼・起動・やり直し・監査・受入を回す。統括（Claude Opus か Codex `gpt-6.3-astra` のセッション）は、自動運転が保留にした batch の処理、抜き取りの確認、仕組みの修正を行う。1〜6 節は、batch を手で動かすときの手順であり、自動運転が内部で行っていることでもある。
+制作は batch の単位で進める。「何を作るか」の依頼から、`bin/batch` が Codex に計画・制作・検査・レビュー・作り直しを最後までやらせる。終わった batch は、独立した監査を経て受入か破棄になる。ふだんは自動運転（`personaCorpus autopilot`。10 節）が、依頼・起動・やり直し・監査・受入を回す。統括（Claude Opus か Codex `gpt-6.3-astra` のセッション）は、自動運転が保留にした batch の処理、抜き取りの確認、仕組みの修正を行う。1〜6 節は、batch を手で動かすときの手順であり、自動運転が内部で行っていることでもある。
 
 ```
 統括：依頼を書く → bin/batch start
@@ -22,7 +22,7 @@
 
 ## 0. 環境の準備（初回だけ）
 
-- `cargo build --release --manifest-path tools/Cargo.toml` で道具をビルドする。`bin/` と `ops/bin/` のコマンドは、どれも `tools/target/release/corpus` を呼ぶ薄い shell スクリプトで、ビルドしていないと、ビルドを促して失敗する。道具を直したあとも、ビルドし直す。
+- `cargo build --release --manifest-path tools/Cargo.toml` で道具をビルドする。`bin/` と `ops/bin/` のコマンドは、どれも `tools/target/release/personaCorpus` を呼ぶ薄い shell スクリプトで、ビルドしていないと、ビルドを促して失敗する。道具を直したあとも、ビルドし直す。
 - `uv sync` で Python 環境を作る（`pyproject.toml`）。Python は、制作の Codex が文書を組む（`python-docx`、`openpyxl` など）のと、テストの fixture を作るのに使う。
 - clone した直後は、受入済みファイルの更新時刻が clone した時刻になっている（Git は更新時刻を保存しない）。persona ごとに `bin/manifest <persona> --restore` を実行して、`manifests/` に記録した時刻に戻す。戻さないと `bin/check` の `mtime` が不合格になる。
 - `bin/check --self-test` が通ることを確かめる。LibreOffice（`soffice`）、`pdftotext`、`pdftoppm`、`tesseract`、`ffprobe`、`lualatex`、日本語のフォントが要る。足りないものは名前を挙げて失敗する。
@@ -88,7 +88,7 @@ agent-alert wait --repo personaCorpus      # Bash の background で実行し、
 
 全体の上限：
 
-- 同時に動く Codex の実行は、repo 全体で `config/limits.json` の `max_codex`（32）までである。上限に達している間、後の組は空くのを待つ。空いた枠は、待っている中でいちばん前に始まった batch（中断・やり直しの分を含む）が先に取り、新しい batch は古い batch の待ちがなくなってから進む（2026-12-08 ユーザー決定）。監査などの補助ジョブは batch より先に取る。`bin/batch status` が使用中の数を出す。
+- 同時に動く Codex の実行は、repo 全体で `config/limits.json` の `max_codex`（自動運転の --max-parallel で上書き可能）までである。上限に達している間、後の組は空くのを待つ。空いた枠は、待っている中でいちばん前に始まった batch（中断・やり直しの分を含む）が先に取り、新しい batch は古い batch の待ちがなくなってから進む（2026-12-08 ユーザー決定）。監査などの補助ジョブは batch より先に取る。`bin/batch status` が使用中の数を出す。
 - repo の直下に、Codex の実行が置いたファイルが見つかったら、`bin/batch` がその実行の作業フォルダ（`work/<段階>-<連番>/stray/`）へ移し、報告に載せる。くり返すものは、改善のジョブで指示に足す。
 - 上限は統括が変えてよい。`config/limits.json` を書き換えて、資料・スクリプトの変更として commit する。次に起動する batch から効く。メモリは上限の理由にならない（Codex の実行 1 つは約 240 MB）。目安：Codex の利用上限のエラーが続くなら下げる。利用上限に当たらず、負荷平均（`uptime`）がコア数（`nproc`）を下回っているなら上げてよい。
 - Codex の利用上限に当たった batch は、`failed`（利用上限）で止まる。上限が戻ってから `bin/batch resume` する。
@@ -236,7 +236,7 @@ bin/pack <出力先のフォルダ>
   ```
 
 - 取り込み：統括が、下の「統括の確認」を worktree の中で済ませてから、worktree で commit し、`git -C scratch/wt-improve rebase main`、`git merge --ff-only improve`、`git push origin main` の順に取り込む。取り込んだ指示のひな形と `bin/check` は、動いている batch にも次の段階から効く。`bin/batch` の変更は、取り込みのあとに起動した実行（`resume` を含む）から効く。
-- 計画・原稿・台帳・状態の書式を変える変更と、段階の順序を変える変更は、動いている batch と食い違うので、改善のジョブには任せない。統括が、どの batch も動いていないとき（`bin/autopilot stop` のあと、動いている batch が終わってから）に、自分で、または Codex（`gpt-6.2-sol`）に指示書を書いて行う。旧い計画と状態が読めることを、テストで確かめる。
+- 計画・原稿・台帳・状態の書式を変える変更と、段階の順序を変える変更は、動いている batch と食い違うので、改善のジョブには任せない。統括が、どの batch も動いていないとき（`personaCorpus autopilot stop` のあと、動いている batch が終わってから）に、自分で、または Codex（`gpt-6.2-sol`）に指示書を書いて行う。旧い計画と状態が読めることを、テストで確かめる。
 - 改善のジョブがしてよいこと：
   1. 機械的に判定できる指摘を、`bin/check` か原稿の検査に、テストつきで足す。
   2. 作る前に防げる指摘を、`prompts/` の指示に書き足す。
@@ -253,22 +253,35 @@ bin/pack <出力先のフォルダ>
 - ファイルの場所を移す commit を push するときは `git -c pack.useSparse=false push origin main` を使う。既定の設定では、移しただけのファイルを全部送り直して上限を超える。
 - 止まるたびに規則を増やして対処しない。原因が仕組みにあれば仕組みを直し、規則の変更が要るなら、統括が自分で直す（`AGENTS.md` の「規則の変更」）。
 
-## 10. 自動運転（`bin/autopilot`）
+## 10. 自動運転
 
 Claude の利用上限で制作が止まらないように、依頼の作成から受入までを、LLM ではないスクリプトが回す。Codex のジョブ（制作、レビュー、監査）を起動し、結果のファイルを読んで次の操作を決める。統括のセッションが無くても進む。
 
+Rust CLI はリポジトリ直下で次のように使う。起動時に指定した上限は scratch/autopilot に保存し、以降は省略すると引き継ぐ。
+
+起動せずに設定を確認・更新するには `personaCorpus autopilot limits` を使う。起動中も更新できる。`--reset` で利用率の両停止線と並列・メモリの上書きを解除する。並列上限は CLI、環境変数 CORPUS_MAX_CODEX、config/limits.json の順に優先する。引き下げ時は実行中の終了を待つ。利用率は記録を定期確認するため、停止線を超えることがある。
+
+Linux の MemAvailable と cgroup v2 の各階層の memory.max から memory.current を引いた残量の最小値を使う。空きが実効容量の 5% 未満なら新規 batch と Codex の起動を待ち、回復後に再開する。`--min-memory-mib 4096` で最低空き容量を 4096 MiB に指定でき、0 で無効にできる。計測不能時は既定では継続し、正の値を明示したときは待機する。起動後のメモリ増加による OOM は防ぎきれない。
+
 ```sh
-bin/autopilot start [--personas p01,p05,...] [--target 300]   # tmux の中で動き続ける（codex-job のジョブ autopilot）。--personas を省くと全 persona
-bin/autopilot status                                           # persona ごとの受入済み・進行中・保留、Codex の使用中の数
-bin/autopilot stop                                             # 安全な停止：新しい batch と roadmap の起動をやめる。動いている batch は最後まで進み、やり直し・監査・受入まで行う（再開は start）
-bin/autopilot usage [--stop-at 90 | --off]                     # Codex の利用枠の使用率を表示する。--stop-at で、その使用率以上の間は安全な停止にする（リセット後に自動で再開）
-bin/autopilot next 2000 [--clear]                              # 次の段階の目標を予約する。全 persona が目標まで 30 件未満になったら、自動でその目標に進む
-bin/autopilot once                                             # 1 回りだけ実行して終わる（手で確かめるとき）
-bin/autopilot stop --now                                       # 自動運転のループだけをすぐ止める（動いている batch は止めない）
-bin/autopilot pause                                            # 一時停止：新しい Codex のセッション（batch の各段階、監査、統括）を起動しない。動いているセッションは提出まで続き、その batch は次の起動の手前で待つ。ループは受入も含めて何もしない（再開は start）
-bin/autopilot pause --at-usage 100                             # 利用枠がその使用率に達したら自動で一時停止する（リセットの後も止まったまま。再開は start）
-bin/autopilot pause --kill                                     # 強制停止：動いている Codex のセッションをすぐ打ち切り、start まで一時停止する（打ち切った作業は再開後にやり直し、失敗に数えない）
-bin/autopilot usage --stop-at 85 --kill-at 95                  # 2 段階の停止線：安全停止（新しい batch を起動しない。リセット後に自動で再開）と強制停止（打ち切って一時停止。再開は start）
+cargo build --release --manifest-path tools/Cargo.toml
+export PATH="$PWD/tools/target/release:$PATH"
+personaCorpus autopilot start --soft-limit 95 --hard-limit 99 --max-parallel 8
+personaCorpus autopilot status
+```
+
+```sh
+personaCorpus autopilot start [--personas p01,p05,...] [--target 300]   # tmux の中で動き続ける（codex-job のジョブ autopilot）。--personas を省くと全 persona
+personaCorpus autopilot status                                           # persona ごとの受入済み・進行中・保留、Codex の使用中の数
+personaCorpus autopilot stop                                             # 安全な停止：新しい batch と roadmap の起動をやめる。動いている batch は最後まで進み、やり直し・監査・受入まで行う（再開は start）
+personaCorpus autopilot usage [--stop-at 90 | --off]                     # Codex の利用枠の使用率を表示する。--stop-at で、その使用率以上の間は安全な停止にする（リセット後に自動で再開）
+personaCorpus autopilot next 2000 [--clear]                              # 次の段階の目標を予約する。全 persona が目標まで 30 件未満になったら、自動でその目標に進む
+personaCorpus autopilot once                                             # 1 回りだけ実行して終わる（手で確かめるとき）
+personaCorpus autopilot stop --now                                       # 自動運転のループだけをすぐ止める（動いている batch は止めない）
+personaCorpus autopilot pause                                            # 一時停止：新しい Codex のセッション（batch の各段階、監査、統括）を起動しない。動いているセッションは提出まで続き、その batch は次の起動の手前で待つ。ループは受入も含めて何もしない（再開は start）
+personaCorpus autopilot pause --at-usage 100                             # 利用枠がその使用率に達したら自動で一時停止する（リセットの後も止まったまま。再開は start）
+personaCorpus autopilot pause --kill                                     # 強制停止：動いている Codex のセッションをすぐ打ち切り、start まで一時停止する（打ち切った作業は再開後にやり直し、失敗に数えない）
+personaCorpus autopilot usage --stop-at 85 --kill-at 95                  # 2 段階の停止線：安全停止（新しい batch を起動しない。リセット後に自動で再開）と強制停止（打ち切って一時停止。再開は start）
 ```
 
 ### 制作の道筋（roadmap）
@@ -282,15 +295,15 @@ bin/autopilot usage --stop-at 85 --kill-at 95                  # 2 段階の停�
 
 - persona ごとの規模（最終目標）は、persona の定義の「規模の目安」の「全体で N 件」である。職種ごとに違ってよく、全 persona を同じ件数に揃えない。自動運転はこの値と `--target` の小さいほうまで作る。
 - 段階は 2 つ。第 1 段階は `--target 300`（定義の「最初の区切り」）で、全 persona をそれぞれの中心の仕事で 300 件まで作る。第 2 段階は `--target 2000` で、各 persona を自分の規模まで作る。始め方と計画は `progress/plan-2000.md` にある。
-- persona どうしで歩調を揃えない。同時に進める persona の数にも上限を置かず、各 persona が自分の目標まで進む。Codex の同時の数は `max_codex`、同じ persona の batch の数は `max_batches_per_persona` で抑える（いまは 1。同じ persona の並列はしない。2026-11-19 ユーザー決定）。
-- 段階の切替え：`bin/autopilot next <目標>` で予約しておくと、全 persona の受入済みが目標まで 30 件未満になった回に、自動運転が `--target` をその値に切り替える（`phase-advance` を記録）。`start` で `--target` を省くと、最後の目標を引き継ぐ。
-- 利用枠での安全な停止：自動運転は、Codex 自身の記録（`~/.codex/sessions` の最新の rollout ファイルの rate_limits）から利用枠の使用率とリセットの時刻を読む。`bin/autopilot usage --stop-at <使用率>` を設定すると、その使用率以上でリセット前の間は止める条件になる（新しい batch と roadmap を起動しない。動いている batch の作り直し・監査・受入、統括は続ける）。リセットの時刻を過ぎると自動で再開する。閾値は `scratch/autopilot/usage-stop` に置く。Codex のログイン（`~/.codex/auth.json`）が書き換わる（別のアカウントに切り替える）と、それより前の記録を使わないので、止める条件が外れて再開し、新しいアカウントの最初の記録から閾値が効く。同じアカウントでリセットチケットを使ったときは `bin/autopilot usage --recheck` で、それより前の記録を使わないようにし、利用上限による 30 分の待ちも解く。ログインが変わったことを検知すると、自動運転は利用上限による 30 分の待ちと確かめ直しの印を消し（`account-switch` を記録）、すぐ再開する。ユーザーが利用枠を見て止めたいときは `bin/autopilot stop`（再開は `start`）。`usage --stop-at` はリセットの後に自動で再開するので、「この枠を使い切ったら止めて、リセットの後も再開しない」ときは `bin/autopilot pause --at-usage <使用率>` を使う（一時停止の印は `scratch/autopilot/pause`、予約は `pause-at`）。強制停止線（`usage --kill-at <使用率>`、`scratch/autopilot/usage-kill`）に達すると、自動運転は一時停止し、自分以外の動いている Codex のジョブ（batch、監査、roadmap、統括）を `codex-job stop` で打ち切る（`force-stop` を記録）。打ち切ったジョブは `scratch/autopilot/interrupted` に名を残し、その失敗は失敗にも利用上限にも数えず、`start` の後にやり直す。強制停止線は安全停止線より上に置く。`usage --off` は両方を外す。
+- persona どうしで歩調を揃えない。同時に進める persona の数にも上限を置かず、各 persona が自分の目標まで進む。Codex の同時の数は `max_codex`、同じ persona の batch の数は `max_batches_per_persona` で抑える。
+- 段階の切替え：`personaCorpus autopilot next <目標>` で予約しておくと、全 persona の受入済みが目標まで 30 件未満になった回に、自動運転が `--target` をその値に切り替える（`phase-advance` を記録）。`start` で `--target` を省くと、最後の目標を引き継ぐ。
+- 利用枠での安全な停止：自動運転は、Codex 自身の記録（`~/.codex/sessions` の最新の rollout ファイルの rate_limits）から利用枠の使用率とリセットの時刻を読む。`personaCorpus autopilot usage --stop-at <使用率>` を設定すると、その使用率以上でリセット前の間は止める条件になる（新しい batch と roadmap を起動しない。動いている batch の作り直し・監査・受入、統括は続ける）。リセットの時刻を過ぎると自動で再開する。閾値は `scratch/autopilot/usage-stop` に置く。Codex のログイン（`~/.codex/auth.json`）が書き換わる（別のアカウントに切り替える）と、それより前の記録を使わないので、止める条件が外れて再開し、新しいアカウントの最初の記録から閾値が効く。同じアカウントでリセットチケットを使ったときは `personaCorpus autopilot usage --recheck` で、それより前の記録を使わないようにし、利用上限による 30 分の待ちも解く。ログインが変わったことを検知すると、自動運転は利用上限による 30 分の待ちと確かめ直しの印を消し（`account-switch` を記録）、すぐ再開する。ユーザーが利用枠を見て止めたいときは `personaCorpus autopilot stop`（再開は `start`）。`usage --stop-at` はリセットの後に自動で再開するので、「この枠を使い切ったら止めて、リセットの後も再開しない」ときは `personaCorpus autopilot pause --at-usage <使用率>` を使う（一時停止の印は `scratch/autopilot/pause`、予約は `pause-at`）。強制停止線（`usage --kill-at <使用率>`、`scratch/autopilot/usage-kill`）に達すると、自動運転は一時停止し、自分以外の動いている Codex のジョブ（batch、監査、roadmap、統括）を `codex-job stop` で打ち切る（`force-stop` を記録）。打ち切ったジョブは `scratch/autopilot/interrupted` に名を残し、その失敗は失敗にも利用上限にも数えず、`start` の後にやり直す。強制停止線は安全停止線より上に置く。`usage --off` は両方を外す。
 - roadmap は、次の `roadmap_chunk`（`config/limits.json`、500 件）ずつ、または規模までの残りがそれより少なければ残りの分を並べる。状態が空の行の件数がこれに足りなくなり、動いている batch が無いと、自動運転が延ばさせる。
 - 件数合わせをしないと埋まらないとき、不足が 30 件（1 batch）未満なら、その persona はその目標を終えたものとして扱う（保留にしない。300 件の目標を 297 件で終えてよい）。30 件以上足りないときは、roadmap ジョブが表の下に「規模の見直し：」を書き、自動運転はその persona を保留にする。統括は仕事を足すか、第 2 段階で仕事が尽きたときは規模の目安の変更をユーザーに諮る。
 
 ### 自動運転が 1 回りで行うこと（60 秒ごと。`AUTOPILOT_INTERVAL_SECONDS` で変えられる）
 
-1. **止める条件を見る**：`bin/autopilot stop` が呼ばれている、空き容量が 30 GB 未満、保留の batch が 5 つ、または選んだ persona の数の半分の多いほう以上（20 persona なら 10。保留はその persona だけを止め、この条件は共通の原因で多くの persona が止まったときに全体を止める）、のどれかなら、新しい起動をしない。
+1. **止める条件を見る**：`personaCorpus autopilot stop` が呼ばれている、空き容量が 30 GB 未満、保留の batch が 5 つ、または選んだ persona の数の半分の多いほう以上（20 persona なら 10。保留はその persona だけを止め、この条件は共通の原因で多くの persona が止まったときに全体を止める）、のどれかなら、新しい起動をしない。
 2. **終わった batch を進める**（persona ごとに）：
    - 失敗で止まった batch：理由が利用上限なら、30 分おいてから `bin/batch resume`。それ以外は 1 回だけ `resume` し、また失敗したら保留にする。
    - 終わった batch に、原稿の段階の破棄が 3 行以上あれば `--redraft` を 1 回、成形待ちがあれば `--rebuild` を 2 回まで行う。
@@ -316,9 +329,9 @@ bin/autopilot usage --stop-at 85 --kill-at 95                  # 2 段階の停�
 
 統括は、Claude Opus のセッションでも、Codex `gpt-6.3-astra` のセッションでもよい（`prompts/coordinator.md` を最初に渡す）。自動運転が動いていれば、統括がいない間も制作は進む。
 
-自動運転は、次のときに Codex `gpt-6.3-astra` の統括（`prompts/coordinator.md`）を 1 つだけ起動する：`progress/holds.md` に保留がある、確認が要る受入済みの batch がある、同じ batch の処理が 3 回以上失敗した。統括は sandbox の中で `.git` に書けないので、自動運転が main から作った worktree（`scratch/autopilot/wt`）で編集し、操作（`merge`・`accept`・`discard`・`resume`・`unhold`・`ask`・`start`）を `actions.json` に書く。自動運転は、統括のジョブが終わったら操作を順に実行し、失敗したら後続の操作を中止する。`merge` は、main で未 commit の変更がある（動いている batch が書き換え中の）ファイルへの変更を取り込まずに結果に記し、`SPEC.md`・`AGENTS.md` の変更と `people/`・`sources/` の追加・変更を拒み、道具の変更ならテストと受入済みの全ファイルの検査に通ったときだけ取り込んで、ビルドし直し、自動運転を新しい道具で起動し直す。ユーザーの確認が要る項目は、統括が `ask` で問いを残し、自動運転はその項目で統括を起動し直さず、`bin/autopilot status` の「ユーザーの判断待ち」に出す。ユーザーが `bin/autopilot answer <項目> <答え>` で答えると、次の統括の起動にその答えが渡る。受入済みファイルの大量の削除を認めるときは `--allow-delete <数>` を付け、次に成功する `merge` 1 回だけ、削除の上限（ふだんは 3 件）がその数になる。統括は `bin/autopilot stop` を使わず、統括のジョブ中に作られた stop は、操作を適用するときに自動運転が解除して記録する（`coordinator-stop-cleared`）。Codex の利用上限で終わったジョブ（記録の末尾に usage limit など）は、失敗にも保留にも数えず、自動運転は 30 分ごとに試すまで新しい Codex のジョブ（batch の開始、監査、統括）を起動しない。同じ項目が 3 回の統括で片付かなければ、自動運転は統括の起動をやめ、`bin/autopilot status` の「手が要るもの」に出す（ユーザーか対話の統括が処理する）。
+自動運転は、次のときに Codex `gpt-6.3-astra` の統括（`prompts/coordinator.md`）を 1 つだけ起動する：`progress/holds.md` に保留がある、確認が要る受入済みの batch がある、同じ batch の処理が 3 回以上失敗した。統括は sandbox の中で `.git` に書けないので、自動運転が main から作った worktree（`scratch/autopilot/wt`）で編集し、操作（`merge`・`accept`・`discard`・`resume`・`unhold`・`ask`・`start`）を `actions.json` に書く。自動運転は、統括のジョブが終わったら操作を順に実行し、失敗したら後続の操作を中止する。`merge` は、main で未 commit の変更がある（動いている batch が書き換え中の）ファイルへの変更を取り込まずに結果に記し、`SPEC.md`・`AGENTS.md` の変更と `people/`・`sources/` の追加・変更を拒み、道具の変更ならテストと受入済みの全ファイルの検査に通ったときだけ取り込んで、ビルドし直し、自動運転を新しい道具で起動し直す。ユーザーの確認が要る項目は、統括が `ask` で問いを残し、自動運転はその項目で統括を起動し直さず、`personaCorpus autopilot status` の「ユーザーの判断待ち」に出す。ユーザーが `personaCorpus autopilot answer <項目> <答え>` で答えると、次の統括の起動にその答えが渡る。受入済みファイルの大量の削除を認めるときは `--allow-delete <数>` を付け、次に成功する `merge` 1 回だけ、削除の上限（ふだんは 3 件）がその数になる。統括は `personaCorpus autopilot stop` を使わず、統括のジョブ中に作られた stop は、操作を適用するときに自動運転が解除して記録する（`coordinator-stop-cleared`）。Codex の利用上限で終わったジョブ（記録の末尾に usage limit など）は、失敗にも保留にも数えず、自動運転は 30 分ごとに試すまで新しい Codex のジョブ（batch の開始、監査、統括）を起動しない。同じ項目が 3 回の統括で片付かなければ、自動運転は統括の起動をやめ、`personaCorpus autopilot status` の「手が要るもの」に出す（ユーザーか対話の統括が処理する）。
 
-- `bin/autopilot status` と `progress/holds.md` を見て、保留の batch を処理する：監査の報告を読み、自分で開いて確かめ、受入（`--drop` つき）か、やり直しか、破棄かを決める。原因が仕組みにあれば、仕組みを直す。
+- `personaCorpus autopilot status` と `progress/holds.md` を見て、保留の batch を処理する：監査の報告を読み、自分で開いて確かめ、受入（`--drop` つき）か、やり直しか、破棄かを決める。原因が仕組みにあれば、仕組みを直す。
 - 確認の連続一致（`progress/checks.tsv`）が 10 に達するまでは、受入済みの batch をすべて、達したあとは 10 につき 1 つを自分で開いて確かめる（監査の甘さの確認）。結果は `progress/checks.tsv` に `一致`・`不一致` で記録する。不合格が見つかったら、自動運転を止め、監査の指示を直し、同じ時期に受入された batch を見直す。
 - `bin/batch findings` を見て、8 節の改善のジョブを回す。
 - roadmap を見直す。形式の割合が目安から外れてきたら、次の行の「含めたいもの」で調整する。

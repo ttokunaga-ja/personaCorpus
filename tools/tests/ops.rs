@@ -11,7 +11,7 @@ struct Ops {
 }
 impl Ops {
     fn command(&self, name: &str) -> Command {
-        let mut c = Command::new(env!("CARGO_BIN_EXE_corpus"));
+        let mut c = Command::new(env!("CARGO_BIN_EXE_personaCorpus"));
         c.arg(name)
             .env("AGENT_OPS_HOME", self.root.path())
             .env("AGENT_WATCH_INTERVAL", "0.1")

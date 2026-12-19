@@ -4,13 +4,13 @@
 `bin/` と `ops/bin/` のツール（今は Python のスクリプト）を、Rust の 1 つの実行ファイルに書き換えて統一する。動作は変えない。仕様の正本は `runbooks/PRODUCTION.md`、`runbooks/REVIEW.md`、`AGENTS.md`、`SPEC.md`、`ops/README.md` と、今のテスト（`tests/`、`ops/tests/`）である。
 
 ## 前提
-- どの batch も動いておらず、自動運転も止まっているときに行う（`codex-job status --repo personaCorpus`、`bin/batch status`、`bin/autopilot status` で確かめてから始める）。動いている batch か自動運転があれば、何も変更せずに終わる。
-- 対象のコマンド：`bin/autopilot`、`bin/batch`、`bin/check`、`bin/manifest`、`bin/office-pdf`、`bin/pack`、`bin/recalc`、`bin/render`、`bin/scan`、`bin/stamp`、`bin/tex`、`ops/bin/` のすべて。`bin/autopilot` は常駐のループと `progress/holds.md`・`scratch/autopilot/log.tsv` への書き込みを含む。今のテスト（偽の Codex を使うものを含む）で、書き換え前と同じ振る舞いを確かめる。
+- どの batch も動いておらず、自動運転も止まっているときに行う（`codex-job status --repo personaCorpus`、`bin/batch status`、`tools/target/release/personaCorpus autopilot status` で確かめてから始める）。動いている batch か自動運転があれば、何も変更せずに終わる。
+- 対象のコマンド：`tools/target/release/personaCorpus autopilot`、`bin/batch`、`bin/check`、`bin/manifest`、`bin/office-pdf`、`bin/pack`、`bin/recalc`、`bin/render`、`bin/scan`、`bin/stamp`、`bin/tex`、`ops/bin/` のすべて。`tools/target/release/personaCorpus autopilot` は常駐のループと `progress/holds.md`・`scratch/autopilot/log.tsv` への書き込みを含む。今のテスト（偽の Codex を使うものを含む）で、書き換え前と同じ振る舞いを確かめる。
 - personaCorpus は他の repo に依存しない。他の repo のコードを使わない。crate は crates.io の一般的なものだけを使う。
 
 ## 作るもの
 - `tools/`：Cargo の workspace。実行ファイルは 1 つ（`corpus`）で、サブコマンドは `check`・`batch`・`manifest`・`pack`・`render`・`office-pdf`・`tex`・`scan`・`stamp`・`recalc`・`autopilot`・`job`（今の `codex-job`）・`alert`（今の `agent-alert`）・`watchd`。
-- `bin/` と `ops/bin/` の各コマンドは、同じ名前のまま、`tools/target/release/corpus <サブコマンド>` を呼ぶ薄い shell スクリプトにする（無ければ `cargo build --release` を促して失敗する）。資料に書いてあるコマンドの名前、引数、出力の形式、終了コードを変えない。
+- `bin/` と `ops/bin/` の各コマンドは、同じ名前のまま、`tools/target/release/personaCorpus <サブコマンド>` を呼ぶ薄い shell スクリプトにする（無ければ `cargo build --release` を促して失敗する）。資料に書いてあるコマンドの名前、引数、出力の形式、終了コードを変えない。
 - 外部コマンド（`soffice`、`pdftotext`、`pdfinfo`、`pdftoppm`、`tesseract`、`ffprobe`、`lualatex`、`tmux`、`git`、`codex`）の呼び方は今と同じにする。
 - Python は、制作のときに Codex が文書を組み立てるためのライブラリの環境（`pyproject.toml`）としてだけ残す。repo のツールとテストからは Python を無くす。
 

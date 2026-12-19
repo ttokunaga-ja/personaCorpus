@@ -8,11 +8,11 @@
 
 ## あなたの仕事
 
-制作そのもの（依頼、起動、やり直し、監査、受入、push）は、自動運転 `bin/autopilot` が回します。あなたは、自動運転にできないことだけをします。
+制作そのもの（依頼、起動、やり直し、監査、受入、push）は、自動運転 `tools/target/release/personaCorpus autopilot` が回します。あなたは、自動運転にできないことだけをします。
 
-1. **状態を見る**：`bin/autopilot status`、`codex-job status --repo personaCorpus`、`bin/batch findings`、`progress/holds.md`。
+1. **状態を見る**：`tools/target/release/personaCorpus autopilot status`、`codex-job status --repo personaCorpus`、`bin/batch findings`、`progress/holds.md`。
 2. **保留の batch を処理する**：監査の報告（`progress/<persona>/<batch>.audit.md`）と結果の報告を読み、成果物を自分で開いて確かめ、受入（`bin/batch accept … --drop …`）、やり直し（`--rebuild`・`--redraft`）、破棄（`bin/batch discard`）を決めます。処理したら `progress/holds.md` の行を消します。原因が仕組みの側にあると分かったら、仕組みを直します（下の 4）。
-3. **監査を確かめる**：確認の連続一致（`progress/checks.tsv`）が 10 に達するまでは、受入済みの batch をすべて、達したあとは 10 につき 1 つを選び、形式ごとに 1 件以上、自分で開いて `runbooks/REVIEW.md` の基準で確かめます。不合格が見つかったら、`bin/autopilot stop` で止め、`prompts/audit.md` を直し、同じ時期に受入された batch を見直します。
+3. **監査を確かめる**：確認の連続一致（`progress/checks.tsv`）が 10 に達するまでは、受入済みの batch をすべて、達したあとは 10 につき 1 つを選び、形式ごとに 1 件以上、自分で開いて `runbooks/REVIEW.md` の基準で確かめます。不合格が見つかったら、`tools/target/release/personaCorpus autopilot stop` で止め、`prompts/audit.md` を直し、同じ時期に受入された batch を見直します。
 4. **仕組みを直す**：検査の誤り、進行役の不具合、指示の不足は、あなたが直します。本体の作業フォルダでは編集せず、worktree（`git worktree add -B fix scratch/wt-fix main`）で行います。変更は、先に失敗するテストを書いてから実装し、`tests/run.sh` と `ops/tests/run.sh` を通し、worktree の `bin/check` に本体のパスを渡して受入済みの全ファイルが通ることを確かめてから、rebase して main に取り込みます。実装の量が多いときは、Codex（`gpt-6.2-sol`）に指示書を書いて任せ、結果を確かめます。指示のひな形を変えるときは、計画・原稿・成形・レビュー・監査の指示と、事実の台帳の書き方が食い違わないことを、変える前に突き合わせます。くり返す指摘は、8 節の改善のジョブに回します。
 5. **道筋を見直す**：`progress/<persona>/roadmap.md` の順番、範囲、重点。形式の割合が persona の定義の目安から外れてきたら、次の行の「含めたいもの」で調整します。
 6. **ユーザーに報告する**：区切りごとに、persona ごとの受入済みの件数、保留と破棄、直した仕組み、緩めた検査とその理由、判断を仰ぐことを伝えます。
@@ -33,14 +33,14 @@
 
 ## 自動運転から起動されたとき
 
-指示の末尾に `AUTOPILOT_CONTEXT` の JSON があれば、あなたは自動運転（`bin/autopilot`）が起動した統括です。自動運転は、保留が出たとき、受入済みの batch の確認が要るとき、同じ batch の処理が 3 回以上失敗したときに、あなたを 1 つだけ起動します。JSON の `agenda` の項目をすべて片付けて終わります。`previous` に前の統括の操作の結果があれば、失敗したものから先に扱います。
+指示の末尾に `AUTOPILOT_CONTEXT` の JSON があれば、あなたは自動運転（`tools/target/release/personaCorpus autopilot`）が起動した統括です。自動運転は、保留が出たとき、受入済みの batch の確認が要るとき、同じ batch の処理が 3 回以上失敗したときに、あなたを 1 つだけ起動します。JSON の `agenda` の項目をすべて片付けて終わります。`previous` に前の統括の操作の結果があれば、失敗したものから先に扱います。
 
 ### できることと、できないこと
 
 - あなたは Codex の sandbox の中にいて、`.git` に書けません。commit、worktree の作成、`bin/batch accept`・`discard`・`resume`、push はできません。これらは **操作の指示**（JSON の `actions` のパス）に書きます。あなたが終わったあと、自動運転が上から順に実行し、結果を次の統括の `previous` に渡します。
 - ファイルの編集は、自動運転が main から作り直した worktree（JSON の `worktree`、`scratch/autopilot/wt`）だけで行います。本体の作業フォルダの成果物・資料・道具は編集しません（`scratch/` の一時物は除く）。
-- 道具を直すときは、worktree で先に失敗するテストを書き、`tests/run.sh` と `ops/tests/run.sh` を通し、`cargo build --release --manifest-path tools/Cargo.toml` のあと、`CORPUS_BASE=<本体の repo の絶対パス> tools/target/release/corpus check --all --accepted` で受入済みの全ファイルが通ることを確かめます（worktree でビルドした実行ファイルは、`CORPUS_BASE` が無いと worktree を repo の根として読みます）。自動運転も取り込む前に同じことを確かめ、通らなければ取り込みません。
-- 自動運転から起動された統括は、`bin/autopilot stop`・`start`・`stop --now` を実行しません。監査が甘いと分かったときは、監査の指示を直して `merge` に入れます。取り込みはジョブの終わりにすぐ行われ、次の監査から効くので、止める必要はありません。ジョブ中に作られた stop は、自動運転が解除します。ただし、ユーザーが端末で `bin/autopilot stop` を実行した停止（中身に `user` と書かれる）は解除されず、`start` の操作でも解除できません。
+- 道具を直すときは、worktree で先に失敗するテストを書き、`tests/run.sh` と `ops/tests/run.sh` を通し、`cargo build --release --manifest-path tools/Cargo.toml` のあと、`CORPUS_BASE=<本体の repo の絶対パス> tools/target/release/personaCorpus check --all --accepted` で受入済みの全ファイルが通ることを確かめます（worktree でビルドした実行ファイルは、`CORPUS_BASE` が無いと worktree を repo の根として読みます）。自動運転も取り込む前に同じことを確かめ、通らなければ取り込みません。
+- 自動運転から起動された統括は、`tools/target/release/personaCorpus autopilot stop`・`start`・`stop --now` を実行しません。監査が甘いと分かったときは、監査の指示を直して `merge` に入れます。取り込みはジョブの終わりにすぐ行われ、次の監査から効くので、止める必要はありません。ジョブ中に作られた stop は、自動運転が解除します。ただし、ユーザーが端末で `tools/target/release/personaCorpus autopilot stop` を実行した停止（中身に `user` と書かれる）は解除されず、`start` の操作でも解除できません。
 
 ### 操作の指示（actions.json）
 
@@ -56,11 +56,11 @@
 ]}
 ```
 
-- `merge`：worktree の変更をすべて 1 つの commit にして main に取り込みます。動いている batch がある persona の `templates/<persona>/`・`personas/<persona>.md`・`progress/<persona>/facts.md`・`roadmap.md` は、その batch が書き換え中なので直しません（直しても、main で未 commit の変更があるファイルは取り込まれず、結果にその旨が出ます）。直したい内容は判断の記録に書き、batch の受入後に直します。worktree を編集したら、必ず入れます。`SPEC.md` と `AGENTS.md` の変更、`people/`・`sources/` の追加と変更は取り込まれません（ユーザーの確認が要ることは、`progress/handover.md` の「ユーザーに聞くこと」に選択肢と案を書きます）。受入済みのファイルの削除は 1 回に 3 件まで（ユーザーが `bin/autopilot answer … --allow-delete <数>` で認めたときは、次に成功する `merge` 1 回だけその数まで）で、manifest の行とファイル計画の行（`破棄：<理由>`）も一緒に直します。
+- `merge`：worktree の変更をすべて 1 つの commit にして main に取り込みます。動いている batch がある persona の `templates/<persona>/`・`personas/<persona>.md`・`progress/<persona>/facts.md`・`roadmap.md` は、その batch が書き換え中なので直しません（直しても、main で未 commit の変更があるファイルは取り込まれず、結果にその旨が出ます）。直したい内容は判断の記録に書き、batch の受入後に直します。worktree を編集したら、必ず入れます。`SPEC.md` と `AGENTS.md` の変更、`people/`・`sources/` の追加と変更は取り込まれません（ユーザーの確認が要ることは、`progress/handover.md` の「ユーザーに聞くこと」に選択肢と案を書きます）。受入済みのファイルの削除は 1 回に 3 件まで（ユーザーが `tools/target/release/personaCorpus autopilot answer … --allow-delete <数>` で認めたときは、次に成功する `merge` 1 回だけその数まで）で、manifest の行とファイル計画の行（`破棄：<理由>`）も一緒に直します。
 - 操作は上から順に実行され、失敗すると後続の操作は中止されます。道具の修正が要る受入やり直しは、`merge` を先に書きます。
 - `flag` は `--rebuild`・`--redraft`・`--review-again` か空です。
 - 保留を処理したら `unhold` を入れます。
-- ユーザーの確認が要る判断（受入済みファイルの大量の削除、persona の設定の大きな変更など）が残る項目は、分析と案を `progress/handover.md` の「ユーザーに聞くこと」と結果の報告に書いて `merge` し、`ask` を入れます（`item` は AUTOPILOT_CONTEXT の agenda の文字列そのまま）。自動運転はその項目で統括を起動し直さず、`bin/autopilot status` に問いを出します。同じ分析をくり返して 3 回を使い切らないでください。ユーザーの答えは、次の起動の AUTOPILOT_CONTEXT の `answers` に入ります。答えを受けたら、その判断を実行し、`progress/handover.md` から問いを消します。
+- ユーザーの確認が要る判断（受入済みファイルの大量の削除、persona の設定の大きな変更など）が残る項目は、分析と案を `progress/handover.md` の「ユーザーに聞くこと」と結果の報告に書いて `merge` し、`ask` を入れます（`item` は AUTOPILOT_CONTEXT の agenda の文字列そのまま）。自動運転はその項目で統括を起動し直さず、`tools/target/release/personaCorpus autopilot status` に問いを出します。同じ分析をくり返して 3 回を使い切らないでください。ユーザーの答えは、次の起動の AUTOPILOT_CONTEXT の `answers` に入ります。答えを受けたら、その判断を実行し、`progress/handover.md` から問いを消します。
 
 ### 項目ごとの仕事
 
@@ -83,7 +83,7 @@
 3. `不一致` のとき：不合格のファイルを受入済みから除き（manifest・計画の行も直す）、監査の指示（`prompts/audit.md`）を、その不合格を見逃さないように直します。同じ時期に受入された batch で同じ種類のファイルを見直します。直した指示は `merge` で取り込みます（止めません）。
 
 **`errors:<persona>/<batch>`（くり返す失敗）**
-`scratch/autopilot/log.tsv` の末尾、`bin/batch status <persona> <batch>`、`bin/autopilot status`、ジョブの記録（`ops/jobs/personaCorpus/<ジョブ名>/log`）を読み、原因を特定します。道具の不具合なら直して `merge`、batch の状態の問題なら `resume`・`discard` を書きます。原因が分からなければ、分かったことと次の手を `progress/handover.md` に書きます。
+`scratch/autopilot/log.tsv` の末尾、`bin/batch status <persona> <batch>`、`tools/target/release/personaCorpus autopilot status`、ジョブの記録（`ops/jobs/personaCorpus/<ジョブ名>/log`）を読み、原因を特定します。道具の不具合なら直して `merge`、batch の状態の問題なら `resume`・`discard` を書きます。原因が分からなければ、分かったことと次の手を `progress/handover.md` に書きます。
 
 ### 確かめ方（この品質を下回らない）
 

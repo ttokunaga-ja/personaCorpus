@@ -386,7 +386,9 @@ fn auxiliary_waits_for_slot_and_preserves_astra_cwd_prompt() {
     );
     executable(&fake, &script);
     write(&brief, "audit instruction");
-    let slot = guard(&f.root.join("scratch/.slots/0"));
+    let slot = guard(&f.root.join("scratch/.slots/9"));
+    let minimum = f.root.join("scratch/autopilot/min-memory-mib");
+    write(&minimum, "999999999");
     let mut c = f.command(
         &[
             "codex-once",
@@ -402,6 +404,9 @@ fn auxiliary_waits_for_slot_and_preserves_astra_cwd_prompt() {
     thread::sleep(Duration::from_millis(250));
     assert!(child.try_wait().unwrap().is_none());
     assert!(!output.exists());
+    write(&minimum, "0");
+    thread::sleep(Duration::from_millis(1200));
+    assert!(child.try_wait().unwrap().is_none());
     FileExt::unlock(&slot).unwrap();
     completed(child);
     let data = json_file(&output);

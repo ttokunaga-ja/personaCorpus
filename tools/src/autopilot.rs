@@ -21,36 +21,80 @@ const ROAD: [&str; 7] = [
 ];
 const ACTIVE: [&str; 4] = ["running", "stalled", "stdin-wait", "limit"];
 #[derive(Parser)]
+#[command(bin_name = "personaCorpus autopilot")]
 struct Cli {
     #[command(subcommand)]
     action: Action,
 }
+#[derive(clap::Args, Default)]
+struct Limits {
+    /// Stop launching batches and roadmaps at this usage percentage.
+    #[arg(long)]
+    soft_limit: Option<f64>,
+    /// Interrupt active jobs and pause until start at this usage percentage.
+    #[arg(long)]
+    hard_limit: Option<f64>,
+    /// Repository-wide maximum concurrent Codex sessions.
+    #[arg(long)]
+    max_parallel: Option<std::num::NonZeroUsize>,
+    /// Minimum available memory in MiB to launch a session (default 5%, 0 disables).
+    #[arg(long)]
+    min_memory_mib: Option<u64>,
+}
+
 #[derive(Subcommand)]
 enum Action {
+    /// Start or resume background production. Limits persist across restarts.
     Start {
+        #[command(flatten)]
+        limits: Limits,
+        /// Comma-separated persona IDs (default all).
         #[arg(long)]
         personas: Option<String>,
+        /// Target files per persona (default last target, initially 300).
         #[arg(long)]
         target: Option<i64>,
     },
+    /// Show or update live limits without starting production.
+    Limits {
+        #[command(flatten)]
+        limits: Limits,
+        /// Clear all CLI overrides, including both usage thresholds.
+        #[arg(long, conflicts_with_all = ["soft_limit","hard_limit","max_parallel","min_memory_mib"])]
+        reset: bool,
+    },
+    /// Run in the foreground.
     Run {
+        #[command(flatten)]
+        limits: Limits,
+        /// Comma-separated persona IDs (default all).
         #[arg(long)]
         personas: Option<String>,
+        /// Target files per persona (default last target, initially 300).
         #[arg(long)]
         target: Option<i64>,
     },
+    /// Process one iteration.
     Once {
+        #[command(flatten)]
+        limits: Limits,
+        /// Comma-separated persona IDs (default all).
         #[arg(long)]
         personas: Option<String>,
+        /// Target files per persona (default last target, initially 300).
         #[arg(long)]
         target: Option<i64>,
     },
+    /// Show progress, resource headroom and stop reasons.
     Status {
+        /// Comma-separated persona IDs (default all).
         #[arg(long)]
         personas: Option<String>,
+        /// Target files per persona (default last target, initially 300).
         #[arg(long)]
         target: Option<i64>,
     },
+    /// Drain active batches, or stop the loop immediately with --now.
     Stop {
         #[arg(long)]
         now: bool,
@@ -244,7 +288,13 @@ pub(crate) fn usage_stopped(root: &Path) -> Option<String> {
     codex_usage((login_time() as i64).max(since))
         .into_iter()
         .find(|w| w.used >= limit && w.resets_at.is_none_or(|r| now < r))
-        .map(|w| format!("Codex の利用枠（{}）{}% が閾値 {limit}% 以上", w.label(), w.used))
+        .map(|w| {
+            format!(
+                "Codex の利用枠（{}）{}% が閾値 {limit}% 以上",
+                w.label(),
+                w.used
+            )
+        })
 }
 fn now() -> String {
     chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Micros, false)
@@ -737,6 +787,55 @@ impl Pilot {
         drop(_lock);
         self.log("hold", p, b, reason)
     }
+    fn set_limits(&self, opts: &Limits, reset: bool, off: bool) -> Result<()> {
+        let _guard = lock(&self.root, "autopilot-limits", true)?;
+        let soft = opts.soft_limit.or_else(|| self.usage_stop());
+        let hard = opts.hard_limit.or_else(|| self.usage_kill());
+        if !reset && !off {
+            if [soft, hard]
+                .into_iter()
+                .flatten()
+                .any(|v| !(0.0..=100.0).contains(&v))
+            {
+                bail!("利用率は 0〜100");
+            }
+            if soft.zip(hard).is_some_and(|(s, h)| s >= h) {
+                bail!("--soft-limit は --hard-limit より小さくしてください");
+            }
+        }
+        fs::create_dir_all(&self.home)?;
+        for (key, value) in [
+            ("usage-stop", opts.soft_limit.map(|n| n.to_string())),
+            ("usage-kill", opts.hard_limit.map(|n| n.to_string())),
+            ("max-parallel", opts.max_parallel.map(|n| n.to_string())),
+            ("min-memory-mib", opts.min_memory_mib.map(|n| n.to_string())),
+        ] {
+            let path = self.home.join(key);
+            if reset || (off && key.starts_with("usage-")) {
+                if path.try_exists()? {
+                    fs::remove_file(path)?;
+                }
+            } else if let Some(value) = value {
+                let tmp = tempfile::NamedTempFile::new_in(&self.home)?;
+                fs::write(tmp.path(), format!("{value}\n"))?;
+                tmp.persist(path)?;
+                self.log(key, "", "", &value)?;
+            }
+        }
+        Ok(())
+    }
+    fn show_limits(&self) -> Result<()> {
+        let memory = crate::resources::Memory::read(&self.root)?;
+        println!(
+            "並列上限: {} / 利用可能メモリ: {} / 最低空き: {} MiB",
+            crate::batch::max_parallel(&self.root)?,
+            memory
+                .available
+                .map_or("取得不能".into(), |v| format!("{v} MiB")),
+            memory.reserve
+        );
+        Ok(())
+    }
     fn low_space(&self) -> Result<bool> {
         let threshold = std::env::var("AUTOPILOT_MIN_FREE_BYTES")
             .unwrap_or("30000000000".into())
@@ -752,6 +851,9 @@ impl Pilot {
             reasons.push("一時停止（新しい Codex のセッションを起動しない。`start` で再開）".into())
         }
 
+        if crate::resources::Memory::read(&self.root)?.blocked() {
+            reasons.push("メモリ不足または取得不能".into());
+        }
         if self.low_space()? {
             reasons.push("空き容量30GB未満".into())
         }
@@ -829,7 +931,13 @@ impl Pilot {
         self.usage
             .iter()
             .find(|w| w.used >= limit && w.resets_at.is_none_or(|r| now < r))
-            .map(|w| format!("Codex の利用枠（{}）{}% が {limit}% に達した", w.label(), w.used))
+            .map(|w| {
+                format!(
+                    "Codex の利用枠（{}）{}% が {limit}% に達した",
+                    w.label(),
+                    w.used
+                )
+            })
     }
     /// Force stop: pause, then cut off every running Codex job (batches,
     /// audits, roadmaps, the coordinator). The jobs are listed in `interrupted`
@@ -2025,7 +2133,7 @@ impl Pilot {
         let launched = self.state["coordinator"]["launched"]
             .as_str()
             .and_then(|t| chrono::DateTime::parse_from_rfc3339(t).ok());
-        // A stop the user made with `bin/autopilot stop` (marked "user") stays.
+        // A stop the user made with `personaCorpus autopilot stop` (marked "user") stays.
         let by_user = read(&stop).is_ok_and(|t| t.contains("user"));
         if let (Some(launched), Ok(made), false) =
             (launched, fs::metadata(&stop).and_then(|m| m.modified()), by_user)
@@ -2362,7 +2470,7 @@ impl Pilot {
                     true,
                 )?;
                 let binary = wt
-                    .join("tools/target/release/corpus")
+                    .join("tools/target/release/personaCorpus")
                     .to_string_lossy()
                     .into_owned();
                 let base = format!("CORPUS_BASE={}", self.root.to_string_lossy());
@@ -2762,7 +2870,7 @@ impl Pilot {
             .unwrap_or_default();
         if !asked.is_empty() {
             println!(
-                "ユーザーの判断待ち（`bin/autopilot answer <項目> <答え>` で答える）: {}",
+                "ユーザーの判断待ち（`personaCorpus autopilot answer <項目> <答え>` で答える）: {}",
                 asked.join(" / ")
             );
         }
@@ -2780,9 +2888,15 @@ impl Pilot {
 }
 fn execute(a: Action) -> Result<i32> {
     let (personas, target, status) = match &a {
-        Action::Start { personas, target }
-        | Action::Run { personas, target }
-        | Action::Once { personas, target } => (personas.clone(), *target, false),
+        Action::Start {
+            personas, target, ..
+        }
+        | Action::Run {
+            personas, target, ..
+        }
+        | Action::Once {
+            personas, target, ..
+        } => (personas.clone(), *target, false),
         Action::Status { personas, target } => (personas.clone(), *target, true),
         _ => (None, Some(300), false),
     };
@@ -2814,10 +2928,26 @@ fn execute(a: Action) -> Result<i32> {
     {
         bail!("自動運転は main で実行する")
     }
+    match &a {
+        Action::Start { limits, .. } | Action::Run { limits, .. } | Action::Once { limits, .. } => {
+            pilot.set_limits(limits, false, false)?
+        }
+        _ => (),
+    }
     match a {
+        Action::Limits { limits, reset } => {
+            pilot.set_limits(&limits, reset, false)?;
+            pilot.show_limits()?;
+            println!(
+                "soft-limit: {} / hard-limit: {}",
+                pilot.usage_stop().map_or("off".into(), |v| format!("{v}%")),
+                pilot.usage_kill().map_or("off".into(), |v| format!("{v}%"))
+            );
+        }
         Action::Status { .. } => {
             pilot.refresh()?;
             pilot.status()?;
+            pilot.show_limits()?;
         }
         Action::Usage {
             stop_at,
@@ -2826,26 +2956,16 @@ fn execute(a: Action) -> Result<i32> {
             recheck,
         } => {
             fs::create_dir_all(&pilot.home)?;
-            if off {
-                for n in ["usage-stop", "usage-kill"] {
-                    let file = pilot.home.join(n);
-                    if file.exists() {
-                        fs::remove_file(&file)?;
-                    }
-                }
-                pilot.log("usage-stop", "", "", "解除")?;
-            }
-            for (limit, name, flag) in [
-                (stop_at, "usage-stop", "--stop-at"),
-                (kill_at, "usage-kill", "--kill-at"),
-            ] {
-                if let Some(limit) = limit.filter(|_| !off) {
-                    if !(0.0..=100.0).contains(&limit) {
-                        bail!("{flag} は 0〜100")
-                    }
-                    fs::write(pilot.home.join(name), format!("{limit}\n"))?;
-                    pilot.log(name, "", "", &format!("{limit}%"))?;
-                }
+            if off || stop_at.is_some() || kill_at.is_some() {
+                pilot.set_limits(
+                    &Limits {
+                        soft_limit: stop_at,
+                        hard_limit: kill_at,
+                        ..Default::default()
+                    },
+                    false,
+                    off,
+                )?;
             }
             if recheck {
                 fs::write(
@@ -2981,11 +3101,10 @@ fn execute(a: Action) -> Result<i32> {
                 }
             }
             let mut cmd = vec![
-                pilot
-                    .root
-                    .join("bin/autopilot")
-                    .to_string_lossy()
-                    .into_owned(),
+                std::env::current_exe()?.to_string_lossy().into_owned(),
+                "--repo".into(),
+                pilot.root.to_string_lossy().into_owned(),
+                "autopilot".into(),
                 "run".into(),
                 "--target".into(),
                 pilot.target.to_string(),
@@ -3041,7 +3160,10 @@ fn execute(a: Action) -> Result<i32> {
                         args.extend(["--personas".into(), p.clone()]);
                     }
                     drop(_lock);
-                    let e = Command::new(pilot.root.join("bin/autopilot"))
+                    let e = Command::new(pilot.root.join("tools/target/release/personaCorpus"))
+                        .arg("--repo")
+                        .arg(&pilot.root)
+                        .arg("autopilot")
                         .args(args)
                         .exec();
                     bail!("自動運転を新しい道具で起動し直せない: {e}");

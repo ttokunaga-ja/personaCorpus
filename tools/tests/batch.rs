@@ -1660,7 +1660,7 @@ fn zero_build_pipeline_with_real_check_missing_persona_and_symlink_guard() {
     assert_eq!(f.state()["count"], 0);
     assert!(!f.root.join(format!("people/{P}")).exists());
     assert!(read(&f.scratch().join("logs/final-check.log")).contains("passed: 0, failed: 0"));
-    let out = std::process::Command::new(env!("CARGO_BIN_EXE_corpus"))
+    let out = std::process::Command::new(env!("CARGO_BIN_EXE_personaCorpus"))
         .args(["check", "p99", "--batch", "b001"])
         .env("CORPUS_BASE", &f.root)
         .output()

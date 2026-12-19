@@ -634,11 +634,18 @@ fn older_waiting(wait: &Path, order: i64, mine: &str) -> bool {
     }
     false
 }
+pub fn max_parallel(root: &Path) -> Result<usize> {
+    match crate::resources::setting(root, "max-parallel")? {
+        Some(n) if n > 0 => Ok(usize::try_from(n)?),
+        Some(_) => bail!("max-parallel は正の整数"),
+        None => limit(root, "max_codex", "CORPUS_MAX_CODEX", 32),
+    }
+}
+
 /// A Codex slot. `order` is when the batch started (0 for helper jobs): the
 /// oldest waiting batch goes first, so interrupted and redone work finishes
 /// before new batches take the slots.
 fn slot(root: &Path, order: i64) -> Result<File> {
-    let n = limit(root, "max_codex", "CORPUS_MAX_CODEX", 32)?;
     let folder = root.join("scratch/.slots");
     let wait = folder.join("wait");
     fs::create_dir_all(&wait)?;
@@ -649,15 +656,7 @@ fn slot(root: &Path, order: i64) -> Result<File> {
     );
     let ticket = Ticket(wait.join(&mine));
     write(&ticket.0, order.to_string())?;
-    let handles: Vec<File> = (0..n)
-        .map(|i| {
-            OpenOptions::new()
-                .create(true)
-                .append(true)
-                .open(folder.join(i.to_string()))
-        })
-        .collect::<std::io::Result<_>>()?;
-    // `bin/autopilot pause`: wait here, before a new Codex session starts.
+    // `personaCorpus autopilot pause`: wait here, before a new Codex session starts.
     let pause = root.join("scratch/autopilot/pause");
     loop {
         if pause.exists() {
@@ -668,27 +667,48 @@ fn slot(root: &Path, order: i64) -> Result<File> {
             thread::sleep(Duration::from_millis(200));
             continue;
         }
-        for (i, f) in handles.iter().enumerate() {
-            if FileExt::try_lock_exclusive(f).is_ok() {
-                let f = handles.into_iter().nth(i).unwrap();
-                return Ok(f);
+        if crate::resources::Memory::read(root)?.blocked() {
+            thread::sleep(Duration::from_secs(1));
+            continue;
+        }
+        // Count locks outside the new range too when lowering the live cap.
+        {
+            let _guard = repository_lock(root, "slots")?;
+            let n = max_parallel(root)?;
+            if slot_usage(root)? < n {
+                for i in 0..n {
+                    let f = OpenOptions::new()
+                        .create(true)
+                        .append(true)
+                        .open(folder.join(i.to_string()))?;
+                    if FileExt::try_lock_exclusive(&f).is_ok() {
+                        return Ok(f);
+                    }
+                }
             }
         }
-        thread::sleep(Duration::from_millis(50));
+        thread::sleep(Duration::from_millis(200));
     }
 }
 pub fn slot_usage(root: &Path) -> Result<usize> {
-    let n = limit(root, "max_codex", "CORPUS_MAX_CODEX", 32)?;
     let folder = root.join("scratch/.slots");
     fs::create_dir_all(&folder)?;
     let mut used = 0;
-    for i in 0..n {
-        let f = OpenOptions::new()
-            .create(true)
-            .append(true)
-            .open(folder.join(i.to_string()))?;
-        if FileExt::try_lock_exclusive(&f).is_err() {
-            used += 1;
+    for entry in fs::read_dir(folder)? {
+        let entry = entry?;
+        if entry
+            .file_name()
+            .to_string_lossy()
+            .parse::<usize>()
+            .is_err()
+        {
+            continue;
+        }
+        let file = OpenOptions::new().append(true).open(entry.path())?;
+        match FileExt::try_lock_exclusive(&file) {
+            Ok(()) => (),
+            Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => used += 1,
+            Err(e) => return Err(e.into()),
         }
     }
     Ok(used)
@@ -4749,7 +4769,7 @@ fn show_status(root: &Path, persona: Option<&str>, batch: Option<&str>) -> Resul
     println!(
         "Codex 使用中 {} / 上限 {}",
         slot_usage(root)?,
-        limit(root, "max_codex", "CORPUS_MAX_CODEX", 32)?
+        max_parallel(root)?
     );
     if let Some(b) = batch {
         if !re(r"^b\d{3,}$").is_match(b) {
@@ -5052,7 +5072,7 @@ fn show_findings(root: &Path, since: Option<&str>, persona: Option<&str>) -> Res
 pub fn run(args: &[String]) -> i32 {
     if args.iter().any(|s| s == "--help" || s == "-h") {
         println!(
-            "usage: corpus batch <start|resume|run|accept|discard|status|templates|findings> [arguments]"
+            "usage: personaCorpus batch <start|resume|run|accept|discard|status|templates|findings> [arguments]"
         );
         return 0;
     }
@@ -5073,7 +5093,7 @@ fn main_inner(args: &[String]) -> Result<i32> {
     let action = args.first().map(String::as_str).unwrap_or("");
     if ["", "-h", "--help"].contains(&action) {
         println!(
-            "usage: corpus batch <start|resume|run|accept|discard|status|templates|findings> [arguments]"
+            "usage: personaCorpus batch <start|resume|run|accept|discard|status|templates|findings> [arguments]"
         );
         return Ok(if action.is_empty() { 2 } else { 0 });
     }

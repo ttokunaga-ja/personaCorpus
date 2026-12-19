@@ -7,7 +7,7 @@ use std::{
 };
 use tempfile::TempDir;
 use zip::{ZipArchive, ZipWriter, write::SimpleFileOptions};
-const BIN: &str = env!("CARGO_BIN_EXE_corpus");
+const BIN: &str = env!("CARGO_BIN_EXE_personaCorpus");
 fn project() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()

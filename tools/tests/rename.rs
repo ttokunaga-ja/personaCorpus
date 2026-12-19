@@ -362,7 +362,7 @@ case "$1" in
 esac
 "#,
             base = common::quote(r.f.base.to_str().unwrap()),
-            corpus = common::quote(env!("CARGO_BIN_EXE_corpus")),
+            corpus = common::quote(env!("CARGO_BIN_EXE_personaCorpus")),
             persona = r.f.name,
             mail = MAIL,
             revised = REVISED,
@@ -529,7 +529,7 @@ fn run_launches_no_codex_job_while_the_usage_stop_is_reached() {
         .as_bytes(),
     );
     fs::set_permissions(&script, fs::Permissions::from_mode(0o755)).unwrap();
-    let mut cmd = std::process::Command::new(env!("CARGO_BIN_EXE_corpus"));
+    let mut cmd = std::process::Command::new(env!("CARGO_BIN_EXE_personaCorpus"));
     cmd.args(["rename", "run", "p01", "--interval", "1"]);
     for n in ["root", "personas", "progress", "manifests", "sources"] {
         cmd.arg(format!("--{n}"))

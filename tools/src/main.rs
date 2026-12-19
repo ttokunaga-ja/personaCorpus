@@ -6,7 +6,12 @@ mod media;
 mod ops;
 mod pack;
 mod rename;
+mod resources;
+static REPO: std::sync::OnceLock<std::path::PathBuf> = std::sync::OnceLock::new();
 fn base() -> std::path::PathBuf {
+    if let Some(repo) = REPO.get() {
+        return repo.clone();
+    }
     std::env::var_os("CORPUS_BASE")
         .map(Into::into)
         .unwrap_or_else(|| {
@@ -17,11 +22,23 @@ fn base() -> std::path::PathBuf {
         })
 }
 fn main() {
-    let args = std::env::args().skip(1).collect::<Vec<_>>();
+    let mut args = std::env::args().skip(1).collect::<Vec<_>>();
+    if args.first().is_some_and(|a| a == "--repo") {
+        let Some(repo) = args
+            .get(1)
+            .and_then(|p| std::fs::canonicalize(p).ok())
+            .filter(|p| p.join("config/limits.json").is_file())
+        else {
+            eprintln!("--repo requires a personaCorpus directory containing config/limits.json");
+            std::process::exit(2);
+        };
+        REPO.set(repo).unwrap();
+        args.drain(..2);
+    }
     let code = match args.first().map(String::as_str) {
         Some("--help" | "-h") => {
             println!(
-                "usage: corpus <check|batch|manifest|pack|render|office-pdf|tex|scan|stamp|recalc|autopilot|rename|job|alert|watchd> [arguments]"
+                "usage: personaCorpus [--repo PATH] <check|batch|manifest|pack|render|office-pdf|tex|scan|stamp|recalc|autopilot|rename|job|alert|watchd> [arguments]"
             );
             0
         }
@@ -39,7 +56,7 @@ fn main() {
         }
         _ => {
             eprintln!(
-                "usage: corpus <check|batch|manifest|pack|render|office-pdf|tex|scan|stamp|recalc|autopilot|rename|job|alert|watchd> [arguments]"
+                "usage: personaCorpus [--repo PATH] <check|batch|manifest|pack|render|office-pdf|tex|scan|stamp|recalc|autopilot|rename|job|alert|watchd> [arguments]"
             );
             2
         }

@@ -19,7 +19,7 @@ fn batch_refuses_admission_below_thirty_gigabytes() {
         "# request\n件数の目安：1\n",
     )
     .unwrap();
-    let mut command = Command::new(env!("CARGO_BIN_EXE_corpus"));
+    let mut command = Command::new(env!("CARGO_BIN_EXE_personaCorpus"));
     space::set_available(&mut command, temp.path(), &root, 29_999_999_999);
     let output = command
         .args(["batch", "start", "p01", "b001"])

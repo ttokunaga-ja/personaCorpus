@@ -198,7 +198,7 @@ impl Fixture {
         String::from_utf8(o.stdout).unwrap()
     }
     fn command(&self, a: &[&str]) -> Command {
-        let mut c = Command::new(env!("CARGO_BIN_EXE_corpus"));
+        let mut c = Command::new(env!("CARGO_BIN_EXE_personaCorpus"));
         c.arg("autopilot")
             .args(a)
             .current_dir(&self.r)
@@ -1314,7 +1314,11 @@ fn coordinator_verifies_candidate_manifest_against_retained_accepted_files() {
         fs::set_permissions(f.r.join("bin/manifest"), fs::Permissions::from_mode(0o755)).unwrap();
         let release = f.r.join("tools/target/release");
         fs::create_dir_all(&release).unwrap();
-        std::os::unix::fs::symlink(env!("CARGO_BIN_EXE_corpus"), release.join("corpus")).unwrap();
+        std::os::unix::fs::symlink(
+            env!("CARGO_BIN_EXE_personaCorpus"),
+            release.join("personaCorpus"),
+        )
+        .unwrap();
         f.git(&["add", "people", "bin/manifest"]);
         f.git(&["commit", "-qm", "Add accepted files"]);
         good(
@@ -2138,4 +2142,39 @@ fn a_cut_off_batch_that_was_redone_before_is_redone_again_not_held() {
     f.once();
     assert!(!f.holds().contains("p01"), "{}", f.holds());
     assert_eq!(f.called("batch", "resume"), 2);
+}
+
+#[test]
+fn start_limits_are_shared_and_invalid_updates_do_not_launch() {
+    let f = Fixture::new();
+    f.cli(&[
+        "start",
+        "--soft-limit",
+        "95",
+        "--hard-limit",
+        "99",
+        "--max-parallel",
+        "8",
+    ]);
+    let status = f.cli(&["status"]);
+    assert!(status.contains("95% 以上") && status.contains("99% 以上"));
+    assert!(status.contains("並列上限: 8"), "{status}");
+    for args in [
+        ["--soft-limit", "99"],
+        ["--max-parallel", "0"],
+        ["--hard-limit", "101"],
+    ] {
+        assert!(
+            !f.command(&["start", args[0], args[1]])
+                .status()
+                .unwrap()
+                .success()
+        );
+    }
+    assert!(f.cli(&["status"]).contains("並列上限: 8"));
+    assert_eq!(f.called("codex-job", "start"), 1);
+    f.cli(&["limits", "--min-memory-mib", "999999999"]);
+    assert!(f.cli(&["status"]).contains("メモリ不足"));
+    f.cli(&["limits", "--reset"]);
+    assert!(!f.cli(&["status"]).contains("メモリ不足"));
 }
