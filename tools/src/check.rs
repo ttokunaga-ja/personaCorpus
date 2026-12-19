@@ -816,6 +816,13 @@ fn append_handout_lines(mut printed: String, handout: &str) -> String {
     printed
 }
 // Compare the printed portion when the derivative explicitly excludes working material.
+fn single_page_sheet(request: &str) -> Option<&str> {
+    re(r"^(?:違いなし。)?(?:[^。「」\n]+として、)?(?:元ブックの)?「([^「」\n]+)」シートの印刷範囲 *[A-Z]+[1-9][0-9]*:[A-Z]+[1-9][0-9]* *のみを1頁に書き出す。(?:\r?\n|$)")
+        .captures(request.trim_start())?
+        .get(1)
+        .map(|name| name.as_str())
+}
+
 fn print_source(parent: &str, body: &str, request: &str) -> String {
     if slides_without_notes(parent, request) {
         let mut note_paragraph = false;
@@ -849,8 +856,13 @@ fn print_source(parent: &str, body: &str, request: &str) -> String {
         let selector = re(
             r"^(?:元の)?「([^「」\n]+)」シート(?:の印刷範囲のみ|だけを[0-9]+ページで出力する(?:。|$))",
         );
-        if let Some(name) = selector.captures(request.trim_start()) {
-            let wanted = format!("## シート「{}」", &name[1]);
+        if let Some(name) = selector
+            .captures(request.trim_start())
+            .and_then(|m| m.get(1))
+            .map(|name| name.as_str())
+            .or_else(|| single_page_sheet(request))
+        {
+            let wanted = format!("## シート「{name}」");
             if body.lines().filter(|line| line.trim() == wanted).count() == 1 {
                 let mut include = true;
                 return body
@@ -1589,7 +1601,7 @@ fn verify_pdf_length(output: Option<&Path>, expected: usize) -> Result<()> {
     if let Some(path) = output {
         let actual = lopdf::Document::load(path)?.get_pages().len();
         if actual != expected {
-            bail!("slide handout has {actual} pages; expected {expected}");
+            bail!("PDF has {actual} pages; expected {expected}");
         }
     }
     Ok(())
@@ -1766,6 +1778,9 @@ fn source_for_output(
                 verify_pdf_length(output.map(|(path, _)| path), pages)?;
                 export
             } else {
+                if parent.ends_with(".xlsx") && single_page_sheet(&body).is_some() {
+                    verify_pdf_length(output.map(|(path, _)| path), 1)?;
+                }
                 let printed = print_source(parent, &parent_body, &body);
                 if slides_without_notes(parent, &body) {
                     append_handout_lines(printed, &body)
@@ -4574,9 +4589,19 @@ mod print_scope_tests {
             ),
             "共通欄\n## シート「配布用」\n売上高"
         );
+        assert_eq!(
+            print_source(
+                "a.xlsx",
+                sheets,
+                "違いなし。取締役会の議席用として、元ブックの「配布用」シートの印刷範囲 A1:F26 のみを1頁に書き出す。"
+            ),
+            "共通欄\n## シート「配布用」\n売上高"
+        );
         for request in [
             "元の「配布用」シートだけを確認し、全シートを出力する。",
             "全シートを配布",
+            "「配布用」シートの印刷範囲 A1:F26 を確認し、全シートを出力する。",
+            "「配布用」シートの印刷範囲 A1:F26 のみを1頁に書き出す。根拠も添える。",
             "「不存在」シートの印刷範囲のみをPDF出力する。",
         ] {
             assert_eq!(print_source("a.xlsx", sheets, request), sheets);
