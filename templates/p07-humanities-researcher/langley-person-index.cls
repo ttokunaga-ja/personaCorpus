@@ -21,7 +21,7 @@
   \textcolor{LangleyPlum}{\textbf{Identification note}} \\ \midrule}
 \newenvironment{PersonIndex}{%
   \begingroup
-  \small\setlength{\tabcolsep}{2mm}\setlength{\extrarowheight}{5pt}%
+  \small\setlength{\tabcolsep}{2mm}\setlength{\extrarowheight}{6pt}%
   \setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}%
   \arrayrulecolor{LangleyBronze}%
   \begin{longtable}{>{\raggedright\arraybackslash}p{40mm}
@@ -30,5 +30,8 @@
     \toprule\IndexColumns\endfirsthead
     \toprule\IndexColumns\endhead
     \bottomrule\endfoot
-}{\end{longtable}\endgroup}
+}{%
+  % Offer a page break while longtable can still repeat the column headings.
+  \crcr\noalign{\penalty0}%
+  \end{longtable}\endgroup}
 \endinput

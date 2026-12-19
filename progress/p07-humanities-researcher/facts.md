@@ -399,3 +399,24 @@
 - 返信② 2026-02-19 09:08 GMT（18:08 JST）、阿部 → Judith、件名「Re: 規約訳稿を送ります」。①を引用し、2月19日 阿部さんの傍注.pdf と規約引用 阿部校 v0.2.docx を添付。阿部の Word コメントは同日09:02 GMT（18:02 JST）。
 - 差込み送付 2026-02-26 15:29 GMT、Judith → Roger Hewitt <roger@langley-history.example>、件名「Chapter 6 quotation insert」。新規便に Chapter 6 - Rule quotations v0.2.docx を添付。
 - 対照送付 2026-02-27 08:52 GMT（17:52 JST）、Judith → 阿部、件名「規約引用の対照を送ります」。新規便に第6章 規約引用の日英対照.pdf を添付。
+
+## Saint-Aubin-sur-Rive の『Le Feuillet des veillées』購読継続と合併号
+
+- Société de lecture de Saint-Aubin-sur-Rive の書記が1870-12-20に取次へ、1871年1–8月を毎月1部ずつ継続する注文を出した（CR/12/B 073r）。予定は1月の第1号から8月の第8号まで。
+- 支払裏書は1871-01-03の前期1–4月分8フラン（073v）と1871-05-02の後期5–8月分8フラン（075v）。計16フランで対象は1–8月、個々の号の到着日は支払裏書から採らない。
+- 受入控えの単独号は1871-01-12の第1号（074r）、03-13の第3号（074v）、08-12の第8号（076v）、各1冊。数えるときは号番号と冊数を別に扱う。
+- 1871-05-06付の督促075rは第2・4号、08-22付の督促077rは第6・7号。08-24付の077vは取次から書記への « deux fascicules à vérifier » で、号・送状番号・受領署名を欠く。第2・6・7号の受領日は未確定のまま。
+- 076rの1871-05-29付受入控えは送状17番の « livraison de mai, un fascicule »。078rの別置の覆い紙には « Avril et mai 1871 — Nos 4 et 5 » と « Bordereau 17 » が印刷されており、この2点で第4・5号を5月29日の後便1冊に結ぶ。
+- 日付き受入で確認できるのは5号分・4冊（第1・3・4/5・8号）。号別表では第4・5号を別行・同一便キーとし、第2・6・7号の実受領日は空欄にする。督促中の状態、受領日の未確定、現蔵本での閲覧範囲を別々に記録する。
+- Camille Laurent は2026-03-03にCR/12/B 073–077の表裏10面の閲覧用紙複写を発送し、Judith Morris が5日午前に York で受け取った。078rの1面は16日に窓口で渡した。いずれも閲覧用。
+- 2026-03-09午前、Judith と Susan Atkinson は York の長机で旧表の連続供給欄を点検し、第2・4・6・7号を暫定の照合対象とした。5月便を第5号だけに割り当てた読みを保留し、送状17番を追うことにした。
+- 2026-03-16 10:00 CET、Judith は Camille の窓口で現蔵合冊 Rec. 27 と箱12の078rを閲覧した。現蔵本で本文を開いて確認できた号の月は1月・3–5月・8月（4冊分）。当時の閲読実績・終期と、現蔵本の個体と受入時の個体の同一性は確定しない。
+- 同日 Judith は研究用として暗緑色の布背（年「1871」、ラベル「Rec. 27」）を10:26 CETに IMG_5273、総標題（『Le Feuillet des veillées』・「1871」）を10:32 CETに IMG_5274 に撮影。078rの号表示は別の紙複写で保存し、写真・複写とも公表許諾を含まない。
+- 2026-03-24 10:00–10:40 GMT、Judith と Susan は York で後便1冊・未確定3件を確認。27日14:15–14:45 GMTの Judith と Roger Hewitt の打合せでは、旧表を経緯確認に残し、供給の差替え表は号別にして受領日未確定を明記することで合意。
+- 第4章供給節 LHT-20260306-CHP-001 は Judith の6日付 v0.1、9日15:39 GMTに Susan がコメントした v0.2、25日に Judith が Roger 向けに改稿した v0.3。読解範囲の注記 LHT-20260326-PAP-001 v1.0 は別文書。
+- 紙複写① 2026-03-03 09:16 GMT、Judith → Camille、件名「Carton 12, feuillets 73 à 77」。添付なし。
+- 紙複写② 2026-03-03 11:07 GMT（12:07 CET）、Camille → Judith、件名「Re: Carton 12, feuillets 73 à 77」。①を引用し紙便を回答。添付なし。
+- 現地照会① 2026-03-10 09:35 GMT、Judith → Camille、件名「1871, bordereau 17」。別スレッド。添付なし。
+- 現地照会② 2026-03-11 10:18 GMT（11:18 CET）、Camille → Judith、件名「Re: 1871, bordereau 17」。①を引用。添付なし。
+- 再照合前 2026-03-23 09:15 GMT、Judith → Susan Atkinson <susan@langley-history.example>、件名「Issue dates for our check」。新規便に Feuillet - Receipt notes.pdf と Feuillet - Receipt register.csv を実添付。
+- 差替え送付 2026-03-30 10:21 BST、Judith → Roger Hewitt <roger@langley-history.example>、件名「Chapter 4 supply evidence」。新規便に Supply table - Roger reading.docx、Print and supply - Reading limits.pdf、Feuillet - Receipt register.csv を実添付。

@@ -29,6 +29,18 @@
     \midrule\endfoot
     \bottomrule\endlastfoot
 }{\end{longtable}\endgroup}
+% Five column widths, two 5 mm gaps and four standard cell paddings.
+\newcommand{\QuoteTableWidth}{\dimexpr152mm+4\tabcolsep\relax}
 \newcommand{\QuoteTotal}[2]{%
-  \multicolumn{4}{@{}l}{\bfseries\color{ArchiveGreen}#1} & \textbf{#2}\\}
+  % A booktabs midrule allows a page break after the rule despite \\*.
+  \noalign{\nobreak\vskip\aboverulesep
+    \hbox to \linewidth{\hfil\color{ArchiveGreen}%
+      \vrule width\QuoteTableWidth height\lightrulewidth depth0pt\hfil}%
+    \nobreak\vskip\belowrulesep}%
+  \multicolumn{4}{@{}l}{\bfseries\color{ArchiveGreen}#1} & \textbf{#2}\\*}
+% Keep the shipping or handling note in the final group of longtable rows.
+\newcommand{\QuoteNote}[1]{%
+  \addlinespace
+  \multicolumn{5}{@{}>{\raggedright\arraybackslash}p{\QuoteTableWidth}@{}}{%
+    \small\itshape #1}\\}
 \endinput
