@@ -2,3 +2,4 @@
 
 | persona | batch | 理由 | 日時 |
 |---|---|---|---|
+| p14-finance-controller | b024 | 監査 hold: progress/p14-finance-controller/b024.audit.md | 2026-12-19T07:41:02.266052+00:00 |
