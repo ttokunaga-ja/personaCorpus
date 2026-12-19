@@ -17,6 +17,7 @@
 | Classroom deck | Elmwood、Heather。一般則と例外、議題と条件によって変わる発言、説明途中の確認課題、依頼主向けの講座説明、受講者向けの課題紹介に使う | `elmwood-classroom.pptx` | 16:9、白地に3本の段形と金茶の上罫線。1マスター、5レイアウト |
 | Reading handout | Elmwood、Heather。職場文書の対読と設問、オフライン閲覧の紙案内、試行答案への個別の再指導に使う直接 PDF | `elmwood-reading.cls` | Letter 縦。青紫の大見出し、金茶の淡色抜粋欄、ヘッダとページ番号 |
 | Training agreement record | Elmwood、Heather。Janice と合意した研修の範囲、講座ごとの提出物と報告単位を控える直接 PDF | `elmwood-training-agreement.cls` | Letter 縦。Elmwood の配色とロゴ。題下に相手先と管理情報、下に Corporate courses とページ番号 |
+| Training quotation | Elmwood、Linda Lau。研修の見積控えを Heather に渡す直接 PDF | `elmwood-training-quote.cls` | Letter 縦。Elmwood のロゴと罫線、題下に宛先と発行情報。役務・数量・単価・金額を表にし、下に Corporate courses / Training quotation とページ番号 |
 | Workplace operations notice | Brookdale Service Cooperative、Janice Mitchell。授業で参照し得る社外の業務通知を直接 PDF にする型 | `brookdale-workplace-notice.cls` | Letter 縦、右上に円と2本の山形、中央題と節番号。深緑と墨のセリフ体、下罫線に部門名とページ番号 |
 | Meeting agenda extract | Rosedale Workers Housing Cooperative、Glenn Fletcher。先方名義で受領した議題抜粋を直接 PDF にする型 | `rosedale-meeting-agenda.cls` | Letter 縦、家形と社名、煉瓦色の議題番号、麻色の管理帯、左揃えのサンセリフ体 |
 | Practice meeting notes | Rosedale Workers Housing Cooperative、Glenn Fletcher から Heather。模擬会議後に受領した議事メモを直接 PDF にする型 | `rosedale-practice-meeting-notes.cls` | Letter 縦。議題抜粋と同じ家形ロゴと配色。麻色の発行欄、決定ごとの担当・期限、持帰り理由と議長への確認欄。続頁にも文書番号と頁番号 |
@@ -94,6 +95,12 @@ Planning の外部査読対応表では E6 を Review finding、F6 を Revision 
 2. E7 に `=IF(COUNT(C7:D7)=2,ABS(C7-D7),"")`、F7 に `=IF(ISNUMBER(E7),IF(E7>=3,"Discuss",""),"")` を入れ、最終明細まで行参照を繰り下げる。2人分が確定した答案だけに点差を表示する。採点尺度は当時の評価基準に従う。
 3. 最終明細の次の行は、A に E 列の実明細範囲の `COUNT`、F に F 列の実明細範囲の `COUNTIF`（条件は `"Discuss"`）。A・F に `ELM Total count`、B:E を結合して両者が採点した答案数のラベルを、G に3点以上の答案数のラベルを置いて `ELM Total text` を設定する。見本は26 pt。注記、印刷範囲、再計算は Alignment と同じ手順。18明細の見本は集計の18件・7件を最終ページで確認する。
 
+### Training delivery reconciliation
+
+`elmwood-outcome-reconciliation.xlsx` を開き、管理欄に REC の番号・照合日・作成者・講座名を入れる。フッタ左を Corporate courses / Delivery reconciliation とし、A〜G を回・当初予定日・実施日・確認資料・金額3列とする。A は整数、B・C は日付値の `dd mmm yyyy`、D は折り返し、E〜G は右寄せで、列見出しに CAD を付ける。未実施の実施日は日付書式を付けた空欄にする。
+
+最終明細の次の行で E〜G の実明細範囲をそれぞれ `SUM` し、A:D を結合して集計名を置く。別の検算行に、2月の表では見積額と実施確認・繰延の差、3月の表では月別確認額と未実施残を足した値と見積額の差を数式で示す。印刷範囲を検算行と注記まで伸ばし、`bin/recalc` で計算結果を保存する。
+
 ## PowerPoint
 
 スライドのない型を開き、`Cover`（表紙）、`Heading and body`（見出しと本文）、`Two columns`（比較）、`Table`（表）、`Diagram`（図と補足）から挿入する。社名・ロゴ・上下の罫線とフッタ文言はマスターにある。表紙の副題枠に講座名と文書情報を置き、右下に通し番号を置く。
@@ -113,6 +120,8 @@ Brookdale の依頼主向け説明では、マスターのフッタを Corporate
 旧30ページ版と短縮18ページ版は同じ `elmwood-reading` を使い、版ごとに一つの PDF にまとめる。保持した問いの後に、本文のどの条件を根拠にしたかを討議に持ち寄る指示を置ける。
 
 `elmwood-training-agreement` は `\ElmAgreement{題}{相手先}{文書番号}{日付}{作成者}` と `\ElmHeading{見出し}` を使う。共通の Elmwood 書式を読み込むため、`elmwood-reading.cls` と同じ場所に置く。両講座に別々の節を置き、定員、提出物、確認する到達基準、実施後に報告する集計単位が分かるようにする。4月7日の合意の控えはその時点の予定として記す。
+
+`elmwood-training-quote` は `\ElmQuote{題}{宛先}{文書番号と版}{日付}{作成者}` と `\ElmHeading{見出し}` を使う。見積の KIND は QT、COURSE の位置は取引先略称とする。品目表は役務を左、回数・単価・額を右揃えにし、金額の単位は CAD と示す。見積対象と役務の実施証拠は別の記録とする。型と `elmwood-reading.cls` のある場所を `TEXINPUTS` に加え、`bin/tex` で組む。
 
 `brookdale-workplace-notice` は `\BrookNotice{題}{文書番号}{日付}{作成者}` と `\BrookClause{節番号と見出し}{本文}`。型のあるディレクトリを `TEXINPUTS` に加えるか、作業先の TeX 原稿と同じ位置に型をコピーし、`bin/tex` で組む。
 

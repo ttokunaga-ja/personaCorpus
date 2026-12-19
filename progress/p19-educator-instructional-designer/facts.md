@@ -443,3 +443,32 @@
 - 「Re: November staffing papers for Room 2」② 2025-11-19 14:32 EST Arjun → Heather、①を引用して印刷・配置を報告。②に新規添付なし。
 - 「Label sleeves in the supply cupboard」2025-12-09 13:51 EST Linda Lau（linda@elmwood-learning.example）→ Heather、単独、添付なし。
 - 「Papers and workbook for 11 December」2025-12-10 10:28 EST Heather → Erin、単独。December staffing worksheet.pdf と Display table workload.xlsx を別添し、翌朝の授業に備える。
+
+## Brookdale 冬期提案研修の2月照合と振替予約
+
+- Lindaの見積控え ELM-BSC-2026-QT-001 v1.0 は2026-02-03付、宛先はJanice。Building Proposals from Evidence の60分×7回、1回CAD 1,200、計CAD 8,400。実施状態はこの見積の対象外。
+- 第1〜6回は1月6・8・13・15・20・22日の各10:00〜11:00に実施済み。全枠Elmwood Room 2、予約参照は順に BRK-W01〜BRK-W06。講師実施控えの日付を実施の根拠にする。
+- 第7回 BRK-W07 は1月29日10:00〜11:00、Room 2の予定だったが1月28日15:40 ESTに取消、未実施。2月3日の予約CSVには旧枠のみ、2月19日版には旧枠と BRK-W07-R の両方が載る。
+- HeatherとLindaは2月4日10:00〜10:30 ESTに7回分を照合。February delivery（ELM-BPE-2026-REC-001 v1.0）は実施済CAD 7,200、未実施1回CAD 1,200を3月へ繰延べ。2月27日にも実施根拠は増えていない。
+- Janiceの候補を受け、Arjunが2月18日13:40 ESTに BRK-W07-R を確定。3月12日10:00〜11:00 EDT、Elmwood Room 2、受付09:50、12人枠。予約が確定しても当日記録と受付結果の照合までは未実施扱い。
+
+## Brookdale 第7回の予習と口頭提案
+
+- 進行案 ELM-BPE-2026-LP-002 は2月9日のv0.1に2月11日Erinがコメント、3月3日がv1.0。初稿は授業内導入12分、確定版は短い読み取りを事前に移し、当日は確認5・準備7・交代説明20・追加条件で質疑と再説明23・まとめ5分。
+- 予習紙 ELM-BPE-2026-HO-003 v1.0 では、演習の開室前の設備不具合の初報12件中5件に部屋番号がない。電子受付の部屋番号欄を必須にする案と、当番が不明票を折り返す案から、暫定提案と理由を一文にする。
+- 初回口頭提案は1人2分。内訳の紙3・電子2と開室前の折返し上限3件は、先に提案を聞いたあと教室で初めて開示する。聞き手からの質問で、紙にも届く対応と件数の上限を含めて言い直させる。
+- 3月12日はHeatherとErinが実施。奇数の場合はErinが聞き手に入る。11人出席・1人欠席は受付集計であり、発話の評価や演習の到達人数ではない。
+
+## Brookdale 第7回の実施根拠と3月照合
+
+- 講師記録 ELM-BPE-2026-IR-002 v1.0 は同じ版のWordとPDF。BRK-W07-R、Room 2、10:00開始、10:12交代説明、10:32条件開示、11:00終了。Arjunの匿名受付CSVは同じ予約参照と現地日付で11出席・1欠席。
+- 3月12日にHeatherが当日記録PDFと受付CSVをLindaに渡す。3月16日にLindaが両方を照合して第7回の実施を確認。March delivery（ELM-BPE-2026-REC-002 v1.0）は既確認6回CAD 7,200、3月確認1回CAD 1,200、未実施残CAD 0。
+- 実施は一開催単位。旧予約と振替予約は同じ第7回で、欠席者数によって開催額は変えない。2月の表は当時点のまま保持し、冬期7回と4月に合意する夏期研修は別件とする。
+
+## Brookdale 冬期の振替と実施照合で保存した連絡
+
+- 「Brookdale quote for the February check」① 2026-02-03 09:18 EST Linda Lau（linda@elmwood-learning.example）→ Heather Callahan（heather@elmwood-learning.example）、Brookdale winter training quotation.pdf を添付。② 02-04 14:10 EST Heather → Linda、「Re: Brookdale quote for the February check」で①を引用し、Brookdale February delivery.xlsx を添付。
+- 「Brookdale winter make-up date」① 2026-02-17 10:12 EST Janice Mitchell（janice@brookdale-service.example）→ Heather。② 02-18 14:05 EST Heather → Janice、「Re: Brookdale winter make-up date」で①を引用。双方とも添付なし。
+- 「Reading for the Brookdale make-up」2026-03-04 11:02 EST Heather → Janice、単独。Brookdale make-up reading.pdf を添付し、参加者への回覧を依頼。
+- 「Staff entrance mat on Monday」2026-03-06 12:11 EST Arjun Deshmukh（arjun@elmwood-learning.example）→ Heather、Yusuf Mahmood（yusuf@elmwood-learning.example）、単独、添付なし。
+- 「Brookdale delivery record for 12 March」2026-03-12 13:22 EDT Heather → Linda、単独。2026-03-12_Brookdale delivery log.pdf と brookdale_checkin_2026-03-12.csv を添付。
