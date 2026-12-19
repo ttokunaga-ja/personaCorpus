@@ -28,7 +28,7 @@ struct Cli {
 }
 #[derive(clap::Args, Default)]
 struct Limits {
-    /// Stop launching batches and roadmaps at this usage percentage.
+    /// Stop launching batches and roadmaps at this usage percentage until manual start.
     #[arg(long)]
     soft_limit: Option<f64>,
     /// Interrupt active jobs and pause until start at this usage percentage.
@@ -99,10 +99,9 @@ enum Action {
         #[arg(long)]
         now: bool,
     },
-    /// Show the Codex usage, or set the two lines: --stop-at (safe stop: no new
-    /// batch, running batches still finish through acceptance; lifts after the
-    /// reset) and --kill-at (force stop: every running Codex session is cut off
-    /// and the autopilot pauses until `start`; the cut-off work is redone then).
+    /// Show Codex usage or set stop thresholds. Both require manual `start`
+    /// even after a reset. --stop-at lets current batches finish through
+    /// acceptance. --kill-at interrupts running jobs for retry on restart.
     Usage {
         #[arg(long)]
         stop_at: Option<f64>,
@@ -271,10 +270,16 @@ fn codex_usage(cutoff: i64) -> Vec<Window> {
 }
 /// The smallest ordinary batch on a roadmap.
 const MIN_ROW: i64 = 30;
-/// The safe stop (`usage --stop-at`) when a current window has reached it.
-/// Other drivers (`corpus rename run`) use it to stop launching Codex jobs.
+const SOFT_STOP: &str = "soft-stop";
+const SOFT_REASON: &str = "安全停止中（利用枠リセット後も `start` で再開）";
+
+/// Honor the autopilot's recorded stop as well as live usage.
+/// Other drivers (`personaCorpus rename run`) use it to stop launching Codex jobs.
 pub(crate) fn usage_stopped(root: &Path) -> Option<String> {
     let home = root.join("scratch/autopilot");
+    if home.join(SOFT_STOP).exists() {
+        return Some(SOFT_REASON.into());
+    }
     let limit = read(&home.join("usage-stop"))
         .ok()?
         .trim()
@@ -875,20 +880,10 @@ impl Pilot {
         if self.paused() {
             reasons.push("Codex の利用上限（30 分ごとに試す）".into())
         }
-        // A safe stop at a usage threshold: no new batch or roadmap; running
-        // batches finish. A window past its reset time no longer counts.
-        if let Some(limit) = self.usage_stop() {
-            let now = chrono::Utc::now().timestamp();
-            for w in &self.usage {
-                if w.used >= limit && w.resets_at.is_none_or(|r| now < r) {
-                    reasons.push(format!(
-                        "Codex の利用枠（{}）{}% が閾値 {limit}% 以上（{} にリセット）",
-                        w.label(),
-                        w.used,
-                        w.reset()
-                    ));
-                }
-            }
+        if self.home.join(SOFT_STOP).try_exists()? {
+            reasons.push(SOFT_REASON.into());
+        } else if let Some(why) = self.usage_stop().and_then(|limit| self.reached(limit)) {
+            reasons.push(why);
         }
         Ok(reasons)
     }
@@ -939,19 +934,18 @@ impl Pilot {
                 )
             })
     }
+    fn active_work(&self) -> impl Iterator<Item = &String> {
+        let driver = regex(r"^autopilot(?:-r\d+)?$");
+        self.jobs.iter().filter_map(move |(name, state)| {
+            (ACTIVE.contains(&state.as_str()) && !driver.is_match(name)).then_some(name)
+        })
+    }
     /// Force stop: pause, then cut off every running Codex job (batches,
     /// audits, roadmaps, the coordinator). The jobs are listed in `interrupted`
     /// so their failure is not counted and the work is redone after `start`.
     fn force_stop(&mut self, why: &str) -> Result<()> {
-        fs::write(self.home.join("pause"), "")?;
-        let names = self
-            .jobs
-            .iter()
-            .filter(|(n, s)| {
-                ACTIVE.contains(&s.as_str()) && !regex(r"^autopilot(?:-r\d+)?$").is_match(n)
-            })
-            .map(|(n, _)| n.clone())
-            .collect::<Vec<_>>();
+        fs::write(self.home.join("pause"), "force")?;
+        let names = self.active_work().cloned().collect::<Vec<_>>();
         let mut list = OpenOptions::new()
             .create(true)
             .append(true)
@@ -961,6 +955,7 @@ impl Pilot {
             self.job(&argv(&["stop", "personaCorpus", n]))?;
             self.jobs.insert(n.clone(), "failed".into());
         }
+        fs::write(self.home.join("stop-now"), "")?;
         self.log("force-stop", "", "", &format!("{why}: {} 件を打ち切った", names.len()))
     }
     /// A job cut off by a force stop: its failure counts neither as a failure
@@ -1942,10 +1937,11 @@ impl Pilot {
         {
             bail!("自動運転は main で実行する")
         }
+        if read(&self.home.join("pause")).is_ok_and(|s| s == "force") {
+            return self.force_stop("中断処理の再試行");
+        }
         if let Some(why) = self.usage_kill().and_then(|l| self.reached(l)) {
-            if !self.home.join("pause").exists() {
-                self.force_stop(&why)?;
-            }
+            return self.force_stop(&why);
         }
         if let Some(why) = self.pause_at().and_then(|l| self.reached(l)) {
             fs::write(self.home.join("pause"), "")?;
@@ -1954,6 +1950,14 @@ impl Pilot {
         }
         if self.home.join("pause").exists() {
             return Ok(());
+        }
+        // Keep draining active batches and checking the hard limit across resets.
+        let soft_stop = self.home.join(SOFT_STOP);
+        if !soft_stop.try_exists()?
+            && let Some(why) = self.usage_stop().and_then(|limit| self.reached(limit))
+        {
+            fs::write(&soft_stop, &why)?;
+            self.log("soft-stop", "", "", &why)?;
         }
         // Another Codex account: its limits replace the old account's. A wait
         // for the old account's usage limit and a recheck mark no longer apply.
@@ -2016,6 +2020,10 @@ impl Pilot {
         self.commit_holds()?;
         if let Err(e) = self.coordinate() {
             self.log("error", "", "", &format!("統括の起動: {e}"))?;
+        }
+        if soft_stop.exists() && self.active_work().next().is_none() {
+            fs::write(self.home.join("stop-now"), "")?;
+            self.log("soft-stop-complete", "", "", "実行中のジョブがなくなったため終了")?;
         }
         Ok(())
     }
@@ -3081,7 +3089,10 @@ fn execute(a: Action) -> Result<i32> {
                     regex(r"^autopilot(?:-r\d+)?$").is_match(n) && ACTIVE.contains(&s.as_str())
                 })
             {
-                let paused = clear_pause(&pilot.home)?;
+                if pilot.home.join("stop-now").exists() {
+                    bail!("自動運転の終了処理中です。終了後に start を実行してください")
+                }
+                let paused = clear_start_stops(&pilot.home)?;
                 let stop = pilot.home.join("stop");
                 if stop.exists() || paused {
                     if stop.exists() {
@@ -3093,7 +3104,7 @@ fn execute(a: Action) -> Result<i32> {
                 }
                 return Ok(0);
             }
-            clear_pause(&pilot.home)?;
+            clear_start_stops(&pilot.home)?;
             for n in ["stop", "stop-now"] {
                 let p = pilot.home.join(n);
                 if p.exists() {
@@ -3145,7 +3156,7 @@ fn execute(a: Action) -> Result<i32> {
                 if let Err(e) = result {
                     pilot.log("error", "", "", &e.to_string())?;
                 }
-                if matches!(a, Action::Once { .. }) {
+                if matches!(a, Action::Once { .. }) || pilot.home.join("stop-now").exists() {
                     break;
                 }
                 if pilot.restart {
@@ -3183,10 +3194,10 @@ fn execute(a: Action) -> Result<i32> {
     }
     Ok(0)
 }
-/// `start` lifts a pause and a reserved one; true if there was any.
-fn clear_pause(home: &Path) -> Result<bool> {
+/// Only an explicit `start` clears these stops and pause reservations.
+fn clear_start_stops(home: &Path) -> Result<bool> {
     let mut any = false;
-    for n in ["pause", "pause-at"] {
+    for n in ["pause", "pause-at", SOFT_STOP] {
         let p = home.join(n);
         if p.exists() {
             fs::remove_file(p)?;

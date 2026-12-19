@@ -274,14 +274,14 @@ personaCorpus autopilot status
 personaCorpus autopilot start [--personas p01,p05,...] [--target 300]   # tmux の中で動き続ける（codex-job のジョブ autopilot）。--personas を省くと全 persona
 personaCorpus autopilot status                                           # persona ごとの受入済み・進行中・保留、Codex の使用中の数
 personaCorpus autopilot stop                                             # 安全な停止：新しい batch と roadmap の起動をやめる。動いている batch は最後まで進み、やり直し・監査・受入まで行う（再開は start）
-personaCorpus autopilot usage [--stop-at 90 | --off]                     # Codex の利用枠の使用率を表示する。--stop-at で、その使用率以上の間は安全な停止にする（リセット後に自動で再開）
+personaCorpus autopilot usage [--stop-at 90 | --off]                     # Codex の利用枠の使用率を表示する。--stop-at で、その使用率以上で安全に停止する（再開は start）
 personaCorpus autopilot next 2000 [--clear]                              # 次の段階の目標を予約する。全 persona が目標まで 30 件未満になったら、自動でその目標に進む
 personaCorpus autopilot once                                             # 1 回りだけ実行して終わる（手で確かめるとき）
 personaCorpus autopilot stop --now                                       # 自動運転のループだけをすぐ止める（動いている batch は止めない）
 personaCorpus autopilot pause                                            # 一時停止：新しい Codex のセッション（batch の各段階、監査、統括）を起動しない。動いているセッションは提出まで続き、その batch は次の起動の手前で待つ。ループは受入も含めて何もしない（再開は start）
 personaCorpus autopilot pause --at-usage 100                             # 利用枠がその使用率に達したら自動で一時停止する（リセットの後も止まったまま。再開は start）
 personaCorpus autopilot pause --kill                                     # 強制停止：動いている Codex のセッションをすぐ打ち切り、start まで一時停止する（打ち切った作業は再開後にやり直し、失敗に数えない）
-personaCorpus autopilot usage --stop-at 85 --kill-at 95                  # 2 段階の停止線：安全停止（新しい batch を起動しない。リセット後に自動で再開）と強制停止（打ち切って一時停止。再開は start）
+personaCorpus autopilot usage --stop-at 85 --kill-at 95                  # 2 段階の停止線：安全停止（新しい batch を起動しない。再開は start）と強制停止（打ち切って一時停止。再開は start）
 ```
 
 ### 制作の道筋（roadmap）
@@ -297,7 +297,9 @@ personaCorpus autopilot usage --stop-at 85 --kill-at 95                  # 2 段
 - 段階は 2 つ。第 1 段階は `--target 300`（定義の「最初の区切り」）で、全 persona をそれぞれの中心の仕事で 300 件まで作る。第 2 段階は `--target 2000` で、各 persona を自分の規模まで作る。始め方と計画は `progress/plan-2000.md` にある。
 - persona どうしで歩調を揃えない。同時に進める persona の数にも上限を置かず、各 persona が自分の目標まで進む。Codex の同時の数は `max_codex`、同じ persona の batch の数は `max_batches_per_persona` で抑える。
 - 段階の切替え：`personaCorpus autopilot next <目標>` で予約しておくと、全 persona の受入済みが目標まで 30 件未満になった回に、自動運転が `--target` をその値に切り替える（`phase-advance` を記録）。`start` で `--target` を省くと、最後の目標を引き継ぐ。
-- 利用枠での安全な停止：自動運転は、Codex 自身の記録（`~/.codex/sessions` の最新の rollout ファイルの rate_limits）から利用枠の使用率とリセットの時刻を読む。`personaCorpus autopilot usage --stop-at <使用率>` を設定すると、その使用率以上でリセット前の間は止める条件になる（新しい batch と roadmap を起動しない。動いている batch の作り直し・監査・受入、統括は続ける）。リセットの時刻を過ぎると自動で再開する。閾値は `scratch/autopilot/usage-stop` に置く。Codex のログイン（`~/.codex/auth.json`）が書き換わる（別のアカウントに切り替える）と、それより前の記録を使わないので、止める条件が外れて再開し、新しいアカウントの最初の記録から閾値が効く。同じアカウントでリセットチケットを使ったときは `personaCorpus autopilot usage --recheck` で、それより前の記録を使わないようにし、利用上限による 30 分の待ちも解く。ログインが変わったことを検知すると、自動運転は利用上限による 30 分の待ちと確かめ直しの印を消し（`account-switch` を記録）、すぐ再開する。ユーザーが利用枠を見て止めたいときは `personaCorpus autopilot stop`（再開は `start`）。`usage --stop-at` はリセットの後に自動で再開するので、「この枠を使い切ったら止めて、リセットの後も再開しない」ときは `personaCorpus autopilot pause --at-usage <使用率>` を使う（一時停止の印は `scratch/autopilot/pause`、予約は `pause-at`）。強制停止線（`usage --kill-at <使用率>`、`scratch/autopilot/usage-kill`）に達すると、自動運転は一時停止し、自分以外の動いている Codex のジョブ（batch、監査、roadmap、統括）を `codex-job stop` で打ち切る（`force-stop` を記録）。打ち切ったジョブは `scratch/autopilot/interrupted` に名を残し、その失敗は失敗にも利用上限にも数えず、`start` の後にやり直す。強制停止線は安全停止線より上に置く。`usage --off` は両方を外す。
+- 利用枠での安全な停止：自動運転は Codex のセッション記録の rate_limits を調べる。`--soft-limit` または `usage --stop-at` の設定値（`scratch/autopilot/usage-stop`）に達すると、`scratch/autopilot/soft-stop` に停止を記録し、新しい batch と roadmap の起動を止める。進行中の batch の作り直し、監査、受入、統括は続ける。対象のジョブがなくなると自動運転のプロセスも終了する。利用枠のリセット、ログイン変更、`usage --recheck`、上限設定の変更や解除の後も停止を維持する。`personaCorpus autopilot start` で再開する。再開時も使用率が停止線以上なら再び停止する。
+- ログイン変更時は変更前の利用記録を無視し、利用上限による30分の待ちと再確認の印を消す。同じアカウントでリセットチケットを使ったときは `personaCorpus autopilot usage --recheck` で過去の記録と30分の待ちを解除できる。
+- `personaCorpus autopilot pause --at-usage <使用率>` では進行中の batch も次のセッションの手前で待つ（停止の印は `scratch/autopilot/pause`、予約は `pause-at`）。強制停止線（`usage --kill-at <使用率>`、`scratch/autopilot/usage-kill`）に達すると、自動運転は一時停止し、自分以外の動いている Codex のジョブ（batch、監査、roadmap、統括）を `codex-job stop` で打ち切る（`force-stop` を記録）。打ち切ったジョブは `scratch/autopilot/interrupted` に名を残し、その失敗は失敗にも利用上限にも数えず、`start` の後にやり直す。強制停止ではジョブを打ち切った後に自動運転も終了する。どちらの上限でも終了後は `run` と `once` で処理を再開できず、`start` でのみ再開できる。強制停止線は安全停止線より上に置く。`usage --off` は両方を外す。
 - roadmap は、次の `roadmap_chunk`（`config/limits.json`、500 件）ずつ、または規模までの残りがそれより少なければ残りの分を並べる。状態が空の行の件数がこれに足りなくなり、動いている batch が無いと、自動運転が延ばさせる。
 - 件数合わせをしないと埋まらないとき、不足が 30 件（1 batch）未満なら、その persona はその目標を終えたものとして扱う（保留にしない。300 件の目標を 297 件で終えてよい）。30 件以上足りないときは、roadmap ジョブが表の下に「規模の見直し：」を書き、自動運転はその persona を保留にする。統括は仕事を足すか、第 2 段階で仕事が尽きたときは規模の目安の変更をユーザーに諮る。
 

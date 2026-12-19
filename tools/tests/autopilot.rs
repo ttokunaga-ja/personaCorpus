@@ -1688,7 +1688,50 @@ fn codex_usage(f: &Fixture, used: f64, resets_at: i64) -> PathBuf {
 }
 
 #[test]
-fn a_usage_threshold_stops_new_batches_until_the_window_resets() {
+fn usage_stops_exit_the_loop_and_only_start_can_restart_it() {
+    for percent in [95.0, 99.0] {
+        let f = Fixture::new();
+        codex_usage(&f, percent, 4_000_000_000);
+        f.roadmap(None);
+        f.job("autopilot-r2", "running");
+        f.job("p01-roadmap", "running");
+        f.cli(&["once", "--soft-limit", "95", "--hard-limit", "99"]);
+        if percent == 95.0 {
+            assert!(!f.r.join("scratch/autopilot/stop-now").exists());
+            assert_eq!(f.called("codex-job", "stop"), 0);
+            f.job("p01-roadmap", "done");
+        } else {
+            assert_eq!(f.jobs()["p01-roadmap"], "failed");
+        }
+        let mut child = f
+            .command(&["run"])
+            .env("AUTOPILOT_INTERVAL_SECONDS", "0.02")
+            .spawn()
+            .unwrap();
+        let deadline = Instant::now() + Duration::from_secs(5);
+        while child.try_wait().unwrap().is_none() {
+            if Instant::now() >= deadline {
+                child.kill().unwrap();
+                child.wait().unwrap();
+                panic!("loop still running at {percent}%: {:?}", f.jobs());
+            }
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        good(&child.wait_with_output().unwrap());
+        assert!(f.r.join("scratch/autopilot/stop-now").exists());
+        f.job("autopilot-r2", "done");
+        codex_usage(&f, 1.0, 4_000_000_000);
+        let calls = f.calls();
+        f.once();
+        assert_eq!(f.calls(), calls);
+        f.cli(&["start"]);
+        assert!(!f.r.join("scratch/autopilot/stop-now").exists());
+        assert_eq!(f.called("codex-job", "start"), 1);
+    }
+}
+
+#[test]
+fn soft_stop_survives_reset_until_explicit_start() {
     let mut f = Fixture::new();
     let sessions = codex_usage(&f, 92.0, 4_000_000_000);
     f.env.push((
@@ -1704,15 +1747,18 @@ fn a_usage_threshold_stops_new_batches_until_the_window_resets() {
         status.contains("利用枠") && status.contains("92"),
         "{status}"
     );
-    // Once the window has reset, the stale snapshot no longer stops anything.
+    // The reading expires, but the soft stop persists across loop restarts.
     codex_usage(&f, 95.0, 1_000);
     f.once();
+    assert_eq!(f.called("batch", "start"), 0);
+    assert!(f.cli(&["status"]).contains("安全停止中"));
+    f.cli(&["usage", "--off"]);
+    assert!(!f.r.join("scratch/autopilot/usage-stop").exists());
+    f.once();
+    assert_eq!(f.called("batch", "start"), 0);
+    f.cli(&["start"]);
+    f.once();
     assert_eq!(f.called("batch", "start"), 1);
-    // Below the threshold, work continues; --off removes the threshold.
-    let g = Fixture::new();
-    g.cli(&["usage", "--stop-at", "90"]);
-    g.cli(&["usage", "--off"]);
-    assert!(!g.r.join("scratch/autopilot/usage-stop").exists());
 }
 
 #[test]
@@ -1790,6 +1836,10 @@ fn switching_the_codex_account_ignores_the_old_accounts_usage() {
     // Logging in to another account rewrites auth.json next to the sessions.
     fs::write(f.r.join("scratch/auth.json"), "{}").unwrap();
     f.once();
+    assert_eq!(f.called("batch", "start"), 0);
+    assert!(f.cli(&["status"]).contains("安全停止中"));
+    f.cli(&["start"]);
+    f.once();
     assert_eq!(f.called("batch", "start"), 1);
 }
 
@@ -1803,6 +1853,10 @@ fn a_recheck_ignores_usage_recorded_before_it() {
     assert_eq!(f.called("batch", "start"), 0);
     let out = f.cli(&["usage", "--recheck"]);
     assert!(out.contains("記録待ち"), "{out}");
+    f.once();
+    assert_eq!(f.called("batch", "start"), 0);
+    assert!(f.cli(&["status"]).contains("安全停止中"));
+    f.cli(&["start"]);
     f.once();
     assert_eq!(f.called("batch", "start"), 1);
 }
