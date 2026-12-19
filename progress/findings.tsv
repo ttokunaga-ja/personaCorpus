@@ -9644,3 +9644,4 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-19	p17-construction-project-manager	b019	check	1	source	Documents/海田西配送棟増築/引渡し準備/1028_立会い位置図_ZP-102 Rev0.pdf	body token overlap 0.701 < 0.8
 2026-12-19	p17-construction-project-manager	b019	check	2	source	Documents/海田西配送棟増築/引渡し準備/1028_立会い位置図_ZP-102 Rev0.pdf	body token overlap 0.701 < 0.8
 2026-12-12	p19-educator-instructional-designer	b019	draft-review	0	D4	Google Drive/My Drive/Staff-administration/2026-02-27_Brookdale rollforward.txt	原稿14行目の「on my work Chromebook」に実在製品名「Chromebook」がある。前回合格時は一般名詞の「work laptop」で、今回は本文の製品名に関するSPEC.md第5節に抵触する。
+2026-12-19	p17-construction-project-manager	b019	coordinator	0	other	Desktop/1031_西配送棟_手元の引継ぎメモ.txt	統括の抜き取りで不合格
