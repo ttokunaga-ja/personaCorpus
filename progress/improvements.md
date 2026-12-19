@@ -586,3 +586,7 @@ p12 b023で同じ印刷画面と保存直後のHTMLが別々に起稿され、�
 ## 2026-12-19 p07 b019 史料の版面と章の差替え
 
 8節の改善対象。rebuild1・2で078rが0.182、Roger版が0.586。work/build-0059の画像に誌名・Avril et mai 1871 — Nos 4 et 5・Bordereau 17、build-0067の2頁に旧表と新表8行がある。検査前の実物をscratchに残して、078rのOCRを原稿の印刷3行とPaper and scanの撮影説明に分けて照合する。Roger版はrevised_word_sourceの期待文と実抽出文を比較し、撤回された旧段落や削除指定のコメントが残るか確認する。送状番号・旧表・新表の行が欠落した負例も検証。閾値は維持。既存の相互参照警告の比較に076rを追加（pdfinfoでInvalid XRef entry 0を再現、描画1頁に欠落なし）。
+
+## 2026-12-19 p13 b025 受領PDFから末尾だけを返す場合
+
+8節の検査改善対象。prompts/draft.mdの派生原稿は差分指定。tools/src/check.rs の shortened_pdf_source はページ対応表を要求し、今回の節抜粋は親全文と変更指示の連結に戻る。初回・再成形2回とも0.285。scratch/p13-corporate-privacy-counsel/b025/work/build-0092/notice.tex とrender/noticeの画像を再現例とし、削除した上段を期待本文に数えず、元の一意な下段見出しから末尾2文と新管理欄を照合するテストを先に作る。境界不明、上段条件の文字層残存、25分・相談先・文書番号の欠落を通さない。閾値は維持。修正後に11日返信の復号添付まで確認する。
