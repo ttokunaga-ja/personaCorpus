@@ -77,7 +77,7 @@ personaCorpus は Kio を含む他の repo に依存しない。他の repo の�
 
   | 役割 | 担当 |
   |---|---|
-  | 統括：制作の進め方の判断、保留になった batch の処理、抜き取りの確認、仕組み・規則・検査の修正 | Claude Opus 5.5（`claude-opus-5-5`）のセッション、または Codex `gpt-6.3-astra` のセッション（`prompts/coordinator.md`）。同時に統括を務めるのは 1 つだけ |
+  | 統括：制作の進め方の判断、保留になった batch の処理、抜き取りの確認、仕組み・規則・検査の修正 | Claude Opus 5.6（`claude-opus-5-6`）のセッション、または Codex `gpt-6.3-astra` のセッション（`prompts/coordinator.md`）。同時に統括を務めるのは 1 つだけ |
   | 自動運転：依頼の作成、batch の起動、やり直し、監査の起動、受入、push。保留・確認・くり返す失敗があれば Codex の統括を起動し、その操作の指示を検証して実行する | `tools/target/release/personaCorpus autopilot`（LLM ではないスクリプト。統括がいなくても進む） |
   | 受入の監査、persona ごとの制作の道筋（roadmap）の作成 | Codex `gpt-6.3-astra` |
   | batch の原稿と成形 | Codex `gpt-6.1-terra` |
