@@ -19,7 +19,7 @@ const ROAD: [&str; 7] = [
     "避けるもの",
     "状態",
 ];
-const ACTIVE: [&str; 4] = ["running", "stalled", "stdin-wait", "limit"];
+const ACTIVE: [&str; 5] = ["running", "stalled", "stdin-wait", "limit", "unknown"];
 #[derive(Parser)]
 #[command(bin_name = "personaCorpus autopilot")]
 struct Cli {
@@ -452,21 +452,28 @@ fn loop_running(root: &Path) -> Result<bool> {
         Err(e) => Err(e),
     }
 }
-fn ledger(root: &Path) -> Result<Vec<BTreeMap<String, String>>> {
-    let p = root.join("progress/batches.tsv");
-    let mut rows = if p.exists() {
-        let mut r = csv::ReaderBuilder::new().delimiter(b'\t').from_path(p)?;
-        let h = r.headers()?.clone();
-        r.records()
-            .map(|r| {
-                r.map(|r| {
-                    h.iter()
-                        .map(str::to_string)
-                        .zip(r.iter().map(str::to_string))
-                        .collect()
-                })
+fn ledger_rows(input: impl std::io::Read) -> Result<Vec<BTreeMap<String, String>>> {
+    let mut reader = csv::ReaderBuilder::new()
+        .delimiter(b'\t')
+        .from_reader(input);
+    let headers = reader.headers()?.clone();
+    Ok(reader
+        .records()
+        .map(|row| {
+            row.map(|row| {
+                headers
+                    .iter()
+                    .map(str::to_string)
+                    .zip(row.iter().map(str::to_string))
+                    .collect()
             })
-            .collect::<std::result::Result<Vec<_>, _>>()?
+        })
+        .collect::<std::result::Result<Vec<_>, _>>()?)
+}
+fn ledger(root: &Path) -> Result<Vec<BTreeMap<String, String>>> {
+    let path = root.join("progress/batches.tsv");
+    let mut rows = if path.exists() {
+        ledger_rows(File::open(path)?)?
     } else {
         Vec::new()
     };
@@ -599,6 +606,7 @@ struct Pilot {
     state: Value,
     jobs: BTreeMap<String, String>,
     vanished: BTreeSet<String>,
+    quota_exits: BTreeSet<String>,
     draining_batches: BTreeSet<String>,
     personas: Option<String>,
     target: i64,
@@ -634,6 +642,7 @@ impl Pilot {
             state,
             jobs: BTreeMap::new(),
             vanished: BTreeSet::new(),
+            quota_exits: BTreeSet::new(),
             draining_batches: BTreeSet::new(),
             personas,
             target,
@@ -676,6 +685,8 @@ impl Pilot {
         self.usage = codex_usage(self.usage_cutoff());
         let o = self.job(&argv(&["status", "--repo", "personaCorpus"]))?;
         self.vanished.clear();
+        self.quota_exits.clear();
+        let quota_exit = format!("exit code {}", crate::ops::AUXILIARY_USAGE_LIMIT);
         self.jobs = o
             .text
             .lines()
@@ -684,6 +695,8 @@ impl Pilot {
                 if c.len() >= 3 && c[0] == "personaCorpus" {
                     if c.get(3) == Some(&crate::ops::SESSION_DISAPPEARED) {
                         self.vanished.insert(c[1].into());
+                    } else if c[2] == "failed" && c.get(3) == Some(&quota_exit.as_str()) {
+                        self.quota_exits.insert(c[1].into());
                     }
                     Some((c[1].into(), c[2].into()))
                 } else {
@@ -709,19 +722,8 @@ impl Pilot {
         }
         n
     }
-    /// A Codex job that ended on the usage limit (its log says so).
     fn limited(&self, job: &str) -> bool {
-        if self.interrupted(job) {
-            return true;
-        }
-        let home = std::env::var_os("AGENT_OPS_HOME")
-            .map(PathBuf::from)
-            .unwrap_or_else(|| self.root.join("ops"));
-        let log = home.join("jobs/personaCorpus").join(job).join("log");
-        let text = fs::read(&log).unwrap_or_default();
-        let tail = String::from_utf8_lossy(&text[text.len().saturating_sub(8192)..]).into_owned();
-        regex(r"(?i)利用上限|usage limit|rate limit|quota exceeded|insufficient_quota")
-            .is_match(&tail)
+        self.interrupted(job) || self.quota_exits.contains(job)
     }
     /// Stop launching Codex for 30 minutes after a job hit the usage limit.
     fn note_limit(&mut self, job: &str) -> Result<()> {
@@ -824,6 +826,71 @@ impl Pilot {
             self.store()?;
         }
         self.draining_batches.remove(&key);
+        Ok(())
+    }
+    fn retry_released_batches(&mut self) -> Result<()> {
+        let current = self.holds()?;
+        let held: BTreeSet<_> = current
+            .iter()
+            .map(|r| format!("{}/{}", r.get("persona"), r.get("batch")))
+            .collect();
+        let mut candidates = self.state["hold_results"]
+            .as_object()
+            .cloned()
+            .unwrap_or_default();
+        let retryable_keys = |rows: &[Row]| -> Vec<String> {
+            rows.iter()
+                .filter(|r| {
+                    r.get("batch").starts_with('b') && !r.get("理由").starts_with("受入に失敗:")
+                })
+                .map(|r| format!("{}/{}", r.get("persona"), r.get("batch")))
+                .collect()
+        };
+        let previous = if let Some(previous) = self.state["held_batches"].as_array() {
+            previous
+                .iter()
+                .filter_map(Value::as_str)
+                .map(str::to_string)
+                .collect()
+        } else {
+            // An older state may have no record of a hold the user has already removed.
+            let committed = self.cmd(&["git", "show", "HEAD:progress/holds.md"], false)?;
+            if committed.code == 0 {
+                retryable_keys(&parse_table(
+                    Path::new("progress/holds.md"),
+                    &["persona", "batch", "理由", "日時"],
+                    committed.text.lines(),
+                )?)
+            } else {
+                Vec::new()
+            }
+        };
+        for key in previous {
+            candidates.entry(key).or_insert(Value::Null);
+        }
+        self.state["held_batches"] = json!(retryable_keys(&current));
+        for (key, evidence) in candidates {
+            let Some((_, batch)) = key.split_once('/') else {
+                continue;
+            };
+            if !batch.starts_with('b') || held.contains(&key) {
+                continue;
+            }
+            if let Some(record) = self.state["batches"]
+                .get_mut(&key)
+                .and_then(Value::as_object_mut)
+            {
+                record.remove("resumes");
+                if evidence["audit_job"].is_null()
+                    || record.get("audit").and_then(|a| a.get("job")) == evidence.get("audit_job")
+                {
+                    record.remove("audit");
+                }
+            }
+            if let Some(results) = self.state["hold_results"].as_object_mut() {
+                results.remove(&key);
+            }
+        }
         Ok(())
     }
     fn set_limits(&self, opts: &Limits, reset: bool, off: bool) -> Result<()> {
@@ -1290,7 +1357,8 @@ impl Pilot {
     }
     fn batch_cmd(&mut self, action: &str, p: &str, b: &str, flags: &[String]) -> Result<bool> {
         let mut a = Vec::new();
-        if action == "accept" {
+        let committed = matches!(action, "accept" | "discard");
+        if committed {
             a.extend(argv(&["env", "CORPUS_ACCEPT_TRY_LOCK=1"]));
         }
         a.extend([
@@ -1301,11 +1369,10 @@ impl Pilot {
         ]);
         a.extend_from_slice(flags);
         let output = command(&self.root, &a, false)?;
-        if action == "accept" && output.code == 75 {
+        if committed && output.code == 75 {
             return Ok(false);
         }
         let output = output.checked(&a, true)?;
-        let committed = matches!(action, "accept" | "discard");
         let record = (|| -> Result<()> {
             if committed {
                 let commit = output
@@ -1883,57 +1950,96 @@ impl Pilot {
         self.draining_batches.remove(&key);
         self.push()
     }
+    fn clear_push_failures(&mut self) -> Result<()> {
+        self.state["push_failures"] = json!(0);
+        let _lock = lock(&self.root, "records", true)?;
+        let mut rows = self.holds()?;
+        let before = rows.len();
+        rows.retain(|r| r.get("persona") != "全体" || r.get("batch") != "push");
+        if rows.len() != before {
+            write_holds(&self.root, &rows)?;
+        }
+        Ok(())
+    }
+
     fn push(&mut self) -> Result<()> {
-        if !self.state["push_pending"].as_bool().unwrap_or(false) || self.push_attempted {
+        if self.push_attempted {
             return Ok(());
         }
-        self.push_attempted = true;
         let result = {
             let _lock = lock(&self.root, "records", true)?;
-            let remote = self.cmd(
+            let head = self.cmd(&["git", "rev-parse", "HEAD"], true)?.text;
+            let head = head.trim();
+            let local_base = self.cmd(
+                &["git", "rev-parse", "--verify", "refs/remotes/origin/main"],
+                false,
+            )?;
+            let pending = self.state["push_pending"].as_bool().unwrap_or(false);
+            if !pending && local_base.code == 0 && local_base.text.trim() == head {
+                return Ok(());
+            }
+            self.push_attempted = true;
+            let fetch = self.cmd(
                 &[
                     "git",
-                    "ls-remote",
-                    "--exit-code",
+                    "fetch",
+                    "--quiet",
                     "origin",
-                    "refs/heads/main",
+                    "+refs/heads/main:refs/remotes/origin/main",
                 ],
                 false,
             )?;
-            if remote.code != 0 {
-                remote
+            let remote = if fetch.code == 0 {
+                self.cmd(
+                    &["git", "rev-parse", "--verify", "refs/remotes/origin/main"],
+                    true,
+                )?
             } else {
-                let base = remote
-                    .text
-                    .split_whitespace()
-                    .next()
-                    .context("origin/main の commit ID がない")?;
-                let head = self.cmd(&["git", "rev-parse", "main"], true)?;
-                let head = head.text.trim();
-                let range = self.cmd(&["git", "rev-list", &format!("{base}..{head}")], false)?;
-                let ancestor = range.code == 0
-                    && self
-                        .cmd(&["git", "merge-base", "--is-ancestor", base, head], false)?
-                        .code
-                        == 0;
-                let known = self.state["push_commits"].as_array().unwrap();
-                let unknown = range
-                    .text
-                    .lines()
-                    .find(|oid| !known.iter().any(|v| v.as_str() == Some(*oid)));
-                if !ancestor || unknown.is_some() {
-                    let why = if !ancestor {
-                        "origin/main がローカル main の祖先と確認できない".to_string()
-                    } else {
-                        format!("自動運転の管理外の未送信 commit {}", unknown.unwrap())
-                    };
-                    if self.state["push_blocked"].as_str() != Some(&why) {
-                        self.log("push-blocked", "", "", &why)?;
+                local_base
+            };
+            let base = remote.text.trim();
+            let mut blocked = None;
+            if remote.code == 0 && base != head {
+                let ancestor =
+                    self.cmd(&["git", "merge-base", "--is-ancestor", base, head], false)?;
+                if ancestor.code != 0 {
+                    blocked = Some(
+                        "origin/main が HEAD の祖先と確認できない。統括が fetch して履歴を確認"
+                            .into(),
+                    );
+                } else {
+                    let range = self.cmd(&["git", "rev-list", &format!("{base}..{head}")], true)?;
+                    let known = self.state["push_commits"].as_array().unwrap();
+                    if let Some(unknown) = range
+                        .text
+                        .lines()
+                        .find(|oid| !known.iter().any(|v| v.as_str() == Some(*oid)))
+                    {
+                        blocked = Some(format!(
+                            "自動運転の管理外の未送信 commit {unknown}。統括が送信範囲を確認し、承認済みの先端まで手動で origin/main に push"
+                        ));
                     }
-                    self.state["push_blocked"] = json!(why);
-                    return self.store();
                 }
-                self.state.as_object_mut().unwrap().remove("push_blocked");
+            }
+            if let Some(why) = blocked {
+                drop(_lock);
+                if self.state["push_blocked"].as_str() != Some(&why) {
+                    self.log("push-blocked", "", "", &why)?;
+                }
+                self.state["push_pending"] = json!(true);
+                self.state["push_blocked"] = json!(why);
+                self.clear_push_failures()?;
+                return self.store();
+            }
+            self.state.as_object_mut().unwrap().remove("push_blocked");
+            if remote.code == 0 && base == head {
+                Output {
+                    code: 0,
+                    text: String::new(),
+                }
+            } else if fetch.code != 0 {
+                fetch
+            } else {
                 // Require the same remote base used to verify this fast-forward.
                 self.cmd(
                     &[
@@ -1968,31 +2074,15 @@ impl Pilot {
                 self.hold("全体","push","push が3回連続で失敗。新しい受入を停止。統括がリモートと未送信commitを確認する")?
             }
         } else {
-            self.state["push_failures"] = json!(0);
+            self.clear_push_failures()?;
             self.state["push_pending"] = json!(false);
             self.state["push_commits"] = json!([]);
-            if self.held("全体", "push")? {
-                let _lock = lock(&self.root, "records", true)?;
-                let p = self.root.join("progress/holds.md");
-                fs::write(
-                    &p,
-                    read(&p)?
-                        .lines()
-                        .filter(|l| !l.starts_with("| 全体 | push |"))
-                        .collect::<Vec<_>>()
-                        .join("\n")
-                        + "\n",
-                )?;
-            }
             self.log("push", "", "", "")?;
         }
         self.store()
     }
     fn commit_holds(&mut self) -> Result<()> {
         let path = "progress/holds.md";
-        if !self.root.join(path).exists() {
-            return Ok(());
-        }
         {
             let _lock = lock(&self.root, "records", true)?;
             if self
@@ -2192,6 +2282,8 @@ impl Pilot {
         self.push_attempted = false;
         self.draining_batches.clear();
         self.push()?;
+        self.retry_released_batches()?;
+        self.store()?;
         for p in self.names()? {
             if self.home.join("stop-now").exists() {
                 return Ok(());
@@ -2205,9 +2297,15 @@ impl Pilot {
         if let Err(e) = self.coordinate() {
             self.log("error", "", "", &format!("統括の起動: {e}"))?;
         }
+        let pending_actions = self.state["coordinator"]["applied"] == false
+            && self.state["coordinator"]["job"]
+                .as_str()
+                .and_then(|job| self.jobs.get(job))
+                .is_some_and(|status| status == "done");
         if soft_stop.exists()
             && self.active_work().next().is_none()
             && self.draining_batches.is_empty()
+            && !pending_actions
         {
             fs::write(self.home.join("stop-now"), "")?;
             self.log("soft-stop-complete", "", "", "排出対象がなくなったため終了")?;
@@ -2319,9 +2417,7 @@ impl Pilot {
     }
     /// Carry out the finished coordinator's actions.json. Codex decides; this executes
     /// with the same gates as the coordinator rules (tests, full check, protected paths).
-    fn apply(&mut self) -> Result<()> {
-        self.state["coordinator"]["applied"] = json!(true);
-        self.store()?;
+    fn apply(&mut self) -> Result<bool> {
         // The coordinator fixes things through its actions and merges, which take
         // effect at once; a graceful stop it made by hand must not outlive it.
         let stop = self.home.join("stop");
@@ -2350,30 +2446,83 @@ impl Pilot {
             .unwrap_or("")
             .to_string();
         let path = self.home.join("jobs").join(&job).join("actions.json");
-        let mut results = Vec::new();
-        match read(&path).and_then(|t| Ok(serde_json::from_str::<Value>(&t)?)) {
-            Err(e) => results.push(format!("{job}: actions.json を読めない: {e}")),
-            Ok(v) => {
-                for a in v["actions"].as_array().cloned().unwrap_or_default() {
-                    match self.action(&a) {
-                        Ok(m) => results.push(format!("ok {a}: {m}")),
+        let next = self.state["coordinator"]["next_action"]
+            .as_u64()
+            .unwrap_or(0) as usize;
+        let mut results = if next == 0 {
+            Vec::new()
+        } else {
+            self.state["coordinator"]["last_result"]
+                .as_array()
+                .cloned()
+                .unwrap_or_default()
+        };
+        let actions = read(&path).and_then(|text| {
+            let value: Value = serde_json::from_str(&text)?;
+            value["actions"]
+                .as_array()
+                .cloned()
+                .context("actions の配列がない")
+        });
+        let success = match actions {
+            Err(e) => {
+                results.push(json!(format!("{job}: actions.json を読めない: {e}")));
+                false
+            }
+            Ok(actions) => {
+                let mut success = true;
+                for (index, action) in actions.iter().enumerate().skip(next) {
+                    match self.action(action) {
+                        Ok(Some(message)) => {
+                            results.push(json!(format!("ok {action}: {message}")));
+                            self.state["coordinator"]["next_action"] = json!(index + 1);
+                            self.state["coordinator"]["last_result"] = json!(results);
+                            self.store()?;
+                        }
+                        Ok(None) => return Ok(false),
                         Err(e) => {
-                            results.push(format!("失敗 {a}: {e}（後続の操作を中止）"));
+                            results.push(json!(format!("失敗 {action}: {e}（後続の操作を中止）")));
+                            success = false;
                             break;
                         }
                     }
                 }
+                success
+            }
+        };
+        if success {
+            let agenda = self.state["coordinator"]["agenda"]
+                .as_array()
+                .cloned()
+                .unwrap_or_default();
+            if let Some(answers) = self.state["coordinator"]["answers"].as_object_mut() {
+                answers.retain(|item, _| !agenda.iter().any(|v| v.as_str() == Some(item)));
             }
         }
-        self.log("coordinator-applied", "", "", &results.join(" / "))?;
+        self.state["coordinator"]["applied"] = json!(true);
+        self.state["coordinator"]
+            .as_object_mut()
+            .unwrap()
+            .remove("next_action");
         self.state["coordinator"]["last_result"] = json!(results);
-        self.store()
+        self.store()?;
+        self.log(
+            "coordinator-applied",
+            "",
+            "",
+            &results
+                .iter()
+                .filter_map(Value::as_str)
+                .collect::<Vec<_>>()
+                .join(" / "),
+        )?;
+        Ok(true)
     }
-    fn action(&mut self, a: &Value) -> Result<String> {
+    fn action(&mut self, a: &Value) -> Result<Option<String>> {
         let get = |k: &str| a[k].as_str().unwrap_or("").to_string();
         let kind = get("do");
         if kind == "merge" {
-            return self.merge(&get("message"));
+            return self.merge(&get("message")).map(Some);
         }
         if kind == "ask" {
             let (item, question) = (get("item"), get("question"));
@@ -2382,17 +2531,17 @@ impl Pilot {
             }
             self.state["coordinator"]["asked"][&item] = json!(question.clone());
             self.log("coordinator-ask", "", "", &format!("{item}: {question}"))?;
-            return Ok("ユーザーの判断待ちにした".into());
+            return Ok(Some("ユーザーの判断待ちにした".into()));
         }
         if kind == "start" {
             let stop = self.home.join("stop");
             if read(&stop).is_ok_and(|t| t.contains("user")) {
-                return Ok("ユーザーの停止の指示なので解除しない".into());
+                return Ok(Some("ユーザーの停止の指示なので解除しない".into()));
             }
             if stop.exists() {
                 fs::remove_file(stop)?;
             }
-            return Ok("停止の指示を解除した".into());
+            return Ok(Some("停止の指示を解除した".into()));
         }
         let (p, b) = (get("persona"), get("batch"));
         if !regex(r"^p\d\d-[a-z0-9-]+$").is_match(&p)
@@ -2417,10 +2566,9 @@ impl Pilot {
                 {
                     bail!("drop のパスが不正")
                 }
-                anyhow::ensure!(
-                    self.accept_batch(&p, &b, drops)?,
-                    "persona のロック待ち。受入を延期した"
-                );
+                if !self.accept_batch(&p, &b, drops)? {
+                    return Ok(None);
+                }
                 self.push()?;
             }
             "discard" => {
@@ -2428,7 +2576,9 @@ impl Pilot {
                 if reason.is_empty() {
                     bail!("破棄の理由が無い")
                 }
-                self.batch_cmd("discard", &p, &b, &["--reason".into(), reason])?;
+                if !self.batch_cmd("discard", &p, &b, &["--reason".into(), reason])? {
+                    return Ok(None);
+                }
                 self.push()?;
             }
             "resume" => {
@@ -2452,7 +2602,7 @@ impl Pilot {
             }
             _ => bail!("不明な操作"),
         }
-        Ok("done".into())
+        Ok(Some("done".into()))
     }
     fn merge(&mut self, message: &str) -> Result<String> {
         if message.trim().is_empty() {
@@ -2796,11 +2946,9 @@ impl Pilot {
         }
         if self.state["coordinator"]["applied"] == json!(false) {
             if self.jobs.get(&job).map(String::as_str) == Some("done") {
-                self.apply()?;
-                self.state["coordinator"]
-                    .as_object_mut()
-                    .unwrap()
-                    .remove("answers");
+                if !self.apply()? {
+                    return Ok(());
+                }
                 self.push_attempted = false;
                 self.commit_holds()?;
             } else {
@@ -2881,8 +3029,8 @@ impl Pilot {
             .cloned()
             .unwrap_or_default();
         answers.extend(fresh);
-        answers.retain(|item, _| open.contains(item));
         self.state["coordinator"]["answers"] = json!(answers);
+        answers.retain(|item, _| open.contains(item));
         self.store()?;
         if answers_file.exists() {
             fs::remove_file(&answers_file)?;
@@ -2945,6 +3093,30 @@ impl Pilot {
         ]))?;
         self.jobs.insert(name.clone(), "running".into());
         self.log("coordinator", "", "", &format!("{name} {}", open.join(" ")))
+    }
+    fn report_uncommitted_acceptances(&self) -> Result<()> {
+        let path = "progress/batches.tsv";
+        let _lock = lock(&self.root, "records", true)?;
+        let file = self.root.join(path);
+        if !file.exists() {
+            return Ok(());
+        }
+        let head = self.cmd(&["git", "show", &format!("HEAD:{path}")], false)?;
+        let accepted = |rows: Vec<BTreeMap<String, String>>| -> BTreeSet<String> {
+            rows.into_iter()
+                .filter(|row| row.get("status").is_some_and(|status| status == "accepted"))
+                .filter_map(|row| Some(format!("{}/{}", row.get("persona")?, row.get("batch")?)))
+                .collect()
+        };
+        let committed = if head.code == 0 {
+            accepted(ledger_rows(head.text.as_bytes())?)
+        } else {
+            BTreeSet::new()
+        };
+        for batch in accepted(ledger_rows(File::open(file)?)?).difference(&committed) {
+            println!("受入 commit が HEAD にない: {batch}（台帳は受入済み。統括が確認）");
+        }
+        Ok(())
     }
     fn status(&self) -> Result<()> {
         println!("persona\t受入済み/目標\t進行中 batch:段階\t成形待ち\t破棄\t保留\troadmap残り");
@@ -3097,6 +3269,7 @@ impl Pilot {
         if let Some(why) = self.state["push_blocked"].as_str() {
             println!("push 保留: {why}");
         }
+        self.report_uncommitted_acceptances()?;
         let reasons = self.stops()?.join("、");
         println!(
             "止める条件: {}",

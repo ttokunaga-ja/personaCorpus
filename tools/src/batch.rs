@@ -9,7 +9,7 @@ use std::{
     cell::RefCell,
     collections::{BTreeMap, BTreeSet, HashMap, HashSet},
     fs::{self, File, OpenOptions},
-    io::{Read, Write},
+    io::{BufRead, BufReader, Read, Write},
     os::{
         fd::AsRawFd,
         unix::{fs::MetadataExt, process::CommandExt},
@@ -621,18 +621,31 @@ fn older_waiting(wait: &Path, order: i64, mine: &Path) -> Result<bool> {
         };
         match FileExt::try_lock_exclusive(&ticket) {
             Ok(()) => {
-                // The waiter exited without removing its ticket.
-                remove(&path)?;
-            }
-            Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
-                let mut contents = String::new();
-                ticket.read_to_string(&mut contents)?;
-                let theirs: i64 = contents.trim().parse()?;
-                if (theirs, path.as_path()) < (order, mine) {
-                    return Ok(true);
+                // Older waiters used unlocked <pid>-<counter> tickets.
+                let legacy_pid = path
+                    .file_name()
+                    .and_then(|name| name.to_str())
+                    .and_then(|name| name.split_once('-'))
+                    .and_then(|(pid, counter)| {
+                        counter.parse::<u64>().ok()?;
+                        pid.parse::<u32>().ok().filter(|pid| *pid > 0)
+                    });
+                if !legacy_pid.is_some_and(|pid| Path::new("/proc").join(pid.to_string()).exists())
+                {
+                    remove(&path)?;
+                    continue;
                 }
+                // Legacy waiters can publish their filename before writing the timestamp.
             }
+            Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {}
             Err(e) => return Err(e.into()),
+        }
+        let mut contents = String::new();
+        ticket.read_to_string(&mut contents)?;
+        if let Ok(theirs) = contents.trim().parse::<i64>()
+            && (theirs, path.as_path()) < (order, mine)
+        {
+            return Ok(true);
         }
     }
     Ok(false)
@@ -655,7 +668,7 @@ fn slot(root: &Path, order: i64) -> Result<(File, File)> {
     let ticket = {
         let _guard = repository_lock(root, "slots")?;
         let mut ticket = tempfile::Builder::new()
-            .prefix(&format!("{}-", std::process::id()))
+            .prefix("ticket-")
             .tempfile_in(&wait)?;
         FileExt::lock_exclusive(ticket.as_file())?;
         writeln!(ticket, "{order}")?;
@@ -4285,17 +4298,39 @@ impl Batch {
         Ok(())
     }
     fn finish(&self, discard: bool) -> Result<i32> {
-        let _batch = batch_lock(&self.root, &self.persona, &self.batch, false)?;
-        self.reload_state()?;
+        let wait = std::env::var_os("CORPUS_ACCEPT_TRY_LOCK").is_none();
         let removes_files = discard || !self.args.drop.is_empty();
-        let wait = discard || std::env::var_os("CORPUS_ACCEPT_TRY_LOCK").is_none();
-        let _persona = match Lock::new(
-            self.root.join(format!("scratch/{}/.lock", self.persona)),
-            !removes_files,
-            wait,
-            false,
-        ) {
-            Ok(lock) => lock,
+        let locks = (|| -> Result<_> {
+            let batch = if wait {
+                batch_lock(&self.root, &self.persona, &self.batch, false)?
+            } else {
+                Lock::new(
+                    self.root.join(format!(
+                        "scratch/{}/.runtime-locks/{}.lock",
+                        self.persona, self.batch
+                    )),
+                    false,
+                    false,
+                    false,
+                )?
+            };
+            self.reload_state()?;
+            let persona = Lock::new(
+                self.root.join(format!("scratch/{}/.lock", self.persona)),
+                !removes_files,
+                wait,
+                false,
+            )?;
+            let records = Lock::new(
+                self.root.join("scratch/.locks/records.lock"),
+                false,
+                wait,
+                true,
+            )?;
+            Ok((batch, persona, records))
+        })();
+        let (_batch, _persona, _repository) = match locks {
+            Ok(guards) => guards,
             Err(e)
                 if e.downcast_ref::<std::io::Error>()
                     .is_some_and(|e| e.kind() == std::io::ErrorKind::WouldBlock) =>
@@ -4304,7 +4339,6 @@ impl Batch {
             }
             Err(e) => return Err(e),
         };
-        let _repository = repository_lock(&self.root, "records")?;
         let rows = plan_rows(&self.plan)?;
         let state = self.state();
         if !discard
@@ -5262,6 +5296,7 @@ fn main_inner(args: &[String]) -> Result<i32> {
             bail!("補助ジョブの入出力は scratch 内に限る");
         }
         fs::create_dir_all(output.parent().unwrap())?;
+        let prompt = fs::read(brief)?;
         let (slot, launch_gate) = slot(&root, 0)?;
         let watcher = Watch::begin(&root, output.parent().unwrap(), "auxiliary", 0)?;
         let mut command = Command::new(std::env::var("CODEX_BIN").unwrap_or("codex".into()));
@@ -5283,14 +5318,42 @@ fn main_inner(args: &[String]) -> Result<i32> {
             .arg(&output)
             .arg("-")
             .current_dir(&root)
-            .stdin(Stdio::piped());
+            .stdin(Stdio::piped())
+            .stderr(Stdio::piped());
         inherit_slot(&mut command, slot.as_raw_fd());
         let mut child = command.spawn()?;
         drop(launch_gate);
-        child.stdin.take().unwrap().write_all(&fs::read(brief)?)?;
+        let stderr = child.stderr.take().unwrap();
+        let forward = thread::spawn(move || -> Result<String> {
+            let mut reader = BufReader::new(stderr);
+            let mut diagnostic = String::new();
+            let mut line = Vec::new();
+            while reader.read_until(b'\n', &mut line)? != 0 {
+                std::io::stderr().write_all(&line)?;
+                let text = String::from_utf8_lossy(&line);
+                if !text.trim().is_empty() {
+                    diagnostic = text.trim().into();
+                }
+                line.clear();
+            }
+            Ok(diagnostic)
+        });
+        let input = child.stdin.take().unwrap().write_all(&prompt);
         let code = child.wait()?.code().unwrap_or(1);
+        let diagnostic = forward
+            .join()
+            .map_err(|_| anyhow!("Codex stderr reader failed"))??;
         watcher.finish()?;
-        return Ok(code);
+        if code != 0 && diagnostic.starts_with("ERROR: You've hit your usage limit.") {
+            return Ok(crate::ops::AUXILIARY_USAGE_LIMIT);
+        }
+        input?;
+        // The wrapper reserves this code for a confirmed quota error.
+        return Ok(if code == crate::ops::AUXILIARY_USAGE_LIMIT {
+            1
+        } else {
+            code
+        });
     }
     let mut a = Args::default();
     let mut positional = vec![];

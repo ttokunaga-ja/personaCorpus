@@ -114,13 +114,13 @@ fn alive(session: &str) -> bool {
     tmux_str(&["has-session", "-t", &format!("={session}")])
 }
 fn job_tmux(meta: &Value) -> Command {
+    let mut command = Command::new("tmux");
     if let Some(socket) = meta["tmux_socket"].as_str() {
-        let mut command = Command::new("tmux");
         command.args(["-S", socket]);
-        command
     } else {
-        tmux_command()
+        command.args(["-L", "default"]);
     }
+    command
 }
 fn job_alive(meta: &Value) -> Result<bool> {
     let session = meta["session"].as_str().context("missing session")?;
@@ -240,6 +240,7 @@ fn exit_status(path: &Path) -> Result<Option<(&'static str, String)>> {
         format!("exit code {code}"),
     )))
 }
+pub(crate) const AUXILIARY_USAGE_LIMIT: i32 = 76;
 pub(crate) const SESSION_DISAPPEARED: &str = "session disappeared without exit.json";
 
 fn status(path: &Path) -> Result<(&'static str, String)> {
@@ -247,13 +248,25 @@ fn status(path: &Path) -> Result<(&'static str, String)> {
     if let Some(status) = exit_status(path)? {
         return Ok(status);
     }
-    if !job_alive(&meta)? {
-        // Completion can race the tmux query. The runner persists exit.json
-        // before its session disappears, so check the terminal record again.
-        if let Some(status) = exit_status(path)? {
-            return Ok(status);
+    match job_alive(&meta) {
+        Ok(true) => {}
+        outcome => {
+            // Completion can race the tmux query.
+            if let Some(status) = exit_status(path)? {
+                return Ok(status);
+            }
+            return Ok(match outcome {
+                Ok(false) => ("failed", SESSION_DISAPPEARED.into()),
+                Err(e) => (
+                    "unknown",
+                    format!("{e:#}")
+                        .split_whitespace()
+                        .collect::<Vec<_>>()
+                        .join(" "),
+                ),
+                Ok(true) => unreachable!(),
+            });
         }
-        return Ok(("failed", SESSION_DISAPPEARED.into()));
     }
     let log = path.join("log");
     let bytes = tail_bytes(&log, 2048);
@@ -517,7 +530,9 @@ fn job(args: &[String]) -> Result<()> {
             if let Some(repo) = &repo {
                 repo_path(repo)?;
             }
-            ensure_watch()?;
+            if let Err(e) = ensure_watch() {
+                eprintln!("codex-job: {e:#}");
+            }
             println!("REPO\tJOB\tSTATE\tDETAIL");
             for path in jobs(repo.as_deref())? {
                 let (state, detail) = status(&path)?;
@@ -535,10 +550,10 @@ fn job(args: &[String]) -> Result<()> {
         JobAction::Tail { repo, job } | JobAction::Stop { repo, job } => {
             repo_path(&repo)?;
             valid(&job)?;
-            ensure_watch()?;
             let path = base().join("jobs").join(&repo).join(&job);
             ensure!(path.join("meta.json").exists(), "job not found");
             if args[0] == "tail" {
+                ensure_watch()?;
                 Command::new("tail")
                     .args(["-n", "40", "-f"])
                     .arg(path.join("log"))

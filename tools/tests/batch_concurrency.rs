@@ -484,8 +484,15 @@ fn a_pause_holds_new_codex_sessions_until_it_is_lifted() {
     c.stdout(Stdio::piped()).stderr(Stdio::piped());
     let mut child = c.spawn().unwrap();
     thread::sleep(Duration::from_millis(1500));
-    assert!(child.try_wait().unwrap().is_none(), "batch ran while paused");
-    assert_eq!(f.lines("contexts.jsonl").len(), before, "a Codex session started while paused");
+    assert!(
+        child.try_wait().unwrap().is_none(),
+        "batch ran while paused"
+    );
+    assert_eq!(
+        f.lines("contexts.jsonl").len(),
+        before,
+        "a Codex session started while paused"
+    );
     fs::remove_file(&pause).unwrap();
     completed(child);
     assert!(f.lines("contexts.jsonl").len() > before);
@@ -520,27 +527,27 @@ fn an_older_batch_waiting_for_a_codex_slot_goes_first() {
 }
 
 #[test]
-fn a_stale_ticket_with_a_live_pid_does_not_block_a_slot() {
+fn review2_a_live_legacy_ticket_keeps_its_place() {
     let f = Fixture::new();
     f.planned();
-    let wait = f.root.join("scratch/.slots/wait");
-    fs::create_dir_all(&wait).unwrap();
-    let stale = wait.join(format!("{}-0", std::process::id()));
-    write(&stale, "0");
+    let before = f.lines("contexts.jsonl").len();
+    let ticket = f
+        .root
+        .join(format!("scratch/.slots/wait/{}-0", std::process::id()));
+    write(&ticket, "0");
     let mut c = f.command(&["run", "p01", "b001"], "ok");
     c.stdout(Stdio::piped()).stderr(Stdio::piped());
-    let mut child = c.spawn().unwrap();
-    let deadline = Instant::now() + Duration::from_secs(4);
-    while child.try_wait().unwrap().is_none() {
-        if Instant::now() >= deadline {
-            child.kill().unwrap();
-            child.wait().unwrap();
-            panic!("unlocked ticket blocked the slot");
-        }
-        thread::sleep(Duration::from_millis(20));
+    let child = c.spawn().unwrap();
+    thread::sleep(Duration::from_millis(1500));
+    let preserved = ticket.exists();
+    let while_waiting = f.lines("contexts.jsonl").len();
+    if preserved {
+        fs::remove_file(ticket).unwrap();
     }
     completed(child);
-    assert!(!stale.exists());
+    assert!(preserved);
+    assert_eq!(while_waiting, before);
+    assert!(f.lines("contexts.jsonl").len() > before);
 }
 
 #[test]
@@ -566,4 +573,66 @@ fn autonomous_accept_defers_if_the_persona_is_busy() {
     assert!(f.artifact(FIRST).exists());
     drop(persona_lock);
     f.cli(&["accept", "p01", "b001", "--drop", FIRST], "ok", true);
+}
+
+#[test]
+fn review2_autonomous_discard_defers_if_the_persona_is_busy() {
+    let f = Fixture::new();
+    f.run("ok", true);
+    let persona_lock = guard(&f.root.join(format!("scratch/{P}/.lock")));
+    let mut c = f.command(&["discard", "p01", "b001", "--reason", "test"], "ok");
+    c.env("CORPUS_ACCEPT_TRY_LOCK", "1")
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped());
+    let mut child = c.spawn().unwrap();
+    let deadline = Instant::now() + Duration::from_secs(2);
+    while child.try_wait().unwrap().is_none() {
+        if Instant::now() >= deadline {
+            child.kill().unwrap();
+            child.wait().unwrap();
+            panic!("discard blocked on the persona lock");
+        }
+        thread::sleep(Duration::from_millis(20));
+    }
+    assert_eq!(child.wait_with_output().unwrap().status.code(), Some(75));
+    assert!(f.artifact(FIRST).exists());
+    drop(persona_lock);
+    f.cli(&["discard", "p01", "b001", "--reason", "test"], "ok", true);
+}
+
+#[test]
+fn review2_auxiliary_exit_distinguishes_quota_from_ordinary_errors() {
+    let f = Fixture::new();
+    let brief = f.root.join("scratch/quota-brief.md");
+    let output = f.root.join("scratch/quota-out.md");
+    write(&brief, "test");
+    let fake = f.root.join("fake-codex");
+    let args = [
+        "codex-once",
+        "--brief",
+        brief.to_str().unwrap(),
+        "--output",
+        output.to_str().unwrap(),
+    ];
+    for (command, code) in [
+        (
+            "echo 'ERROR: could not validate rate limit documentation' >&2",
+            1,
+        ),
+        (
+            "echo \"ERROR: You've hit your usage limit. Try again at 8:35 PM.\"",
+            1,
+        ),
+        (
+            "echo \"ERROR: You've hit your usage limit. Try again at 8:35 PM.\" >&2",
+            76,
+        ),
+    ] {
+        executable(
+            &fake,
+            &format!("#!/bin/sh\ncat >/dev/null\n{command}\nexit 1\n"),
+        );
+        let result = f.command(&args, "ok").output().unwrap();
+        assert_eq!(result.status.code(), Some(code), "{command}");
+    }
 }

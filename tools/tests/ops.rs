@@ -279,3 +279,64 @@ fn pause_blocks_new_tmux_jobs_and_status_uses_the_jobs_socket() {
     );
     assert!(String::from_utf8_lossy(&status.stdout).contains("pause-test\trunning"));
 }
+
+#[test]
+fn review2_tmux_query_errors_are_local_and_legacy_jobs_use_the_default_socket() {
+    use std::os::unix::fs::PermissionsExt;
+
+    for (legacy_socket, expected) in [(false, "unknown"), (true, "running")] {
+        let ops = Ops {
+            root: tempfile::tempdir().unwrap(),
+            socket: "test-override".into(),
+        };
+        let fake_bin = ops.root.path().join("bin");
+        fs::create_dir(&fake_bin).unwrap();
+        let tmux = fake_bin.join("tmux");
+        fs::write(
+            &tmux,
+            r#"#!/bin/sh
+case "$*" in
+    *agent-watchd*) exit "${FAKE_WATCH_EXIT:-0}" ;;
+    '-S inaccessible '*) echo 'permission denied' >&2; exit 1 ;;
+    '-L default has-session -t =probe') exit 0 ;;
+    *) echo "unexpected socket: $*" >&2; exit 2 ;;
+esac
+"#,
+        )
+        .unwrap();
+        fs::set_permissions(tmux, fs::Permissions::from_mode(0o755)).unwrap();
+        for name in ["probe", "completed"] {
+            let job = ops.root.path().join("jobs/personaCorpus").join(name);
+            fs::create_dir_all(&job).unwrap();
+            fs::write(job.join(".ready"), "").unwrap();
+            let mut meta = serde_json::json!({"session":"probe"});
+            if !legacy_socket {
+                meta["tmux_socket"] = serde_json::json!("inaccessible");
+            }
+            fs::write(job.join("meta.json"), meta.to_string()).unwrap();
+            if name == "completed" {
+                fs::write(job.join("exit.json"), r#"{"code":0}"#).unwrap();
+            }
+        }
+        let path = std::env::join_paths(
+            std::iter::once(fake_bin)
+                .chain(std::env::split_paths(&std::env::var_os("PATH").unwrap())),
+        )
+        .unwrap();
+        let output = ops
+            .command("codex-job")
+            .env("PATH", path)
+            .env("FAKE_WATCH_EXIT", if legacy_socket { "0" } else { "1" })
+            .args(["status", "--repo", "personaCorpus"])
+            .output()
+            .unwrap();
+        assert!(
+            output.status.success(),
+            "{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        let stdout = String::from_utf8(output.stdout).unwrap();
+        assert!(stdout.contains("completed\tdone"), "{stdout}");
+        assert!(stdout.contains(&format!("probe\t{expected}\t")), "{stdout}");
+    }
+}

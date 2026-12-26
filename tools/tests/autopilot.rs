@@ -59,6 +59,8 @@ fn fake_service() {
                         println!(
                             "personaCorpus\t{n}\tfailed\tsession disappeared without exit.json"
                         );
+                    } else if s == "quota-exit" {
+                        println!("personaCorpus\t{n}\tfailed\texit code 76");
                     } else {
                         println!("personaCorpus\t{n}\t{}\tdetail", s.as_str().unwrap());
                     }
@@ -95,11 +97,12 @@ fn fake_service() {
                 jobs[&n] = json!("running");
                 atomic(&jp, &jobs)
             }
-            "accept" => {
+            "accept" | "discard" => {
                 if r.join("persona-busy").exists() {
+                    assert!(std::env::var_os("CORPUS_ACCEPT_TRY_LOCK").is_some());
                     std::process::exit(75);
                 }
-                if r.join("accept-fails").exists() {
+                if args[0] == "accept" && r.join("accept-fails").exists() {
                     eprintln!("batch: --drop はこの batch の相対パスを指定する");
                     std::process::exit(1)
                 }
@@ -107,7 +110,12 @@ fn fake_service() {
                     .append(true)
                     .open(r.join("progress/batches.tsv"))
                     .unwrap();
-                writeln!(file, "{}\t{}\taccepted", args[1], args[2]).unwrap();
+                let status = if args[0] == "accept" {
+                    "accepted"
+                } else {
+                    "discarded"
+                };
+                writeln!(file, "{}\t{}\t{status}", args[1], args[2]).unwrap();
                 let mut paths = vec!["progress/batches.tsv".to_string()];
                 let road = format!("progress/{}/roadmap.md", args[1]);
                 if r.join(&road).exists() {
@@ -1179,14 +1187,7 @@ fn an_answer_can_allow_the_next_merge_to_delete_more_than_three_files() {
     );
 }
 fn limit_failure(f: &Fixture, job: &str) {
-    let dir = f.r.join(format!("ops/jobs/personaCorpus/{job}"));
-    fs::create_dir_all(&dir).unwrap();
-    fs::write(
-        dir.join("log"),
-        "ERROR: You've hit your usage limit. Visit https://example/usage or try again at 8:35 PM.\n",
-    )
-    .unwrap();
-    f.job(job, "failed");
+    f.job(job, "quota-exit");
 }
 fn expire_limit(f: &Fixture) {
     let mut s = f.state();
@@ -2197,8 +2198,17 @@ fn the_force_stop_line_cuts_off_running_jobs_and_their_redo_is_not_a_failure() {
     f.cli(&["start"]);
     f.once();
     assert_eq!(f.called("batch", "resume"), 1);
-    assert!(f.holds().is_empty() || !f.holds().contains("p01"), "{}", f.holds());
-    assert_eq!(f.state()["batches"]["p01-test/b001"]["resumes"].as_i64().unwrap_or(0), 0);
+    assert!(
+        f.holds().is_empty() || !f.holds().contains("p01"),
+        "{}",
+        f.holds()
+    );
+    assert_eq!(
+        f.state()["batches"]["p01-test/b001"]["resumes"]
+            .as_i64()
+            .unwrap_or(0),
+        0
+    );
 }
 #[test]
 fn a_cut_off_batch_that_was_redone_before_is_redone_again_not_held() {
@@ -2215,7 +2225,10 @@ fn a_cut_off_batch_that_was_redone_before_is_redone_again_not_held() {
     f.job("p01-b001", "failed");
     f.once();
     assert_eq!(f.called("batch", "resume"), 1);
-    assert_eq!(f.state()["batches"]["p01-test/b001"]["resumes"].as_i64(), Some(1));
+    assert_eq!(
+        f.state()["batches"]["p01-test/b001"]["resumes"].as_i64(),
+        Some(1)
+    );
     // The redo is cut off by the force line.
     f.job("p01-b001-r2", "running");
     codex_usage(&f, 96.0, 4_000_000_000);
@@ -2322,7 +2335,7 @@ fn vanished_sessions_do_not_consume_retry_attempts() {
 }
 
 #[test]
-fn removed_holds_need_a_new_result() {
+fn review2_removing_a_hold_retries_the_batch_or_audit() {
     for kind in ["batch", "audit", "roadmap"] {
         let f = Fixture::new();
         match kind {
@@ -2354,19 +2367,8 @@ fn removed_holds_need_a_new_result() {
         f.once();
         assert!(!f.holds().contains(P), "{kind}: {}", f.holds());
         match kind {
-            "batch" => {
-                f.job("p01-b001-r3", "failed");
-                f.once();
-                assert!(f.holds().contains(P));
-            }
-            "audit" => {
-                let mut state = f.state();
-                state["batches"]["p01-test/b001"]["audit"]["job"] = json!("p01-b001-audit-r2");
-                f.save_state(&state);
-                f.job("p01-b001-audit-r2", "done");
-                f.once();
-                assert!(f.holds().contains(P));
-            }
+            "batch" => assert_eq!(f.jobs()["p01-b001-r3"], "running"),
+            "audit" => assert_eq!(f.jobs()["p01-b001-audit-r2"], "running"),
             _ => assert_eq!(f.called("batch", "start"), 1),
         }
     }
@@ -2506,4 +2508,215 @@ fn soft_stop_waits_for_an_acceptance_deferred_by_a_persona_lock() {
     f.once();
     assert_eq!(f.called("batch", "accept"), 2);
     assert!(f.r.join("scratch/autopilot/stop-now").exists());
+}
+
+#[test]
+fn review2_reports_untracked_commits_before_the_first_accept() {
+    let f = Fixture::new();
+    f.git(&["commit", "--allow-empty", "-qm", "Personal work"]);
+    f.once();
+    let status = f.cli(&["status"]);
+    assert!(status.lines().any(|line| line.contains("push 保留")
+        && line.contains("自動運転の管理外")
+        && line.contains("手動")));
+    f.git(&["push", "-q", f.remote.to_str().unwrap(), "main"]);
+    assert_ne!(
+        f.git(&["rev-parse", "origin/main"]),
+        f.git(&["rev-parse", "HEAD"])
+    );
+    f.once();
+    assert!(!f.cli(&["status"]).contains("push 保留"));
+}
+
+#[test]
+fn review2_deferred_coordinator_finish_resumes_after_completed_actions() {
+    for action in ["accept", "discard"] {
+        let f = Fixture::new();
+        hold_row(&f);
+        f.done();
+        f.once();
+        let job = finish_coordinator(
+            &f,
+            json!({"actions":[
+                {"do":"ask","item":"test","question":"recorded once"},
+                {"do":action,"persona":P,"batch":"b001","drop":["ok.txt"],"reason":"test"},
+                {"do":"unhold","persona":P,"batch":"b001"},
+            ]}),
+        );
+        let busy = f.r.join("persona-busy");
+        fs::write(&busy, "").unwrap();
+        fs::write(f.r.join("scratch/autopilot/soft-stop"), "draining").unwrap();
+        f.once();
+        assert!(!f.r.join("scratch/autopilot/stop-now").exists());
+        assert_eq!(f.state()["coordinator"]["applied"], false);
+        assert_eq!(f.state()["coordinator"]["job"], job);
+        assert!(f.holds().contains("| b001 |"));
+        fs::write(f.r.join("scratch/autopilot/stop"), "user").unwrap();
+        fs::remove_file(busy).unwrap();
+        f.once();
+        assert_eq!(f.called("batch", action), 2);
+        assert!(!f.holds().contains("| b001 |"));
+        assert_eq!(
+            fs::read_to_string(f.r.join("scratch/autopilot/log.tsv"))
+                .unwrap()
+                .lines()
+                .filter(|line| line.contains("coordinator-ask"))
+                .count(),
+            1
+        );
+    }
+}
+
+#[test]
+fn review2_status_lists_accepted_batches_missing_from_head() {
+    let f = Fixture::new();
+    let path = f.r.join("progress/batches.tsv");
+    fs::write(
+        &path,
+        format!("persona\tbatch\tstatus\n{P}\tb001\taccepted\n"),
+    )
+    .unwrap();
+    f.git(&["add", "progress/batches.tsv"]);
+    f.git(&["commit", "-qm", "Accept recorded batch"]);
+    fs::OpenOptions::new()
+        .append(true)
+        .open(path)
+        .unwrap()
+        .write_all(format!("{P}\tb002\taccepted\n").as_bytes())
+        .unwrap();
+    let status = f.cli(&["status"]);
+    assert!(
+        status
+            .lines()
+            .any(|line| line.contains("受入 commit") && line.contains("p01-test/b002"))
+    );
+    assert!(
+        !status
+            .lines()
+            .any(|line| line.contains("受入 commit") && line.contains("p01-test/b001"))
+    );
+}
+
+#[test]
+fn review2_ordinary_rate_limit_log_does_not_refund_auxiliary_attempts() {
+    for kind in ["roadmap", "audit", "coordinator"] {
+        let f = Fixture::new();
+        match kind {
+            "audit" => f.done(),
+            "coordinator" => hold_row(&f),
+            _ => {}
+        }
+        f.once();
+        let state = f.state();
+        let name = match kind {
+            "roadmap" => "p01-roadmap",
+            "audit" => "p01-b001-audit",
+            _ => state["coordinator"]["job"].as_str().unwrap(),
+        };
+        let dir = f.r.join(format!("ops/jobs/personaCorpus/{name}"));
+        fs::create_dir_all(&dir).unwrap();
+        fs::write(
+            dir.join("log"),
+            "ERROR: could not validate the rate limit documentation\n",
+        )
+        .unwrap();
+        f.job(name, "failed");
+        f.once();
+        assert!(!f.cli(&["status"]).contains("利用上限（30 分"), "{kind}");
+        match kind {
+            "roadmap" => assert_eq!(f.state()["roadmaps"][P]["attempts"], 2),
+            "audit" => assert_eq!(
+                f.state()["batches"]["p01-test/b001"]["audit"]["attempts"],
+                2
+            ),
+            _ => assert_eq!(
+                f.state()["coordinator"]["attempts"]["hold:p01-test/b001"],
+                2
+            ),
+        }
+    }
+}
+
+#[test]
+fn review2_push_hold_releases_failure_gate_and_drains_acceptance() {
+    let f = Fixture::new();
+    f.done();
+    f.once();
+    f.job("p01-roadmap", "done");
+    f.audit("accept", "[]");
+    f.git(&["commit", "--allow-empty", "-qm", "Personal work"]);
+    let mut state = f.state();
+    state["push_pending"] = json!(true);
+    state["push_failures"] = json!(3);
+    f.save_state(&state);
+    fs::write(f.r.join("scratch/autopilot/soft-stop"), "draining").unwrap();
+    checks(&f, &[("b001", "一致")]);
+    f.once();
+    assert_eq!(f.state()["push_failures"], 0);
+    assert_eq!(f.called("batch", "accept"), 1);
+    assert!(f.r.join("scratch/autopilot/stop-now").exists());
+}
+
+#[test]
+fn review2_coordinator_retains_answer_after_invalid_or_failed_actions() {
+    for failure in ["missing", "malformed", "operation"] {
+        let f = Fixture::new();
+        hold_row(&f);
+        f.once();
+        let item = "hold:p01-test/b001";
+        finish_coordinator(
+            &f,
+            json!({"actions":[{"do":"ask","item":item,"question":"続けますか"}]}),
+        );
+        f.once();
+        f.cli(&["answer", item, "続ける"]);
+        f.once();
+        let job = finish_coordinator(&f, json!({"actions":[{"do":"invalid"}]}));
+        let path =
+            f.r.join(format!("scratch/autopilot/jobs/{job}/actions.json"));
+        match failure {
+            "missing" => fs::remove_file(&path).unwrap(),
+            "malformed" => fs::write(&path, "{}").unwrap(),
+            _ => {}
+        }
+        f.once();
+        let next = f.state()["coordinator"]["job"]
+            .as_str()
+            .unwrap()
+            .to_string();
+        assert_ne!(next, job);
+        assert_eq!(
+            brief_context(&f, &next)["answers"][item],
+            "続ける",
+            "{failure}"
+        );
+        finish_coordinator(
+            &f,
+            json!({"actions":[{"do":"unhold","persona":P,"batch":"b001"}]}),
+        );
+        f.once();
+        assert!(!f.holds().contains("| b001 |"));
+        assert!(f.state()["coordinator"]["answers"][item].is_null());
+    }
+}
+
+#[test]
+fn review2_unknown_jobs_are_not_replaced_and_other_jobs_can_be_stopped() {
+    let f = Fixture::new();
+    f.done();
+    f.once();
+    f.job("p01-b001-audit", "unknown");
+    f.job("p01-roadmap", "unknown");
+    f.once();
+    assert!(
+        !f.jobs()
+            .as_object()
+            .unwrap()
+            .keys()
+            .any(|job| job.ends_with("-r2"))
+    );
+    assert!(!f.holds().contains(P));
+    f.job("p01-b002", "running");
+    f.cli(&["pause", "--kill"]);
+    assert_eq!(f.jobs()["p01-b002"], "failed");
 }
