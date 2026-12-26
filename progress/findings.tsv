@@ -9984,3 +9984,42 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-26	p01-software-engineer	b024	build-review	1	V2	Documents/照会ポータル/照会設計/0910_大島の検索問い合わせ月別比較.xlsx	「比較」B4:B6・C4:C5の整数表示と差分式は確認したが、「根拠」の明細末尾には数え方の注記だけがあり、文書番号ABS-2026-PF-011・版v1.0・日付・作成者の管理欄がシートにも印刷頁にもない。
 2026-12-26	p01-software-engineer	b024	build-review	1	V2	Documents/照会ポータル/照会設計/0915_大島の検索質問仕分け.xlsx	「受付別」のフィルターはA3:F22、「集計」のA7:D7はAS Totalで19件の集計式も正しいが、「集計」には文書番号ABS-2026-RL-007・版v1.0・日付・作成者・読み合わせ者の管理欄がシートにも印刷頁にもない。
 2026-12-26	p01-software-engineer	b024	coordinator	0	other	Library/CloudStorage/あさひ業務システムズ/設計会議/0917_照会ポータル次期案.pptx	統括の抜き取りで不合格
+2026-12-19	p03-security-grc-analyst	b021	templates-review	0	other	README.md	参照先は実在し、明細・集計の追加手順も見本で使えたが、一覧の「墨紺の発行元と管理欄」はかなめ会議室の予約控え・領収書の実物と異なり、文書番号・発行日・発行担当は黒で印刷される。
+2026-12-19	p03-security-grc-analyst	b021	templates-review	0	other	kaname-hall-billing.cls	予約控えと領収書はそれぞれA5縦1頁で灰青の見出しと右寄せの金額・税込合計が収まるが、KanameHeadingの文書番号・発行日・発行担当は黒で出力され、README一覧の墨紺指定と一致しない。
+2026-12-19	p03-security-grc-analyst	b021	templates-review	1	other	README.md	一覧14型と比較対象・成形コマンドの参照先は実在するが、かなめの領収書手順に但し書きの段落を閉じてから KanameItems を始める指定がなく、直後に開始すると金額列が紙面外に切れる。
+2026-12-19	p03-security-grc-analyst	b021	templates-review	1	other	kaname-hall-billing.cls	A5縦の予約控えは整うが、領収書1頁の但し書きの直後に KanameItems を始めると表が同じ段落の右側に並び、金額列と税込合計額が紙面外に切れる。表の前に空行を入れると再現しない。
+2026-12-19	p03-security-grc-analyst	b021	draft-review	0	D10	Documents/統制/情報管理統制/顧客説明会/2026-05-07_受渡照合の匿名集計.xlsx	表題直下は作成日・作成者・送付先までで、型のF4:H4に入れる文書の確認者が未指定。D3も該当し、照合シートのA〜Fは両欄とも一致と記すが、社内欄は「配送運用の受渡記録綴り」までで、匿名符号ごとの照合対象を特定できる対応控えや参照先がない。E7:E12の集計は一致6件・差異0件。
+2026-12-19	p03-security-grc-analyst	b021	draft-review	0	D10	Desktop/顧客説明会_統制概要 v0.1.docx	表題下に文書番号・版・作成日・作成者・宛先はあるが、型の確認／承認欄に入れる確認状況がない。末尾の余白メモは配布案と休日連絡に関する論点で、文書自体の確認／承認の状態を示していない。
+2026-12-19	p03-security-grc-analyst	b021	draft-review	0	D10	Documents/統制/情報管理統制/顧客説明会/2026-05-08_配布と根拠の読み合わせ.docx	表題直下の管理欄は文書番号・版・作成日・作成者で終わり、型の確認者と宛先が指定されていない。「日時」の出席者3名からは管理欄での役割を確定できない。
+2026-12-19	p03-security-grc-analyst	b021	draft-review	0	D10	Documents/統制/情報管理統制/顧客説明会/2026-05-11_受渡照合の説明別紙.pdf	表題直下の管理欄に文書番号・版・日付・社名はあるが、型の確認／承認状況と宛先が原稿にない。作成者は先頭設定で特定でき、表の期間・対象と6件中6件一致・差異0件は匿名集計の明細と一致した。
+2026-12-19	p03-security-grc-analyst	b021	draft-review	0	D10	Documents/自分の手続/2026-05-18_顧客説明会_林さんの付替結果.pdf	8〜11行の管理欄に文書番号・版・発行日・宛先・発行者はあるが、型の使用手順が求める当該文書の確認／承認者の値がない。15行は林による精算資料の確認であり、付替結果書自体の確認／承認の記録ではない。
+2026-12-19	p03-security-grc-analyst	b021	draft-review	0	D4	Documents/統制/情報管理統制/顧客説明会/2026-05-29_顧客説明会の資料整理.md	本文10行の控えの保存先「OneDrive - 中京文書」に実在製品名 OneDrive がある。計画の関連欄と台帳576行も同じ製品名を使っており、SPEC 5節の架空製品要件と食い違う。
+2026-12-19	p03-security-grc-analyst	b021	draft-review	0	D10	Documents/統制/情報管理統制/顧客説明会/2026-05-13_当日の進行と資料取扱い.docx	9行目の表題下に作成日・作成者はあるが、Word型の管理欄に入れる確認／承認の状態と宛先がなく、進行表の担当欄からは確定できない。
+2026-12-19	p03-security-grc-analyst	b021	draft-review	0	D10	Documents/統制/情報管理統制/顧客説明会/2026-05-14_会場の質問票.pdf	8行目の管理欄に番号・版・日付はあるが、CheckHeadingの記録者に入れる値が本文に明示されず、末尾の「山田の筆記」は対応欄の筆記者の指定にとどまる。
+2026-12-19	p03-security-grc-analyst	b021	draft-review	0	D10	Documents/自分の手続/2026-05-18_顧客説明会_費目別精算.xlsx	11行目が見出しを3行目、明細を4〜6行目に指定し、chukyo-checklist.xlsxの3〜4行目の管理欄と6行目の列見出しに衝突するため、17〜20行目の数式は指定型の7行目以降に置く明細を集計できない。
+2026-12-19	p03-security-grc-analyst	b021	draft-review	1	D10	Documents/統制/情報管理統制/顧客説明会/2026-05-11_受渡照合の説明別紙.pdf	10行目に宛先は入ったが、確認／承認欄の「5月8日の配布範囲の読み合わせに基づき作成」は作成経緯で、別紙自体の確認者または確認・承認の状態が示されていない。
+2026-12-19	p03-security-grc-analyst	b021	draft-review	1	D4	Documents/統制/情報管理統制/顧客説明会/2026-05-29_顧客説明会の資料整理.md	原稿12行目は「共有領域」に改まったが、同じ控えの保存先を指す計画36行目の関連欄と台帳576行目に実在製品名OneDriveが残り、SPEC第5節に反する。
+2026-12-19	p03-security-grc-analyst	b021	draft-review	2	D4	Documents/統制/情報管理統制/顧客説明会/2026-05-29_顧客説明会の資料整理.md	原稿14行目は「共有領域」だが、同じ配布版PDFの保存先を示す計画b021.mdの36行目の関連欄とfacts.mdの576行目に実在製品名OneDriveが残っており、SPEC第5節との前回の不整合が解消されていない。
+2026-12-19	p03-security-grc-analyst	b021	draft-review	0	D7	Desktop/顧客説明会_統制概要 v0.2_清水修正.docx	「修正内容」で宛先を林直子・清水宏之のままと指定しており、差分適用後の管理欄に、計画上の返送先である山田美由紀が入らず、修正者の清水が残る。
+2026-12-19	p03-security-grc-analyst	b021	draft-review	0	D10	Desktop/顧客説明会_持帰り回答草稿 v0.2_清水修正.docx	表題下の管理欄に型が求める確認／承認の値がなく、v0.1にも新版の差分にも指定がない。加えて「修正内容」が元稿の宛先（林直子・清水宏之）を据え置くため、計画上の返送先の山田美由紀が入らない（D7）。
+2026-12-19	p03-security-grc-analyst	b021	draft-review	0	other	Documents/統制/情報管理統制/顧客説明会/2026-05-11_顧客説明会の統制概要.docx	判定なし
+2026-12-19	p03-security-grc-analyst	b021	draft-review	0	other	Documents/メール保存/社内/2026-05-18_Re 顧客説明会の費目と領収書.eml	判定なし
+2026-12-19	p03-security-grc-analyst	b021	draft-review	0	other	Documents/メール保存/尾張計装工業/2026-05-21_説明会でお尋ねの休日連絡について.eml	判定なし
+2026-12-19	p03-security-grc-analyst	b021	check	0	source	Desktop/顧客説明会_持帰り回答草稿 v0.1.docx	body token overlap 0.791 < 0.8
+2026-12-26	p03-security-grc-analyst	b021	build-review	0	V2	Documents/統制/情報管理統制/顧客説明会/2026-05-07_受渡照合の匿名集計.xlsx	照合シートのA13「一致件数」とA14「差異件数」が右寄せ・インデントなしで、型の成形手順が指定する左寄せ・インデント1が反映されていない。明細A〜FとE13・E14のCOUNTIFおよび表示結果6・0は原稿と一致する。
+2026-12-26	p03-security-grc-analyst	b021	build-review	0	V2	Desktop/顧客説明会_統制概要 v0.1.docx	1頁目「記録」の受渡控え表にTableGridが使われ、先頭行「受渡控えの欄／確認する内容」が白地に墨色で、chukyo-response.docxのCD Tableで定義された赤茶地・白抜きの見出しになっていない。
+2026-12-26	p03-security-grc-analyst	b021	build-review	0	V2	Documents/統制/情報管理統制/顧客説明会/2026-05-11_受渡照合の説明別紙.pdf	1頁目「対象と結果」の5列表で、先頭行「対象／期間／抽出件数／一致／差異」が白地に墨色で、chukyo-response.docxの赤茶地・白抜きの見出しが反映されていない。
+2026-12-26	p03-security-grc-analyst	b021	build-review	0	V2	Documents/統制/情報管理統制/顧客説明会/2026-05-12_顧客説明会の投影資料.pptx	1〜3枚目が指定の「表紙」「図」「表」ではなくすべて「見出しと本文」を参照し、4枚とも既存の題プレースホルダが空で、実際の題は別枠の黒字30ptになっている。書式の赤茶の題と指定レイアウトが反映されていない。
+2026-12-26	p03-security-grc-analyst	b021	build-review	0	V2	Documents/統制/情報管理統制/顧客説明会/2026-05-13_当日の進行と資料取扱い.docx	管理欄が CD Metadata ではなく Normal で、確認事項の時刻・担当・内容の表が CD Table の赤茶地・白字見出しではなく黒罫線の Table Grid になっている。
+2026-12-26	p03-security-grc-analyst	b021	build-review	0	V5	Pictures/顧客説明会/IMG_0614.jpg	スタンドの掲示は読めるが、扉右側の壁に付いた室名札では「第2会議室」の「議」に不自然な重複線があり、字形が崩れている。
+2026-12-26	p03-security-grc-analyst	b021	build-review	0	V2	Documents/統制/情報管理統制/顧客説明会/2026-05-14_会場回答の控え.xlsx	「質問と対応」シートのG9（持帰り案件の期限）が型の指定する日付型・CD Date ではなく、CD Text の文字列で保存されている。
+2026-12-26	p03-security-grc-analyst	b021	build-review	0	V1	Documents/自分の手続/2026-05-18_顧客説明会_費目別精算.xlsx	費目別精算シートの金額列E6〜E13と注記に、原稿が指定する税込・円の表示がない。明細の領収書番号と金額は一致し、E10〜E13の再計算は72,000・54,000・18,000・0。
+2026-12-26	p03-security-grc-analyst	b021	build-review	1	V2	Desktop/顧客説明会_統制概要 v0.1.docx	1頁目「記録」の表はCD Tableと赤茶地・白字に修正されたが、見出し2セル「受渡控えの欄」「確認する内容」の段落には型指定のCD Table Headerでなく、明細用のCD Table Bodyと文字の直接書式が残っている。
+2026-12-26	p03-security-grc-analyst	b021	build-review	1	V2	Documents/統制/情報管理統制/顧客説明会/2026-05-13_当日の進行と資料取扱い.docx	1頁目の管理欄はCD Metadata、確認事項の表はCD Table・赤茶地白字に修正されたが、表の先頭行「時刻／担当／内容」に型指定の見出し行の繰り返し設定（w:tblHeader）がない。
+2026-12-26	p03-security-grc-analyst	b021	check	0	source	Documents/統制/情報管理統制/顧客説明会/2026-05-11_顧客説明会の統制概要.docx	body token overlap 0.300 < 0.5
+2026-12-26	p03-security-grc-analyst	b021	check	1	source	Documents/統制/情報管理統制/顧客説明会/2026-05-11_顧客説明会の統制概要.docx	body token overlap 0.300 < 0.5
+2026-12-26	p03-security-grc-analyst	b021	check	2	source	Documents/統制/情報管理統制/顧客説明会/2026-05-11_顧客説明会の統制概要.docx	body token overlap 0.300 < 0.5
+2026-12-26	p05-bi-data-analyst	b019	build-review	0	V1	Documents/メール/石井/2025-11-26_明日の返品分母の解き直し.eml	復号した添付「返品分母の演習問題.docx」は41,031バイト、指定保存版は40,987バイトで不一致であり、全2頁の表示は同一だが添付の作成・更新日時は2025-10-01T00:00:00Z、保存版は2025-11-26T02:37:00Zで、本文XML等のバイト列も異なる（CSV3本は一致）。
+2026-12-26	p05-bi-data-analyst	b019	check	2	plan	Documents/メール/岡田/2025-11-28_週報の返品欄の参照手順を置きました.eml	plan: planned file missing。成形の最終出力：「2025-11-28_週報の返品欄の参照手順を置きました.eml」は成形待ちです。演習XLSXは指定先にあり、ZIP整合性検査に通りました。もう一方の添付 `通販返品と分母の参照手順.pdf` は再制作前の退避先にのみあり、指定先に現行の保存版がありません。 メールの成形には、今回の対象外である計画29行目のPDFを所定の場所に保存する必要があります。
+2026-12-26	p05-bi-data-analyst	b019	coordinator	0	other	Documents/メール/岡田/2025-11-28_週報の返品欄の参照手順を置きました.eml	統括の抜き取りで不合格
+2026-12-26	p05-bi-data-analyst	b019	coordinator	0	other	Documents/自分の手続/週報引継ぎ_保管メモ.txt	統括の抜き取りで不合格
