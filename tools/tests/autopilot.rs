@@ -2851,7 +2851,7 @@ exec /usr/bin/git "$@"
             "timeout",
             r#"#!/bin/sh
 if [ "$3" = git ] && [ "$4" = push ]; then
-    [ "$1" = --kill-after=2s ] && [ "$2" = 15s ] || exit 2
+    [ "$1" = --kill-after=10s ] && [ "$2" = 20m ] || exit 2
     shift 2
     exec /usr/bin/timeout --kill-after=1s 0.2s "$@"
 fi

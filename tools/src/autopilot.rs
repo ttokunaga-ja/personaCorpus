@@ -1986,8 +1986,8 @@ impl Pilot {
         let fetch = self.cmd(
             &[
                 "timeout",
-                "--kill-after=2s",
-                "15s",
+                "--kill-after=5s",
+                "60s",
                 "git",
                 "fetch",
                 "--quiet",
@@ -2052,15 +2052,15 @@ impl Pilot {
             (base.to_owned(), head.to_owned())
         };
         if base != head {
-            // Push the verified commit and require the remote base used to verify it.
+            // Push the verified commit as a plain fast-forward: if the remote moved, it fails.
+            // A batch pack can approach 1 GiB, so the limit only guards against a hung remote.
             let result = self.cmd(
                 &[
                     "timeout",
-                    "--kill-after=2s",
-                    "15s",
+                    "--kill-after=10s",
+                    "20m",
                     "git",
                     "push",
-                    &format!("--force-with-lease=refs/heads/main:{base}"),
                     "origin",
                     &format!("{head}:refs/heads/main"),
                 ],
