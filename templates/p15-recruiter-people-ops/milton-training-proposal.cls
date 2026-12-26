@@ -25,8 +25,10 @@
   \end{tikzpicture}}
 \pagestyle{fancy}
 \fancyhf{}
+\newcommand{\MLPDocumentUse}{Training proposal}
+\newcommand{\MLPNumberLabel}{Proposal}
 \fancyhead[L]{\MLPLogo\enspace\sffamily\bfseries Milton Learning Partners}
-\fancyhead[R]{\small\sffamily\color{MLPteal} Training proposal}
+\fancyhead[R]{\small\sffamily\color{MLPteal}\MLPDocumentUse}
 \fancyfoot[L]{\small\sffamily\color{MLPteal} Milton Learning Partners\enspace\textbar\enspace Client programmes}
 \fancyfoot[R]{\small\sffamily\color{MLPteal}\thepage}
 \renewcommand{\headrulewidth}{0pt}
@@ -40,7 +42,7 @@
   \medskip
   {\sffamily\small\raggedright
    \begin{tabular}{@{}p{.53\linewidth}@{\hspace{4mm}}p{\dimexpr.47\linewidth-4mm\relax}@{}}
-     \textbf{Proposal}\enspace #3 & \textbf{Revision}\enspace #4 \\
+     \textbf{\MLPNumberLabel}\enspace #3 & \textbf{Revision}\enspace #4 \\
      \textbf{Issued}\enspace #5 & \textbf{Prepared by}\enspace #6
    \end{tabular}\par}%
   \smallskip

@@ -1,8 +1,10 @@
 # 佐藤美穂子の文書の型
 
-みらい職場研修株式会社の採用・People Ops、青山キャリア支援合同会社の採用支援、明星採用広告株式会社の掲載見本、岡部人材評価合同会社の面接者研修、Milton Learning Partnersの英語研修提案に使う型。通常のDOCX・XLSX・PPTXを開いて別名保存する。型には組織、見出し、書式だけを置き、事例本文、ダミーの番号・日付、空の明細、仮の合計を置かない。
+みらい職場研修株式会社の採用・People Ops、青山キャリア支援合同会社の採用支援、明星採用広告株式会社の掲載見本、岡部人材評価合同会社の面接者研修、Milton Learning Partnersの英語研修提案と講師所見に使う型。通常のDOCX・XLSX・PPTXを開いて別名保存する。型には組織、見出し、書式だけを置き、事例本文、ダミーの番号・日付、空の明細、仮の合計を置かない。
 
 ## 一覧
+
+### 自社
 
 | 名前 | 組織・利用者と用途 | 実際のファイル名 | 見た目 |
 |---|---|---|---|
@@ -13,11 +15,17 @@
 | 採用経費の照合／募集枠の費用比較／調査集計の照合 | 同社、佐藤・吉田が経費と人数の訂正を照合。佐藤が中村と募集案の費用を比較し、伊藤と調査の分母・丸めを照合 | `mirai-expenses.xlsx` | A4横。共通の管理欄。共通書式の6列を用途に合わせ、数値を右揃え、注記を左インデント2で配置し、列境界に細い縦罫 |
 | 採用進捗報告・研修討議・組織調査の報告 | 同社、佐藤から渡辺や人事チームへの報告、面接者研修の討議用投影、渡辺への組織負担調査の説明 | `mirai-recruiting.pptx` | 16:9、白地に桑実色の細い左帯。開いた本のロゴと社名、下部に人事。1マスター・5レイアウト、スライド0枚 |
 | 人事の確認事項・受入手順・演習確認票・会議要旨 | 同社、佐藤・伊藤。Officeを経ずに配布する確認事項・質問票・受入手順、会議要旨、無記名の紙の演習確認票の版下 | `mirai-recruiting-note.cls` | A4縦。共通ロゴ・桑実色の題と小見出し、用途を指定できるヘッダ、継続表、会社名とページ番号 |
+
+### 社外
+
+| 名前 | 組織・利用者と用途 | 実際のファイル名 | 見た目 |
+|---|---|---|---|
 | 採用支援の連絡 | 青山キャリア支援、山田が送る確認事項・添付連絡 | `aoyama-recruiting-note.docx` | A4縦、表紙なし。二重の山形ロゴ、青灰色・明朝体。自社の本・桑実色は使わない |
 | 紹介経路の点検配布資料 | 青山キャリア支援、山田が紹介経路の比較条件と求人説明の確認事項を配布 | `aoyama-channel-handout.cls` | A4縦、表紙なし。右上に青灰色の二重山形と社名、細い横罫、明朝体の中央題、淡青灰の表見出し |
 | 求人広告の掲載見本 | 明星採用広告、佐々木美喜子が公開前の表示内容を顧客に確認依頼 | `myojo-ad-proof.cls` | A4縦、表紙なし。左上の四光星と社名、濃い橙の太い上罫、左揃えの濃紺の題と淡橙の管理帯。続頁に社名・表見出し・ページ番号 |
 | 面接者研修の演習資料 | 岡部人材評価、講師の山口裕樹がみらいの面接者へ配布。模擬面接の記録・設問・討議手順を送るテキストPDF | `okabe-interviewer-exercise.cls` | A4縦、表紙なし。チェック印と社名、細いオリーブ色の上罫、濃い墨の題、淡いオリーブ色の管理欄と表見出し。小見出しに短い縦罫 |
 | 英語窓口研修の提案書 | Milton Learning Partners、Diane Mitchellが顧客へ送る研修範囲と実施条件の提案PDF | `milton-training-proposal.cls` | A4縦、表紙なし。斜めの二本線と社名、白地に大きなセリフ体の題、青緑の小見出しと淡い青緑の表見出し |
+| 英語窓口研修の講師所見 | Milton Learning Partners、Diane Mitchellが補講の実演で観察した応対をみらい職場研修へ返す英文PDF | `milton-instructor-observations.cls` | A4縦、表紙なし。Milton共通の斜線ロゴとセリフ体の題、青緑の右上ヘッダに Instructor observations、管理欄に Record no. |
 
 b001は2026-08-10〜09-30の研修設計リード採用3枠を扱う。8観点の名称、不足観点、質問、経費内訳、番号の実値は計画・事実台帳・原稿で定める。
 
@@ -208,6 +216,16 @@ b001は2026-08-10〜09-30の研修設計リード採用3枠を扱う。8観点�
 - PDFはプリアンブルで `\renewcommand{\MWDocumentUse}{年度人員計画}` とする。「対象と前提」「受渡しの条件」「兼務できない場合と再協議」を置く。誰が版と時刻を伝え、誰が受領と準備開始の可否を返すかを明記する。表は共通の `MWTable` を使う。PPTXは表紙に管理情報を入れ、本文・2段・表・図で、希望10枠、重複照合後の専任換算9枠相当、当初8枠相当と繁忙期に再協議する1枠相当をそれぞれ示す。専任換算の単位は「枠相当」とする。
 - 週単位の負荷CSVは「週起点／部門／職務／対象時間（人時）／重複時間（人時）／兼務確認済み時間（人時）／根拠」などを原稿に従って素の表データにする。PNGはNoto Sans CJK JPと社内色で、高橋と山本の行の同じ引渡しを線で結び、会場準備を別の行で表示する。週と時刻が原稿にある場合は図にも示す。
 
+### 2026年6月22日〜7月3日の英語窓口補講と営業引継ぎ（b023）
+
+| 名前 | 組織・利用者と用途 | 実際のファイル名 | 見た目と入力 |
+|---|---|---|---|
+| 補講の講師所見 | Milton Learning Partners、Diane Mitchellが23日と25日の観察をみらい職場研修へ返す | `milton-instructor-observations.cls` | 斜線ロゴ、右上に Instructor observations、管理欄に `OBS` の番号・版・発行日・担当講師 |
+| 照合保留の聞き取り | みらい職場研修、佐藤が吉田から聞き取った保留理由と再確認の条件を残す | `mirai-approval.docx` | `REC`。ヘッダの用途を「英語窓口研修」に替え、「確認の目的」「実施した演習」「保留の理由」「次の対応」の4節を使う |
+| 欠席回と補った内容の対応 | 同社、佐藤と吉田が出席と演習を別々に照合する | `mirai-evaluation.xlsx` | `MAP`。6列は番号／補った内容／補講実施日／欠席回／照合の状況／次の確認。A・Dは `MW Number`、Cは `MW Date`、B・E・Fは `MW Text` |
+| 補講の役割カード・無記名の演習確認票 | 同社、佐藤が役割カードと確認票の版下を作る | `mirai-recruiting-note.cls` | `REC`。ヘッダの `\MWDocumentUse` を「英語窓口研修・補講」に替える。役割カードは各実演の発信者役と窓口役の指示、実演後の確認を入れる。確認票は対象回、確認する動作、観察記入欄を設け、氏名欄を置かない。手書き記録のある紙面をスキャンPDFにする |
+| 小林への窓口応対例 | 同社、佐藤が折返し時刻の伝え直しと営業への受渡しを営業課長へ共有する | `mirai-recruiting.pptx` | `BRF`。桑実色の左帯。表紙に管理情報、2段で窓口の返答と営業の判断を対照表示し、表と図で受渡し項目と順序を示す |
+
 ## 共通の意匠と管理
 
 - 178人の研修会社として、小さな「開いた本」の図形と社名を使う。本の左ページは桑実色 `963A65`、右ページは灰緑 `7B8270`。本文は墨 `34383C`、白地、合計の淡色は桑実色の濃淡 `F5EDF1`。Word・Excelの図形は埋込みPNG、PowerPointはネイティブ図形、TeXはTikZ。外部画像リンクはない。
@@ -216,7 +234,7 @@ b001は2026-08-10〜09-30の研修設計リード採用3枠を扱う。8観点�
 - 青山キャリア支援の番号は `AY-CS-YYYYMM-NOT-連番3桁`（連絡）、`AY-CS-YYYYMM-BRF-連番3桁`（配布資料）。Wordは日本語・欧文とも **Noto Serif CJK JP**。TeXは日本語 **Noto Serif CJK JP**、欧文 **Liberation Serif**。青灰色 `486477` と墨 `34383C`、白地。山形2本と社名。配布資料の表見出しは青灰色の淡色 `EAF0F3`。相手の発信文書に自社番号を追加しない。
 - 明星採用広告の校正番号は `MA-AD-YYYYMM-PF-連番3桁`。年月は初校の発行月で、同じ原稿の再校は版と発行日を変える。四光星・上罫・小見出しは濃い橙 `A84816`、題・本文は濃紺 `273449`、管理帯・表見出しは淡橙 `F8EFE7`。日本語は **Noto Sans CJK JP**、欧文は **Liberation Sans**。明星の番号と佐々木の発行担当表記を用いる。
 - 岡部人材評価の演習資料番号は `OK-TA-YYYYMM-EX-連番3桁`。年月は初版の発行月。改版は同番号で版・発行日を更新する。チェック印・罫線・節見出しにオリーブ色 `53632A`、本文・題に墨 `272F25`、管理欄と表見出しに淡いオリーブ色 `EDF0E4` を使う。日本語は **Noto Sans CJK JP**、欧文は **Liberation Sans**。ヘッダは正式社名と用途、フッタは社名・評価研修と頁。講師は山口裕樹。番号の実値は計画と原稿で定める。
-- Milton Learning Partnersの番号は `MLP-YYYYMM-PRO-連番3桁`。年月は初版の発行月、改版は同番号で版と発行日を変える。発行日は `D Month YYYY`、作成者は Diane Mitchell。本文と題は **Liberation Serif**（和文 **Noto Serif CJK JP**）、社名・管理欄・節見出し・表・フッタは **Liberation Sans**（和文 **Noto Sans CJK JP**）。斜めの二本線と社名をロゴとし、青緑 `007477`、濃紺 `1F3042`、淡い青緑 `E4F2EF` を使う。番号の実値は計画と原稿で決める。
+- Milton Learning Partnersの番号は `MLP-YYYYMM-用途-連番3桁`。提案書・実施条件書は `PRO`、講師所見は `OBS`。年月は初版の発行月、改版は同番号で版と発行日を変える。発行日は `D Month YYYY`、作成者は Diane Mitchell。本文と題は **Liberation Serif**（和文 **Noto Serif CJK JP**）、社名・管理欄・節見出し・表・フッタは **Liberation Sans**（和文 **Noto Sans CJK JP**）。斜めの二本線と社名をロゴとし、青緑 `007477`、濃紺 `1F3042`、淡い青緑 `E4F2EF` を使う。番号の実値は計画と原稿で決める。
 - Office型の作者・最終更新者は自社が佐藤美穂子、青山が山田修二。内部の作成・更新日時はともに `2026-08-10T09:00:00Z`。Excel型を編集すると保存時に更新日時が書き換わるため、最終保存後に基準日時へ戻し、`docProps/core.xml` で作成・更新日時を確認する。成果物では原稿の実際の人物・日時へ設定し直す。
 - p03、p05、p12、p14のREADME、およびp03・p12のWord実物のヘッダ、スタイル、埋込みロゴを比較した。封筒と配送矢印／赤茶、織り目／藍、枝と灯／紫、木材／深緑と区別し、本のロゴ・桑実色・PPTの左帯とした。他personaは変更していない。
 
@@ -290,35 +308,26 @@ Miltonの研修提案書は同じ `TEXINPUTS` で `\documentclass{milton-trainin
 
 表に付く注記は最終明細を `\\*` で終え、`\end{MLPTable}` の直前に `\MLPTableNote{列数}{注記}` を置く。列数は短い案比較なら4、確認項目表なら3。注記の命令に行末の改行が含まれる。最終明細と注記は同じページに置かれ、収まらない場合は一緒に続頁へ移る。本文に付く注記は `\MLPNote{注記}` を使う。画像では最終明細と注記が同じページにあることも確認する。
 
+Miltonの講師所見は同じ `TEXINPUTS` で `\documentclass{milton-instructor-observations}` を指定する。Milton共通の意匠と組版命令は同じフォルダの `milton-training-proposal.cls` から読み込む。ヘッダには社名と Instructor observations、管理欄には Record no.、Revision、Issued、Prepared by が出る。冒頭に `\MLPHeading{題}{顧客名}{所見番号}{版}{発行日}{担当講師}` を置き、引数にラベルを重ねず値だけを渡す。顧客名の下に題、次の2行に管理欄を置き、担当講師をPDFの著者にも設定する。
+
+本文には `\MLPSection` で **Sessions covered**（補った回と実施日）、**Observations**（実演で観察した行動）、**Follow-up**（照合先と追記の扱い）を組む。観察表は `\begin{MLPTable}{@{}rp{36mm}p{100mm}@{}}` とし、見出しは `\MLPTableHeader No. & Practice & Observation \\` に続けて `\endhead` を置く。明細は観察した項目だけを入れ、右寄せの番号と左寄せの Practice の間は既定の左右各7ptを維持する。表に追記理由を添える場合は最終行を `\\*` で終えて `\MLPTableNote{3}{注記}` を直後に置く。`bin/render` で全ページのヘッダ・フッタ、番号全文と隣接する管理項目、列間の余白、続頁の表見出し、最終明細と注記を確認する。補講修了の確定は出席と実演を照合したみらい職場研修側で行う。
+
 ## 型を使わない記録
 
 山田・佐々木・山口・DianeとのメールはEMLで送受信ヘッダ・本文・引用・実添付を保つ。青山がWord形式で発行した添付には同社のWord型、直接配布したPDFには発行元のTeX型を使う。候補者連絡の`_未送信`旧案は送信済みと区別し、私用連絡先を加えない。佐藤の面接準備メモは無装飾のTXT・Markdown、CSVは素の表データとして作る。ロゴ・文書番号を全ファイルへ強制しない。
 
 ## 今回の見本と確認先
 
-作業フォルダは `scratch/p15-recruiter-people-ops/b022/work/templates-0002/`。表内のパスはこのフォルダからの相対パス。見本の番号、明細、試算条件は書式・改ページ・計算の確認用。成果物に使う値は計画・事実台帳・原稿に従う。別の案件で使う型も、既存の例を今回の作業フォルダで組版・レンダリングした。
+作業フォルダは `scratch/p15-recruiter-people-ops/b023/work/templates-0002/`。下表は作業フォルダからの相対パス。見本の番号と継続表の追加行は書式確認用。成果物の値は計画・事実台帳・原稿に従う。
 
 | 使用した型・確認内容 | 見本 | 全ページの画像 |
 |---|---|---|
-| 部門別の仕事量の根拠（DOCX・短い表） | `examples/workload-basis.docx` | `render/workload-basis/` |
-| 部門別の照合項目（DOCX・継続表） | `examples/workload-basis-long.docx` | `render/workload-basis-long/` |
-| 職務別時間（XLSX・3明細） | `examples/role-hours.xlsx` | `render/role-hours/` |
-| 職務別時間（XLSX・16明細） | `examples/role-hours-long.xlsx` | `render/role-hours-long/` |
-| 年度内負担（XLSX・3明細と合計） | `examples/annual-burden.xlsx` | `render/annual-burden/` |
-| 予算の選択肢（PPTX・全5レイアウト） | `examples/budget-options.pptx` | `render/budget-options/` |
-| 部門間の受渡し案（短い表） | `examples/handoff-proposal.tex`、`examples/handoff-proposal.pdf` | `render/handoff-proposal/` |
-| 部門間の受渡し案（継続表） | `examples/handoff-proposal-long.tex`、`examples/handoff-proposal-long.pdf` | `render/handoff-proposal-long/` |
-| 作業の重なりの説明図 | `examples/overlap-diagram.png` | `render/overlap-diagram/` |
-| 面接・追加確認の4節 | `examples/mirai-interview.docx` | `render/mirai-interview/` |
-| 候補者への案内の4節 | `examples/mirai-notice.docx` | `render/mirai-notice/` |
-| 評価型の担当範囲の照合（3明細） | `examples/mirai-evaluation.xlsx` | `render/mirai-evaluation/` |
-| 評価型の担当範囲の照合（16明細） | `examples/mirai-evaluation-long.xlsx` | `render/mirai-evaluation-long/` |
-| 青山の採用支援の連絡 | `examples/aoyama-recruiting-note.docx` | `render/aoyama-recruiting-note/` |
-| 青山の紹介経路の確認（短い表） | `examples/aoyama-channel-handout.tex`、`examples/aoyama-channel-handout.pdf` | `render/aoyama-channel-handout/` |
-| 青山の紹介経路の確認（継続表） | `examples/aoyama-channel-handout-long.tex`、`examples/aoyama-channel-handout-long.pdf` | `render/aoyama-channel-handout-long/` |
-| 明星の掲載原稿（短い表） | `examples/myojo-ad-proof.tex`、`examples/myojo-ad-proof.pdf` | `render/myojo-ad-proof/` |
-| 明星の掲載原稿（継続表） | `examples/myojo-ad-proof-long.tex`、`examples/myojo-ad-proof-long.pdf` | `render/myojo-ad-proof-long/` |
-| 岡部の演習資料（短い表） | `examples/okabe-interviewer-exercise.tex`、`examples/okabe-interviewer-exercise.pdf` | `render/okabe-interviewer-exercise/` |
-| 岡部の演習資料（継続表） | `examples/okabe-interviewer-exercise-long.tex`、`examples/okabe-interviewer-exercise-long.pdf` | `render/okabe-interviewer-exercise-long/` |
-| Miltonの英語研修提案（短い表） | `examples/milton-training-proposal.tex`、`examples/milton-training-proposal.pdf` | `render/milton-training-proposal/` |
-| Miltonの英語研修提案（継続表） | `examples/milton-training-proposal-long.tex`、`examples/milton-training-proposal-long.pdf` | `render/milton-training-proposal-long/` |
+| Miltonの講師所見（2明細） | `examples/milton-instructor-observations.tex`、`examples/milton-instructor-observations.pdf` | `render/milton-instructor-observations/` |
+| Miltonの講師所見（継続表） | `examples/milton-instructor-observations-long.tex`、`examples/milton-instructor-observations-long.pdf` | `render/milton-instructor-observations-long/` |
+| Miltonの研修提案（提案書の表示確認） | `examples/milton-training-proposal.tex`、`examples/milton-training-proposal.pdf` | `render/milton-training-proposal/` |
+| 照合保留の聞き取り（Word） | `examples/mirai-approval.docx` | `render/mirai-approval/` |
+| 欠席回と補った内容の対応（Excel・2明細） | `examples/mirai-evaluation.xlsx` | `render/mirai-evaluation/` |
+| 欠席回と補った内容の対応（Excel・継続表） | `examples/mirai-evaluation-long.xlsx` | `render/mirai-evaluation-long/` |
+| 小林への窓口応対例（PowerPoint・全5レイアウト） | `examples/mirai-recruiting.pptx` | `render/mirai-recruiting/` |
+| 補講の役割カード | `examples/role-cards.tex`、`examples/role-cards.pdf` | `render/role-cards/` |
+| 無記名の演習確認票（紙面の版下） | `examples/practice-check.tex`、`examples/practice-check.pdf` | `render/practice-check/` |
