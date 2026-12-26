@@ -621,21 +621,8 @@ fn older_waiting(wait: &Path, order: i64, mine: &Path) -> Result<bool> {
         };
         match FileExt::try_lock_exclusive(&ticket) {
             Ok(()) => {
-                // Older waiters used unlocked <pid>-<counter> tickets.
-                let legacy_pid = path
-                    .file_name()
-                    .and_then(|name| name.to_str())
-                    .and_then(|name| name.split_once('-'))
-                    .and_then(|(pid, counter)| {
-                        counter.parse::<u64>().ok()?;
-                        pid.parse::<u32>().ok().filter(|pid| *pid > 0)
-                    });
-                if !legacy_pid.is_some_and(|pid| Path::new("/proc").join(pid.to_string()).exists())
-                {
-                    remove(&path)?;
-                    continue;
-                }
-                // Legacy waiters can publish their filename before writing the timestamp.
+                remove(&path)?;
+                continue;
             }
             Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {}
             Err(e) => return Err(e.into()),
@@ -1411,18 +1398,15 @@ impl Batch {
                 .current_dir(&self.root)
                 .stdin(Stdio::piped())
                 .stdout(Stdio::from(log.try_clone()?))
-                .stderr(Stdio::from(log.try_clone()?));
+                .stderr(Stdio::piped());
             inherit_slot(&mut command, slot.as_raw_fd());
-            let mut child = command.spawn();
+            let stderr_log = log.try_clone()?;
+            let child = command.spawn();
             drop(launch_gate);
-            let status = (|| -> Result<i32> {
-                let c = child.as_mut().map_err(|e| anyhow!(e.to_string()))?;
-                c.stdin
-                    .take()
-                    .unwrap()
-                    .write_all(parts.iter().map(|(_, v)| *v).collect::<String>().as_bytes())?;
-                Ok(c.wait()?.code().unwrap_or(1))
-            })();
+            let prompt = parts.iter().map(|(_, v)| *v).collect::<String>();
+            let status = child
+                .map_err(anyhow::Error::from)
+                .and_then(|mut child| codex_exit(&mut child, prompt.as_bytes(), stderr_log));
             let records = watcher.finish()?;
             self.update(|s| {
                 if !s["strays"].is_array() {
@@ -1453,10 +1437,13 @@ impl Batch {
                 .rev()
                 .collect::<Vec<_>>()
                 .join("\n");
+            if final_code == crate::ops::CODEX_USAGE_LIMIT {
+                break;
+            }
         }
         self.set("failure_tail", json!(final_tail))?;
-        if matches("usage limit|rate limit", &final_tail) {
-            bail!("利用上限");
+        if final_code == crate::ops::CODEX_USAGE_LIMIT {
+            return Err(CodexUsageLimit.into());
         }
         bail!("codex exit {final_code}\n{final_tail}")
     }
@@ -5232,6 +5219,53 @@ fn show_findings(root: &Path, since: Option<&str>, persona: Option<&str>) -> Res
     }
     Ok(())
 }
+#[derive(Debug)]
+struct CodexUsageLimit;
+
+impl std::fmt::Display for CodexUsageLimit {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("利用上限")
+    }
+}
+
+impl std::error::Error for CodexUsageLimit {}
+
+fn codex_exit(
+    child: &mut std::process::Child,
+    prompt: &[u8],
+    mut stderr_output: impl Write + Send + 'static,
+) -> Result<i32> {
+    let mut reader = BufReader::new(child.stderr.take().unwrap());
+    let forward = thread::spawn(move || -> Result<String> {
+        let mut diagnostic = String::new();
+        let mut line = Vec::new();
+        while reader.read_until(b'\n', &mut line)? != 0 {
+            stderr_output.write_all(&line)?;
+            let text = String::from_utf8_lossy(&line);
+            if !text.trim().is_empty() {
+                diagnostic = text.trim().into();
+            }
+            line.clear();
+        }
+        Ok(diagnostic)
+    });
+    let input = child.stdin.take().unwrap().write_all(prompt);
+    let code = child.wait()?.code().unwrap_or(1);
+    let diagnostic = forward
+        .join()
+        .map_err(|_| anyhow!("Codex stderr reader failed"))??;
+    if code != 0 && diagnostic.starts_with("ERROR: You've hit your usage limit.") {
+        return Ok(crate::ops::CODEX_USAGE_LIMIT);
+    }
+    input?;
+    // Reserve this exit code for a confirmed quota error.
+    Ok(if code == crate::ops::CODEX_USAGE_LIMIT {
+        1
+    } else {
+        code
+    })
+}
+
 pub fn run(args: &[String]) -> i32 {
     if args.iter().any(|s| s == "--help" || s == "-h") {
         println!(
@@ -5245,6 +5279,10 @@ pub fn run(args: &[String]) -> i32 {
     }
     match main_inner(args) {
         Ok(code) => code,
+        Err(e) if e.is::<CodexUsageLimit>() => {
+            eprintln!("batch: {e}");
+            crate::ops::CODEX_USAGE_LIMIT
+        }
         Err(e) => {
             eprintln!("batch: {}", e.to_string().lines().next().unwrap_or("error"));
             1
@@ -5323,37 +5361,9 @@ fn main_inner(args: &[String]) -> Result<i32> {
         inherit_slot(&mut command, slot.as_raw_fd());
         let mut child = command.spawn()?;
         drop(launch_gate);
-        let stderr = child.stderr.take().unwrap();
-        let forward = thread::spawn(move || -> Result<String> {
-            let mut reader = BufReader::new(stderr);
-            let mut diagnostic = String::new();
-            let mut line = Vec::new();
-            while reader.read_until(b'\n', &mut line)? != 0 {
-                std::io::stderr().write_all(&line)?;
-                let text = String::from_utf8_lossy(&line);
-                if !text.trim().is_empty() {
-                    diagnostic = text.trim().into();
-                }
-                line.clear();
-            }
-            Ok(diagnostic)
-        });
-        let input = child.stdin.take().unwrap().write_all(&prompt);
-        let code = child.wait()?.code().unwrap_or(1);
-        let diagnostic = forward
-            .join()
-            .map_err(|_| anyhow!("Codex stderr reader failed"))??;
+        let code = codex_exit(&mut child, &prompt, std::io::stderr());
         watcher.finish()?;
-        if code != 0 && diagnostic.starts_with("ERROR: You've hit your usage limit.") {
-            return Ok(crate::ops::AUXILIARY_USAGE_LIMIT);
-        }
-        input?;
-        // The wrapper reserves this code for a confirmed quota error.
-        return Ok(if code == crate::ops::AUXILIARY_USAGE_LIMIT {
-            1
-        } else {
-            code
-        });
+        return code;
     }
     let mut a = Args::default();
     let mut positional = vec![];

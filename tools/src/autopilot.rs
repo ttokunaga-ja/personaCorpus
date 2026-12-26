@@ -611,6 +611,7 @@ struct Pilot {
     personas: Option<String>,
     target: i64,
     push_attempted: bool,
+    fetch_failed: bool,
     /// Codex rate-limit windows, read at each refresh.
     usage: Vec<Window>,
     /// Set after a coordinator fix changed the tools; the loop re-executes itself.
@@ -647,6 +648,7 @@ impl Pilot {
             personas,
             target,
             push_attempted: false,
+            fetch_failed: false,
             usage: Vec::new(),
             restart: false,
         })
@@ -686,7 +688,7 @@ impl Pilot {
         let o = self.job(&argv(&["status", "--repo", "personaCorpus"]))?;
         self.vanished.clear();
         self.quota_exits.clear();
-        let quota_exit = format!("exit code {}", crate::ops::AUXILIARY_USAGE_LIMIT);
+        let quota_exit = format!("exit code {}", crate::ops::CODEX_USAGE_LIMIT);
         self.jobs = o
             .text
             .lines()
@@ -1769,10 +1771,10 @@ impl Pilot {
                 state["reason"].as_str().unwrap_or(""),
                 state["failure_tail"].as_str().unwrap_or("")
             );
-            // bin/batch records a usage-limit failure as the reason; the tail may be left
-            // over from an earlier Codex run and must not hide a later plan or check failure.
             let interrupted = latest.as_deref().is_some_and(|n| self.interrupted(n));
-            let limited = state["reason"].as_str() == Some("利用上限");
+            let limited = latest
+                .as_ref()
+                .is_some_and(|n| self.quota_exits.contains(n));
             if limited && !interrupted {
                 let result = json!({"job":latest, "sequence":state["execution_sequence"]});
                 if rec["limit_result"] != result {
@@ -1963,43 +1965,55 @@ impl Pilot {
     }
 
     fn push(&mut self) -> Result<()> {
-        if self.push_attempted {
+        if self.push_attempted || self.fetch_failed {
             return Ok(());
         }
+        let local_base = self.cmd(
+            &["git", "rev-parse", "--verify", "refs/remotes/origin/main"],
+            false,
+        )?;
+        let pending = self.state["push_pending"].as_bool().unwrap_or(false);
+        if !pending
+            && local_base.code == 0
+            && local_base.text == self.cmd(&["git", "rev-parse", "HEAD"], true)?.text
+        {
+            return Ok(());
+        }
+        self.push_attempted = true;
+        let fetch = self.cmd(
+            &[
+                "timeout",
+                "--kill-after=2s",
+                "15s",
+                "git",
+                "fetch",
+                "--quiet",
+                "origin",
+                "+refs/heads/main:refs/remotes/origin/main",
+            ],
+            false,
+        )?;
+        if fetch.code != 0 {
+            self.fetch_failed = true;
+            return self.log(
+                "fetch-failed",
+                "",
+                "",
+                &format!("git fetch exit {}", fetch.code),
+            );
+        }
+
         let result = {
             let _lock = lock(&self.root, "records", true)?;
             let head = self.cmd(&["git", "rev-parse", "HEAD"], true)?.text;
             let head = head.trim();
-            let local_base = self.cmd(
+            let remote = self.cmd(
                 &["git", "rev-parse", "--verify", "refs/remotes/origin/main"],
-                false,
+                true,
             )?;
-            let pending = self.state["push_pending"].as_bool().unwrap_or(false);
-            if !pending && local_base.code == 0 && local_base.text.trim() == head {
-                return Ok(());
-            }
-            self.push_attempted = true;
-            let fetch = self.cmd(
-                &[
-                    "git",
-                    "fetch",
-                    "--quiet",
-                    "origin",
-                    "+refs/heads/main:refs/remotes/origin/main",
-                ],
-                false,
-            )?;
-            let remote = if fetch.code == 0 {
-                self.cmd(
-                    &["git", "rev-parse", "--verify", "refs/remotes/origin/main"],
-                    true,
-                )?
-            } else {
-                local_base
-            };
             let base = remote.text.trim();
             let mut blocked = None;
-            if remote.code == 0 && base != head {
+            if base != head {
                 let ancestor =
                     self.cmd(&["git", "merge-base", "--is-ancestor", base, head], false)?;
                 if ancestor.code != 0 {
@@ -2032,13 +2046,11 @@ impl Pilot {
                 return self.store();
             }
             self.state.as_object_mut().unwrap().remove("push_blocked");
-            if remote.code == 0 && base == head {
+            if base == head {
                 Output {
                     code: 0,
                     text: String::new(),
                 }
-            } else if fetch.code != 0 {
-                fetch
             } else {
                 // Require the same remote base used to verify this fast-forward.
                 self.cmd(
@@ -2280,6 +2292,7 @@ impl Pilot {
         self.state["configuration"] = json!({"target":self.target,"personas":self.personas});
         self.store()?;
         self.push_attempted = false;
+        self.fetch_failed = false;
         self.draining_batches.clear();
         self.push()?;
         self.retry_released_batches()?;
@@ -2464,16 +2477,39 @@ impl Pilot {
                 .cloned()
                 .context("actions の配列がない")
         });
-        let success = match actions {
+        match actions {
             Err(e) => {
                 results.push(json!(format!("{job}: actions.json を読めない: {e}")));
-                false
             }
             Ok(actions) => {
-                let mut success = true;
+                let agenda = self.state["coordinator"]["agenda"]
+                    .as_array()
+                    .cloned()
+                    .unwrap_or_default();
                 for (index, action) in actions.iter().enumerate().skip(next) {
+                    let before = if self.state["coordinator"]["answers"]
+                        .as_object()
+                        .is_some_and(|answers| !answers.is_empty())
+                    {
+                        self.agenda()?
+                    } else {
+                        Vec::new()
+                    };
                     match self.action(action) {
                         Ok(Some(message)) => {
+                            if !before.is_empty() {
+                                let remaining = self.agenda()?;
+                                let answers = self.state["coordinator"]["answers"]
+                                    .as_object_mut()
+                                    .unwrap();
+                                for item in &before {
+                                    if agenda.iter().any(|v| v.as_str() == Some(item))
+                                        && !remaining.contains(item)
+                                    {
+                                        answers.remove(item);
+                                    }
+                                }
+                            }
                             results.push(json!(format!("ok {action}: {message}")));
                             self.state["coordinator"]["next_action"] = json!(index + 1);
                             self.state["coordinator"]["last_result"] = json!(results);
@@ -2482,21 +2518,10 @@ impl Pilot {
                         Ok(None) => return Ok(false),
                         Err(e) => {
                             results.push(json!(format!("失敗 {action}: {e}（後続の操作を中止）")));
-                            success = false;
                             break;
                         }
                     }
                 }
-                success
-            }
-        };
-        if success {
-            let agenda = self.state["coordinator"]["agenda"]
-                .as_array()
-                .cloned()
-                .unwrap_or_default();
-            if let Some(answers) = self.state["coordinator"]["answers"].as_object_mut() {
-                answers.retain(|item, _| !agenda.iter().any(|v| v.as_str() == Some(item)));
             }
         }
         self.state["coordinator"]["applied"] = json!(true);

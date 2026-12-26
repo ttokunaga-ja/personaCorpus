@@ -603,11 +603,12 @@ fn rejected_review_previous_reason_forwarded_and_notes_once() {
     assert_eq!(review["reasons"][FIRST], "数値不整合");
 }
 #[test]
-fn process_failure_private_logs_and_resume_without_replanning() {
+fn ordinary_rate_limit_text_stays_private_and_resume_does_not_replan() {
     let f = Fixture::new();
     let out = f.cli(&["run", "p01", "b001"], "fail", false);
     assert!(!stdout(&out).contains("retry tomorrow"));
-    assert_eq!(f.state()["reason"], "利用上限");
+    assert_eq!(out.status.code(), Some(1));
+    assert!(string(&f.state()["reason"]).starts_with("codex exit 3"));
     assert!(string(&f.state()["failure_tail"]).contains("retry tomorrow"));
     f.run("ok", true);
     let calls = f.calls();
@@ -2170,4 +2171,17 @@ fn acceptance_commit_survives_failed_scratch_cleanup() {
         f.git(&["show", "HEAD:progress/batches.tsv"])
             .contains("accepted")
     );
+}
+
+#[test]
+fn production_batch_exports_only_confirmed_usage_limit_as_exit_76() {
+    for (mode, code) in [("usage-limit", 76), ("raw-exit-76", 1)] {
+        let f = Fixture::new();
+        let result = f.cli(&["run", "p01", "b001"], mode, false);
+        assert_eq!(result.status.code(), Some(code), "{mode}");
+        if code == 76 {
+            assert_eq!(f.state()["reason"], "利用上限");
+            assert!(string(&f.state()["failure_tail"]).contains("Try again"));
+        }
+    }
 }

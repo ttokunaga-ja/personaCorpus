@@ -264,6 +264,13 @@ pub fn fake_service() {
                 );
                 std::process::exit(3);
             }
+            if mode == "usage-limit" && stage == "build" {
+                eprintln!("ERROR: You've hit your usage limit. Try again at 8:35 PM.");
+                std::process::exit(1);
+            }
+            if mode == "raw-exit-76" && stage == "build" {
+                std::process::exit(76);
+            }
             if mode == "fail" && stage == "build" {
                 if root.join("mixed-stray-enabled").exists() {
                     write(&root.join("mixed/keep.txt"), "ignored");

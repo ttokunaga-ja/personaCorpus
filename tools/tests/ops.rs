@@ -281,10 +281,10 @@ fn pause_blocks_new_tmux_jobs_and_status_uses_the_jobs_socket() {
 }
 
 #[test]
-fn review2_tmux_query_errors_are_local_and_legacy_jobs_use_the_default_socket() {
+fn tmux_query_errors_and_missing_socket_are_reported_for_each_job() {
     use std::os::unix::fs::PermissionsExt;
 
-    for (legacy_socket, expected) in [(false, "unknown"), (true, "running")] {
+    for missing_socket in [false, true] {
         let ops = Ops {
             root: tempfile::tempdir().unwrap(),
             socket: "test-override".into(),
@@ -310,7 +310,7 @@ esac
             fs::create_dir_all(&job).unwrap();
             fs::write(job.join(".ready"), "").unwrap();
             let mut meta = serde_json::json!({"session":"probe"});
-            if !legacy_socket {
+            if !missing_socket {
                 meta["tmux_socket"] = serde_json::json!("inaccessible");
             }
             fs::write(job.join("meta.json"), meta.to_string()).unwrap();
@@ -326,7 +326,7 @@ esac
         let output = ops
             .command("codex-job")
             .env("PATH", path)
-            .env("FAKE_WATCH_EXIT", if legacy_socket { "0" } else { "1" })
+            .env("FAKE_WATCH_EXIT", if missing_socket { "0" } else { "1" })
             .args(["status", "--repo", "personaCorpus"])
             .output()
             .unwrap();
@@ -337,6 +337,11 @@ esac
         );
         let stdout = String::from_utf8(output.stdout).unwrap();
         assert!(stdout.contains("completed\tdone"), "{stdout}");
-        assert!(stdout.contains(&format!("probe\t{expected}\t")), "{stdout}");
+        let expected = if missing_socket {
+            "probe\tfailed\tsession disappeared without exit.json"
+        } else {
+            "probe\tunknown\ttmux has-session: permission denied"
+        };
+        assert!(stdout.contains(expected), "{stdout}");
     }
 }

@@ -560,7 +560,8 @@ fn batches_reported_discarded_or_accepted_before_the_ledger_are_finished() {
 #[test]
 fn usage_limit_wait_and_live_limit_preserved() {
     let f = Fixture::new();
-    f.batch("failed", "利用上限", 0, 0);
+    f.batch("failed", "Codex stopped", 0, 0);
+    f.job("p01-b001", "quota-exit");
     f.once();
     assert_eq!(f.called("batch", "resume"), 0);
     let mut s = f.state();
@@ -683,12 +684,9 @@ fn corrupt_state_is_isolated_and_status_keeps_configuration() {
 #[test]
 fn push_failure_blocks_after_three_then_recovers_without_reaccept() {
     let f = Fixture::new();
-    f.git(&[
-        "remote",
-        "set-url",
-        "origin",
-        f.r.join("missing").to_str().unwrap(),
-    ]);
+    let hook = f.remote.join("hooks/pre-receive");
+    fs::write(&hook, "#!/bin/sh\nexit 1\n").unwrap();
+    fs::set_permissions(&hook, fs::Permissions::from_mode(0o755)).unwrap();
     f.done();
     f.once();
     f.audit("accept", "[]");
@@ -697,7 +695,7 @@ fn push_failure_blocks_after_three_then_recovers_without_reaccept() {
     }
     assert!(f.holds().contains("push"));
     assert!(f.state()["push_failures"].as_i64().unwrap() >= 3);
-    f.git(&["remote", "set-url", "origin", f.remote.to_str().unwrap()]);
+    fs::remove_file(hook).unwrap();
     f.once();
     assert!(!f.holds().contains("| 全体 | push |"));
     f.once();
@@ -2472,9 +2470,10 @@ fn cut_off_coordinator_reuses_the_users_answer() {
 }
 
 #[test]
-fn ordinary_failure_with_a_429_reference_is_not_quota_wait() {
+fn ordinary_production_exit_ignores_quota_words_in_state() {
     let f = Fixture::new();
-    f.batch("failed", "codex exit 1\nReference 429", 0, 0);
+    f.batch("failed", "利用上限", 0, 0);
+    f.job("p01-b001", "failed");
     f.once();
     assert_eq!(f.called("batch", "resume"), 1);
 }
@@ -2482,7 +2481,8 @@ fn ordinary_failure_with_a_429_reference_is_not_quota_wait() {
 #[test]
 fn usage_recheck_releases_batch_cooldown() {
     let f = Fixture::new();
-    f.batch("failed", "利用上限", 0, 0);
+    f.batch("failed", "Codex stopped", 0, 0);
+    f.job("p01-b001", "quota-exit");
     f.once();
     assert_eq!(f.called("batch", "resume"), 0);
     f.cli(&["usage", "--recheck"]);
@@ -2514,11 +2514,13 @@ fn soft_stop_waits_for_an_acceptance_deferred_by_a_persona_lock() {
 fn review2_reports_untracked_commits_before_the_first_accept() {
     let f = Fixture::new();
     f.git(&["commit", "--allow-empty", "-qm", "Personal work"]);
+    let personal = f.git(&["rev-parse", "HEAD"]);
     f.once();
     let status = f.cli(&["status"]);
     assert!(status.lines().any(|line| line.contains("push 保留")
         && line.contains("自動運転の管理外")
-        && line.contains("手動")));
+        && line.contains(personal.trim())
+        && line.contains("統括が送信範囲を確認し、承認済みの先端まで手動で origin/main に push")));
     f.git(&["push", "-q", f.remote.to_str().unwrap(), "main"]);
     assert_ne!(
         f.git(&["rev-parse", "origin/main"]),
@@ -2584,7 +2586,11 @@ fn review2_status_lists_accepted_batches_missing_from_head() {
         .unwrap()
         .write_all(format!("{P}\tb002\taccepted\n").as_bytes())
         .unwrap();
+    let head = f.git(&["rev-parse", "HEAD"]);
+    let ledger = fs::read(f.r.join("progress/batches.tsv")).unwrap();
     let status = f.cli(&["status"]);
+    assert_eq!(f.git(&["rev-parse", "HEAD"]), head);
+    assert_eq!(fs::read(f.r.join("progress/batches.tsv")).unwrap(), ledger);
     assert!(
         status
             .lines()
@@ -2719,4 +2725,101 @@ fn review2_unknown_jobs_are_not_replaced_and_other_jobs_can_be_stopped() {
     f.job("p01-b002", "running");
     f.cli(&["pause", "--kill"]);
     assert_eq!(f.jobs()["p01-b002"], "failed");
+}
+
+#[test]
+fn failed_or_timed_out_fetch_leaves_records_unlocked_and_acceptance_running() {
+    for mode in ["fail", "stall"] {
+        let f = Fixture::new();
+        f.done();
+        f.once();
+        f.audit("accept", "[]");
+        f.git(&["commit", "--allow-empty", "-qm", "Personal work"]);
+        let fake_bin = f.r.join("scratch/test-bin");
+        fs::create_dir(&fake_bin).unwrap();
+        let git = fake_bin.join("git");
+        fs::write(
+            &git,
+            r#"#!/bin/sh
+if [ "$1" = fetch ]; then
+    echo fetch >>fetch-calls
+    flock -n scratch/.locks/records.lock true && touch fetch-unlocked
+    if [ "$FETCH_MODE" = stall ]; then exec sleep 4; fi
+    exit 1
+fi
+exec /usr/bin/git "$@"
+"#,
+        )
+        .unwrap();
+        fs::set_permissions(git, fs::Permissions::from_mode(0o755)).unwrap();
+        let timeout = fake_bin.join("timeout");
+        fs::write(
+            &timeout,
+            r#"#!/bin/sh
+case "$1" in --kill-after=*) shift ;; *) exit 2 ;; esac
+shift
+exec /usr/bin/timeout --kill-after=1s 0.2s "$@"
+"#,
+        )
+        .unwrap();
+        fs::set_permissions(timeout, fs::Permissions::from_mode(0o755)).unwrap();
+        let path = std::env::join_paths(
+            std::iter::once(fake_bin)
+                .chain(std::env::split_paths(&std::env::var_os("PATH").unwrap())),
+        )
+        .unwrap();
+        let start = Instant::now();
+        let output = f
+            .command(&["once", "--target", "30"])
+            .env("PATH", path)
+            .env("FETCH_MODE", mode)
+            .output()
+            .unwrap();
+        good(&output);
+        assert!(start.elapsed() < Duration::from_secs(4), "{mode}");
+        assert!(f.r.join("fetch-unlocked").exists(), "{mode}");
+        assert_eq!(
+            fs::read_to_string(f.r.join("fetch-calls")).unwrap(),
+            "fetch\n"
+        );
+        assert_eq!(f.called("batch", "accept"), 1);
+        assert_eq!(f.state()["push_failures"], 0);
+        let exit = if mode == "stall" { 124 } else { 1 };
+        let log = fs::read_to_string(f.r.join("scratch/autopilot/log.tsv")).unwrap();
+        assert!(log.contains(&format!("git fetch exit {exit}\n")), "{log}");
+        assert!(f.called("codex-job", "status") >= 2);
+        f.once();
+        assert!(f.cli(&["status"]).contains("push 保留"));
+    }
+}
+
+#[test]
+fn coordinator_consumes_only_answers_for_resolved_items() {
+    for actions in [
+        json!([]),
+        json!([{"do":"unhold","persona":P,"batch":"roadmap"}]),
+    ] {
+        let f = Fixture::new();
+        hold_row(&f);
+        let mut holds = fs::OpenOptions::new()
+            .append(true)
+            .open(f.r.join("progress/holds.md"))
+            .unwrap();
+        writeln!(holds, "| {P} | roadmap | 保留 | 2026-11-18 |").unwrap();
+        f.once();
+        let item = "hold:p01-test/b001";
+        let other = "hold:p01-test/roadmap";
+        f.cli(&["answer", item, "続ける"]);
+        f.cli(&["answer", other, "解除する"]);
+        finish_coordinator(&f, json!({"actions":[]}));
+        f.once();
+        finish_coordinator(&f, json!({"actions":actions}));
+        f.once();
+        assert_eq!(f.state()["coordinator"]["answers"][item], "続ける");
+        if actions.as_array().unwrap().is_empty() {
+            assert_eq!(f.state()["coordinator"]["answers"][other], "解除する");
+        } else {
+            assert!(f.state()["coordinator"]["answers"][other].is_null());
+        }
+    }
 }

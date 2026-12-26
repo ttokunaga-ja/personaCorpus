@@ -285,6 +285,12 @@ personaCorpus autopilot pause --kill                                     # 強�
 personaCorpus autopilot usage --stop-at 85 --kill-at 95                  # 2 段階の停止線：安全停止（新しい batch を起動しない。再開は start）と強制停止（打ち切って一時停止。再開は start）
 ```
 
+### 自動運転の入れ替え
+
+1. `personaCorpus autopilot stop` で新規起動を止め、進行中の batch の制作・監査・受入が終わるまで待つ。`personaCorpus autopilot stop --now` で旧版のループを終了させる。
+2. `codex-job status --repo personaCorpus` と `bin/batch status` を確認し、OS のプロセス一覧でも旧版の自動運転、Codex ジョブ、batch のプロセスがすべて終了したことを確かめる。slot やロックを待っている batch も終了するまで待つ。確認が終わるまで手動の起動も止める。
+3. 終了を確認してから版を入れ替え、`cargo build --release --manifest-path tools/Cargo.toml` でビルドする。`personaCorpus autopilot start` で再開し、`personaCorpus autopilot status` で状態を確認する。
+
 ### 制作の道筋（roadmap）
 
 - `progress/<persona>/roadmap.md` に、その persona で作る batch を順に並べる。列は、batch、範囲、件数の目安、重点、含めたいもの、避けるもの、状態。
@@ -312,7 +318,7 @@ personaCorpus autopilot usage --stop-at 85 --kill-at 95                  # 2 段
    - 失敗で止まった batch：理由が利用上限なら、30 分おいてから `bin/batch resume`。それ以外は 1 回だけ `resume` し、また失敗したら保留にする。
    - 終わった batch に、原稿の段階の破棄が 3 行以上あれば `--redraft` を 1 回、成形待ちがあれば `--rebuild` を 2 回まで行う。
    - やり直しが済んだ batch に、受入の監査（下）を起動する。
-   - 監査が合格なら、監査が挙げた行を `--drop` して `bin/batch accept` し、roadmap の状態を「受入済み」にする。persona のロックが空いていなければ次の周回で受入を試す。fetch した `origin/main` から `HEAD` までが、自動運転の記録した commit だけなら push する。管理外の commit があれば受入を続け、`status` の「push 保留」に理由と解除方法を出す。統括が送信を承認した先端まで手動で push すれば、次の周回で自動判定に戻る。受入台帳にあり `HEAD` の台帳にない受入済み batch も `status` に表示する。監査が保留なら、何もせず保留にする。
+   - 監査が合格なら、監査が挙げた行を `--drop` して `bin/batch accept` し、roadmap の状態を「受入済み」にする。persona のロックが空いていなければ次の周回で受入を試す。`git fetch` は台帳ロックの外で実行し、15 秒で打ち切る。失敗や時間切れの周回は push の判定を飛ばし、監視と受入処理を続ける。fetch した `origin/main` から `HEAD` までが、自動運転の記録した commit だけなら push する。管理外の commit があれば受入を続け、`status` の「push 保留」に理由と解除方法を出す。統括が送信を承認した先端まで手動で push すれば、次の周回で自動判定に戻る。受入台帳にあり `HEAD` の台帳にない受入済み batch も `status` に表示する。監査が保留なら、何もせず保留にする。
 3. **新しい batch を起動する**：進行中の batch が無い persona について、roadmap の次の行から依頼（`progress/<persona>/<batch>.request.md`）を書き、`bin/batch start` する。受入済みの件数が persona の目標（上の「段階と規模」）に達した persona は起動しない。同じ persona の batch を並べるのは、roadmap の行に「並行可」と書いてあるときだけ（「並列」の条件を満たす範囲であることは、roadmap を書いた者が確かめる）。
 4. **記録する**：行ったことを `scratch/autopilot/log.tsv` に 1 行ずつ書く。保留にした batch は `progress/holds.md` に、persona、batch、理由、日時を書く（Git で管理する。統括が処理したら行を消す）。batch の保留行を手で消すと、次の周回で失敗した制作の再開や監査のやり直しなど、状態に応じた処理を再開する。受入操作のエラーで保留になった場合は、同じ監査結果で受入を再試行する。
 
@@ -333,7 +339,7 @@ personaCorpus autopilot usage --stop-at 85 --kill-at 95                  # 2 段
 
 統括は、Claude Opus のセッションでも、Codex `gpt-6.3-astra` のセッションでもよい（`prompts/coordinator.md` を最初に渡す）。自動運転が動いていれば、統括がいない間も制作は進む。
 
-自動運転は、次のときに Codex `gpt-6.3-astra` の統括（`prompts/coordinator.md`）を 1 つだけ起動する：`progress/holds.md` に保留がある、確認が要る受入済みの batch がある、同じ batch の処理が 3 回以上失敗した。統括は sandbox の中で `.git` に書けないので、自動運転が main から作った worktree（`scratch/autopilot/wt`）で編集し、操作（`merge`・`accept`・`discard`・`resume`・`unhold`・`ask`・`start`）を `actions.json` に書く。自動運転は、統括のジョブが正常終了した場合に操作を順に実行する。`accept` と `discard` のロックが空いていなければ周回を続け、その操作から再試行する。操作が失敗したら後続を中止する。異常終了時の `actions.json` は調査用に残す。`merge` は、main で未 commit の変更がある（動いている batch が書き換え中の）ファイルへの変更を取り込まずに結果に記し、`SPEC.md`・`AGENTS.md` の変更と `people/`・`sources/` の追加・変更を拒み、道具の変更ならテストと受入済みの全ファイルの検査に通ったときだけ取り込んで、ビルドし直し、自動運転を新しい道具で起動し直す。ユーザーの確認が要る項目は、統括が `ask` で問いを残し、自動運転はその項目で統括を起動し直さず、`personaCorpus autopilot status` の「ユーザーの判断待ち」に出す。ユーザーが `personaCorpus autopilot answer <項目> <答え>` で答えると、次の統括の起動にその答えが渡る。操作一覧の適用が完了するまで答えを保存し、統括の打ち切りや操作失敗の後も次の起動に渡す。受入済みファイルの大量の削除を認めるときは `--allow-delete <数>` を付け、次に成功する `merge` 1 回だけ、削除の上限（ふだんは 3 件）がその数になる。統括は `personaCorpus autopilot stop` を使わず、統括のジョブ中に作られた stop は、操作を適用するときに自動運転が解除して記録する（`coordinator-stop-cleared`）。Codex の利用上限で終わった補助ジョブ（`codex-once` が標準エラーの最後の利用上限診断を確認し、終了コード 76 を返した場合）は、失敗にも保留にも数えず、自動運転は 30 分ごとに試すまで新しい Codex のジョブ（batch の開始、監査、統括）を起動しない。同じ項目が 3 回の統括で片付かなければ、自動運転は統括の起動をやめ、`personaCorpus autopilot status` の「手が要るもの」に出す（ユーザーか対話の統括が処理する）。
+自動運転は、次のときに Codex `gpt-6.3-astra` の統括（`prompts/coordinator.md`）を 1 つだけ起動する：`progress/holds.md` に保留がある、確認が要る受入済みの batch がある、同じ batch の処理が 3 回以上失敗した。統括は sandbox の中で `.git` に書けないので、自動運転が main から作った worktree（`scratch/autopilot/wt`）で編集し、操作（`merge`・`accept`・`discard`・`resume`・`unhold`・`ask`・`start`）を `actions.json` に書く。自動運転は、統括のジョブが正常終了した場合に操作を順に実行する。`accept` と `discard` のロックが空いていなければ周回を続け、その操作から再試行する。操作が失敗したら後続を中止する。異常終了時の `actions.json` は調査用に残す。`merge` は、main で未 commit の変更がある（動いている batch が書き換え中の）ファイルへの変更を取り込まずに結果に記し、`SPEC.md`・`AGENTS.md` の変更と `people/`・`sources/` の追加・変更を拒み、道具の変更ならテストと受入済みの全ファイルの検査に通ったときだけ取り込んで、ビルドし直し、自動運転を新しい道具で起動し直す。ユーザーの確認が要る項目は、統括が `ask` で問いを残し、自動運転はその項目で統括を起動し直さず、`personaCorpus autopilot status` の「ユーザーの判断待ち」に出す。ユーザーが `personaCorpus autopilot answer <項目> <答え>` で答えると、次の統括の起動にその答えが渡る。操作が議題を解決した時点で、その議題への答えを消す。統括の打ち切りや操作失敗の後も、未解決の議題への答えは次の起動に渡す。受入済みファイルの大量の削除を認めるときは `--allow-delete <数>` を付け、次に成功する `merge` 1 回だけ、削除の上限（ふだんは 3 件）がその数になる。統括は `personaCorpus autopilot stop` を使わず、統括のジョブ中に作られた stop は、操作を適用するときに自動運転が解除して記録する（`coordinator-stop-cleared`）。Codex の利用上限で終わった補助ジョブ（`codex-once` が標準エラーの最後の利用上限診断を確認し、終了コード 76 を返した場合）は、失敗にも保留にも数えず、自動運転は 30 分ごとに試すまで新しい Codex のジョブ（batch の開始、監査、統括）を起動しない。制作 batch も同じ診断を確認して終了コード 76 を返す。自動運転はその batch の再開を 30 分待ち、通常の失敗回数に加えない。同じ項目が 3 回の統括で片付かなければ、自動運転は統括の起動をやめ、`personaCorpus autopilot status` の「手が要るもの」に出す（ユーザーか対話の統括が処理する）。
 
 - `personaCorpus autopilot status` と `progress/holds.md` を見て、保留の batch を処理する：監査の報告を読み、自分で開いて確かめ、受入（`--drop` つき）か、やり直しか、破棄かを決める。原因が仕組みにあれば、仕組みを直す。
 - 確認の連続一致（`progress/checks.tsv`）が 10 に達するまでは、受入済みの batch をすべて、達したあとは 10 につき 1 つを自分で開いて確かめる（監査の甘さの確認）。結果は `progress/checks.tsv` に `一致`・`不一致` で記録する。不合格が見つかったら、自動運転を止め、監査の指示を直し、同じ時期に受入された batch を見直す。

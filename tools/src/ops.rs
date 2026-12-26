@@ -113,18 +113,17 @@ fn tmux_str(args: &[&str]) -> bool {
 fn alive(session: &str) -> bool {
     tmux_str(&["has-session", "-t", &format!("={session}")])
 }
-fn job_tmux(meta: &Value) -> Command {
+fn job_tmux(meta: &Value) -> Result<Command> {
+    let socket = meta["tmux_socket"]
+        .as_str()
+        .context("missing tmux_socket")?;
     let mut command = Command::new("tmux");
-    if let Some(socket) = meta["tmux_socket"].as_str() {
-        command.args(["-S", socket]);
-    } else {
-        command.args(["-L", "default"]);
-    }
-    command
+    command.args(["-S", socket]);
+    Ok(command)
 }
 fn job_alive(meta: &Value) -> Result<bool> {
     let session = meta["session"].as_str().context("missing session")?;
-    let output = job_tmux(meta)
+    let output = job_tmux(meta)?
         .args(["has-session", "-t", &format!("={session}")])
         .output()?;
     if output.status.success() {
@@ -240,13 +239,17 @@ fn exit_status(path: &Path) -> Result<Option<(&'static str, String)>> {
         format!("exit code {code}"),
     )))
 }
-pub(crate) const AUXILIARY_USAGE_LIMIT: i32 = 76;
+pub(crate) const CODEX_USAGE_LIMIT: i32 = 76;
 pub(crate) const SESSION_DISAPPEARED: &str = "session disappeared without exit.json";
 
 fn status(path: &Path) -> Result<(&'static str, String)> {
     let meta = read(&path.join("meta.json"))?;
     if let Some(status) = exit_status(path)? {
         return Ok(status);
+    }
+    // Every active job records its socket when started.
+    if meta["tmux_socket"].is_null() {
+        return Ok(("failed", SESSION_DISAPPEARED.into()));
     }
     match job_alive(&meta) {
         Ok(true) => {}
@@ -503,7 +506,7 @@ fn job(args: &[String]) -> Result<()> {
             let meta = json!({"repo":repo,"cwd":cwd,"model":model,"effort":effort,"brief":brief,"started_at":now(),"session":session,"tmux_socket":socket,"command":arguments});
             save(&path.join("meta.json"), &meta)?;
             fs::File::create(path.join("log"))?;
-            if !job_tmux(&meta)
+            if !job_tmux(&meta)?
                 .args([
                     "new-session",
                     "-d",
@@ -562,7 +565,7 @@ fn job(args: &[String]) -> Result<()> {
                 let meta = read(&path.join("meta.json"))?;
                 let session = meta["session"].as_str().context("missing session")?;
                 ensure!(
-                    job_tmux(&meta)
+                    job_tmux(&meta)?
                         .args(["kill-session", "-t", &format!("={session}")])
                         .stdout(Stdio::null())
                         .stderr(Stdio::null())

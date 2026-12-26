@@ -527,27 +527,26 @@ fn an_older_batch_waiting_for_a_codex_slot_goes_first() {
 }
 
 #[test]
-fn review2_a_live_legacy_ticket_keeps_its_place() {
+fn unlocked_ticket_is_removed_even_if_its_filename_contains_a_live_pid() {
     let f = Fixture::new();
     f.planned();
-    let before = f.lines("contexts.jsonl").len();
     let ticket = f
         .root
         .join(format!("scratch/.slots/wait/{}-0", std::process::id()));
     write(&ticket, "0");
     let mut c = f.command(&["run", "p01", "b001"], "ok");
     c.stdout(Stdio::piped()).stderr(Stdio::piped());
-    let child = c.spawn().unwrap();
-    thread::sleep(Duration::from_millis(1500));
-    let preserved = ticket.exists();
-    let while_waiting = f.lines("contexts.jsonl").len();
-    if preserved {
-        fs::remove_file(ticket).unwrap();
+    let mut child = c.spawn().unwrap();
+    let deadline = std::time::Instant::now() + Duration::from_secs(5);
+    while ticket.exists() && std::time::Instant::now() < deadline {
+        thread::sleep(Duration::from_millis(20));
+    }
+    if ticket.exists() {
+        child.kill().unwrap();
+        child.wait().unwrap();
+        panic!("unlocked ticket held the slot queue");
     }
     completed(child);
-    assert!(preserved);
-    assert_eq!(while_waiting, before);
-    assert!(f.lines("contexts.jsonl").len() > before);
 }
 
 #[test]
