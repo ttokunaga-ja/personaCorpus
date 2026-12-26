@@ -436,9 +436,9 @@ p07-humanities-researcher	b019	2026-12-19	34	5	7	3	0	accepted	17113.92
 p08-product-manager	b023	2026-12-19	28	7	10	0	0	accepted	13741.39
 p02-site-reliability-engineer	b030	2026-12-19	31	4	2	2	0	accepted	11732.02
 p06-life-science-researcher	b023	2026-12-19	22	3	2	0	0	accepted	13546.89
-p10-management-consultant	b020	2026-12-19	35	8	6	4	0	done	15877.30
+p10-management-consultant	b020	2026-12-19	35	8	6	4	2	accepted	15877.30
 p13-corporate-privacy-counsel	b025	2026-12-19	29	5	8	5	0	accepted	14949.19
 p15-recruiter-people-ops	b023	2026-12-19	29	6	4	12	0	done	13974.28
 p04-ml-research-engineer	b025	2026-12-19	27	11	0	4	0	accepted	16787.54
-p12-support-success-lead	b024	2026-12-19	28	4	4	3	0	done	12069.85
+p12-support-success-lead	b024	2026-12-19	28	4	4	0	0	done	14126.57
 p05-bi-data-analyst	b019	2026-12-26	26	8	5	3	0	done	12556.42

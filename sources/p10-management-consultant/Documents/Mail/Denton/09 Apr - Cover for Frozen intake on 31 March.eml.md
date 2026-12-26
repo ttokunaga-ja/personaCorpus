@@ -1,0 +1,23 @@
+---
+path: Documents/Mail/Denton/09 Apr - Cover for Frozen intake on 31 March.eml
+kind: text
+author: Neha Patel
+derived_from:
+---
+From: Neha Patel <neha@holt-reeves.example>
+To: Hannah Mercer <hannah.mercer@denton-prepared-foods.example>
+Cc: Angela Wilkins <angela@denton-prepared-foods.example>, Nicholas Hargreaves <nicholas@holt-reeves.example>
+Date: Thu, 09 Apr 2026 09:34:00 +0100
+Subject: Cover for Frozen intake on 31 March
+Message-ID: <da08f49f6baa4c538e1bc27136e83a79@holt-reeves.example>
+
+Hi Hannah,
+
+The attached query separates the presence of a signature from its written scope. FR-318 has an evidence date of 31 March; designation 014 v1.0 in the extract starts on 1 April. Could you check with the issuer whether 31 March was included in written authority at the time of signing?
+
+Please let Martin know that the stock item is on hold because the scope does not match. I will check back at 14:30 today; until then please hold the first receipt.
+
+Thanks,
+Neha
+
+Attachment: 09 Apr - Frozen receipt query.docx

@@ -9955,3 +9955,7 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-19	p05-bi-data-analyst	b019	build-review	2	V2	Documents/自分の手続/2025-11-27_返品分母の演習.xlsx	"解答表C11・D11の商品額書式は型と同じ #,##0;[Red](#,##0);""—"" に修正済み。E7:E13・H7:H13の左インデント1が欠け、印刷でD7/E7の100と伝票、G7/H7の6.0%と同週出荷が詰まって見える。"
 2026-12-19	p05-bi-data-analyst	b019	build-review	2	V2	Documents/自分の手続/2025-11-27_返品演習の進行.pptx	全6枚の右下番号は10pt・墨303A42に修正済み。3枚目の出荷100伝票の箱は上端1.80インチで型の図領域上端2.00インチより上にあり、3・5枚目に空の図表プレースホルダidx=1が残る。5枚目の表見出しは既定の青4F81BDで、型の指定は藍304E67。
 2026-12-19	p05-bi-data-analyst	b019	build-review	1	V1	Documents/自分の手続/週報引継ぎ_進行メモ_石井レビュー.docx	1ページ「後半 15分：問い返し」で、原稿が率の記入欄の上に置くよう指定した「対象の日付」「分母の単位」はあるが、直後は「石井さんへ」の段落で、率の記入欄が欠けている。
+2026-12-19	p12-support-success-lead	b024	build-review	0	V2	Documents/キュー/2026/09/29日_谷口さんの班別出力確認.docx	1ページ目「現在の状況」の表がTS TableではなくTableGridで、見出し「時刻・確認／内容」が紫地に白字になっておらず、TS Table Headerと見出し行の繰返し設定も欠けている。
+2026-12-19	p12-support-success-lead	b024	build-review	0	V2	Documents/支援品質/露原機材_通常運用の月末確認.pdf	1ページ目「判定根拠」の表の見出し「相談／確認した事実・未確認事項／月末判定」が白地に黒字で、支援品質報告の共通表書式で指定された紫地に白字が適用されていない。
+2026-12-26	p10-management-consultant	b020	coordinator	0	other	Documents/Mail/Denton/10 Apr - Re Release of the Frozen intake hold.eml	統括の抜き取りで不合格
+2026-12-26	p10-management-consultant	b020	coordinator	0	other	Documents/Mail/Denton/10 Apr - Release of the Frozen intake hold.eml	統括の抜き取りで不合格

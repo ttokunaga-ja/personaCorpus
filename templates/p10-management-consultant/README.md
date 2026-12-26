@@ -342,6 +342,8 @@ def finish_phase_sheet(sheet, last_row):
 
 `\documentclass{whitfield-engagement}` とし、プリアンブルで `\wcecontrol{文書番号と版}{発行日}{発行者}{右上の区分}{宛先}` を設定する。本文は `\wcetitle{表題}`、節は `\wcsection{節見出し}`。区分は依頼書が `ENGAGEMENT REQUEST`、合意書が `ENGAGEMENT AGREEMENT`。番号は依頼書 `WCL-JP-FIN-REQ-<年>-<3桁>`、合意書 `WCL-JP-FIN-AGR-<年>-<3桁>`。日付は `20 Jul 2026` の形式で、着手日・期間は条項に記す。合意書では条項番号を本文の見出しに含める。
 
+依頼書では第5引数に宛先を渡すと、発行欄の4行目に `For` と宛先が入る。合意書では第5引数に `{}` を渡し、発行欄を `Reference`・`Date`・`Issued by` の3行で組む。
+
 合意書の本文末尾に `\wcesignatures` を置く。各社について氏名と役職、署名日、画像を挿入する TeX コマンドの順に渡す。`whitfield-engagement.cls` が `graphicx` を読み込むので、プリアンブルは上記のままでよい。画像は実行専用の作業フォルダに置き、入力 TeX と同じフォルダならファイル名、別のフォルダなら絶対パスを `\includegraphics` に渡す。署名前の原紙では第3・第6引数に `{}` を渡す。手書き部分は `prompts/build.md` の手順に従う。
 
 ```latex
@@ -399,7 +401,7 @@ Nicholas が 2026 年 9 月 18 日に Meera に渡す報告では、削減実績
 
 `holt-pioneer-monthly-checks.xlsx` を開き、`Order timing` と `Savings checks` を使う。文書番号は `HRA-PIO-BUY-MCK-<年>-<3桁>`。管理欄の記入例は `HRA-PIO-BUY-MCK-2026-001 v1.0`、`17 Sep 2026`、`Nicholas Hargreaves`。各シートの A2 に表題と対象期間、A4 に番号と版、D4 に日付型の値、F4 に作成者を入れる。管理値行は34 pt。印刷フッタ左に番号・日付・作成者を ` | ` でつなぎ、Liberation Sans 9 pt、紫灰 `302435` を設定する。フッタ右は型のページ番号を使う。
 
-6行目の見出しを保ち、7行目から実データの行を作る。次のスタイル名に `Holt ` を付け、値を入れた後に `cell.style` で指定する。実データ行の未確認欄にも列の書式を指定する。数値は右寄せ、文字は左インデント1で折り返す。行高は32 ptから始め、根拠の長さに応じて広げる。
+6行目の見出しを保ち、7行目から実データの行を作る。次のスタイル名に `Holt ` を付け、値を入れた後に `cell.style` で指定する。実データ行の未確認欄にも列の書式を指定する。明細の下罫線は全列で同じ茶赤の細線とする。C・D の日時と日付のみの欄、F の遅延判定欄にも名前付きスタイルの下罫線が入る。発行日は D4 の `Holt Control Date` を保つ。数値は右寄せ、文字は左インデント1で折り返す。行高は32 ptから始め、根拠の長さに応じて広げる。
 
 | 列 | Order timing | Savings checks |
 |---|---|---|
@@ -421,7 +423,7 @@ Nicholas が 2026 年 9 月 18 日に Meera に渡す報告では、削減実績
 - `Order timing` は A:D を結合し `Holt Total Label`。E は `=COUNTIFS(E7:E10,"Count",F7:F10,0,F7:F10,"<>")+COUNTIFS(E7:E10,"Count",F7:F10,1)`（判定が揃った件数）、F は `=COUNTIFS(E7:E10,"Count",F7:F10,1)`（遅延件数）。E と F は `Holt Total Count`、G は `=IF(E11=0,"",F11/E11)` と `Holt Total Share`。H に `Holt Total Label` で `Late / counted orders` を表示し、A:D のラベルに点検範囲を書く。集計前に E 列の `Count` 件数と E の集計値が一致するか照合する。
 - `Savings checks` は A:B と G:H をそれぞれ結合し `Holt Total Label`。C〜E は `Holt Total Amount`。C に `=SUMIFS(C7:C10,F7:F10,"Confirmed",E7:E10,"<>")`、D に同じ条件を D 列に適用した式、E に集計した C−D を入れる。F は `=IF(C11=0,"",E11/C11)` と `Holt Total Share`。G:H は `Realised / verified basis` とし、注記に確認済みの対象範囲を書く。
 
-集計行は高さ25 pt以上。注記は次行の A:H を結合して `Holt Note` を適用し、27 pt以上とする。フィルタを `A6:H<明細最終行>`、印刷範囲を `A1:H<集計・注記を含む最終行>` にする。A4横、横1ページ・縦自動。続頁で6行目を繰り返し、管理番号の末尾と隣接欄、連番や金額の次に来る文字列、集計のラベル、続頁の見出しを全ページで点検する。
+集計行は高さ25 pt以上。注記は次行の A:H を結合して `Holt Note` を適用し、27 pt以上とする。フィルタを `A6:H<明細最終行>`、印刷範囲を `A1:H<集計・注記を含む最終行>` にする。A4横、横1ページ・縦自動。続頁で6行目を繰り返し、管理番号の末尾と隣接欄、連番や金額の次に来る文字列、全列の明細下罫線、集計のラベル、続頁の見出しを全ページで点検する。
 
 ## Denton の締め診断と顧客側試行の準備
 
@@ -471,6 +473,29 @@ Nicholas が 2026 年 9 月 18 日に Meera に渡す報告では、削減実績
 顧客の日程表は `tex:denton-close-calendar.cls` を使う。LuaLaTeX の入力に `\documentclass{denton-close-calendar}`、プリアンブルに `\dentoncontrol{日程表番号と版}{発行日}{発行者}` を指定する。日付は `22 Jan 2026` の形とし、番号と版は計画・台帳に従う。本文では `\dentontitle{表題}` と `\dentonsection{節見出し}` を使う。日程は `dentonschedule` に4つの列見出しを渡し、`\dentonentry{営業日}{日付}{工程と担当}{締切または証拠}` を実データ分追加する。日程の予定と確認済みの実績は節と列見出しで区別する。型のディレクトリを `TEXINPUTS` に追加し、末尾を `:` として `bin/tex` で組む。
 
 Holt の案件符号は `DEN-CLOSE`。定例の資料には Holt 共通の Word・PowerPoint の型、顧客向け点検手順には `holt-client-note.cls` を使う。日付・証憑の受領・照合・締め承認を突き合わせる Excel と Teresa の社内経費照合は、各担当者が明細にフィルタをかける `Working sheet`（型なし）を使う。営業日、時刻、GBP の列は目的に合わせて書式を分ける。
+
+### 3月締めの Stock Finance 代理署名
+
+| 型 | 組織と用途 | ファイル | 見た目 |
+|---|---|---|---|
+| Deputy cover check | Holt & Reeves。Neha Patel が Angela Wilkins と、受領群ごとに代理指定期間、署名済み差替え、パック担当への連絡を照合する | `holt-denton-deputy-cover.xlsx` | A4横。Holt のロゴと紫灰の8列見出し、茶赤の明細下罫線、淡い茶灰の管理欄と集計行 |
+| Close duty guidance | Denton Prepared Foods Ltd Finance。Angela が Stock Finance と締めパックの当番に代理指定と引渡しを指示する | `denton-close-duty.cls` | A4縦、表紙なし。緑灰のトレーマークと社名、淡緑の発行欄、濃い緑灰の3列見出し、番号と日付のフッタ |
+| Stock cover records | Denton Prepared Foods Ltd Finance。Angela の対象日指定と Lewis の署名済み差替え票 | `denton-close-duty.cls` | 当番要領と同じ発行欄。指定は対象・権限・発効、差替え票は受領明細・使用版・電子署名記録を表示 |
+| Signer absence exercise | Holt & Reeves。Neha が Stock Finance、代理者、パック担当と演習し、Angela に取れる選択肢を示す | `holt-diagnosis.pptx` | 共通の16:9マスター。2段で判断を比較し、表と図で必要な証拠と引渡しを示す |
+
+**期間照合。** `Deputy cover` の A2 に題と対象期間、A4 に番号と版、D4 に日付型、F4 に作成者を入れる。番号は `HRA-DEN-CLOSE-COV-<年>-<3桁>`。管理欄の記入例は `HRA-DEN-CLOSE-COV-2026-001 v1.0`、`10 Apr 2026`、`Neha Patel`。フッタ左に番号・日付・作成者を ` | ` でつなぎ、Liberation Sans 9 pt、紫灰 `302435`。フッタ右のページ番号は型の設定を使う。 ブックの文書プロパティは Title が `Denton deputy cover check`、Subject が `March close - Stock Finance sign-off cover`。別名保存した完成ブックの作成者と作成・更新日時は原稿・計画に合わせる。
+
+6行目は列見出し。7行目から受領群ごとに1行を作る。指定書を訂正した場合は照合表の版を上げ、訂正前と訂正後の判定をそれぞれの版に残す。A は `Holt Index`、B と F:H は `Holt Text`、C:E は `Holt Date`。日付は Excel 日付型で、C は元の締め対象日、D・E は指定書の開始日・終了日。期間の両端を含めて照合する。7行目の F は `=IF(OR(COUNT(C7:E7)<>3,D7>E7),"Review",IF(AND(D7<=C7,C7<=E7),"Covered","Gap"))`。G の署名・差替え参照と H の保留理由・照会担当・次回確認または解除連絡を埋める。指定の訂正と差替えの署名を確認してから解除連絡を記す。明細行は38 ptを目安に、文章が収まるように調整する。
+
+件数を出す場合は明細の直後に A:E を結合し `Holt Total Label`、F に `Holt Total Count` を指定する。たとえば明細が7〜10行なら `=COUNTIF(F7:F10,"Gap")`。G:H を結合し `Holt Total Label` で集計が期間の不一致件数であることを示す。集計行は28 pt、注記は次行の A:H を結合して `Holt Note` を設定し27 pt以上。フィルタは明細まで、印刷範囲は A1 から注記を含む最終行の H まで。横幅を1ページに収め、続頁に6行目を繰り返す。管理欄の版付き番号、A→B と集計行の F→G の間隔、日付の表示、下罫線を全ページで確かめる。
+
+**締め当番要領。** `\documentclass{denton-close-duty}` を指定し、`\dentoncontrol{番号と版}{発行日}{発行者}` と `\dentontitle{表題}` で発行欄を作る。番号は `DPF-FIN-DUT-<年>-<3桁>`。記入例は `DPF-FIN-DUT-2026-001 v1.0`、`26 Mar 2026`、`Angela Wilkins`。Liberation Sans と深緑灰 `243D36`、緑灰 `53705E`、淡緑 `E8EFE9` は Denton の締め日程と共通。`\dentonsection` で不在前の担当指定、元の対象日との照合と保留、署名済み差替え・旧票の識別、パック担当への連絡の4節を立てて本文を入れる。`dentonduties` に担当、引渡し前の確認、渡す記録の3見出しを渡し、`\dentondutyentry{担当}{確認}{渡す記録}` で明細を作る。続頁にも列見出しが入る。型のディレクトリを末尾が `:` の `TEXINPUTS` に指定し、`bin/tex` でテキスト PDF にする。
+
+**対象日指定と署名済み差替え票。** 同じ発行欄に、書面指定は `DPF-SF-COV-<年>-<3桁>`、差替えは受領参照付きの `DPF-GRNI-<受領参照>` と、それぞれの版を入れる。書面指定では元の証憑対象期間と、代理者が新たに署名できる発効日時を別の欄に置く。差替え票では `dentonduties` の3列を受領明細参照、区分、数量と単位に使い、続く節に署名者、署名日時、指定書番号と版、失効する旧票の参照を文字で記す。Denton の署名記録を読み取れるテキスト PDF として保存する。
+
+**演習・図・連絡。** PPTX は `HRA-DEN-CLOSE-BRF-<年>-<3桁>` を使う。表紙で演習の相手と版を示し、`Headline and Body` で役割と開始条件、`Two Columns` で Angela の選択肢、`Evidence Table` で保留と解除の引渡しを示す。`Process Figure` と単独の PNG は Holt 共通色で、旧票と署名済み差替えの参照・版の対応、旧票の失効表示、パックで使う票を示す。担当間の EML には照会と回答の起点、対象日、差替え参照、保留または解除の連絡先を記す。文書番号・版・時刻・人物は計画と台帳で確定した値を使う。
+
+[Denton の見本](../../scratch/p10-management-consultant/b020/work/templates-0007/samples/) に期間照合の4明細版と複数ページ版、当番要領の1ページ版と続頁版、演習 PPTX、旧票識別 PNG を置く。複数ページ版の追加明細は印刷確認用。全ページとスライドは [Denton のレンダリング結果](../../scratch/p10-management-consultant/b020/work/templates-0007/render/) を参照。
 
 ## Meadowbank の購買調査と契約（b012）
 

@@ -3,10 +3,13 @@
 \LoadClass{whitfield-payment-procedure}
 \RequirePackage{graphicx}
 
+\newcommand{\wceaudiencerow}{}
 \newcommand{\wcecontrol}[5]{%
   \wccontrol{#1}{#2}{#3}%
   \fancyhead[R]{\textcolor{wcgreen}{\small JAPAN FINANCE / #4}}%
-  \def\wceaudience{#5}}
+  \IfBlankTF{#5}
+    {\renewcommand{\wceaudiencerow}{}}
+    {\renewcommand{\wceaudiencerow}{\rowcolor{wcpale}\textbf{For} & #5\\}}}
 \newcommand{\wcetitle}[1]{%
   \hypersetup{pdftitle={#1}}%
   {\color{wcgreen}\LARGE\bfseries #1\par}\vspace{4mm}%
@@ -16,7 +19,7 @@
   \rowcolor{wcpale}\textbf{Reference} & \wcnumber\\
   \rowcolor{wcpale}\textbf{Date} & \wcdate\\
   \rowcolor{wcpale}\textbf{Issued by} & \wcowner\\
-  \rowcolor{wcpale}\textbf{For} & \wceaudience
+  \wceaudiencerow
   \end{tabular}\par
   \endgroup\vspace{4mm}}
 \newcommand{\wcesignatures}[6]{%

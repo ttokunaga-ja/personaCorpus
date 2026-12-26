@@ -520,3 +520,32 @@
 - 02-02 14:24 GMT「S011 records for the evidence check」、Meera → Deepa（Cc Nicholas）。Buying メモ抜粋と Finance 検索抜粋の CSV 2点を実添付する独立送付。
 - 02-04 13:34 GMT「S011 evidence comparison」、Deepa → Meera（Cc Nicholas）。条件・証憑対応表 XLSX と Finance 検索範囲 PDF を実添付する独立送付。
 - 03-06 14:12 GMT「Written terms pack for Buying」、Meera → Nicholas（Cc Neha、Deepa）。条件確認要領 PDF と交渉記録用紙 DOCX を実添付する独立送付。
+
+## Denton の3月締め当番と代理署名の演習
+
+- 3月締めの時刻は Europe/London。3月27日まで GMT（+00:00）、3月30日以降の記録は BST（+01:00）。今回の照合対象は Stock Finance の4受領群のみ。11:00はパックへの回付枠で、パック全体の実際の回付・承認・所要日数はこの点検で確認しない。
+- Denton の Angela Wilkins が代理指定を発行し、通常署名者の Hannah Mercer（Stock Finance）が証憑の検証、照合完了、保留と解除の通知を担当。Lewis Bennett は Stock Finance の代理署名者、Martin Shaw は締めパック担当。書面指定の対象期間と担当者が実際に署名する日を区別する。
+- 当番要領 DPF-FIN-DUT-2026-001 v1.0 は Angela が3月26日に発行。席を外す前に担当と対象日を指定し、照合に使う票の対象日・受領参照・署名を確認する。旧票は失効表示して控えに回し、照合完了と参照が届くまでパックの在庫欄は保留。保留時は理由・担当・次回確認時刻を伝える。
+- 3月30日10:00の演習は Neha Patel が進行し、Angela・Hannah・Lewis・Martin が参加。Nicholas は観察役として同席。3月31日の対象日を仮のカードに使い、当番表だけの引渡しは Martin が止め、書面の有効範囲を Angela が確認する手順を読み合わせた。
+- 演習稿 HRA-DEN-CLOSE-BRF-2026-007 は3月25日の Neha v0.1 と Nicholas 赤字 v0.2、3月27日の Neha v1.0。同じ版系列に属し、4月9日の実件の判断稿 HRA-DEN-CLOSE-BRF-2026-008 v0.1 とは別文書。
+
+## Denton の FR-318 指定の訂正とパックへの解除
+
+- 初回の3群は Chill intake（CH-327、3月27日、指定011 v1.0 の3月26〜27日）、Dry stores（DR-330、3月30日、指定012 v1.0 の3月30日のみ）、Packaging（PK-331、3月31日、指定013 v1.0 の3月30〜31日）。指定書番号の前半は DPF-SF-COV-2026-、初回票は DPF-GRNI- に受領参照を続けた v1.0、署名者はいずれも Lewis Bennett。
+- Frozen intake（FR-318）は元の対象日が3月31日。DPF-GRNI-FR-318 v1.0 は Lewis が4月2日に署名したが、当初の指定 DPF-SF-COV-2026-014 v1.0 の証憑対象期間は4月1〜3日。4月8日に Hannah が4群の初回票と指定の許可済み抜粋を渡した。
+- HRA-DEN-CLOSE-COV-2026-001 は Neha の4月9日 v0.1 で4群中 Gap 1件、4月10日 v1.0 で現行指定の Gap 0件。指定期間の始点・終点を含めて元の対象日と突き合わせる。書面照会は HRA-DEN-CLOSE-EV-2026-003 v1.0。
+- 4月9日11:30に Angela・Nicholas・Neha・Hannah・Lewis・Martin が確認し、Angela が口頭了解で進める案を退けた。14:30に Hannah と Martin が保留を読み合わせ、次の証憑確認は4月10日09:30とした。
+- DPF-SF-COV-2026-014 v1.1 は Angela が4月9日14:12に発行。証憑対象期間は3月31日〜3月31日、FR-318 のみ。発行以後に行う新たな署名に適用し、初回票の署名を遡って有効にしない。
+- DPF-GRNI-FR-318 v2.0 は Lewis が4月10日09:12に電子署名し09:19に送付。対象日は3月31日、内訳の受領参照と数量は FR-318A 24 cases、FR-318B 16 cases、FR-318C 12 cases（計52 cases）。Hannah の照合表では各明細が受領記録と一致する。
+- 4月10日 Hannah が09:32に v2.0 の対象日・受領参照・署名を検証、10:26に在庫照合を完了（SF-CHK-318）、10:42に Martin に保留解除を連絡。Martin は10:49に受領と表示更新を返信した。旧票 v1.0 は失効、パックで参照する票は v2.0。
+- 4月17日10:00の読戻しでは Neha・Hannah・Martin が、受領参照・版・完了控えの組で使用票を確認。4月24日の保管確認で Angela は指定書、Hannah は両版と完了控え、Martin はパック受渡し記録を持つこととした。
+
+## Denton の3月締め当番・差替えのメール
+
+- Neha は neha@holt-reeves.example、Hannah は hannah.mercer@denton-prepared-foods.example、Lewis は lewis.bennett@denton-prepared-foods.example、Martin は martin.shaw@denton-prepared-foods.example。Angela と Nicholas は既出のアドレスを使う。
+- 新規。3月23日09:14 GMT Angela→Nicholas「Stock cover for the March close」、添付なし。3月26日10:11 GMT Angela→Nicholas（Cc Neha）「March close duty guidance」、当番要領 PDF。
+- 新規。4月8日14:16 BST Hannah→Neha（Cc Angela、Nicholas）「March GRNI cover index」、4群の初回受領抜粋 CSV。
+- 照会の順。4月9日09:34 BST Neha→Hannah（Cc Angela、Nicholas）「Cover for Frozen intake on 31 March」、照会票 DOCX。10:02 Hannah→Neha（同じ Cc）「Re: Cover for Frozen intake on 31 March」、元メールを引用、添付なし。
+- 新規。4月9日14:21 BST Angela→Hannah・Lewis（Cc Martin、Neha、Nicholas）「Direction for Frozen intake」、訂正指定 PDF。4月10日09:19 BST Lewis→Hannah（Cc Angela、Neha、Nicholas）「Signed replacement for FR-318」、署名済み差替え PDF。
+- 解除の順。4月10日10:42 BST Hannah→Martin（Cc Angela、Neha、Nicholas）「Release of the Frozen intake hold」、SF-CHK-318 の照合完了控え XLSX。10:49 Martin→Hannah（同じ Cc）「Re: Release of the Frozen intake hold」、元メールを引用、添付なし。
+- 新規。4月15日10:27 BST Nicholas→Angela・Martin（Cc Hannah、Neha）「Stock cover readback papers」、当番席用 PDF と4群の期間照合 XLSX v1.0 の2点。
