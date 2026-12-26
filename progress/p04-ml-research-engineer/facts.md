@@ -538,3 +538,25 @@
 - 9月30日14:00〜14:45 PDT、Vanessa・Michael・Fatima・Emily が研究会で WP-17・21 の同一ラベルと WP-28 の逆転を別に読む。次は Vanessa が希望日の記載、Emily が変更を求める動詞を単独で変える案を出し、Fatima が予測前に読む。実施日は未定。
 - 同日の議事録 Word と PDF は MDR-STI-20260930-LR-01-R01（Issued September 30, 2026）。19/30は採用した作例対の所見で、受付全体への推定・固定評価のF1・対外発表資料には使わない。
 - “Weekday pair review decisions” は9月30日16:02 PDT、Vanessa → Michael・Emily・Fatima の独立メール。Sep 30 - Weekday pair decisions.pdf と R184 results by request wording.csv を別々に添付。
+
+## 4月固定予測の再抽出と案件の照合（2025年11月）
+
+- 11月4日、Joshua が4月3日固定評価の採点ID935件を受領原記録か確認済み別名表で窓口横断キーに結び、欠落・重複ID各0、772案件と確認した。学習・開発や6月の候補92通は照合・抽出に足さない。
+- 1／2／3／4通の案件数は638／110／19／5で、対応する本文数は638／220／57／20。最初の1通より後は計163通。位置は固定評価内の受領順で、受領原記録の秒までで並べる。
+- 5日の設計草案と Fatima の変更履歴つき控えは `MDR-STI-20251105-RM-01-R01`（Issued November 5）。6日の手順書は別文書 `MDR-STI-20251106-RP-01-R01`。案件一票への集約と、案件キーの重複を消してから採点する試行はどちらも使わない。
+- 文書法は935通から935回、案件法は772案件から772回、各々一様・復元で2,000反復。案件法では引いた回数を構成本文すべてに掛け、合計採点本文数は変動する。どちらも保存済み線形分類器の予測と同じ正解から本文単位で得点を数える。
+- 各反復で12分類を固定して未丸めの分類別 F1 を等重み平均する。分母が0の分類はこの再抽出の取り決めとして F1 を0にする。今回の全反復で参照12分類に支持があり、元の全935通を1回ずつ数えた点は0.832。
+- 中央95%は方法別に昇順の50番目と1950番目を取り、最終報告を小数3桁に丸める。文書法0.805〜0.858（幅0.053）、案件法0.796〜0.866（幅0.070）。4月の予測・参照・区画は保持し、旧0.851を検定や比較の基準にしない。
+- 分布図の階級は0.770起点、幅0.010で0.890までの12階級。左端を含み右端を除く。文書法の低い順の反復数は 0／0／1／62／155／387／620／550／196／27／2／0。
+- 同じ階級で案件法の低い順の反復数は 3／9／52／135／274／433／475／348／194／64／12／1。分布の横軸は12分類 macro-F1、縦軸は反復数。
+- 採点IDの照会は順に “Case keys for the April predictions” が2025年11月3日10:26 PST、Vanessa → Joshua（4日午後まで）、 “Re: Case keys for the April predictions” が4日13:42 PST、Joshua → Vanessa。返信は第1通を引用し、両通とも添付なし。
+
+## 追伸が重なった反復と抽出単位の研究会（2025年11月）
+
+- A-143 と A-286 は4月固定評価の読合せ用の別名。A-143は初信の曜日照会で正解・予測とも Schedule check、追伸の “Is that still the time on your calendar?” は正解 Schedule check・予測 Reschedule。
+- A-286はポータルに入れない初信と番号が弾かれる旨の補足で正解・予測とも Access issue。末尾の “Please correct the contact listed on the record.” は正解 Correct record・予測 Access issue。受領位置順に示し、ラベルは変えない。
+- A-143の文書184／案件417では、位置別採点回数が1／0と3／3、反復全体で935通・0.812と951通・0.798。A-286の文書1328／案件1362では位置別が0／1／1と2／2／2、全体で935通・0.841と924通・0.857。番号は方法ごとに独立。
+- 所見の第1通 “Intake resampling methods for review” は11月7日15:48 PST、Vanessa → Nicole。12日正午を回答希望とし、Intake resampling protocol.pdf と Intake resampling intervals.csv を別々に添付。
+- 第2通 “Re: Intake resampling methods for review” は12日10:06 PST、Nicole → Vanessa。第1通を引用し、その日の `HEI-20251112-MR-01-R01`（Intake sampling unit comments.pdf）だけを今回の添付とする。
+- 11月14日14:00 PST、Vanessa・Michael・Fatima・Joshua・Emily が案件417と1362の追伸を読む。Michael は案件構成の変動の説明に案件法を使い、文書法は手法比較の参考にすると決める。Fatima は反復表と検算、Joshua は照合証跡、Vanessa は説明資料を保管。
+- “Friday intake resampling decision” は14日15:49 PST、Vanessa → Michael・Fatima・Joshua・Emily の独立便。Nov 14 - Intake resampling decisions.pdf と Intake resampling intervals.csv を別々に添付する。Emily の社内アドレスは `emily@mercer-document.example`。

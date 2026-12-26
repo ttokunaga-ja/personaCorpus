@@ -1,0 +1,34 @@
+From: Joshua Ramirez <joshua@mercer-document.example>
+To: Vanessa Nguyen <vanessa@mercer-document.example>
+Date: Tue, 04 Nov 2025 13:42:00 -0800
+Subject: Re: Case keys for the April predictions
+Message-ID: <8e9eaa42-e5b1-480b-b4fd-21d54e25a1e3@mercer-document.example>
+In-Reply-To: <a78edcf3-663d-41fc-8025-3ad617c7160c@mercer-document.example>
+References: <a78edcf3-663d-41fc-8025-3ad617c7160c@mercer-document.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Vanessa,
+
+The 935 scoring IDs in the April 3 evaluation partition map to 772 cross-chan=
+nel cases. There are no missing case keys and no duplicate scoring IDs. I che=
+cked receipt order against the underlying records; the positions refer to ord=
+er within the fixed evaluation.
+
+The linkage and supporting records are in the access-controlled internal reco=
+rd under my management. Please ask me if you need to consult them. I have not=
+ included names, channel-specific identifiers or an attachment here.
+
+Joshua
+
+On November 3, Vanessa wrote:
+> Could you check the cross-channel case key and receipt order for each of th=
+e 935 scoring IDs in the April 3 frozen evaluation partition? The development=
+ partition also has 935 documents, so please use the evaluation allocation ex=
+plicitly.
+>
+> Could you let Fatima and me know by Tuesday afternoon whether the mapping i=
+s complete and where we can consult the supporting records? Please leave rece=
+ived bodies and recipients out of the email; the confirmation and reference l=
+ocation are enough.
