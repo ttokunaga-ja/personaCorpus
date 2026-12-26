@@ -2185,3 +2185,82 @@ fn production_batch_exports_only_confirmed_usage_limit_as_exit_76() {
         }
     }
 }
+
+#[test]
+fn codex_exit_does_not_wait_for_descendant_stderr() {
+    let f = Fixture::new();
+    let brief = f.root.join("scratch/brief.md");
+    let output = f.root.join("scratch/out.md");
+    write(&brief, "instruction");
+    executable(
+        &f.root.join("fake-codex"),
+        "#!/bin/sh\ncat >/dev/null\nsleep 4 >/dev/null &\nprintf \"ERROR: You've hit your usage limit. Try again\\n\" >&2\nexit 1\n",
+    );
+    let start = std::time::Instant::now();
+    let result = f
+        .command(
+            &[
+                "codex-once",
+                "--brief",
+                brief.to_str().unwrap(),
+                "--output",
+                output.to_str().unwrap(),
+            ],
+            "ok",
+        )
+        .output()
+        .unwrap();
+    assert!(start.elapsed() < std::time::Duration::from_secs(3));
+    assert_eq!(result.status.code(), Some(76));
+    assert!(String::from_utf8_lossy(&result.stderr).contains("Try again"));
+    let slot = fs::File::open(f.root.join("scratch/.slots/0")).unwrap();
+    assert!(fs2::FileExt::try_lock_exclusive(&slot).is_ok());
+}
+
+#[test]
+fn acceptance_commits_only_its_rows_in_shared_ledgers() {
+    let f = Fixture::new();
+    f.run("ok", true);
+    let batches = f.root.join("progress/batches.tsv");
+    let findings = f.root.join("progress/findings.tsv");
+    let other = "p02-interrupted";
+    let old_batch = format!("{other}\tb001\t2026-03-06\t2\t0\t0\t0\t0\tdone\t0.00\n");
+    write(&batches, format!("{}{old_batch}", read(&batches)));
+    f.git(&["add", "progress/batches.tsv", "progress/findings.tsv"]);
+    f.git(&["commit", "-qm", "Record completed production"]);
+    write(
+        &batches,
+        read(&batches).replace(&old_batch, &old_batch.replace("\tdone\t", "\taccepted\t")),
+    );
+    let other_finding =
+        format!("2026-03-06\t{other}\tb001\tcoordinator\t0\tother\tother.txt\tInterrupted\n");
+    write(&findings, format!("{}{other_finding}", read(&findings)));
+
+    f.cli(&["accept", "p01", "b001", "--drop", FIRST], "ok", true);
+    let committed = f.git(&["show", "HEAD:progress/batches.tsv"]);
+    assert!(committed.contains(&old_batch), "{committed}");
+    assert!(
+        committed
+            .lines()
+            .any(|row| row.starts_with(P) && row.contains("\taccepted\t"))
+    );
+    let committed_findings = f.git(&["show", "HEAD:progress/findings.tsv"]);
+    assert!(!committed_findings.contains(other));
+    assert!(committed_findings.contains("coordinator"));
+    assert!(read(&batches).contains(&old_batch.replace("\tdone\t", "\taccepted\t")));
+    assert!(read(&findings).contains(&other_finding));
+    assert!(f.git(&["diff", "--cached", "--name-only"]).is_empty());
+
+    let status = std::process::Command::new(env!("CARGO_BIN_EXE_personaCorpus"))
+        .args(["autopilot", "status"])
+        .current_dir(&f.root)
+        .env("CORPUS_BASE", &f.root)
+        .output()
+        .unwrap();
+    assert!(
+        status.status.success(),
+        "{}",
+        String::from_utf8_lossy(&status.stderr)
+    );
+    assert!(stdout(&status).contains(&format!("受入 commit が HEAD にない: {other}/b001")));
+}

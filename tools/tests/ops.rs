@@ -345,3 +345,19 @@ esac
         assert!(stdout.contains(expected), "{stdout}");
     }
 }
+
+#[test]
+fn job_status_docs_describe_missing_socket_as_disappeared() {
+    for (path, text) in [
+        ("ops/README.md", include_str!("../../ops/README.md")),
+        (
+            "runbooks/PRODUCTION.md",
+            include_str!("../../runbooks/PRODUCTION.md"),
+        ),
+    ] {
+        assert!(
+            text.contains("ソケットの記録も終了情報もない旧ジョブは、セッション消失として扱う。"),
+            "{path}"
+        );
+    }
+}

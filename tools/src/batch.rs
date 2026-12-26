@@ -1,6 +1,6 @@
 //! Persona batch orchestration, journals, review gates, and scoped acceptance.
 use crate::check::CsvMeasurements;
-use anyhow::{Result, anyhow, bail};
+use anyhow::{Context, Result, anyhow, bail};
 use chrono::{DateTime, NaiveDate, NaiveDateTime, TimeZone, Utc};
 use fs2::FileExt;
 use serde_json::{Map, Value, json};
@@ -1370,6 +1370,7 @@ impl Batch {
             write(&out, "")?;
             let logpath = logs.join(format!("{stem}.log"));
             let mut log = File::create(&logpath)?;
+            let stderr = tempfile::NamedTempFile::new_in(&logs)?;
             let model = if ["draft", "build"].contains(&stage) {
                 s["producer"].as_str().unwrap_or("gpt-6.1-terra")
             } else {
@@ -1398,15 +1399,15 @@ impl Batch {
                 .current_dir(&self.root)
                 .stdin(Stdio::piped())
                 .stdout(Stdio::from(log.try_clone()?))
-                .stderr(Stdio::piped());
+                .stderr(Stdio::from(stderr.as_file().try_clone()?));
             inherit_slot(&mut command, slot.as_raw_fd());
             let stderr_log = log.try_clone()?;
             let child = command.spawn();
             drop(launch_gate);
             let prompt = parts.iter().map(|(_, v)| *v).collect::<String>();
-            let status = child
-                .map_err(anyhow::Error::from)
-                .and_then(|mut child| codex_exit(&mut child, prompt.as_bytes(), stderr_log));
+            let status = child.map_err(anyhow::Error::from).and_then(|mut child| {
+                codex_exit(&mut child, prompt.as_bytes(), &slot, &stderr, stderr_log)
+            });
             let records = watcher.finish()?;
             self.update(|s| {
                 if !s["strays"].is_array() {
@@ -1725,6 +1726,62 @@ impl Batch {
                 events.push(item);
             }
         })
+    }
+    fn stage_batch_table(
+        &self,
+        path: &str,
+        persona_column: usize,
+        staged: bool,
+        temp: &Path,
+    ) -> Result<()> {
+        let mut working = tsv(&read(&self.root.join(path))?)?.into_iter();
+        let header = working.next().context("台帳に見出しがない")?;
+        let belongs_to_batch = |row: &[String]| {
+            row.get(persona_column) == Some(&self.persona)
+                && row.get(persona_column + 1) == Some(&self.batch)
+        };
+        let mut batch_rows = working.filter(|row| belongs_to_batch(row));
+        let in_head = !git(&self.root, &["ls-tree", "--name-only", "HEAD", "--", path])?.is_empty();
+        let committed = if in_head {
+            tsv(&git(&self.root, &["show", &format!("HEAD:{path}")])?)?
+        } else {
+            vec![header.clone()]
+        };
+        if staged {
+            let indexed = tsv(&git(&self.root, &["show", &format!(":{path}")])?)?;
+            let indexed_other = indexed.iter().skip(1).filter(|row| !belongs_to_batch(row));
+            let committed_other = committed
+                .iter()
+                .skip(1)
+                .filter(|row| !belongs_to_batch(row));
+            if !indexed_other.eq(committed_other) {
+                bail!("別の batch の台帳行が stage されている: {path}");
+            }
+        }
+        let mut scoped = vec![header];
+        for row in committed.into_iter().skip(1) {
+            if belongs_to_batch(&row) {
+                scoped.extend(batch_rows.next());
+            } else {
+                scoped.push(row);
+            }
+        }
+        scoped.extend(batch_rows);
+        write_tsv(temp, &scoped)?;
+        let blob = git(
+            &self.root,
+            &["hash-object", "-w", "--", &temp.to_string_lossy()],
+        )?;
+        git(
+            &self.root,
+            &[
+                "update-index",
+                "--add",
+                "--cacheinfo",
+                &format!("100644,{},{}", blob.trim(), path),
+            ],
+        )?;
+        Ok(())
     }
     fn record_tables(
         &self,
@@ -4404,10 +4461,8 @@ impl Batch {
             })
             .map(|p| rel(&self.root, p))
             .collect();
-        paths.extend([
-            "progress/findings.tsv".into(),
-            "progress/batches.tsv".into(),
-        ]);
+        let tables = [("progress/findings.tsv", 1), ("progress/batches.tsv", 0)];
+        paths.extend(tables.map(|(path, _)| path.into()));
         let active: Vec<_> = rows
             .iter()
             .filter(|r| !text(&r["内容"]).starts_with("破棄："))
@@ -4611,10 +4666,20 @@ impl Batch {
             args.extend(
                 paths
                     .iter()
+                    .filter(|p| !tables.iter().any(|(path, _)| p.as_str() == *path))
                     .filter(|p| self.root.join(p).exists() || tracked.contains(*p))
                     .cloned(),
             );
             cmd(&self.root, &args, true)?;
+            // Shared ledgers may contain changes from other unfinished batches.
+            for (path, persona_column) in tables {
+                self.stage_batch_table(
+                    path,
+                    persona_column,
+                    staged.contains(path),
+                    &backup.path().join("table.tsv"),
+                )?;
+            }
             let staged = git(&self.root, &["diff", "--cached", "--name-only", "-z"])?;
             if staged
                 .split('\0')
@@ -5233,27 +5298,29 @@ impl std::error::Error for CodexUsageLimit {}
 fn codex_exit(
     child: &mut std::process::Child,
     prompt: &[u8],
-    mut stderr_output: impl Write + Send + 'static,
+    slot: &File,
+    stderr: &tempfile::NamedTempFile,
+    mut stderr_output: impl Write,
 ) -> Result<i32> {
-    let mut reader = BufReader::new(child.stderr.take().unwrap());
-    let forward = thread::spawn(move || -> Result<String> {
-        let mut diagnostic = String::new();
-        let mut line = Vec::new();
-        while reader.read_until(b'\n', &mut line)? != 0 {
-            stderr_output.write_all(&line)?;
-            let text = String::from_utf8_lossy(&line);
-            if !text.trim().is_empty() {
-                diagnostic = text.trim().into();
-            }
-            line.clear();
-        }
-        Ok(diagnostic)
-    });
     let input = child.stdin.take().unwrap().write_all(prompt);
     let code = child.wait()?.code().unwrap_or(1);
-    let diagnostic = forward
-        .join()
-        .map_err(|_| anyhow!("Codex stderr reader failed"))??;
+    // A descendant can inherit the slot descriptor as well as stderr.
+    FileExt::unlock(slot)?;
+    // A descendant can still be writing. Read only the bytes already present,
+    // through a separate file description so the child's write offset is undisturbed.
+    let file = stderr.reopen()?;
+    let length = file.metadata()?.len();
+    let mut reader = BufReader::new(file.take(length));
+    let mut diagnostic = String::new();
+    let mut line = Vec::new();
+    while reader.read_until(b'\n', &mut line)? != 0 {
+        stderr_output.write_all(&line)?;
+        let text = String::from_utf8_lossy(&line);
+        if !text.trim().is_empty() {
+            diagnostic = text.trim().into();
+        }
+        line.clear();
+    }
     if code != 0 && diagnostic.starts_with("ERROR: You've hit your usage limit.") {
         return Ok(crate::ops::CODEX_USAGE_LIMIT);
     }
@@ -5335,6 +5402,7 @@ fn main_inner(args: &[String]) -> Result<i32> {
         }
         fs::create_dir_all(output.parent().unwrap())?;
         let prompt = fs::read(brief)?;
+        let stderr = tempfile::NamedTempFile::new_in(output.parent().unwrap())?;
         let (slot, launch_gate) = slot(&root, 0)?;
         let watcher = Watch::begin(&root, output.parent().unwrap(), "auxiliary", 0)?;
         let mut command = Command::new(std::env::var("CODEX_BIN").unwrap_or("codex".into()));
@@ -5357,11 +5425,11 @@ fn main_inner(args: &[String]) -> Result<i32> {
             .arg("-")
             .current_dir(&root)
             .stdin(Stdio::piped())
-            .stderr(Stdio::piped());
+            .stderr(Stdio::from(stderr.as_file().try_clone()?));
         inherit_slot(&mut command, slot.as_raw_fd());
         let mut child = command.spawn()?;
         drop(launch_gate);
-        let code = codex_exit(&mut child, &prompt, std::io::stderr());
+        let code = codex_exit(&mut child, &prompt, &slot, &stderr, std::io::stderr());
         watcher.finish()?;
         return code;
     }

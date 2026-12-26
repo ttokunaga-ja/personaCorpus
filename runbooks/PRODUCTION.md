@@ -295,7 +295,7 @@ personaCorpus autopilot usage --stop-at 85 --kill-at 95                  # 2 段
 
 - `progress/<persona>/roadmap.md` に、その persona で作る batch を順に並べる。列は、batch、範囲、件数の目安、重点、含めたいもの、避けるもの、状態。
 - roadmap が無い persona は、自動運転が最初に Codex（`gpt-6.3-astra`、`prompts/roadmap.md`）に作らせる。persona の定義の「仕事の流れ」「フォルダ構成」「形式の目安」「規模の目安」と、これまでの計画を読み、次のまとまり（下の「段階と規模」）までの batch を、範囲が重ならないように並べる。最初の batch は、その persona の中心になる仕事にする。
-- 動いている batch が無く、状態が空の行の件数の合計が次のまとまりに足りないとき（破棄で受入が予定を下回ったとき、行を使い進んだとき）、自動運転は同じ指示で roadmap を延ばさせる。既存の行と状態は変えさせず、消えたら不合格としてやり直させる。2 回続けて不合格なら保留にする。
+- 動いている batch が無く、状態が空の行の件数の合計が次のまとまりに足りないとき（破棄で受入が予定を下回ったとき、行を使い進んだとき）、自動運転は同じ指示で roadmap を延ばさせる。既存の行と状態は変えさせず、消えたら不合格としてやり直させる。2 回続けて不合格なら保留にする。統括がこの保留を解除しても roadmap が無効なら、試行回数を戻して新しい roadmap ジョブを起動する。
 - 統括は roadmap を直してよい（順番、範囲、重点）。自動運転は、状態が空の行を上から順に使う。除外したファイルだけを再制作するときは、統括が範囲の先頭に「再制作：」を書き、元のbatchと対象を特定する。この行は30件未満でも実際の対象件数を書く。
 
 ### 段階と規模
@@ -307,7 +307,7 @@ personaCorpus autopilot usage --stop-at 85 --kill-at 95                  # 2 段
 - 利用枠での安全な停止：自動運転は Codex のセッション記録の rate_limits を調べる。`--soft-limit` または `usage --stop-at` の設定値（`scratch/autopilot/usage-stop`）に達すると、`scratch/autopilot/soft-stop` に停止を記録し、新しい batch と roadmap の起動を止める。進行中の batch の作り直し、監査、受入、統括は続ける。対象のジョブと、既存 batch の再試行待ち・受入待ちがなくなると自動運転のプロセスも終了する。利用枠のリセット、ログイン変更、`usage --recheck`、上限設定の変更や解除の後も停止を維持する。`personaCorpus autopilot start` で再開する。再開時も使用率が停止線以上なら再び停止する。
 - ログイン変更時は変更前の利用記録を無視し、利用上限による30分の待ちと再確認の印を消す。同じアカウントでリセットチケットを使ったときは `personaCorpus autopilot usage --recheck` で過去の記録と30分の待ちを解除できる。
 - `personaCorpus autopilot pause --at-usage <使用率>` では進行中の batch も次のセッションの手前で待つ（停止の印は `scratch/autopilot/pause`、予約は `pause-at`）。強制停止線（`usage --kill-at <使用率>`、`scratch/autopilot/usage-kill`）に達すると、自動運転は一時停止し、自分以外の動いている Codex のジョブ（batch、監査、roadmap、統括）を `codex-job stop` で打ち切る（`force-stop` を記録）。打ち切ったジョブは `scratch/autopilot/interrupted` に名を残し、`start` の後にやり直す。打ち切りと、終了記録を残さず消失した tmux セッションは、失敗回数にも利用上限にも数えない。強制停止ではジョブを打ち切った後に自動運転も終了する。どちらの上限でも終了後は `run` と `once` で処理を再開できず、`start` でのみ再開できる。強制停止線は安全停止線より上に置く。`usage --off` は両方を外す。
-- tmux に状態を照会できないジョブは `unknown` とし、ほかのジョブの処理を続ける。ソケットの記録がない旧ジョブは、tmux の既定のソケットに照会する。
+- tmux に状態を照会できないジョブは `unknown` とし、ほかのジョブの処理を続ける。ソケットの記録も終了情報もない旧ジョブは、セッション消失として扱う。
 - roadmap は、次の `roadmap_chunk`（`config/limits.json`、500 件）ずつ、または規模までの残りがそれより少なければ残りの分を並べる。状態が空の行の件数がこれに足りなくなり、動いている batch が無いと、自動運転が延ばさせる。
 - 件数合わせをしないと埋まらないとき、不足が 30 件（1 batch）未満なら、その persona はその目標を終えたものとして扱う（保留にしない。300 件の目標を 297 件で終えてよい）。30 件以上足りないときは、roadmap ジョブが表の下に「規模の見直し：」を書き、自動運転はその persona を保留にする。統括は仕事を足すか、第 2 段階で仕事が尽きたときは規模の目安の変更をユーザーに諮る。
 
@@ -318,7 +318,7 @@ personaCorpus autopilot usage --stop-at 85 --kill-at 95                  # 2 段
    - 失敗で止まった batch：理由が利用上限なら、30 分おいてから `bin/batch resume`。それ以外は 1 回だけ `resume` し、また失敗したら保留にする。
    - 終わった batch に、原稿の段階の破棄が 3 行以上あれば `--redraft` を 1 回、成形待ちがあれば `--rebuild` を 2 回まで行う。
    - やり直しが済んだ batch に、受入の監査（下）を起動する。
-   - 監査が合格なら、監査が挙げた行を `--drop` して `bin/batch accept` し、roadmap の状態を「受入済み」にする。persona のロックが空いていなければ次の周回で受入を試す。`git fetch` は台帳ロックの外で実行し、15 秒で打ち切る。失敗や時間切れの周回は push の判定を飛ばし、監視と受入処理を続ける。fetch した `origin/main` から `HEAD` までが、自動運転の記録した commit だけなら push する。管理外の commit があれば受入を続け、`status` の「push 保留」に理由と解除方法を出す。統括が送信を承認した先端まで手動で push すれば、次の周回で自動判定に戻る。受入台帳にあり `HEAD` の台帳にない受入済み batch も `status` に表示する。監査が保留なら、何もせず保留にする。
+   - 監査が合格なら、監査が挙げた行を `--drop` して `bin/batch accept` し、roadmap の状態を「受入済み」にする。persona のロックが空いていなければ次の周回で受入を試す。`git fetch` は台帳ロックの外で実行し、15 秒で打ち切る。失敗や時間切れの周回は push の判定を飛ばし、監視と受入処理を続ける。fetch した `origin/main` から `HEAD` までが、自動運転の記録した commit だけなら、確認した先端を台帳ロックの外で push する。push も 15 秒で打ち切り、時間切れは push の失敗として次の周回で再試行する。管理外の commit があれば受入を続け、`status` の「push 保留」に理由と解除方法を出す。統括が送信を承認した先端まで手動で push すれば、次の周回で自動判定に戻る。受入 commit に含める台帳の変更は対象 batch の行に限る。作業ツリーの受入台帳だけで受入済みになった batch は、`status` に表示する。監査が保留なら、何もせず保留にする。
 3. **新しい batch を起動する**：進行中の batch が無い persona について、roadmap の次の行から依頼（`progress/<persona>/<batch>.request.md`）を書き、`bin/batch start` する。受入済みの件数が persona の目標（上の「段階と規模」）に達した persona は起動しない。同じ persona の batch を並べるのは、roadmap の行に「並行可」と書いてあるときだけ（「並列」の条件を満たす範囲であることは、roadmap を書いた者が確かめる）。
 4. **記録する**：行ったことを `scratch/autopilot/log.tsv` に 1 行ずつ書く。保留にした batch は `progress/holds.md` に、persona、batch、理由、日時を書く（Git で管理する。統括が処理したら行を消す）。batch の保留行を手で消すと、次の周回で失敗した制作の再開や監査のやり直しなど、状態に応じた処理を再開する。受入操作のエラーで保留になった場合は、同じ監査結果で受入を再試行する。
 

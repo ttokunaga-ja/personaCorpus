@@ -2823,3 +2823,98 @@ fn coordinator_consumes_only_answers_for_resolved_items() {
         }
     }
 }
+
+#[test]
+fn timed_out_push_releases_records_and_retries_next_round() {
+    let f = Fixture::new();
+    f.git(&["commit", "--allow-empty", "-qm", "Autopilot commit"]);
+    let head = f.git(&["rev-parse", "HEAD"]);
+    f.once();
+    let mut state = f.state();
+    state["push_commits"] = json!([head.trim()]);
+    f.save_state(&state);
+
+    let fake_bin = f.r.join("scratch/push-test-bin");
+    fs::create_dir(&fake_bin).unwrap();
+    for (name, script) in [
+        (
+            "git",
+            r#"#!/bin/sh
+if [ "$1" = push ]; then
+    flock -n scratch/.locks/records.lock true && touch push-unlocked
+    exec sleep 4
+fi
+exec /usr/bin/git "$@"
+"#,
+        ),
+        (
+            "timeout",
+            r#"#!/bin/sh
+if [ "$3" = git ] && [ "$4" = push ]; then
+    [ "$1" = --kill-after=2s ] && [ "$2" = 15s ] || exit 2
+    shift 2
+    exec /usr/bin/timeout --kill-after=1s 0.2s "$@"
+fi
+exec /usr/bin/timeout "$@"
+"#,
+        ),
+    ] {
+        let executable = fake_bin.join(name);
+        fs::write(&executable, script).unwrap();
+        fs::set_permissions(executable, fs::Permissions::from_mode(0o755)).unwrap();
+    }
+    let path = std::env::join_paths(
+        std::iter::once(fake_bin).chain(std::env::split_paths(&std::env::var_os("PATH").unwrap())),
+    )
+    .unwrap();
+    let start = Instant::now();
+    good(
+        &f.command(&["once", "--target", "30"])
+            .env("PATH", path)
+            .output()
+            .unwrap(),
+    );
+    assert!(start.elapsed() < Duration::from_secs(3));
+    assert!(f.r.join("push-unlocked").exists());
+    assert_eq!(f.state()["push_failures"], 1);
+    assert_eq!(f.state()["push_pending"], true);
+    assert_ne!(f.git(&["rev-parse", "origin/main"]), head);
+
+    f.once();
+    assert_eq!(f.git(&["rev-parse", "origin/main"]), head);
+    assert_eq!(f.state()["push_failures"], 0);
+    assert_eq!(f.state()["push_pending"], false);
+}
+
+#[test]
+fn manually_released_roadmap_hold_restarts_attempts_after_invalid_output() {
+    let f = Fixture::new();
+    f.once();
+    f.job("p01-roadmap", "done");
+    f.once();
+    f.job("p01-roadmap-r2", "done");
+    f.once();
+    assert!(f.holds().contains("| roadmap |"));
+    assert_eq!(f.state()["roadmaps"][P]["attempts"], 2);
+
+    let holds = f
+        .holds()
+        .lines()
+        .filter(|line| !line.contains("| roadmap |"))
+        .collect::<Vec<_>>()
+        .join("\n")
+        + "\n";
+    fs::write(f.r.join("progress/holds.md"), holds).unwrap();
+    f.once();
+    assert_eq!(f.jobs()["p01-roadmap-r3"], "running");
+    assert_eq!(f.state()["roadmaps"][P]["attempts"], 1);
+    assert!(!f.holds().contains("| roadmap |"));
+
+    f.job("p01-roadmap-r3", "done");
+    f.once();
+    assert_eq!(f.jobs()["p01-roadmap-r4"], "running");
+    f.job("p01-roadmap-r4", "done");
+    f.once();
+    assert!(f.holds().contains("| roadmap |"));
+    assert_eq!(f.state()["roadmaps"][P]["attempts"], 2);
+}

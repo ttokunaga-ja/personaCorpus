@@ -1554,6 +1554,9 @@ impl Pilot {
         let result = json!({"job": name, "status": status});
         let key = format!("{p}/roadmap");
         let released = self.state["hold_results"][&key] == result && !self.held(p, "roadmap")?;
+        if released {
+            rec["attempts"] = json!(0);
+        }
         let repaired = unfinished
             && (released
                 || self.action_after_job(p, name, ("roadmap", ""), ("unhold", "roadmap"))?);
@@ -2003,7 +2006,7 @@ impl Pilot {
             );
         }
 
-        let result = {
+        let (base, head) = {
             let _lock = lock(&self.root, "records", true)?;
             let head = self.cmd(&["git", "rev-parse", "HEAD"], true)?.text;
             let head = head.trim();
@@ -2046,51 +2049,45 @@ impl Pilot {
                 return self.store();
             }
             self.state.as_object_mut().unwrap().remove("push_blocked");
-            if base == head {
-                Output {
-                    code: 0,
-                    text: String::new(),
-                }
-            } else {
-                // Require the same remote base used to verify this fast-forward.
-                self.cmd(
-                    &[
-                        "git",
-                        "push",
-                        &format!("--force-with-lease=refs/heads/main:{base}"),
-                        "origin",
-                        &format!("{head}:refs/heads/main"),
-                    ],
-                    false,
-                )?
-            }
+            (base.to_owned(), head.to_owned())
         };
-        if result.code != 0 {
-            self.state["push_failures"] =
-                json!(self.state["push_failures"].as_i64().unwrap_or(0) + 1);
-            self.log(
-                "push-failed",
-                "",
-                "",
-                &result
-                    .text
-                    .chars()
-                    .rev()
-                    .take(2000)
-                    .collect::<String>()
-                    .chars()
-                    .rev()
-                    .collect::<String>(),
+        if base != head {
+            // Push the verified commit and require the remote base used to verify it.
+            let result = self.cmd(
+                &[
+                    "timeout",
+                    "--kill-after=2s",
+                    "15s",
+                    "git",
+                    "push",
+                    &format!("--force-with-lease=refs/heads/main:{base}"),
+                    "origin",
+                    &format!("{head}:refs/heads/main"),
+                ],
+                false,
             )?;
-            if self.state["push_failures"].as_i64().unwrap_or(0) >= 3 {
-                self.hold("全体","push","push が3回連続で失敗。新しい受入を停止。統括がリモートと未送信commitを確認する")?
+            if result.code != 0 {
+                self.state["push_pending"] = json!(true);
+                self.state["push_failures"] =
+                    json!(self.state["push_failures"].as_i64().unwrap_or(0) + 1);
+                let tail = result.text.chars().rev().take(2000).collect::<Vec<_>>();
+                let tail = tail.into_iter().rev().collect::<String>();
+                self.log(
+                    "push-failed",
+                    "",
+                    "",
+                    &format!("git push exit {} {}", result.code, tail.trim()),
+                )?;
+                if self.state["push_failures"].as_i64().unwrap_or(0) >= 3 {
+                    self.hold("全体","push","push が3回連続で失敗。新しい受入を停止。統括がリモートと未送信commitを確認する")?
+                }
+                return self.store();
             }
-        } else {
-            self.clear_push_failures()?;
-            self.state["push_pending"] = json!(false);
-            self.state["push_commits"] = json!([]);
-            self.log("push", "", "", "")?;
         }
+        self.clear_push_failures()?;
+        self.state["push_pending"] = json!(false);
+        self.state["push_commits"] = json!([]);
+        self.log("push", "", "", "")?;
         self.store()
     }
     fn commit_holds(&mut self) -> Result<()> {
