@@ -2135,3 +2135,39 @@ fn versioned_support_scope_reference() {
     assert!(f.state()["draft_failures"].get(FIRST).is_none());
     assert!(string(&f.state()["draft_failures"][SECOND]).contains("制作の痕跡"));
 }
+
+#[test]
+fn failed_accept_commit_preserves_batch_for_retry() {
+    let f = Fixture::new();
+    f.run("ok", true);
+    let hook = f.root.join(".git/hooks/pre-commit");
+    executable(&hook, "#!/bin/sh\nexit 1\n");
+    let original = read(&f.root.join("progress/batches.tsv"));
+    let plan = read(&f.plan());
+    f.cli(&["accept", "p01", "b001", "--drop", FIRST], "ok", false);
+    assert_eq!(read(&f.root.join("progress/batches.tsv")), original);
+    assert_eq!(read(&f.plan()), plan);
+    assert!(f.artifact(FIRST).exists());
+    assert!(f.source(FIRST).exists());
+    assert!(f.git(&["diff", "--cached", "--name-only"]).is_empty());
+    fs::remove_file(hook).unwrap();
+    f.cli(&["accept", "p01", "b001", "--drop", FIRST], "ok", true);
+    assert!(!f.artifact(FIRST).exists());
+}
+
+#[test]
+fn acceptance_commit_survives_failed_scratch_cleanup() {
+    let f = Fixture::new();
+    f.run("ok", true);
+    executable(
+        &f.root.join(".git/hooks/post-commit"),
+        &format!("#!/bin/sh\nmkdir scratch/{P}/b001/state.json.tmp\n"),
+    );
+    let out = f.cli(&["accept", "p01", "b001"], "ok", true);
+    let head = f.git(&["rev-parse", "HEAD"]);
+    assert!(stdout(&out).contains(&format!("batch-commit: {}", head.trim())));
+    assert!(
+        f.git(&["show", "HEAD:progress/batches.tsv"])
+            .contains("accepted")
+    );
+}

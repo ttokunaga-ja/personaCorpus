@@ -144,6 +144,15 @@ fn git(root: &Path, args: &[&str]) -> Result<String> {
     a.extend(args.iter().map(|s| s.to_string()));
     Ok(cmd(root, &a, true)?.1)
 }
+/// Read the commit ID from Git's commit summary when core.abbrev is disabled.
+pub(crate) fn commit_id(output: &str) -> Option<&str> {
+    output.lines().find_map(|line| {
+        let (summary, _) = line.strip_prefix('[')?.split_once(']')?;
+        let (_, id) = summary.rsplit_once(' ')?;
+        ((id.len() == 40 || id.len() == 64) && id.bytes().all(|b| b.is_ascii_hexdigit()))
+            .then_some(id)
+    })
+}
 fn bin(root: &Path, name: &str, args: &[String], check: bool) -> Result<(i32, String)> {
     let mut a = vec![root.join("bin").join(name).to_string_lossy().to_string()];
     a.extend_from_slice(args);
@@ -598,41 +607,35 @@ fn write_tsv(p: &Path, rows: &[Vec<String>]) -> Result<()> {
     write(p, w.into_inner()?)?;
     Ok(())
 }
-/// Removes a slot ticket when its waiter leaves, however it leaves.
-struct Ticket(PathBuf);
-impl Drop for Ticket {
-    fn drop(&mut self) {
-        let _ = fs::remove_file(&self.0);
-    }
-}
-static TICKETS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
-/// Whether a live waiter of an older batch is ahead of `mine`. A ticket is
-/// `<pid>-<n>` holding the batch's start time; one whose process is gone is dropped.
-fn older_waiting(wait: &Path, order: i64, mine: &str) -> bool {
-    let Ok(entries) = fs::read_dir(wait) else {
-        return false;
-    };
-    for e in entries.flatten() {
-        let name = e.file_name().to_string_lossy().into_owned();
-        if name == mine {
+/// A live waiter holds an exclusive lock on its ticket until it gets a slot.
+fn older_waiting(wait: &Path, order: i64, mine: &Path) -> Result<bool> {
+    for entry in fs::read_dir(wait)? {
+        let path = entry?.path();
+        if path == mine {
             continue;
         }
-        let pid = name.split('-').next().unwrap_or("");
-        if pid.is_empty() || !Path::new("/proc").join(pid).exists() {
-            let _ = fs::remove_file(e.path());
-            continue;
-        }
-        let Some(theirs) = fs::read_to_string(e.path())
-            .ok()
-            .and_then(|t| t.trim().parse::<i64>().ok())
-        else {
-            continue;
+        let mut ticket = match File::open(&path) {
+            Ok(file) => file,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => continue,
+            Err(e) => return Err(e.into()),
         };
-        if (theirs, name.as_str()) < (order, mine) {
-            return true;
+        match FileExt::try_lock_exclusive(&ticket) {
+            Ok(()) => {
+                // The waiter exited without removing its ticket.
+                remove(&path)?;
+            }
+            Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
+                let mut contents = String::new();
+                ticket.read_to_string(&mut contents)?;
+                let theirs: i64 = contents.trim().parse()?;
+                if (theirs, path.as_path()) < (order, mine) {
+                    return Ok(true);
+                }
+            }
+            Err(e) => return Err(e.into()),
         }
     }
-    false
+    Ok(false)
 }
 pub fn max_parallel(root: &Path) -> Result<usize> {
     match crate::resources::setting(root, "max-parallel")? {
@@ -645,26 +648,24 @@ pub fn max_parallel(root: &Path) -> Result<usize> {
 /// A Codex slot. `order` is when the batch started (0 for helper jobs): the
 /// oldest waiting batch goes first, so interrupted and redone work finishes
 /// before new batches take the slots.
-fn slot(root: &Path, order: i64) -> Result<File> {
+fn slot(root: &Path, order: i64) -> Result<(File, File)> {
     let folder = root.join("scratch/.slots");
     let wait = folder.join("wait");
     fs::create_dir_all(&wait)?;
-    let mine = format!(
-        "{}-{}",
-        std::process::id(),
-        TICKETS.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
-    );
-    let ticket = Ticket(wait.join(&mine));
-    write(&ticket.0, order.to_string())?;
+    let ticket = {
+        let _guard = repository_lock(root, "slots")?;
+        let mut ticket = tempfile::Builder::new()
+            .prefix(&format!("{}-", std::process::id()))
+            .tempfile_in(&wait)?;
+        FileExt::lock_exclusive(ticket.as_file())?;
+        writeln!(ticket, "{order}")?;
+        ticket
+    };
     // `personaCorpus autopilot pause`: wait here, before a new Codex session starts.
     let pause = root.join("scratch/autopilot/pause");
     loop {
         if pause.exists() {
             thread::sleep(Duration::from_secs(1));
-            continue;
-        }
-        if older_waiting(&wait, order, &mine) {
-            thread::sleep(Duration::from_millis(200));
             continue;
         }
         if crate::resources::Memory::read(root)?.blocked() {
@@ -675,14 +676,17 @@ fn slot(root: &Path, order: i64) -> Result<File> {
         {
             let _guard = repository_lock(root, "slots")?;
             let n = max_parallel(root)?;
-            if slot_usage(root)? < n {
-                for i in 0..n {
-                    let f = OpenOptions::new()
-                        .create(true)
-                        .append(true)
-                        .open(folder.join(i.to_string()))?;
-                    if FileExt::try_lock_exclusive(&f).is_ok() {
-                        return Ok(f);
+            if !older_waiting(&wait, order, ticket.path())? && slot_usage(root)? < n {
+                let gate = crate::autopilot::lock(root, "job-launch", true)?;
+                if !pause.exists() {
+                    for i in 0..n {
+                        let f = OpenOptions::new()
+                            .create(true)
+                            .append(true)
+                            .open(folder.join(i.to_string()))?;
+                        if FileExt::try_lock_exclusive(&f).is_ok() {
+                            return Ok((f, gate));
+                        }
                     }
                 }
             }
@@ -1371,7 +1375,7 @@ impl Batch {
             } else {
                 "gpt-6.2-sol"
             };
-            let slot = slot(&self.root, self.started())?;
+            let (slot, launch_gate) = slot(&self.root, self.started())?;
             let watcher = Watch::begin(&self.root, &execution_work, stage, attempt)?;
             let mut command = Command::new(std::env::var("CODEX_BIN").unwrap_or("codex".into()));
             command
@@ -1397,6 +1401,7 @@ impl Batch {
                 .stderr(Stdio::from(log.try_clone()?));
             inherit_slot(&mut command, slot.as_raw_fd());
             let mut child = command.spawn();
+            drop(launch_gate);
             let status = (|| -> Result<i32> {
                 let c = child.as_mut().map_err(|e| anyhow!(e.to_string()))?;
                 c.stdin
@@ -4279,11 +4284,26 @@ impl Batch {
         }
         Ok(())
     }
-    fn finish(&self, discard: bool) -> Result<()> {
+    fn finish(&self, discard: bool) -> Result<i32> {
         let _batch = batch_lock(&self.root, &self.persona, &self.batch, false)?;
         self.reload_state()?;
         let removes_files = discard || !self.args.drop.is_empty();
-        let _persona = persona_lock(&self.root, &self.persona, !removes_files, true)?;
+        let wait = discard || std::env::var_os("CORPUS_ACCEPT_TRY_LOCK").is_none();
+        let _persona = match Lock::new(
+            self.root.join(format!("scratch/{}/.lock", self.persona)),
+            !removes_files,
+            wait,
+            false,
+        ) {
+            Ok(lock) => lock,
+            Err(e)
+                if e.downcast_ref::<std::io::Error>()
+                    .is_some_and(|e| e.kind() == std::io::ErrorKind::WouldBlock) =>
+            {
+                return Ok(75);
+            }
+            Err(e) => return Err(e),
+        };
         let _repository = repository_lock(&self.root, "records")?;
         let rows = plan_rows(&self.plan)?;
         let state = self.state();
@@ -4447,130 +4467,239 @@ impl Batch {
             bail!("--drop はこの batch の相対パスを指定する");
         }
         self.protect_derived_sources(&drops)?;
-        for p in drops.keys() {
-            remove(&safe_file(&self.folder, p)?)?;
-            remove(&self.source(p)?)?;
-        }
-        mark_plan(&self.plan, &drops, "破棄")?;
-        for (p, r) in &drops {
-            self.event("coordinator", 0, "other", p, r)?;
-        }
-        if !discard {
-            bin(
-                &self.root,
-                "check",
-                &[self.persona.clone(), "--batch".into(), self.batch.clone()],
-                true,
-            )?;
-            let mut args = vec![self.persona.clone()];
-            for r in plan_rows(&self.plan)?
-                .iter()
-                .filter(|r| !marked(text(&r["内容"])))
-            {
-                args.extend(["--include".into(), text(&r["パス"]).into()]);
-            }
-            bin(&self.root, "manifest", &args, true)?;
-        }
-        self.record_tables(
-            Some(if discard { "discarded" } else { "accepted" }),
-            Some(drops.len()),
-            false,
-        )?;
-        let marker = if discard { "破棄" } else { "受入済み" };
-        let mut report = if self.result.exists() {
-            let mut out = re(r"(?m)^状態：.*$")
-                .replace_all(&read(&self.result)?, format!("状態：{marker}"))
-                .to_string();
-            if !out.contains("状態：") {
-                out += &format!("\n状態：{marker}\n");
-            }
-            if !drops.is_empty() {
-                out += "\n統括の判断：\n";
-                out += &drops
-                    .iter()
-                    .map(|(p, r)| format!("- {p}: {r}"))
-                    .collect::<Vec<_>>()
-                    .join("\n");
-                out.push('\n');
-            }
-            out
-        } else {
-            paths.insert(rel(&self.root, &self.result));
-            format!(
-                "# {} {}\n\n状態：{marker}\n\n理由：{}\n",
-                self.persona,
-                self.batch,
-                if discard { &self.args.reason } else { "" }
-            )
-        };
         let judgment = self.judgment_path();
-        if judgment.is_file() {
-            let section = read(&judgment)?;
-            if !discard && section.lines().any(|line| line.trim() == SOL_REBUILD) {
-                let request = read(&self.request)?;
-                if !request.lines().any(|line| line.trim() == SOL_REBUILD) {
-                    write(
-                        &self.request,
-                        format!("{}\n\n{SOL_REBUILD}\n", request.trim_end()),
-                    )?;
-                    paths.insert(rel(&self.root, &self.request));
+        paths.insert(rel(&self.root, &self.result));
+        if judgment.exists() {
+            paths.insert(rel(&self.root, &judgment));
+        }
+        let mut mutated = vec![
+            self.plan.clone(),
+            self.request.clone(),
+            self.result.clone(),
+            judgment.clone(),
+            self.state_path.clone(),
+            self.root.join("progress/batches.tsv"),
+            self.root.join("progress/findings.tsv"),
+            self.root.join(format!("manifests/{}.tsv", self.persona)),
+        ];
+        for p in drops.keys() {
+            mutated.push(safe_file(&self.folder, p)?);
+            mutated.push(self.source(p)?);
+        }
+        fs::create_dir_all(&self.scratch)?;
+        let backup = tempfile::tempdir_in(&self.scratch)?;
+        let mut copies = Vec::new();
+        for (i, path) in mutated.into_iter().enumerate() {
+            let saved = if path.try_exists()? {
+                let saved = backup.path().join(i.to_string());
+                fs::copy(&path, &saved)?;
+                let metadata = fs::metadata(&path)?;
+                filetime::set_file_times(
+                    &saved,
+                    filetime::FileTime::from_last_access_time(&metadata),
+                    filetime::FileTime::from_last_modification_time(&metadata),
+                )?;
+                Some(saved)
+            } else {
+                None
+            };
+            copies.push((path, saved));
+        }
+        let index_before = git(&self.root, &["write-tree"])?;
+        let commit = (|| -> Result<(usize, String)> {
+            for p in drops.keys() {
+                remove(&safe_file(&self.folder, p)?)?;
+                remove(&self.source(p)?)?;
+            }
+            mark_plan(&self.plan, &drops, "破棄")?;
+            for (p, r) in &drops {
+                self.event("coordinator", 0, "other", p, r)?;
+            }
+            if !discard {
+                bin(
+                    &self.root,
+                    "check",
+                    &[self.persona.clone(), "--batch".into(), self.batch.clone()],
+                    true,
+                )?;
+                let mut args = vec![self.persona.clone()];
+                for r in plan_rows(&self.plan)?
+                    .iter()
+                    .filter(|r| !marked(text(&r["内容"])))
+                {
+                    args.extend(["--include".into(), text(&r["パス"]).into()]);
+                }
+                bin(&self.root, "manifest", &args, true)?;
+            }
+            self.record_tables(
+                Some(if discard { "discarded" } else { "accepted" }),
+                Some(drops.len()),
+                false,
+            )?;
+            let marker = if discard { "破棄" } else { "受入済み" };
+            let mut report = if self.result.exists() {
+                let mut out = re(r"(?m)^状態：.*$")
+                    .replace_all(&read(&self.result)?, format!("状態：{marker}"))
+                    .to_string();
+                if !out.contains("状態：") {
+                    out += &format!("\n状態：{marker}\n");
+                }
+                if !drops.is_empty() {
+                    out += "\n統括の判断：\n";
+                    out += &drops
+                        .iter()
+                        .map(|(p, r)| format!("- {p}: {r}"))
+                        .collect::<Vec<_>>()
+                        .join("\n");
+                    out.push('\n');
+                }
+                out
+            } else {
+                format!(
+                    "# {} {}\n\n状態：{marker}\n\n理由：{}\n",
+                    self.persona,
+                    self.batch,
+                    if discard { &self.args.reason } else { "" }
+                )
+            };
+            if judgment.is_file() {
+                let section = read(&judgment)?;
+                if !discard && section.lines().any(|line| line.trim() == SOL_REBUILD) {
+                    let request = read(&self.request)?;
+                    if !request.lines().any(|line| line.trim() == SOL_REBUILD) {
+                        write(
+                            &self.request,
+                            format!("{}\n\n{SOL_REBUILD}\n", request.trim_end()),
+                        )?;
+                        paths.insert(rel(&self.root, &self.request));
+                    }
+                }
+                if !report.contains(section.trim_end()) {
+                    report.push('\n');
+                    report.push_str(section.trim_end());
+                    report.push('\n');
                 }
             }
-            if !report.contains(section.trim_end()) {
-                report.push('\n');
-                report.push_str(section.trim_end());
-                report.push('\n');
+            write(&self.result, report)?;
+            remove(&judgment)?;
+            let tracked: HashSet<_> = git(&self.root, &["ls-files", "-z"])?
+                .split('\0')
+                .map(str::to_string)
+                .collect();
+            let mut args = vec!["git".into(), "add".into(), "--".into()];
+            args.extend(
+                paths
+                    .iter()
+                    .filter(|p| self.root.join(p).exists() || tracked.contains(*p))
+                    .cloned(),
+            );
+            cmd(&self.root, &args, true)?;
+            let staged = git(&self.root, &["diff", "--cached", "--name-only", "-z"])?;
+            if staged
+                .split('\0')
+                .filter(|s| !s.is_empty())
+                .any(|p| !paths.contains(p))
+            {
+                bail!("stage の範囲が変わった");
             }
-        }
-        write(&self.result, report)?;
-        remove(&judgment)?;
-        let tracked: HashSet<_> = git(&self.root, &["ls-files", "-z"])?
-            .split('\0')
-            .map(str::to_string)
-            .collect();
-        paths.retain(|p| self.root.join(p).exists() || tracked.contains(p));
-        let mut args = vec!["git".into(), "add".into(), "--".into()];
-        args.extend(paths.iter().cloned());
-        cmd(&self.root, &args, true)?;
-        let staged = git(&self.root, &["diff", "--cached", "--name-only", "-z"])?;
-        if staged
-            .split('\0')
-            .filter(|s| !s.is_empty())
-            .any(|p| !paths.contains(p))
-        {
-            bail!("stage の範囲が変わった");
-        }
-        let count = active
-            .iter()
-            .filter(|r| self.folder.join(text(&r["パス"])).is_file())
-            .count();
-        let message = if discard {
-            format!(
-                "Discard {} {}: {}",
-                self.persona, self.batch, self.args.reason
-            )
-        } else {
-            format!(
-                "Accept {} {}: {} ({count} files)",
-                self.persona,
-                self.batch,
-                self.scope()?
-            )
-        };
-        git(&self.root, &["commit", "-m", &message])?;
-        self.update(|s| {
-            s["status"] = json!(if discard { "discarded" } else { "accepted" });
-            s["stage"] = json!("finished");
-        })?;
-        if discard
-            || !plan_rows(&self.plan)?
+            let count = active
                 .iter()
-                .any(|r| text(&r["内容"]).starts_with("成形待ち："))
-        {
-            let _ = fs::remove_dir_all(&self.scratch);
+                .filter(|r| self.folder.join(text(&r["パス"])).is_file())
+                .count();
+            let message = if discard {
+                format!(
+                    "Discard {} {}: {}",
+                    self.persona, self.batch, self.args.reason
+                )
+            } else {
+                format!(
+                    "Accept {} {}: {} ({count} files)",
+                    self.persona,
+                    self.batch,
+                    self.scope()?
+                )
+            };
+            let summary = git(
+                &self.root,
+                &[
+                    "-c",
+                    "core.abbrev=no",
+                    "-c",
+                    "color.ui=false",
+                    "commit",
+                    "-m",
+                    &message,
+                ],
+            )?;
+            Ok((count, summary))
+        })();
+        let (count, summary) = match commit {
+            Ok(committed) => committed,
+            Err(error) => {
+                let restore = (|| -> Result<()> {
+                    for (path, saved) in copies {
+                        if let Some(saved) = saved {
+                            fs::rename(saved, path)?;
+                        } else {
+                            remove(&path)?;
+                        }
+                    }
+                    let changed = git(
+                        &self.root,
+                        &["diff", "--cached", "--name-only", "-z", index_before.trim()],
+                    )?;
+                    let mut args = vec![
+                        "git".into(),
+                        "--literal-pathspecs".into(),
+                        "restore".into(),
+                        "--staged".into(),
+                        format!("--source={}", index_before.trim()),
+                        "--".into(),
+                    ];
+                    args.extend(
+                        changed
+                            .split('\0')
+                            .filter(|p| paths.contains(*p))
+                            .map(str::to_string),
+                    );
+                    if args.len() > 6 {
+                        cmd(&self.root, &args, true)?;
+                    }
+                    Ok(())
+                })();
+                if let Err(restore_error) = restore {
+                    let dir = backup.keep();
+                    bail!(
+                        "{error}; 受入前の状態に戻せない: {restore_error} ({})",
+                        dir.display()
+                    );
+                }
+                return Err(error);
+            }
+        };
+        if let Some(commit) = commit_id(&summary) {
+            println!("batch-commit: {commit}");
         }
+        let cleanup = (|| -> Result<()> {
+            self.update(|s| {
+                s["status"] = json!(if discard { "discarded" } else { "accepted" });
+                s["stage"] = json!("finished");
+            })?;
+            if discard
+                || !plan_rows(&self.plan)?
+                    .iter()
+                    .any(|r| text(&r["内容"]).starts_with("成形待ち："))
+            {
+                let _ = fs::remove_dir_all(&self.scratch);
+            }
+            Ok(())
+        })();
+        if let Err(e) = cleanup {
+            eprintln!("batch: commit 済み。scratch の後処理に失敗: {e}");
+        }
+        let marker = if discard { "破棄" } else { "受入済み" };
         println!("{marker}: {} {} {count} 件", self.persona, self.batch);
-        Ok(())
+        Ok(0)
     }
     fn launch(&self) -> Result<()> {
         let _lock = repository_lock(&self.root, "admission")?;
@@ -5133,7 +5262,7 @@ fn main_inner(args: &[String]) -> Result<i32> {
             bail!("補助ジョブの入出力は scratch 内に限る");
         }
         fs::create_dir_all(output.parent().unwrap())?;
-        let _slot = slot(&root, 0)?;
+        let (slot, launch_gate) = slot(&root, 0)?;
         let watcher = Watch::begin(&root, output.parent().unwrap(), "auxiliary", 0)?;
         let mut command = Command::new(std::env::var("CODEX_BIN").unwrap_or("codex".into()));
         command
@@ -5155,8 +5284,9 @@ fn main_inner(args: &[String]) -> Result<i32> {
             .arg("-")
             .current_dir(&root)
             .stdin(Stdio::piped());
-        inherit_slot(&mut command, _slot.as_raw_fd());
+        inherit_slot(&mut command, slot.as_raw_fd());
         let mut child = command.spawn()?;
+        drop(launch_gate);
         child.stdin.take().unwrap().write_all(&fs::read(brief)?)?;
         let code = child.wait()?.code().unwrap_or(1);
         watcher.finish()?;
@@ -5286,7 +5416,7 @@ fn main_inner(args: &[String]) -> Result<i32> {
             let _lock = lock;
             b.run()?;
         }
-        _ => b.finish(action == "discard")?,
+        _ => return b.finish(action == "discard"),
     }
     Ok(0)
 }

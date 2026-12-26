@@ -421,7 +421,7 @@ fn replace_cell(p: &Path, r: &Row, column: &str, value: &str) -> Result<()> {
     fs::write(p, lines.join("\n") + "\n")?;
     Ok(())
 }
-fn lock(root: &Path, name: &str, blocking: bool) -> Result<File> {
+pub(crate) fn lock(root: &Path, name: &str, blocking: bool) -> Result<File> {
     let p = root.join("scratch/.locks").join(format!("{name}.lock"));
     fs::create_dir_all(p.parent().unwrap())?;
     let f = OpenOptions::new().create(true).append(true).open(p)?;
@@ -569,20 +569,26 @@ fn command(root: &Path, args: &[String], check: bool) -> Result<Output> {
     stream.read_to_end(&mut raw)?;
     let text = String::from_utf8_lossy(&raw).into_owned();
     let code = status.code().unwrap_or(-1);
-    if check && code != 0 {
-        bail!(
-            "{}: {}",
-            shell_words::join(args),
-            text.chars()
-                .rev()
-                .take(4000)
-                .collect::<String>()
-                .chars()
-                .rev()
-                .collect::<String>()
-        )
+    Output { code, text }.checked(args, check)
+}
+impl Output {
+    fn checked(self, args: &[String], check: bool) -> Result<Self> {
+        if check && self.code != 0 {
+            bail!(
+                "{}: {}",
+                shell_words::join(args),
+                self.text
+                    .chars()
+                    .rev()
+                    .take(4000)
+                    .collect::<String>()
+                    .chars()
+                    .rev()
+                    .collect::<String>()
+            )
+        }
+        Ok(self)
     }
-    Ok(Output { code, text })
 }
 fn argv(parts: &[&str]) -> Vec<String> {
     parts.iter().map(|s| s.to_string()).collect()
@@ -592,6 +598,8 @@ struct Pilot {
     home: PathBuf,
     state: Value,
     jobs: BTreeMap<String, String>,
+    vanished: BTreeSet<String>,
+    draining_batches: BTreeSet<String>,
     personas: Option<String>,
     target: i64,
     push_attempted: bool,
@@ -614,6 +622,7 @@ impl Pilot {
             ("batches", json!({})),
             ("roadmaps", json!({})),
             ("push_failures", json!(0)),
+            ("push_commits", json!([])),
         ] {
             if state.get(k).is_none() {
                 state[k] = v
@@ -624,6 +633,8 @@ impl Pilot {
             home,
             state,
             jobs: BTreeMap::new(),
+            vanished: BTreeSet::new(),
+            draining_batches: BTreeSet::new(),
             personas,
             target,
             push_attempted: false,
@@ -664,12 +675,16 @@ impl Pilot {
     fn refresh(&mut self) -> Result<()> {
         self.usage = codex_usage(self.usage_cutoff());
         let o = self.job(&argv(&["status", "--repo", "personaCorpus"]))?;
+        self.vanished.clear();
         self.jobs = o
             .text
             .lines()
             .filter_map(|l| {
-                let c = l.split('\t').collect::<Vec<_>>();
+                let c = l.splitn(4, '\t').collect::<Vec<_>>();
                 if c.len() >= 3 && c[0] == "personaCorpus" {
+                    if c.get(3) == Some(&crate::ops::SESSION_DISAPPEARED) {
+                        self.vanished.insert(c[1].into());
+                    }
                     Some((c[1].into(), c[2].into()))
                 } else {
                     None
@@ -705,7 +720,8 @@ impl Pilot {
         let log = home.join("jobs/personaCorpus").join(job).join("log");
         let text = fs::read(&log).unwrap_or_default();
         let tail = String::from_utf8_lossy(&text[text.len().saturating_sub(8192)..]).into_owned();
-        regex(r"(?i)利用上限|usage limit|rate limit|\b429\b|\bquota\b").is_match(&tail)
+        regex(r"(?i)利用上限|usage limit|rate limit|quota exceeded|insufficient_quota")
+            .is_match(&tail)
     }
     /// Stop launching Codex for 30 minutes after a job hit the usage limit.
     fn note_limit(&mut self, job: &str) -> Result<()> {
@@ -722,6 +738,14 @@ impl Pilot {
         }
         self.state["limit_until"] = json!(epoch() + 1800.);
         self.store()
+    }
+    fn clear_limit_waits(&mut self) {
+        self.state["limit_until"] = json!(0);
+        for batch in self.state["batches"].as_object_mut().unwrap().values_mut() {
+            if let Some(since) = batch.get_mut("limit_since") {
+                *since = json!(0);
+            }
+        }
     }
     fn paused(&self) -> bool {
         epoch() < self.state["limit_until"].as_f64().unwrap_or(0.)
@@ -791,6 +815,16 @@ impl Pilot {
         write_holds(&self.root, &rows)?;
         drop(_lock);
         self.log("hold", p, b, reason)
+    }
+    fn hold_result(&mut self, p: &str, b: &str, reason: &str, result: &Value) -> Result<()> {
+        let key = format!("{p}/{b}");
+        if self.state["hold_results"][&key] != *result {
+            self.hold(p, b, reason)?;
+            self.state["hold_results"][&key] = result.clone();
+            self.store()?;
+        }
+        self.draining_batches.remove(&key);
+        Ok(())
     }
     fn set_limits(&self, opts: &Limits, reset: bool, off: bool) -> Result<()> {
         let _guard = lock(&self.root, "autopilot-limits", true)?;
@@ -944,25 +978,49 @@ impl Pilot {
     /// audits, roadmaps, the coordinator). The jobs are listed in `interrupted`
     /// so their failure is not counted and the work is redone after `start`.
     fn force_stop(&mut self, why: &str) -> Result<()> {
+        let _gate = lock(&self.root, "job-launch", true)?;
         fs::write(self.home.join("pause"), "force")?;
+        self.refresh()?;
         let names = self.active_work().cloned().collect::<Vec<_>>();
         let mut list = OpenOptions::new()
             .create(true)
             .append(true)
             .open(self.home.join("interrupted"))?;
+        let mut stopped = 0;
+        let mut failures = Vec::new();
         for n in &names {
-            std::io::Write::write_all(&mut list, format!("{n}\n").as_bytes())?;
-            self.job(&argv(&["stop", "personaCorpus", n]))?;
-            self.jobs.insert(n.clone(), "failed".into());
+            match self.job(&argv(&["stop", "personaCorpus", n])) {
+                Ok(_) => {
+                    std::io::Write::write_all(&mut list, format!("{n}\n").as_bytes())?;
+                    stopped += 1;
+                }
+                Err(e) => {
+                    if self.refresh().is_err()
+                        || self
+                            .jobs
+                            .get(n)
+                            .is_none_or(|s| ACTIVE.contains(&s.as_str()))
+                    {
+                        failures.push(e.to_string());
+                    }
+                }
+            }
         }
+        anyhow::ensure!(failures.is_empty(), "{}", failures.join("\n"));
         fs::write(self.home.join("stop-now"), "")?;
-        self.log("force-stop", "", "", &format!("{why}: {} 件を打ち切った", names.len()))
+        self.log(
+            "force-stop",
+            "",
+            "",
+            &format!("{why}: {stopped} 件を打ち切った"),
+        )
     }
     /// A job cut off by a force stop: its failure counts neither as a failure
     /// nor as a usage limit.
     fn interrupted(&self, job: &str) -> bool {
-        !job.is_empty()
-            && read(&self.home.join("interrupted")).is_ok_and(|t| t.lines().any(|l| l == job))
+        self.vanished.contains(job)
+            || (!job.is_empty()
+                && read(&self.home.join("interrupted")).is_ok_and(|t| t.lines().any(|l| l == job)))
     }
     fn pause_at(&self) -> Option<f64> {
         read(&self.home.join("pause-at"))
@@ -1220,20 +1278,57 @@ impl Pilot {
             .max()
             .map(|(_, n)| n)
     }
-    fn batch_cmd(&mut self, action: &str, p: &str, b: &str, flags: &[String]) -> Result<()> {
-        let mut a = vec![
+    fn track_commit(&mut self, commit: Option<&str>) -> Result<()> {
+        if let Some(commit) = commit {
+            self.state["push_commits"]
+                .as_array_mut()
+                .unwrap()
+                .push(json!(commit));
+        }
+        self.state["push_pending"] = json!(true);
+        self.store()
+    }
+    fn batch_cmd(&mut self, action: &str, p: &str, b: &str, flags: &[String]) -> Result<bool> {
+        let mut a = Vec::new();
+        if action == "accept" {
+            a.extend(argv(&["env", "CORPUS_ACCEPT_TRY_LOCK=1"]));
+        }
+        a.extend([
             self.root.join("bin/batch").to_string_lossy().into_owned(),
             action.into(),
             p.into(),
             b.into(),
-        ];
+        ]);
         a.extend_from_slice(flags);
-        command(&self.root, &a, true)?;
-        self.log(action, p, b, &flags.join(" "))?;
-        if let Err(e) = self.refresh() {
-            self.log("status-error", p, b, &e.to_string())?
+        let output = command(&self.root, &a, false)?;
+        if action == "accept" && output.code == 75 {
+            return Ok(false);
         }
-        Ok(())
+        let output = output.checked(&a, true)?;
+        let committed = matches!(action, "accept" | "discard");
+        let record = (|| -> Result<()> {
+            if committed {
+                let commit = output
+                    .text
+                    .lines()
+                    .rev()
+                    .find_map(|line| line.strip_prefix("batch-commit: "))
+                    .filter(|id| regex(r"^[0-9a-f]{40}$|^[0-9a-f]{64}$").is_match(id));
+                self.track_commit(commit)?;
+            }
+            self.log(action, p, b, &flags.join(" "))?;
+            if let Err(e) = self.refresh() {
+                self.log("status-error", p, b, &e.to_string())?;
+            }
+            Ok(())
+        })();
+        if let Err(e) = record {
+            if !committed {
+                return Err(e);
+            }
+            eprintln!("autopilot: {p}/{b} commit 済み。後処理に失敗: {e}");
+        }
+        Ok(true)
     }
     // The journal survives a coordinator merge and the following daemon restart.
     fn action_after_job(
@@ -1387,8 +1482,12 @@ impl Pilot {
         }
         let status = self.jobs.get(name).map(String::as_str);
         let unfinished = !name.is_empty() && status != Some("done");
-        let repaired =
-            unfinished && self.action_after_job(p, name, ("roadmap", ""), ("unhold", "roadmap"))?;
+        let result = json!({"job": name, "status": status});
+        let key = format!("{p}/roadmap");
+        let released = self.state["hold_results"][&key] == result && !self.held(p, "roadmap")?;
+        let repaired = unfinished
+            && (released
+                || self.action_after_job(p, name, ("roadmap", ""), ("unhold", "roadmap"))?);
         if !repaired && status == Some("failed") && self.limited(name) {
             if self.held(p, "roadmap")? {
                 return Ok(None);
@@ -1401,6 +1500,7 @@ impl Pilot {
                 rec["attempts"] = json!((rec["attempts"].as_i64().unwrap_or(1) - 1).max(0));
                 self.state["roadmaps"][p] = rec;
                 self.note_limit(name)?;
+                self.store()?;
             }
             return Ok(None);
         }
@@ -1412,7 +1512,12 @@ impl Pilot {
             .filter(|_| self.shortfall(p).map_or(true, |n| n >= MIN_ROW))
         {
             if !self.held(p, "roadmap")? {
-                self.hold(p, "roadmap", line.trim())?;
+                self.hold_result(
+                    p,
+                    "roadmap",
+                    line.trim(),
+                    &json!({"job": name, "status": status, "scale": line.trim()}),
+                )?;
             }
             return Ok(None);
         }
@@ -1437,7 +1542,7 @@ impl Pilot {
             Err(e) => {
                 if !self.held(p, "roadmap")? {
                     if rec["attempts"].as_i64().unwrap_or(0) >= 2 {
-                        self.hold(p, "roadmap", &e.to_string())?;
+                        self.hold_result(p, "roadmap", &e.to_string(), &result)?;
                     } else {
                         self.launch(p, "", "roadmap", rec)?;
                     }
@@ -1540,28 +1645,23 @@ impl Pilot {
         }
         Ok(None)
     }
-    fn accept_batch(&mut self, p: &str, b: &str, drops: Vec<String>) -> Result<()> {
+    fn accept_batch(&mut self, p: &str, b: &str, drops: Vec<String>) -> Result<bool> {
         let flags = if drops.is_empty() {
             Vec::new()
         } else {
             std::iter::once("--drop".into()).chain(drops).collect()
         };
         let previous_status = self.update_roadmap(p, b, &format!("受入済み {b}"))?;
-        let previous_push_pending = self.state["push_pending"].as_bool().unwrap_or(false);
-        self.state["push_pending"] = json!(true);
-        if let Err(e) = self
-            .store()
-            .and_then(|()| self.batch_cmd("accept", p, b, &flags))
+        let result = self.batch_cmd("accept", p, b, &flags);
+        if !matches!(result, Ok(true))
+            && let Some(status) = previous_status
         {
-            self.state["push_pending"] = json!(previous_push_pending);
-            if let Some(status) = previous_status {
-                self.update_roadmap(p, b, &status)?;
-            }
-            self.store()?;
-            return Err(e);
+            self.update_roadmap(p, b, &status)?;
         }
-        self.state["batches"][format!("{p}/{b}")]["accepted"] = json!(true);
-        self.store()
+        if matches!(result, Ok(true)) {
+            self.state["batches"][format!("{p}/{b}")]["accepted"] = json!(true);
+        }
+        result
     }
     fn process_batch(&mut self, p: &str, b: &str, state: &Value) -> Result<()> {
         let key = format!("{p}/{b}");
@@ -1591,6 +1691,7 @@ impl Pilot {
             .join(p)
             .join(".runtime-locks")
             .join(format!("{b}.lock"));
+        self.draining_batches.insert(key.clone());
         if (runtime.exists() && locked(&runtime)?) || ACTIVE.contains(&job_state) {
             return Ok(());
         }
@@ -1604,35 +1705,38 @@ impl Pilot {
             // bin/batch records a usage-limit failure as the reason; the tail may be left
             // over from an earlier Codex run and must not hide a later plan or check failure.
             let interrupted = latest.as_deref().is_some_and(|n| self.interrupted(n));
-            let limited = interrupted
-                || regex(r"(?i)利用上限|usage limit|rate limit|\b429\b|\bquota\b")
-                    .is_match(state["reason"].as_str().unwrap_or(""));
+            let limited = state["reason"].as_str() == Some("利用上限");
             if limited && !interrupted {
-                if rec.get("limit_since").is_none() {
-                    rec["limit_since"] = json!(epoch());
-                    self.state["batches"][&key] = rec.clone()
+                let result = json!({"job":latest, "sequence":state["execution_sequence"]});
+                if rec["limit_result"] != result {
+                    if rec.get("limit_result").is_some() || rec.get("limit_since").is_none() {
+                        rec["limit_since"] = json!(epoch());
+                    }
+                    rec["limit_result"] = result;
+                    self.state["batches"][&key] = rec.clone();
                 }
                 if epoch() - rec["limit_since"].as_f64().unwrap_or(0.) < 1800. {
                     return Ok(());
                 }
             } else if !interrupted && rec["resumes"].as_i64().unwrap_or(0) >= 1 {
                 // A run cut off by a force stop is not a second failure.
-                self.hold(p, b, &format!("resume 後に再失敗: {reason}"))?;
-                return Ok(());
+                return self.hold_result(
+                    p, b, &format!("resume 後に再失敗: {reason}"),
+                    &json!({"batch_job": latest, "sequence": state["execution_sequence"], "reason": reason}),
+                );
             }
             if self.low_space()? {
                 return Ok(());
             }
             self.batch_cmd("resume", p, b, &[])?;
-            if limited {
-                rec["limit_since"] = json!(epoch())
-            } else {
+            if !limited && !interrupted {
                 rec["resumes"] = json!(rec["resumes"].as_i64().unwrap_or(0) + 1)
             }
             self.state["batches"][&key] = rec;
             return self.store();
         }
         if status != "done" {
+            self.draining_batches.remove(&key);
             return Ok(());
         }
         let rows = self.rows(p, b)?;
@@ -1710,8 +1814,9 @@ impl Pilot {
             }
             return Ok(());
         }
+        let result_id = json!({"batch_job":latest, "audit_job":name, "status":self.jobs.get(name)});
         if audit.get("hashes") != Some(&self.hashes(p, b)?) {
-            return self.hold(p, b, "監査前後の sha256 が不一致");
+            return self.hold_result(p, b, "監査前後の sha256 が不一致", &result_id);
         }
         let result = if self.jobs.get(name).map(String::as_str) != Some("done") {
             Err(anyhow::anyhow!("監査ジョブが正常終了していない"))
@@ -1734,7 +1839,7 @@ impl Pilot {
                     return Ok(());
                 }
                 if audit["attempts"].as_i64().unwrap_or(0) >= 2 {
-                    self.hold(p, b, &format!("監査の書式・実行エラー: {e}"))?;
+                    self.hold_result(p, b, &format!("監査の書式・実行エラー: {e}"), &result_id)?;
                 } else {
                     self.launch(p, b, "audit", audit)?;
                 }
@@ -1742,28 +1847,40 @@ impl Pilot {
             }
         };
         if verdict == "hold" {
-            return self.hold(p, b, &format!("監査 hold: progress/{p}/{b}.audit.md"));
+            return self.hold_result(
+                p,
+                b,
+                &format!("監査 hold: progress/{p}/{b}.audit.md"),
+                &result_id,
+            );
         }
         if self.state["push_failures"].as_i64().unwrap_or(0) >= 3 {
             return Ok(());
         }
-        if let Err(e) = self.accept_batch(p, b, drops) {
-            // Acceptance is deterministic; retrying the same command cannot succeed.
-            let reason: String = e
-                .to_string()
-                .replace('|', "／")
-                .split_whitespace()
-                .collect::<Vec<_>>()
-                .join(" ");
-            return self.hold(
-                p,
-                b,
-                &format!(
-                    "受入に失敗: {}",
-                    reason.chars().take(300).collect::<String>()
-                ),
-            );
+        match self.accept_batch(p, b, drops) {
+            Ok(true) => {}
+            Ok(false) => return Ok(()),
+            Err(e) => {
+                let reason = e
+                    .to_string()
+                    .replace('|', "／")
+                    .split_whitespace()
+                    .collect::<Vec<_>>()
+                    .join(" ");
+                // Clearing an acceptance error authorizes a retry of the same audit.
+                self.hold(
+                    p,
+                    b,
+                    &format!(
+                        "受入に失敗: {}",
+                        reason.chars().take(300).collect::<String>()
+                    ),
+                )?;
+                self.draining_batches.remove(&key);
+                return Ok(());
+            }
         }
+        self.draining_batches.remove(&key);
         self.push()
     }
     fn push(&mut self) -> Result<()> {
@@ -1773,7 +1890,62 @@ impl Pilot {
         self.push_attempted = true;
         let result = {
             let _lock = lock(&self.root, "records", true)?;
-            self.cmd(&["git", "push", "origin", "main"], false)?
+            let remote = self.cmd(
+                &[
+                    "git",
+                    "ls-remote",
+                    "--exit-code",
+                    "origin",
+                    "refs/heads/main",
+                ],
+                false,
+            )?;
+            if remote.code != 0 {
+                remote
+            } else {
+                let base = remote
+                    .text
+                    .split_whitespace()
+                    .next()
+                    .context("origin/main の commit ID がない")?;
+                let head = self.cmd(&["git", "rev-parse", "main"], true)?;
+                let head = head.text.trim();
+                let range = self.cmd(&["git", "rev-list", &format!("{base}..{head}")], false)?;
+                let ancestor = range.code == 0
+                    && self
+                        .cmd(&["git", "merge-base", "--is-ancestor", base, head], false)?
+                        .code
+                        == 0;
+                let known = self.state["push_commits"].as_array().unwrap();
+                let unknown = range
+                    .text
+                    .lines()
+                    .find(|oid| !known.iter().any(|v| v.as_str() == Some(*oid)));
+                if !ancestor || unknown.is_some() {
+                    let why = if !ancestor {
+                        "origin/main がローカル main の祖先と確認できない".to_string()
+                    } else {
+                        format!("自動運転の管理外の未送信 commit {}", unknown.unwrap())
+                    };
+                    if self.state["push_blocked"].as_str() != Some(&why) {
+                        self.log("push-blocked", "", "", &why)?;
+                    }
+                    self.state["push_blocked"] = json!(why);
+                    return self.store();
+                }
+                self.state.as_object_mut().unwrap().remove("push_blocked");
+                // Require the same remote base used to verify this fast-forward.
+                self.cmd(
+                    &[
+                        "git",
+                        "push",
+                        &format!("--force-with-lease=refs/heads/main:{base}"),
+                        "origin",
+                        &format!("{head}:refs/heads/main"),
+                    ],
+                    false,
+                )?
+            }
         };
         if result.code != 0 {
             self.state["push_failures"] =
@@ -1798,6 +1970,7 @@ impl Pilot {
         } else {
             self.state["push_failures"] = json!(0);
             self.state["push_pending"] = json!(false);
+            self.state["push_commits"] = json!([]);
             if self.held("全体", "push")? {
                 let _lock = lock(&self.root, "records", true)?;
                 let p = self.root.join("progress/holds.md");
@@ -1838,13 +2011,23 @@ impl Pilot {
             {
                 return Ok(());
             }
-            self.state["push_pending"] = json!(true);
-            self.store()?;
             self.cmd(&["git", "add", "--", path], true)?;
-            self.cmd(
-                &["git", "commit", "-m", "Update autopilot holds", "--", path],
+            let summary = self.cmd(
+                &[
+                    "git",
+                    "-c",
+                    "core.abbrev=no",
+                    "-c",
+                    "color.ui=false",
+                    "commit",
+                    "-m",
+                    "Update autopilot holds",
+                    "--",
+                    path,
+                ],
                 true,
             )?;
+            self.track_commit(crate::batch::commit_id(&summary.text))?;
         }
         self.push()
     }
@@ -1966,7 +2149,7 @@ impl Pilot {
             .as_f64()
             .is_some_and(|known| known != login)
         {
-            self.state["limit_until"] = json!(0);
+            self.clear_limit_waits();
             let since = self.home.join("usage-since");
             if since.exists() {
                 fs::remove_file(since)?;
@@ -1984,7 +2167,7 @@ impl Pilot {
             .ok()
             .and_then(|t| t.trim().parse::<i64>().ok());
         if since.is_some_and(|s| Some(s) != self.state["recheck_seen"].as_i64()) {
-            self.state["limit_until"] = json!(0);
+            self.clear_limit_waits();
             self.state["recheck_seen"] = json!(since);
             self.log("usage-recheck", "", "", "利用上限の待ちを解いた")?;
         }
@@ -2007,6 +2190,7 @@ impl Pilot {
         self.state["configuration"] = json!({"target":self.target,"personas":self.personas});
         self.store()?;
         self.push_attempted = false;
+        self.draining_batches.clear();
         self.push()?;
         for p in self.names()? {
             if self.home.join("stop-now").exists() {
@@ -2021,9 +2205,12 @@ impl Pilot {
         if let Err(e) = self.coordinate() {
             self.log("error", "", "", &format!("統括の起動: {e}"))?;
         }
-        if soft_stop.exists() && self.active_work().next().is_none() {
+        if soft_stop.exists()
+            && self.active_work().next().is_none()
+            && self.draining_batches.is_empty()
+        {
             fs::write(self.home.join("stop-now"), "")?;
-            self.log("soft-stop-complete", "", "", "実行中のジョブがなくなったため終了")?;
+            self.log("soft-stop-complete", "", "", "排出対象がなくなったため終了")?;
         }
         Ok(())
     }
@@ -2143,9 +2330,11 @@ impl Pilot {
             .and_then(|t| chrono::DateTime::parse_from_rfc3339(t).ok());
         // A stop the user made with `personaCorpus autopilot stop` (marked "user") stays.
         let by_user = read(&stop).is_ok_and(|t| t.contains("user"));
-        if let (Some(launched), Ok(made), false) =
-            (launched, fs::metadata(&stop).and_then(|m| m.modified()), by_user)
-        {
+        if let (Some(launched), Ok(made), false) = (
+            launched,
+            fs::metadata(&stop).and_then(|m| m.modified()),
+            by_user,
+        ) {
             if chrono::DateTime::<chrono::Utc>::from(made) >= launched {
                 fs::remove_file(&stop)?;
                 self.log(
@@ -2228,7 +2417,10 @@ impl Pilot {
                 {
                     bail!("drop のパスが不正")
                 }
-                self.accept_batch(&p, &b, drops)?;
+                anyhow::ensure!(
+                    self.accept_batch(&p, &b, drops)?,
+                    "persona のロック待ち。受入を延期した"
+                );
                 self.push()?;
             }
             "discard" => {
@@ -2236,7 +2428,6 @@ impl Pilot {
                 if reason.is_empty() {
                     bail!("破棄の理由が無い")
                 }
-                self.state["push_pending"] = json!(true);
                 self.batch_cmd("discard", &p, &b, &["--reason".into(), reason])?;
                 self.push()?;
             }
@@ -2411,8 +2602,7 @@ impl Pilot {
             }
             validation?;
             self.cmd(&["git", "merge", "--ff-only", "-q", candidate.trim()], true)?;
-            self.state["push_pending"] = json!(true);
-            self.store()?;
+            self.track_commit(Some(candidate.trim()))?;
             break;
         }
         self.push_attempted = false;
@@ -2605,9 +2795,21 @@ impl Pilot {
             return self.store();
         }
         if self.state["coordinator"]["applied"] == json!(false) {
-            self.apply()?;
-            self.push_attempted = false;
-            self.commit_holds()?;
+            if self.jobs.get(&job).map(String::as_str) == Some("done") {
+                self.apply()?;
+                self.state["coordinator"]
+                    .as_object_mut()
+                    .unwrap()
+                    .remove("answers");
+                self.push_attempted = false;
+                self.commit_holds()?;
+            } else {
+                self.state["coordinator"]["applied"] = json!(true);
+                self.state["coordinator"]["last_result"] =
+                    json!([format!("{job}: 統括ジョブが正常終了していない")]);
+                self.log("coordinator-failed", "", "", &job)?;
+                self.store()?;
+            }
         }
         let agenda = self.agenda()?;
         if self.state["coordinator"].get("attempts").is_none() {
@@ -2616,16 +2818,17 @@ impl Pilot {
         if !self.state["coordinator"]["asked"].is_object() {
             self.state["coordinator"]["asked"] = json!({});
         }
+        let answers_guard = lock(&self.root, "autopilot-answers", true)?;
         let answers_file = self.home.join("answers.tsv");
-        let mut answers = serde_json::Map::new();
+        let mut fresh = serde_json::Map::new();
         if answers_file.exists() {
             for line in read(&answers_file)?.lines() {
                 if let Some((item, text)) = line.split_once('\t') {
-                    answers.insert(item.to_string(), json!(text));
+                    fresh.insert(item.to_string(), json!(text));
                 }
             }
         }
-        for item in answers.keys() {
+        for item in fresh.keys() {
             self.state["coordinator"]["asked"]
                 .as_object_mut()
                 .unwrap()
@@ -2673,6 +2876,18 @@ impl Pilot {
                 .unwrap_or(0);
             self.state["coordinator"]["attempts"][item] = json!(n + 1);
         }
+        let mut answers = self.state["coordinator"]["answers"]
+            .as_object()
+            .cloned()
+            .unwrap_or_default();
+        answers.extend(fresh);
+        answers.retain(|item, _| open.contains(item));
+        self.state["coordinator"]["answers"] = json!(answers);
+        self.store()?;
+        if answers_file.exists() {
+            fs::remove_file(&answers_file)?;
+        }
+        drop(answers_guard);
         let name = self.unique("coordinator");
         let work = self.home.join("jobs").join(&name);
         fs::create_dir_all(&work)?;
@@ -2690,9 +2905,6 @@ impl Pilot {
             "answers": answers,
             "launched_by": "autopilot",
         });
-        if answers_file.exists() {
-            fs::remove_file(&answers_file)?;
-        }
         let brief = work.join("brief.md");
         fs::write(
             &brief,
@@ -2882,6 +3094,9 @@ impl Pilot {
                 asked.join(" / ")
             );
         }
+        if let Some(why) = self.state["push_blocked"].as_str() {
+            println!("push 保留: {why}");
+        }
         let reasons = self.stops()?.join("、");
         println!(
             "止める条件: {}",
@@ -2995,10 +3210,11 @@ fn execute(a: Action) -> Result<i32> {
             );
         }
         Action::Pause { kill: true, .. } => {
-            pilot.refresh()?;
             fs::create_dir_all(&pilot.home)?;
             pilot.force_stop("ユーザー")?;
-            println!("強制停止した。動いていた Codex のセッションを打ち切り、start まで一時停止する");
+            println!(
+                "強制停止した。動いていた Codex のセッションを打ち切り、start まで一時停止する"
+            );
         }
         Action::Pause { at_usage, .. } => {
             fs::create_dir_all(&pilot.home)?;
@@ -3014,7 +3230,9 @@ fn execute(a: Action) -> Result<i32> {
                 None => {
                     fs::write(pilot.home.join("pause"), "")?;
                     pilot.log("pause", "", "", "ユーザー")?;
-                    println!("一時停止した。動いている Codex のセッションは提出まで続き、新しいセッションは起動しない");
+                    println!(
+                        "一時停止した。動いている Codex のセッションは提出まで続き、新しいセッションは起動しない"
+                    );
                 }
             }
         }
@@ -3046,6 +3264,7 @@ fn execute(a: Action) -> Result<i32> {
                 bail!("答えはタブと改行を含まない 1 行で書く")
             }
             fs::create_dir_all(&pilot.home)?;
+            let _guard = lock(&pilot.root, "autopilot-answers", true)?;
             let mut f = OpenOptions::new()
                 .create(true)
                 .append(true)
@@ -3083,6 +3302,7 @@ fn execute(a: Action) -> Result<i32> {
         }
         Action::Start { .. } => {
             let _lock = lock(&pilot.root, "autopilot-start", true)?;
+            let gate = lock(&pilot.root, "job-launch", true)?;
             pilot.refresh()?;
             if loop_running(&pilot.root)?
                 || pilot.jobs.iter().any(|(n, s)| {
@@ -3111,6 +3331,7 @@ fn execute(a: Action) -> Result<i32> {
                     fs::remove_file(p)?;
                 }
             }
+            drop(gate);
             let mut cmd = vec![
                 std::env::current_exe()?.to_string_lossy().into_owned(),
                 "--repo".into(),

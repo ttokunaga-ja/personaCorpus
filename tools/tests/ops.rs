@@ -12,7 +12,10 @@ struct Ops {
 impl Ops {
     fn command(&self, name: &str) -> Command {
         let mut c = Command::new(env!("CARGO_BIN_EXE_personaCorpus"));
+        let home = self.root.path().join("home");
+        fs::create_dir_all(home.join("dev/github.com/ttokunaga-ja/personaCorpus")).unwrap();
         c.arg(name)
+            .env("HOME", home)
             .env("AGENT_OPS_HOME", self.root.path())
             .env("AGENT_WATCH_INTERVAL", "0.1")
             .env("AGENT_ALERT_INTERVAL", "0.1")
@@ -226,4 +229,53 @@ fn invalid_job_invocations_do_not_start() {
     }
     assert!(!ops.root.path().join("jobs").exists());
     assert!(!ops.root.path().join("alerts").exists());
+}
+
+#[test]
+fn pause_blocks_new_tmux_jobs_and_status_uses_the_jobs_socket() {
+    let ops = Ops {
+        root: tempfile::tempdir().unwrap(),
+        socket: format!("corpus-pause-{}", std::process::id()),
+    };
+    let pause = ops
+        .root
+        .path()
+        .join("home/dev/github.com/ttokunaga-ja/personaCorpus/scratch/autopilot/pause");
+    fs::create_dir_all(pause.parent().unwrap()).unwrap();
+    fs::write(&pause, "force").unwrap();
+    let args = [
+        "start",
+        "--repo",
+        "personaCorpus",
+        "--name",
+        "pause-test",
+        "--command",
+        "sleep 15",
+    ];
+    let output = ops.command("codex-job").args(args).output().unwrap();
+    assert!(!output.status.success());
+    assert!(
+        !ops.root
+            .path()
+            .join("jobs/personaCorpus/pause-test")
+            .exists()
+    );
+    fs::remove_file(&pause).unwrap();
+    ops.run("codex-job", &args);
+    let other = Ops {
+        root: tempfile::tempdir().unwrap(),
+        socket: format!("corpus-other-{}", std::process::id()),
+    };
+    let status = ops
+        .command("codex-job")
+        .env("AGENT_TMUX_SOCKET", &other.socket)
+        .args(["status", "--repo", "personaCorpus"])
+        .output()
+        .unwrap();
+    assert!(
+        status.status.success(),
+        "{}",
+        String::from_utf8_lossy(&status.stderr)
+    );
+    assert!(String::from_utf8_lossy(&status.stdout).contains("pause-test\trunning"));
 }

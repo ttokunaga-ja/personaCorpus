@@ -495,22 +495,75 @@ fn an_older_batch_waiting_for_a_codex_slot_goes_first() {
     let f = Fixture::new();
     f.planned();
     let before = f.lines("contexts.jsonl").len();
-    // An older batch (started at time 0) of a live process waits for a slot.
-    let mut older = std::process::Command::new("sleep").arg("30").spawn().unwrap();
-    let wait = f.root.join("scratch/.slots/wait");
-    fs::create_dir_all(&wait).unwrap();
-    let ticket = wait.join(format!("{}-0", older.id()));
+    // The locked ticket represents an older batch (started at time 0).
+    let ticket = f.root.join("scratch/.slots/wait/older");
     write(&ticket, "0");
+    let older = guard(&ticket);
     let mut c = f.command(&["run", "p01", "b001"], "ok");
     c.stdout(Stdio::piped()).stderr(Stdio::piped());
     let mut child = c.spawn().unwrap();
     thread::sleep(Duration::from_millis(1500));
-    assert!(child.try_wait().unwrap().is_none(), "the newer batch went first");
-    assert_eq!(f.lines("contexts.jsonl").len(), before, "the newer batch took a slot");
-    older.kill().unwrap();
-    older.wait().unwrap();
-    // A ticket left by a process that is gone no longer holds anyone back.
+    assert!(
+        child.try_wait().unwrap().is_none(),
+        "the newer batch went first"
+    );
+    assert_eq!(
+        f.lines("contexts.jsonl").len(),
+        before,
+        "the newer batch took a slot"
+    );
+    drop(older);
+    // A ticket left without a lock no longer holds anyone back.
     completed(child);
     assert!(f.lines("contexts.jsonl").len() > before);
     let _ = fs::remove_file(ticket);
+}
+
+#[test]
+fn a_stale_ticket_with_a_live_pid_does_not_block_a_slot() {
+    let f = Fixture::new();
+    f.planned();
+    let wait = f.root.join("scratch/.slots/wait");
+    fs::create_dir_all(&wait).unwrap();
+    let stale = wait.join(format!("{}-0", std::process::id()));
+    write(&stale, "0");
+    let mut c = f.command(&["run", "p01", "b001"], "ok");
+    c.stdout(Stdio::piped()).stderr(Stdio::piped());
+    let mut child = c.spawn().unwrap();
+    let deadline = Instant::now() + Duration::from_secs(4);
+    while child.try_wait().unwrap().is_none() {
+        if Instant::now() >= deadline {
+            child.kill().unwrap();
+            child.wait().unwrap();
+            panic!("unlocked ticket blocked the slot");
+        }
+        thread::sleep(Duration::from_millis(20));
+    }
+    completed(child);
+    assert!(!stale.exists());
+}
+
+#[test]
+fn autonomous_accept_defers_if_the_persona_is_busy() {
+    let f = Fixture::new();
+    f.run("ok", true);
+    let persona_lock = guard(&f.root.join(format!("scratch/{P}/.lock")));
+    let mut c = f.command(&["accept", "p01", "b001", "--drop", FIRST], "ok");
+    c.env("CORPUS_ACCEPT_TRY_LOCK", "1")
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped());
+    let mut child = c.spawn().unwrap();
+    let deadline = Instant::now() + Duration::from_secs(2);
+    while child.try_wait().unwrap().is_none() {
+        if Instant::now() >= deadline {
+            child.kill().unwrap();
+            child.wait().unwrap();
+            panic!("accept blocked on the persona lock");
+        }
+        thread::sleep(Duration::from_millis(20));
+    }
+    assert_eq!(child.wait_with_output().unwrap().status.code(), Some(75));
+    assert!(f.artifact(FIRST).exists());
+    drop(persona_lock);
+    f.cli(&["accept", "p01", "b001", "--drop", FIRST], "ok", true);
 }

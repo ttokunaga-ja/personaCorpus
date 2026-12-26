@@ -92,12 +92,15 @@ fn interval(name: &str, default: f64) -> Duration {
             .unwrap_or(default),
     )
 }
-fn tmux(args: &[String]) -> Result<bool> {
+fn tmux_command() -> Command {
     let mut command = Command::new("tmux");
     if let Ok(socket) = std::env::var("AGENT_TMUX_SOCKET") {
         command.args(["-L", &socket]);
     }
-    Ok(command
+    command
+}
+fn tmux(args: &[String]) -> Result<bool> {
+    Ok(tmux_command()
         .args(args)
         .stdout(Stdio::null())
         .stderr(Stdio::null())
@@ -109,6 +112,35 @@ fn tmux_str(args: &[&str]) -> bool {
 }
 fn alive(session: &str) -> bool {
     tmux_str(&["has-session", "-t", &format!("={session}")])
+}
+fn job_tmux(meta: &Value) -> Command {
+    if let Some(socket) = meta["tmux_socket"].as_str() {
+        let mut command = Command::new("tmux");
+        command.args(["-S", socket]);
+        command
+    } else {
+        tmux_command()
+    }
+}
+fn job_alive(meta: &Value) -> Result<bool> {
+    let session = meta["session"].as_str().context("missing session")?;
+    let output = job_tmux(meta)
+        .args(["has-session", "-t", &format!("={session}")])
+        .output()?;
+    if output.status.success() {
+        return Ok(true);
+    }
+    let detail = String::from_utf8_lossy(&output.stderr);
+    if output.status.code() == Some(1)
+        && (detail.starts_with("can't find session:")
+            || detail.starts_with("no server running on ")
+            || (detail.starts_with("error connecting to ")
+                && (detail.contains("(No such file or directory)")
+                    || detail.contains("(Connection refused)"))))
+    {
+        return Ok(false);
+    }
+    bail!("tmux has-session: {}", detail.trim())
 }
 fn quote(value: &str) -> String {
     format!("'{}'", value.replace('\'', "'\\''"))
@@ -208,18 +240,20 @@ fn exit_status(path: &Path) -> Result<Option<(&'static str, String)>> {
         format!("exit code {code}"),
     )))
 }
+pub(crate) const SESSION_DISAPPEARED: &str = "session disappeared without exit.json";
+
 fn status(path: &Path) -> Result<(&'static str, String)> {
     let meta = read(&path.join("meta.json"))?;
     if let Some(status) = exit_status(path)? {
         return Ok(status);
     }
-    if !alive(meta["session"].as_str().context("missing session")?) {
+    if !job_alive(&meta)? {
         // Completion can race the tmux query. The runner persists exit.json
         // before its session disappears, so check the terminal record again.
         if let Some(status) = exit_status(path)? {
             return Ok(status);
         }
-        return Ok(("failed", "session disappeared without exit.json".into()));
+        return Ok(("failed", SESSION_DISAPPEARED.into()));
     }
     let log = path.join("log");
     let bytes = tail_bytes(&log, 2048);
@@ -390,6 +424,16 @@ fn job(args: &[String]) -> Result<()> {
             add_dir,
         } => {
             let cwd = repo_path(&repo)?;
+            let _launch = if repo == "personaCorpus" {
+                let gate = crate::autopilot::lock(&cwd, "job-launch", true)?;
+                ensure!(
+                    !cwd.join("scratch/autopilot/pause").try_exists()?,
+                    "autopilot is paused"
+                );
+                Some(gate)
+            } else {
+                None
+            };
             valid(&name)?;
             let brief = brief.map(fs::canonicalize).transpose()?;
             if let Some(path) = &brief {
@@ -436,16 +480,29 @@ fn job(args: &[String]) -> Result<()> {
                 arguments
             };
             let session = format!("cj-{repo}-{name}");
-            let meta = json!({"repo":repo,"cwd":cwd,"model":model,"effort":effort,"brief":brief,"started_at":now(),"session":session,"command":arguments});
+            let socket = tmux_command()
+                .args(["display-message", "-p", "#{socket_path}"])
+                .output()?;
+            ensure!(socket.status.success(), "could not locate tmux server");
+            let socket = String::from_utf8(socket.stdout)?;
+            let socket = socket.trim_end_matches('\n');
+            ensure!(!socket.is_empty(), "tmux socket path is missing");
+            let meta = json!({"repo":repo,"cwd":cwd,"model":model,"effort":effort,"brief":brief,"started_at":now(),"session":session,"tmux_socket":socket,"command":arguments});
             save(&path.join("meta.json"), &meta)?;
             fs::File::create(path.join("log"))?;
-            if !tmux_str(&[
-                "new-session",
-                "-d",
-                "-s",
-                &session,
-                &self_command(&["codex-job", "_run", &path.to_string_lossy()])?,
-            ]) {
+            if !job_tmux(&meta)
+                .args([
+                    "new-session",
+                    "-d",
+                    "-s",
+                    &session,
+                    &self_command(&["codex-job", "_run", &path.to_string_lossy()])?,
+                ])
+                .stdout(Stdio::null())
+                .stderr(Stdio::null())
+                .status()?
+                .success()
+            {
                 save(
                     &path.join("exit.json"),
                     &json!({"code":127,"finished_at":now()}),
@@ -487,8 +544,15 @@ fn job(args: &[String]) -> Result<()> {
                     .arg(path.join("log"))
                     .status()?;
             } else {
+                let meta = read(&path.join("meta.json"))?;
+                let session = meta["session"].as_str().context("missing session")?;
                 ensure!(
-                    tmux_str(&["kill-session", "-t", &format!("=cj-{repo}-{job}")]),
+                    job_tmux(&meta)
+                        .args(["kill-session", "-t", &format!("={session}")])
+                        .stdout(Stdio::null())
+                        .stderr(Stdio::null())
+                        .status()?
+                        .success(),
                     "session not running"
                 );
             }
