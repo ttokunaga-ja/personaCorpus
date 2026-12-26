@@ -9966,3 +9966,21 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-26	p15-recruiter-people-ops	b023	coordinator	0	other	Documents/研修/英語窓口/2026-07-03_補講証跡の所在.xlsx	統括の抜き取りで不合格
 2026-12-26	p15-recruiter-people-ops	b023	coordinator	0	other	Documents/研修/英語窓口/欠席回と補った内容.xlsx	統括の抜き取りで不合格
 2026-12-26	p15-recruiter-people-ops	b023	coordinator	0	other	Downloads/補講_演習確認票.pdf	統括の抜き取りで不合格
+2026-12-26	p05-bi-data-analyst	b019	build-review	0	V2	Documents/自分の手続/2025-11-27_返品分母の演習.xlsx	解答表E7:E13・H7:H13の左インデント1とC11・D11の金額書式は確認済み。印刷1ページ目のA6:H6の見出しが中央・縦中央揃えで、型の左揃え・上揃え・左インデント1と異なる。明細のC7:D13なども型のOR Amountの上揃えと異なり縦中央揃え。
+2026-12-26	p05-bi-data-analyst	b019	build-review	1	V2	Documents/自分の手続/2025-11-27_返品分母の演習.xlsx	解答表の印刷1ページ目で、型 oriba-weekly.xlsx にある社名左の織り目ロゴが欠落し、社名・表題の結合 B1:F1・A2:F2 も8列表のH列まで延びていない。明細C7:D13は右・上揃えに直ったが OR Amount の10ptに対して9ptの独自書式で、A15の注記も型の OR Note の左インデント1がない。
+2026-12-19	p01-software-engineer	b024	draft-check	0	source	Documents/照会ポータル/照会設計/0915_大島の検索質問仕分け.xlsx	/home/ttokunaga-ja/dev/github.com/ttokunaga-ja/personaCorpus/sources/p01-software-engineer/Documents/照会ポータル/照会設計/0915_大島の検索質問仕分け.xlsx.md: No such file or directory (os error 2)
+2026-12-19	p01-software-engineer	b024	draft-review	0	D3	Documents/照会ポータル/照会設計/0914_検索質問の分類メモ.md	末尾の「窓口での照会候補：4件」は、関連する9月14日11:05の電話控えで番号全文・月・状態を確かめても特定できない一例までしか裏づけられず、4件を拾った受付控えや集計の参照がない。
+2026-12-19	p01-software-engineer	b024	draft-review	0	D10	Pictures/操作確認/0916_照会ポータル_一覧復帰.png	原稿第2段落は条件欄と一覧下のページ番号2を指定するが、間に写る発注一覧の列見出しと表示行の文字がなく、復帰直後の一覧を原稿から成形できない。
+2026-12-19	p01-software-engineer	b024	draft-review	0	D3	Library/CloudStorage/あさひ業務システムズ/設計会議/0917_照会ポータル次期案.pptx	スライド2の判断表は8・7・4件を次期案の根拠に使うが、表と発表者ノートに仕分け表ABS-2026-RL-007への参照がなく、計画が挙げた仕分け表の原稿も所定パスにないため19件の明細から区分別件数を追えない。
+2026-12-19	p01-software-engineer	b024	draft-review	1	D10	Documents/照会ポータル/照会設計/0915_大島の検索質問仕分け.xlsx	「集計」はA1:D5を指定し「受付別」の見出しを1行目、COUNTIFSの明細範囲を2〜20行目としているが、指定型の両シートは1行目が社名、2行目が題、3行目が列見出しで、明細を4〜22行目に置くと現行の式はA18・A19を数えない。
+2026-12-19	p01-software-engineer	b024	draft-review	1	D10	Library/CloudStorage/あさひ業務システムズ/設計会議/0917_照会ポータル次期案.pptx	スライド2に仕分け表RL-007の参照が加わり8・7・4件は明細と一致したが、スライド3「月次の観測」は左右欄を指定する型の「2段」を選び、7月・8月の数値と改訂前という注記を単一の「本文」にまとめているため、左右各欄に入れる文面が原稿で指定されていない。
+2026-12-19	p01-software-engineer	b024	build-review	0	V2	Documents/照会ポータル/照会設計/0907_大島の月別受付報告.pdf	1ページの「月別控除」「初回受付経路と検索利用者」の両表で、型の緑地・白太字の先頭行が適用されず、白地の黒文字と黒罫線になっている。
+2026-12-19	p01-software-engineer	b024	build-review	0	V2	Documents/照会ポータル/照会設計/0910_大島の検索問い合わせ月別比較.xlsx	「比較」のB4:B6とC4:C5は整数用のAS Countを使う欄にAS Numberを適用しており、原数・人数が31.0、19.0、-12.0、124.0、100.0と小数表示される。
+2026-12-19	p01-software-engineer	b024	build-review	0	V2	Documents/レビュー控え/2026/0910_大島月次の議事録.docx	1ページの「担当と期限」の表がTableGridで、会議記録の型が指定するAS Tableと先頭行の青地・白太字の書式が適用されていない。
+2026-12-19	p01-software-engineer	b024	build-review	0	V2	Documents/照会ポータル/照会設計/0915_大島の検索質問仕分け.xlsx	「受付別」は明細が22行目まであるのにフィルターが型のA3:G3のままで、明細を絞り込めず空のG列も対象。「集計」のA7:D7は型で必須のAS Totalがなく、合計が通常明細と同じ罫線・色で表示される。
+2026-12-19	p01-software-engineer	b024	build-review	0	V2	Library/CloudStorage/あさひ業務システムズ/設計会議/0917_照会ポータル次期案.pptx	型の成形手順と見本にある右下のページ番号が1〜5枚目すべてにない。2枚目では表外に指定された出典が表の明細行に入り、「判断の分かれ目」「件数」「案内」に空セルが残る。
+2026-12-19	p01-software-engineer	b024	build-review	0	V2	Documents/レビュー控え/2026/0917_照会ポータル次期案の議事録.docx	「担当と期限」の表が型のAS TableではなくTable Gridで、見本の青地・白字の見出しが白地・黒字のまま。題下の管理欄にもAS Metadataが適用されていない。
+2026-12-19	p01-software-engineer	b024	build-review	0	V2	Documents/照会ポータル/照会設計/0924_Order search guidance_v0.1.docx	題直下のABS-2026-EX-005 v0.1の管理欄に型指定の9ptのAS Metadataが適用されず、本文と同じ既定のNormalで表示される。英文本文とLauraへの校閲事項は原稿と一致する。
+2026-12-26	p01-software-engineer	b024	build-review	1	V2	Documents/照会ポータル/照会設計/0910_大島の検索問い合わせ月別比較.xlsx	「比較」B4:B6・C4:C5の整数表示と差分式は確認したが、「根拠」の明細末尾には数え方の注記だけがあり、文書番号ABS-2026-PF-011・版v1.0・日付・作成者の管理欄がシートにも印刷頁にもない。
+2026-12-26	p01-software-engineer	b024	build-review	1	V2	Documents/照会ポータル/照会設計/0915_大島の検索質問仕分け.xlsx	「受付別」のフィルターはA3:F22、「集計」のA7:D7はAS Totalで19件の集計式も正しいが、「集計」には文書番号ABS-2026-RL-007・版v1.0・日付・作成者・読み合わせ者の管理欄がシートにも印刷頁にもない。
+2026-12-26	p01-software-engineer	b024	coordinator	0	other	Library/CloudStorage/あさひ業務システムズ/設計会議/0917_照会ポータル次期案.pptx	統括の抜き取りで不合格
