@@ -3254,12 +3254,255 @@ fn fail(r: &mut Inspection, k: &str, v: impl ToString) {
         .entry(k.into())
         .or_insert_with(|| v.to_string().replace('\n', " ").chars().take(400).collect());
 }
+fn word_tables(body: &xmltree::Element) -> impl Iterator<Item = &xmltree::Element> {
+    body.children
+        .iter()
+        .filter_map(xmltree::XMLNode::as_element)
+        .filter(|table| table.name == "tbl")
+}
+
+fn table_style(table: &xmltree::Element) -> Option<&str> {
+    table
+        .get_child("tblPr")?
+        .get_child("tblStyle")?
+        .attributes
+        .get("val")
+        .map(String::as_str)
+}
+
+fn template_table_reason(
+    template: &BTreeMap<String, Vec<u8>>,
+    output: &BTreeMap<String, Vec<u8>>,
+) -> Option<String> {
+    let original = xml(template.get("word/document.xml")?).ok()?;
+    let body = original.get_child("body")?;
+    if word_tables(body).any(|table| table_style(table) == Some("TableGrid")) {
+        return None;
+    }
+    let styles = xml(template.get("word/styles.xml")?).ok()?;
+    let mut custom = styles
+        .children
+        .iter()
+        .filter_map(xmltree::XMLNode::as_element)
+        .filter(|style| {
+            style.name == "style"
+                && style.attributes.get("type").is_some_and(|t| t == "table")
+                && style
+                    .attributes
+                    .get("customStyle")
+                    .is_some_and(|v| matches!(v.as_str(), "1" | "true"))
+        })
+        .filter(|style| {
+            style
+                .children
+                .iter()
+                .filter_map(xmltree::XMLNode::as_element)
+                .any(|rule| {
+                    rule.name == "tblStylePr"
+                        && rule.attributes.get("type").is_some_and(|t| t == "firstRow")
+                        && rule
+                            .get_child("tcPr")
+                            .and_then(|p| p.get_child("shd"))
+                            .and_then(|s| s.attributes.get("fill"))
+                            .is_some_and(|fill| {
+                                !matches!(fill.to_ascii_uppercase().as_str(), "AUTO" | "FFFFFF")
+                            })
+                })
+        })
+        .filter_map(|style| style.attributes.get("styleId"));
+    let expected = custom.next()?;
+    if custom.next().is_some() {
+        return None;
+    }
+
+    let document = xml(output.get("word/document.xml")?).ok()?;
+    for (index, table) in word_tables(document.get_child("body")?).enumerate() {
+        if table_style(table) != Some("TableGrid") {
+            continue;
+        }
+        let mut rows = table
+            .children
+            .iter()
+            .filter_map(xmltree::XMLNode::as_element)
+            .filter(|row| row.name == "tr");
+        let Some(first) = rows.next() else { continue };
+        let cells = first
+            .children
+            .iter()
+            .filter_map(xmltree::XMLNode::as_element)
+            .filter(|cell| cell.name == "tc")
+            .collect::<Vec<_>>();
+        // Direct shading can reproduce the header appearance with a different style.
+        if rows.next().is_some()
+            && cells.len() >= 2
+            && !cells.iter().any(|cell| {
+                cell.get_child("tcPr")
+                    .is_some_and(|p| p.get_child("shd").is_some())
+            })
+            && !table
+                .get_child("tblPr")
+                .is_some_and(|p| p.get_child("shd").is_some())
+        {
+            return Some(format!(
+                "table {} uses TableGrid without header shading; template style: {expected}",
+                index + 1
+            ));
+        }
+    }
+    None
+}
+
+fn worksheet_print_settings(
+    parts: &BTreeMap<String, Vec<u8>>,
+) -> Option<Vec<(String, bool, Option<xmltree::Element>)>> {
+    let workbook = xml(parts.get("xl/workbook.xml")?).ok()?;
+    let rels = xml(parts.get("xl/_rels/workbook.xml.rels")?).ok()?;
+    let print_areas = workbook
+        .get_child("definedNames")
+        .into_iter()
+        .flat_map(|names| {
+            names
+                .children
+                .iter()
+                .filter_map(xmltree::XMLNode::as_element)
+        })
+        .filter(|name| {
+            name.name == "definedName"
+                && name
+                    .attributes
+                    .get("name")
+                    .is_some_and(|n| n == "_xlnm.Print_Area")
+                && !xml_text(name).trim().is_empty()
+        })
+        .filter_map(|name| name.attributes.get("localSheetId")?.parse::<usize>().ok())
+        .collect::<BTreeSet<_>>();
+    let mut output = Vec::new();
+    let sheets = workbook
+        .get_child("sheets")?
+        .children
+        .iter()
+        .filter_map(xmltree::XMLNode::as_element)
+        .filter(|sheet| sheet.name == "sheet");
+    for (index, sheet) in sheets.enumerate() {
+        if sheet
+            .attributes
+            .get("state")
+            .is_some_and(|state| state != "visible")
+        {
+            continue;
+        }
+        let id = sheet.attributes.get("id")?;
+        let rel = rels
+            .children
+            .iter()
+            .filter_map(xmltree::XMLNode::as_element)
+            .find(|rel| rel.name == "Relationship" && rel.attributes.get("Id") == Some(id))?;
+        let kind = rel.attributes.get("Type")?;
+        if !kind.ends_with("/worksheet") {
+            continue;
+        }
+        let target = rel.attributes.get("Target")?;
+        let path = target
+            .strip_prefix('/')
+            .map_or_else(|| format!("xl/{target}"), str::to_owned);
+        let worksheet = xml(parts.get(&path)?).ok()?;
+        output.push((
+            sheet.attributes.get("name")?.clone(),
+            print_areas.contains(&index),
+            worksheet.get_child("headerFooter").cloned(),
+        ));
+    }
+    Some(output)
+}
+
+fn template_footer_reason(
+    template: &BTreeMap<String, Vec<u8>>,
+    output: &BTreeMap<String, Vec<u8>>,
+) -> Option<String> {
+    let expected = worksheet_print_settings(template)?;
+    if expected.is_empty()
+        || !expected.iter().all(|(_, _, footer)| {
+            footer
+                .as_ref()
+                .and_then(|f| f.get_child("oddFooter"))
+                .is_some_and(|f| xml_text(f).replace("&&", "").contains("&P"))
+        })
+    {
+        return None;
+    }
+    let has_text = |part: &xmltree::Element, name| {
+        part.get_child(name).is_some_and(|value| {
+            !xml_text(value)
+                .replace("&L", "")
+                .replace("&C", "")
+                .replace("&R", "")
+                .trim()
+                .is_empty()
+        })
+    };
+    let missing = worksheet_print_settings(output)?
+        .into_iter()
+        .filter(|(_, printed, header_footer)| {
+            // A print area alone can belong to a working or supporting sheet.
+            *printed
+                && header_footer.as_ref().is_some_and(|settings| {
+                    has_text(settings, "oddHeader")
+                        && !["oddFooter", "evenFooter", "firstFooter"]
+                            .into_iter()
+                            .any(|name| has_text(settings, name))
+                })
+        })
+        .map(|(name, _, _)| name)
+        .collect::<Vec<_>>();
+    (!missing.is_empty()).then(|| format!("print footer missing on: {}", missing.join(", ")))
+}
+
+fn template_issue(
+    output: &Path,
+    templates: &Path,
+    ext: &str,
+    source: &BTreeMap<String, String>,
+    rel: &str,
+) -> Option<(&'static str, String)> {
+    let (criterion, compare) = match ext {
+        "docx" => (
+            "template-table",
+            template_table_reason as fn(_, _) -> Option<String>,
+        ),
+        "xlsx" => (
+            "template-footer",
+            template_footer_reason as fn(_, _) -> Option<String>,
+        ),
+        _ => return None,
+    };
+    if source.get("path").map(String::as_str) != Some(rel) {
+        return None;
+    }
+    // The source's kind is the file plan's 作り方 value.
+    let kind = source.get("kind")?;
+    let filename = Path::new(kind);
+    if filename.file_name()?.to_str()? != kind
+        || filename.extension()?.to_str()? != ext
+        || kind.contains(':')
+    {
+        return None;
+    }
+    let template = templates.join(filename);
+    if !template.symlink_metadata().ok()?.is_file() || templates.is_symlink() {
+        return None;
+    }
+    let template = zip_parts(&template).ok()?;
+    let output = zip_parts(output).ok()?;
+    compare(&template, &output).map(|reason| (criterion, format!("{kind}: {reason}")))
+}
+
 fn inspect(
     p: &Path,
     folder: &Path,
     cfg: &BTreeMap<String, String>,
     language: Option<&str>,
     source_root: &Path,
+    templates: &Path,
 ) -> Inspection {
     let rel = strpath(p.strip_prefix(folder).unwrap());
     let mut r = Inspection {
@@ -3336,6 +3579,11 @@ fn inspect(
                     match source_for_output(source_root, &rel, &mut Vec::new(), Some((p, cfg))) {
                         Err(e) => fail(&mut r, "source", format!("Error: {e}")),
                         Ok((scfg, body)) => {
+                            if let Some((criterion, reason)) =
+                                template_issue(p, templates, &ext, &scfg, &rel)
+                            {
+                                fail(&mut r, criterion, reason);
+                            }
                             let body = if ext == "xlsx" {
                                 workbook_divisor_source(&body, p)?
                             } else {
@@ -4006,10 +4254,12 @@ fn run_inner(a: &Args, selected: Option<&BTreeMap<String, BTreeSet<String>>>) ->
                     .min(16),
             )
             .build()?;
+        let sources = a.sources.join(&name);
+        let templates = crate::base().join("templates").join(&name);
         let mut results = pool.install(|| {
             paths
                 .par_iter()
-                .map(|p| inspect(p, &folder, &cfg, language, &a.sources.join(&name)))
+                .map(|p| inspect(p, &folder, &cfg, language, &sources, &templates))
                 .collect::<Vec<_>>()
         });
         eprintln!(

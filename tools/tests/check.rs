@@ -1778,3 +1778,141 @@ fn html_source_compares_local_link_targets_and_labels() {
         present(&f, "guide.html", "source");
     }
 }
+
+#[test]
+fn template_word_grid_checks_only_explicit_table_replacement() {
+    let mut f = Fixture::new();
+    f.env
+        .insert("CORPUS_BASE".into(), f.base.display().to_string());
+    let document = |style: &str, shading: &str| {
+        format!(
+            r#"<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
+            <w:tbl><w:tblPr><w:tblStyle w:val="{style}"/></w:tblPr>
+            <w:tr><w:tc>{shading}<w:p><w:r><w:t>Item</w:t></w:r></w:p></w:tc>
+            <w:tc><w:p><w:r><w:t>Result</w:t></w:r></w:p></w:tc></w:tr>
+            <w:tr><w:tc><w:p><w:r><w:t>Review</w:t></w:r></w:p></w:tc>
+            <w:tc><w:p><w:r><w:t>Accepted</w:t></w:r></w:p></w:tc></w:tr>
+            </w:tbl></w:body></w:document>"#
+        )
+    };
+    let styles = r#"<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+        <w:style w:type="table" w:customStyle="1" w:styleId="RecordTable">
+        <w:tblStylePr w:type="firstRow"><w:tcPr><w:shd w:fill="174F79"/></w:tcPr></w:tblStylePr>
+        </w:style></w:styles>"#;
+    let template = f.zip(
+        "record.docx",
+        &[
+            ("word/document.xml", &document("RecordTable", "")),
+            ("word/styles.xml", styles),
+        ],
+    );
+    let dest = f.base.join("templates").join(&f.name).join("record.docx");
+    f.write(&dest, &fs::read(&template).unwrap());
+    fs::remove_file(template).unwrap();
+    for (path, style, shading, kind) in [
+        ("wrong.docx", "TableGrid", "", "record.docx"),
+        ("matching.docx", "RecordTable", "", "record.docx"),
+        (
+            "direct.docx",
+            "TableGrid",
+            r#"<w:tcPr><w:shd w:fill="174F79"/></w:tcPr>"#,
+            "record.docx",
+        ),
+        ("unknown.docx", "TableGrid", "", "missing.docx"),
+        ("untyped.docx", "TableGrid", "", "plain"),
+    ] {
+        f.zip(
+            path,
+            &[
+                ("[Content_Types].xml", "<Types/>"),
+                ("_rels/.rels", "<Relationships/>"),
+                ("word/document.xml", &document(style, shading)),
+            ],
+        );
+        let source = f.source(path, "Item Result Review Accepted", "");
+        let text = fs::read_to_string(&source)
+            .unwrap()
+            .replace("author:", &format!("kind: {kind}\nauthor:"));
+        f.write(&source, text.as_bytes());
+    }
+    let rows = f.issues(&[]).1;
+    let findings = rows
+        .iter()
+        .filter(|r| r[2] == "template-table")
+        .collect::<Vec<_>>();
+    assert_eq!(findings.len(), 1, "{rows:?}");
+    assert_eq!(findings[0][1], "wrong.docx");
+    assert!(findings[0][3].contains("record.docx") && findings[0][3].contains("RecordTable"));
+}
+
+#[test]
+fn template_excel_footer_checks_only_visible_sheets_with_print_areas_and_headers() {
+    let mut f = Fixture::new();
+    f.env
+        .insert("CORPUS_BASE".into(), f.base.display().to_string());
+    let workbook = r#"<workbook xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+        <sheets><sheet name="Printed" r:id="rId2"/><sheet name="Notes" r:id="rId1"/>
+        <sheet name="Hidden" state="hidden" r:id="rId3"/></sheets>
+        <definedNames><definedName name="_xlnm.Print_Area" localSheetId="0">Printed!$A$1:$B$6</definedName>
+        <definedName name="_xlnm.Print_Area" localSheetId="2">Hidden!$A$1:$B$6</definedName></definedNames>
+        </workbook>"#;
+    let rels = r#"<Relationships>
+        <Relationship Id="rId1" Target="worksheets/sheet1.xml" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet"/>
+        <Relationship Id="rId2" Target="/xl/worksheets/sheet2.xml" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet"/>
+        <Relationship Id="rId3" Target="worksheets/sheet3.xml" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet"/>
+        </Relationships>"#;
+    let empty = "<worksheet><sheetData/></worksheet>";
+    let with_header =
+        "<worksheet><headerFooter><oddHeader>&amp;CFinance</oddHeader></headerFooter></worksheet>";
+    let with_footer = "<worksheet><headerFooter><oddHeader>&amp;CFinance</oddHeader><oddFooter>&amp;LFinance&amp;R&amp;P / &amp;N</oddFooter></headerFooter></worksheet>";
+    let template = f.zip(
+        "report.xlsx",
+        &[
+            ("xl/workbook.xml", workbook),
+            ("xl/_rels/workbook.xml.rels", rels),
+            ("xl/worksheets/sheet1.xml", with_footer),
+            ("xl/worksheets/sheet2.xml", with_footer),
+            ("xl/worksheets/sheet3.xml", empty),
+        ],
+    );
+    f.write(
+        &f.base.join("templates").join(&f.name).join("report.xlsx"),
+        &fs::read(&template).unwrap(),
+    );
+    fs::remove_file(template).unwrap();
+    for (path, sheet) in [
+        ("missing.xlsx", with_header),
+        ("no-header.xlsx", empty),
+        ("present.xlsx", with_footer),
+        (
+            "first-page.xlsx",
+            "<worksheet><headerFooter differentFirst=\"1\"><oddHeader>&amp;CFinance</oddHeader><firstFooter>&amp;LFinance</firstFooter></headerFooter></worksheet>",
+        ),
+    ] {
+        f.zip(
+            path,
+            &[
+                ("[Content_Types].xml", "<Types/>"),
+                ("_rels/.rels", "<Relationships/>"),
+                ("xl/workbook.xml", workbook),
+                ("xl/_rels/workbook.xml.rels", rels),
+                ("xl/worksheets/sheet1.xml", with_header),
+                ("xl/worksheets/sheet2.xml", sheet),
+                ("xl/worksheets/sheet3.xml", with_header),
+            ],
+        );
+        let source = f.source(path, "Finance report", "");
+        let text = fs::read_to_string(&source)
+            .unwrap()
+            .replace("author:", "kind: report.xlsx\nauthor:");
+        f.write(&source, text.as_bytes());
+    }
+    let rows = f.issues(&[]).1;
+    let findings = rows
+        .iter()
+        .filter(|r| r[2] == "template-footer")
+        .collect::<Vec<_>>();
+    assert_eq!(findings.len(), 1, "{rows:?}");
+    assert_eq!(findings[0][1], "missing.xlsx");
+    assert!(findings[0][3].contains("Printed") && findings[0][3].contains("report.xlsx"));
+}
