@@ -599,3 +599,15 @@
 - Standalone, 24 September 16:28 BST, “Duty entry for 24 September”, Carys → Daniel and Matthew, refers to Matthew's initialled 14:33 UTC entry and Carys's 14:36 reply. No attachments.
 - At the 25 September 15:00 UTC duty read-through Daniel presented to Andrew, Matthew and Carys; Andrew drew the order on the board and Daniel photographed it. The practice was still under trial at the meeting.
 - Anjali adopted the practice at the 26 September 09:30 UTC review with Daniel, Andrew and Carys, after checking the continuity of responsibility in the 24 September duty record. Daniel published the guidance at 10:05 UTC that day; Daniel's CHG-4368 evidence search remained a separate assignment.
+
+## Westbury last-departure desk reports and booking count, 25 November–2 December 2024
+
+- Use the applicable crew cutoff on the approved duty sheet for each last scheduled departure. The final-five interval includes five minutes remaining and excludes cutoff itself; the 120-second check starts at acceptance and can cross cutoff. The desk uses GMT, matching UTC numerically.
+- Support receives seven desk reports over 25–29 November. Daniel separates two pre-acceptance reports and holds five candidate confirmation waits, including one rough time. After clarification the same seven are two before acceptance, four eligible final-five waits still unconfirmed at 120 seconds and one earlier acceptance still unconfirmed at 120 seconds.
+- The disputed report is from Thursday 28 November. The desk's estimate is c. 16:41 GMT; Stephen's 29 November marked tally corrects it to 16:39 GMT against a 16:45 GMT crew cutoff. The revised six minutes remaining puts it outside the final five.
+- Matthew's separate grouped extract covers 25–29 November by UTC acceptance date, both bands complete. The bands are (2,5] and (0,2] minutes remaining; each booking is counted once. The delayed counts in these two bands are 6 and 5 respectively, with a covered zero in Tuesday's (0,2] band, and total 11 still unconfirmed at 120 seconds.
+- At 09:30 GMT on 2 December Daniel, Claire and Matthew agree that the booking aggregate supplies volume and the desk reports explain what staff had difficulty telling people. There is no report-to-booking linkage. Claire sends the answer at 10:00 GMT, before the noon commitment.
+- Claire's 29 November draft BRT-CU-20241129-001 is v0.1 at 16:44 GMT and Daniel's tracked review copy is v0.2 at 17:33 GMT. The customer answer issued on 2 December has the separate reference BRT-CU-20241202-001.
+- “Westbury last-departure desk tally”, GMT: (1) 29 November 16:20 Stephen → Claire, Cc Daniel, no attachment; (2) 2 December 10:00 Claire → Stephen, Cc Daniel, subject prefixed “Re:”, quoting (1) and attaching Westbury late November response.pdf.
+- “Thursday acceptance time at Westbury”, 29 November GMT: (1) 16:51 Claire → Stephen, Cc Daniel, no attachment; (2) 17:24 Stephen → Claire, Cc Daniel, subject prefixed “Re:”, quoting (1) and attaching Westbury desk tally 25-29 Nov.pdf.
+- “Westbury last five minutes booking counts”, 2 December 08:47 GMT: standalone Matthew → Daniel and Claire, attaching westbury_last_five_by_day.csv.

@@ -17,6 +17,7 @@
 | Peak capacity comparison | BRT Reliability Engineering。Daniel が混雑時間帯の同一基準需要に対し、旧上限と承認後の上限を比較 | `brt-capacity-comparison.xlsx` | A4 横。エラーバジェットと共通の段形マークと青・橙。需要・上限・符号付き差分を小数 2 桁で横に並べる |
 | Reserve capacity payment and usage | BRT Reliability Engineering。Daniel が Palmer の見積と利用日別集計を照合し、Richard に支払月と利用月の見込みを示す | `brt-reserve-period-reconciliation.xlsx` | A4 横。段形マーク、橙罫と青地白字の繰返し見出し。支払月・利用月と、それぞれの GBP 金額を別列に置く |
 | Overflow usage check | BRT Reliability Engineering。Daniel が Palmer の利用明細の版ごとに UTC 時刻・請求分数・GBP 金額を Richard と照合 | `brt-overflow-usage-check.xlsx` | A4 横。段形マークと橙罫、青地白字の繰返し見出し。時刻、分、単価、金額、根拠を分ける |
+| Desk report classification | BRT Reliability Engineering。Daniel が窓口報告の社内速報と聞取り後の分類を Claire と照合 | `brt-desk-report-classification.xlsx` | A4 横。BRT の段形マーク、橙罫線、青地白字の繰返し見出し。分類別の前後件数、増減、時刻の根拠と取扱いを並べる |
 | Weekend demand comparison | BRT Reliability Engineering。Daniel が Palmer の予測と Fare Payments の実測を同じ UTC 枠で照合 | `brt-weekend-demand-comparison.xlsx` | A4 横。青地白字の繰返し見出しと橙罫。開始・終了、予測・実測、符号付きの差、根拠を分ける |
 | Closeout evidence | BRT Reliability Engineering。Daniel と Matthew が変更時点の確認と後日の観測を同じ変更番号で照合 | `brt-closeout-evidence.xlsx` | A4 横。Night と Follow-up の両シートに段形マーク・青地白字の繰返し見出し・橙罫線。後日の観測日時と記入日時は別列 |
 | Post-incident report deadlines | BRT Reliability Engineering。Daniel が締め日別に初回正式発行を照合し、休日をまたぐ期限を確認 | `brt-report-deadlines.xlsx` | A4 横。段形マーク、橙罫、青地白字の繰返し見出し。Deadlines に英国現地の期限と UTC の照合、UK holidays に適用する休日 |
@@ -232,6 +233,12 @@ Westbury、RJS、Fairfield の型は各社が発行する文書に用いる。Cl
 2. 7 行目から判定ごとに 1 行を入れる。A は判定区分、B は照合対象数、C は読取り比較数、D は初回に表示差が出た数、E は時刻を合わせた後の判定、F は根拠または取扱い。B:D を `BRT Count`、A・E・F を `BRT Text` とする。対象内の未抽出行では C・D に 0 を入れ、E で照合外と示す。
 3. 明細の直後に B:D の SUM を入れ、数値に `BRT Total Count`、A の集計名に `BRT Total Text` を使う。注記は次の行で A:F を結合し `BRT Note` を適用する。A4 横、横 1 ページ、縦は自動、繰返しは 1〜6 行。注記の行高を調整し、最終行を印刷範囲に含める。
 
+### Desk report classification
+
+1. `Desk reports` の B3 に完全な `BRT-DR-YYYYMMDD-連番3桁` と版、E3 に作成者、B4 に発行日、E4 に対象と GMT の範囲を入れる。
+2. 行 7 以降の A に分類、B・C に速報と照会後の報告件数、D に照会後から速報を引く式（`=C7-B7`）、E に時刻または根拠、F に分類の取扱いを入れる。B:D は `BRT Count`、D の表示は `+0;-0;0`、A・E・F は `BRT Text` とする。速報の保留を数値欄へ混ぜず、F に理由を書く。
+3. 明細直後の集計行は B:D に各列の SUM を使い、`BRT Total Count` と `BRT Total Text` を適用する。以降に注記があれば A:F を結合し `BRT Note` を使う。行高を折返しに合わせ、見出しの繰返しを 1〜6 行、印刷範囲を最終使用行までとし、`bin/recalc` と `bin/render` で確認する。
+
 ### Travel claim reconciliation
 
 1. `Claim check` シートの B3 に照合表の完全な番号、E3 に作成者、B4 に発行日、E4 に申請番号を入れる。A4 横、横 1 ページ・縦自動。1〜6 行目を各ページに繰り返す。
@@ -286,6 +293,8 @@ Fairfield の勤務前説明では、表紙に対象と管理欄、本文に演�
 - リポジトリ直下で `TEXINPUTS="$PWD/templates/p02-site-reliability-engineer:"` を環境変数に設定し、`bin/tex 入力.tex 出力.pdf`、続けて `bin/render 出力.pdf 画像ディレクトリ` を実行する。末尾のコロンで TeX の標準検索先を維持する。
 
 ### Westbury の乗務締切案内と BRT の回答
+
+- Westbury Operations Desk の窓口集計票も同じ型のヘッダ・管理欄・フッタを用い、`WCC-DT-YYYYMMDD-連番3桁` を管理欄に入れる。表は対象の報告日・待ちの段階・受付／乗務締切（GMT）・120 秒時点の状況が読めるよう、集計票用の列見出しで組む。手書き訂正を載せた紙面を `bin/scan` に通す。
 
 - Westbury 発行の案内は `\documentclass{westbury-crew-cutoff}` を指定し、冒頭で `\WCCCrewNotice{題}{完全な文書番号}{発行日}{発行者}` を呼ぶ。値だけを渡すと Reference、Issued、Issued by のラベルが付く。`\WCCSection` で Scope and time basis、Crew cutoff instructions、Questions from the desk を作り、適用範囲、締切を参照する手順と窓口の扱い、連絡先を入れる。
 - 表を使うときは `WCCCrewWindows` に `番号 & 対象時間帯 & 窓口の扱い \\` を実際の明細分だけ入れる。番号を右寄せし、その右に 6 mm の間隔を取る。緑地白字の見出しは次のページでも繰り返す。表全体にかかる注記は最終明細を `\\*` で閉じ、直後の表内に `\WCCCrewNote{注記}` を置く。

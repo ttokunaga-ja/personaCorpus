@@ -10124,3 +10124,14 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-29	p18-manufacturing-quality-engineer	b021	build-review	0	V2	Documents/不適合/その他/竹田産業機工宛_BR-2410納期回答.docx	便別表の見出し4セルにRecord Header、明細にRecord Cellが適用されておらず、見出し行に改ページ時の繰り返し指定（w:tblHeader）もない。
 2026-12-29	p18-manufacturing-quality-engineer	b021	build-review	1	V2	Documents/不適合/その他/竹田産業機工宛_BR-2410納期回答.docx	便別表にRecord Header・Record Cellと見出し行の繰り返し指定は入ったが、第1便・第2便とも、右寄せの数量の直後にある左寄せの出庫候補日（2026年3月2日・6日）に型の手順が指定する1字分の字下げがない。
 2026-12-29	p18-manufacturing-quality-engineer	b021	coordinator	0	other	Pictures/BR-2410 位置決めブラケット/2026-02-13_BR-2410_H-2中段の箱札.jpg	統括の抜き取りで不合格
+2026-12-29	p02-site-reliability-engineer	b031	draft-review	0	D10	Documents/Customer-updates/Westbury desk wait classification.xlsx	原稿17〜26行はClassificationシートのA2に番号・版、4行目に見出し、5〜7行目に明細、E列に注記をまとめる指定だが、指定型のDesk reportsは2行目が表題、B3が番号・版、6行目が見出し、7〜9行目が明細で、根拠E列と取扱いF列を分けるため、原稿のセル指定と数式をそのまま適用できない。
+2026-12-29	p02-site-reliability-engineer	b031	draft-review	0	D3	Downloads/westbury_last_five_by_day.csv	11〜24行の列名と集計定義に、依頼原稿14行が指定する対象便（Westburyの各日の最終予定便）がなく、再利用時に全便の締切前集計と区別できない。
+2026-12-29	p02-site-reliability-engineer	b031	draft-review	0	D3	Documents/Service-reviews/BRT Fare Payments/Westbury desk evidence briefing.pptx	スライド3のPopulation欄は11件の母集団を「All eligible accepted bookings」とし、スライド2の適格条件にも各日の最終予定便への限定がないため、依頼原稿14行の対象範囲を読合せで確認できない。
+2026-12-29	p02-site-reliability-engineer	b031	draft-review	0	D3	Documents/Customer-updates/Westbury late November response.pdf	単独で読める回答の24行の予約集計の対象欄と28行の計測条件に最終予定便への限定がなく、「each departure」が全便にも読めるため、Stephenが11件の適用範囲を判断できない。
+2026-12-29	p02-site-reliability-engineer	b031	draft-review	0	D1	Documents/Shared-drive/Westbury wait enquiry examples.html	「Still in the line」と「Waiting after acceptance」の記録例（20・28行）は次の案内に必要な情報を記録せよと指示するだけで、各場面で何が分かれば次の案内がしやすくなるかを示す応答や記入例がない。
+2026-12-29	p02-site-reliability-engineer	b031	draft-review	1	D3	Documents/Customer-updates/Westbury desk wait classification.xlsx	指定型の管理欄・明細・数式は修正済みだが、原稿13行のE4は7件全体を最終予定便に限定し、20〜21行で分類する根拠の集計票33〜34行には11月28日の乗務締切が16:45と16:58の二つあり、最終予定便への帰属を区別できない。
+2026-12-29	p02-site-reliability-engineer	b031	draft-review	0	D4	Documents/Customer-updates/Westbury reply - Daniel notes.docx	差分を元原稿の「Desk reports」に適用すると冒頭は確定した4件になるが、直後の段落には速報5件を照会待ちで保留し、木曜の概算16:41 GMTは原票確認前だとする現在形の説明が残り、17:31のコメントの訂正済み16:39 GMTと矛盾する。
+2026-12-29	p02-site-reliability-engineer	b031	check	0	source	Documents/Customer-updates/Westbury reply - Daniel notes.docx	body token overlap 0.500 < 0.6
+2026-12-29	p02-site-reliability-engineer	b031	check	1	source	Documents/Customer-updates/Westbury reply - Daniel notes.docx	body token overlap 0.500 < 0.6
+2026-12-29	p02-site-reliability-engineer	b031	check	2	source	Documents/Customer-updates/Westbury reply - Daniel notes.docx	body token overlap 0.500 < 0.6
+2026-12-29	p02-site-reliability-engineer	b031	draft-check	0	trace	Downloads/westbury_last_five_by_day.csv	制作の痕跡

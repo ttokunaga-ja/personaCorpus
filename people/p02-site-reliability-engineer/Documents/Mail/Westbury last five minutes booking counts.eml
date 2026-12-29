@@ -1,0 +1,72 @@
+From: Matthew Pickering <matthew@brt-booking.example>
+To: Daniel Jennings <daniel@brt-booking.example>,
+ Claire Hutchinson <claire@brt-booking.example>
+Date: Mon, 02 Dec 2024 08:47:00 +0000
+Subject: Westbury last five minutes booking counts
+Message-ID: <5a94d7ee-4122-4a84-89e7-f15c9a3019c4@brt-booking.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============5390344382262774203=="
+
+--===============5390344382262774203==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Daniel and Claire,
+
+The attached CSV covers 25=E2=80=9329 November by UTC acceptance date. I've u=
+sed the same departure scope as the 4=E2=80=9315 November extract: all eligib=
+le Westbury last scheduled departures, each against its own crew cutoff on th=
+e approved duty sheet. That includes both Thursday cutoffs, 16:45 and 16:58 U=
+TC (the same times in GMT).
+
+There were 11 bookings accepted in the final five minutes before cutoff that =
+were still unconfirmed 120 seconds after acceptance. Six were accepted with m=
+ore than two and up to five minutes left, and five with more than zero and up=
+ to two minutes left. Each booking is counted once. I checked the status at 1=
+20 seconds even where that took the observation past cutoff.
+
+Both bands have complete coverage on all five days. Daniel, please keep Tuesd=
+ay's final-two-minute row when you lift the figures. All eight bookings in th=
+at row were confirmed by 120 seconds, so its zero is an observed result.
+
+Thanks,
+Matthew
+
+--===============5390344382262774203==
+Content-Type: text/csv
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="westbury_last_five_by_day.csv"
+MIME-Version: 1.0
+
+YWNjZXB0YW5jZV9kYXRlX3V0YyxtaW51dGVzX3RvX2NyZXdfY3V0b2ZmX2F0X2FjY2VwdGFuY2Us
+ZGlzdGluY3RfYWNjZXB0ZWRfYm9va2luZ3MsdW5jb25maXJtZWRfMTIwc19hZnRlcl9hY2NlcHRh
+bmNlLGNvdmVyYWdlLGRlcGFydHVyZV9zY29wZSxjdXRvZmZfYmFzaXMsY292ZXJhZ2Vfbm90ZQoy
+MDI0LTExLTI1LCIoMiw1XSIsMTUsMSxjb21wbGV0ZSxBbGwgZWxpZ2libGUgV2VzdGJ1cnkgbGFz
+dCBzY2hlZHVsZWQgZGVwYXJ0dXJlcyxBcHBsaWNhYmxlIGNyZXcgY3V0b2ZmIHBlciBkZXBhcnR1
+cmUgb24gYXBwcm92ZWQgZHV0eSBzaGVldCwKMjAyNC0xMS0yNSwiKDAsMl0iLDEwLDEsY29tcGxl
+dGUsQWxsIGVsaWdpYmxlIFdlc3RidXJ5IGxhc3Qgc2NoZWR1bGVkIGRlcGFydHVyZXMsQXBwbGlj
+YWJsZSBjcmV3IGN1dG9mZiBwZXIgZGVwYXJ0dXJlIG9uIGFwcHJvdmVkIGR1dHkgc2hlZXQsCjIw
+MjQtMTEtMjYsIigyLDVdIiwxNCwxLGNvbXBsZXRlLEFsbCBlbGlnaWJsZSBXZXN0YnVyeSBsYXN0
+IHNjaGVkdWxlZCBkZXBhcnR1cmVzLEFwcGxpY2FibGUgY3JldyBjdXRvZmYgcGVyIGRlcGFydHVy
+ZSBvbiBhcHByb3ZlZCBkdXR5IHNoZWV0LAoyMDI0LTExLTI2LCIoMCwyXSIsOCwwLGNvbXBsZXRl
+LEFsbCBlbGlnaWJsZSBXZXN0YnVyeSBsYXN0IHNjaGVkdWxlZCBkZXBhcnR1cmVzLEFwcGxpY2Fi
+bGUgY3JldyBjdXRvZmYgcGVyIGRlcGFydHVyZSBvbiBhcHByb3ZlZCBkdXR5IHNoZWV0LEFsbCA4
+IGJvb2tpbmdzIGNvbmZpcm1lZCBieSAxMjAgc2Vjb25kcwoyMDI0LTExLTI3LCIoMiw1XSIsMjAs
+MSxjb21wbGV0ZSxBbGwgZWxpZ2libGUgV2VzdGJ1cnkgbGFzdCBzY2hlZHVsZWQgZGVwYXJ0dXJl
+cyxBcHBsaWNhYmxlIGNyZXcgY3V0b2ZmIHBlciBkZXBhcnR1cmUgb24gYXBwcm92ZWQgZHV0eSBz
+aGVldCwKMjAyNC0xMS0yNywiKDAsMl0iLDExLDIsY29tcGxldGUsQWxsIGVsaWdpYmxlIFdlc3Ri
+dXJ5IGxhc3Qgc2NoZWR1bGVkIGRlcGFydHVyZXMsQXBwbGljYWJsZSBjcmV3IGN1dG9mZiBwZXIg
+ZGVwYXJ0dXJlIG9uIGFwcHJvdmVkIGR1dHkgc2hlZXQsCjIwMjQtMTEtMjgsIigyLDVdIiwxNiwx
+LGNvbXBsZXRlLEFsbCBlbGlnaWJsZSBXZXN0YnVyeSBsYXN0IHNjaGVkdWxlZCBkZXBhcnR1cmVz
+LEFwcGxpY2FibGUgY3JldyBjdXRvZmYgcGVyIGRlcGFydHVyZSBvbiBhcHByb3ZlZCBkdXR5IHNo
+ZWV0LEluY2x1ZGVzIDE2OjQ1IGFuZCAxNjo1OCBVVEMgY3JldyBjdXRvZmZzCjIwMjQtMTEtMjgs
+IigwLDJdIiwxMSwxLGNvbXBsZXRlLEFsbCBlbGlnaWJsZSBXZXN0YnVyeSBsYXN0IHNjaGVkdWxl
+ZCBkZXBhcnR1cmVzLEFwcGxpY2FibGUgY3JldyBjdXRvZmYgcGVyIGRlcGFydHVyZSBvbiBhcHBy
+b3ZlZCBkdXR5IHNoZWV0LEluY2x1ZGVzIDE2OjQ1IGFuZCAxNjo1OCBVVEMgY3JldyBjdXRvZmZz
+CjIwMjQtMTEtMjksIigyLDVdIiwxOCwyLGNvbXBsZXRlLEFsbCBlbGlnaWJsZSBXZXN0YnVyeSBs
+YXN0IHNjaGVkdWxlZCBkZXBhcnR1cmVzLEFwcGxpY2FibGUgY3JldyBjdXRvZmYgcGVyIGRlcGFy
+dHVyZSBvbiBhcHByb3ZlZCBkdXR5IHNoZWV0LAoyMDI0LTExLTI5LCIoMCwyXSIsMTEsMSxjb21w
+bGV0ZSxBbGwgZWxpZ2libGUgV2VzdGJ1cnkgbGFzdCBzY2hlZHVsZWQgZGVwYXJ0dXJlcyxBcHBs
+aWNhYmxlIGNyZXcgY3V0b2ZmIHBlciBkZXBhcnR1cmUgb24gYXBwcm92ZWQgZHV0eSBzaGVldCwK
+
+--===============5390344382262774203==--
