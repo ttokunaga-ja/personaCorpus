@@ -10055,3 +10055,23 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-29	p20-investigative-journalist	b020	build-review	0	V1	Pictures/Reporting/2026-05-07 - Records counter fees.jpg	掲示の指定文言と単価は読めるが、紙の周囲を窓口ガラスの端と留め具の角に限る原稿指定に対し、左端の帯に室内の照明とカウンター奥が写っている。
 2026-12-29	p20-investigative-journalist	b020	build-review	0	V5	Downloads/2026-05-07 - Copy receipt.pdf	1ページ目の折り目は複写明細の1行目と2行目の間を横切り、原稿で折り目をまたいで読めるよう指定されたCounter recordの請求参照 ACN-INV-20260505-REQ-001 は折り目より上にある。
 2026-12-29	p20-investigative-journalist	b020	build-review	1	V2	Pictures/Reporting/2026-05-07 - Records counter fees.jpg	前回指摘の室内照明とカウンター奥の写り込みは解消し、指定文言と単価も読めるが、掲示の「PUBLIC RECORDS OFFICE」「COPY FEES」および料金行がセリフ体で、型のREADME.mdが指定するサンセリフ体と異なる。
+2026-12-26	p03-security-grc-analyst	b021	draft-review	0	D3	Documents/統制/情報管理統制/顧客説明会/2026-05-07_受渡照合の匿名集計.xlsx	18〜23行目のA〜Fで個別原票の所在がすべて同じ受渡記録綴りで、33行目は松本が確認すると記すだけのため、前回判定にあった符号から綴り内の対応控えを特定する手順がなく、6件を1件ずつ再照合できない。
+2026-12-27	p03-security-grc-analyst	b021	check	0	source	Desktop/顧客説明会_持帰り回答草稿 v0.2_清水修正.docx	body token overlap 0.482 < 0.6
+2026-12-27	p03-security-grc-analyst	b021	check	0	source	Desktop/顧客説明会_統制概要 v0.2_清水修正.docx	body token overlap 0.569 < 0.6
+2026-12-27	p03-security-grc-analyst	b021	check	0	source	Documents/メール保存/社内/2026-05-18_顧客説明会の費目と領収書.eml	body token overlap 0.729 < 0.8
+2026-12-27	p03-security-grc-analyst	b021	check	1	source	Desktop/顧客説明会_持帰り回答草稿 v0.2_清水修正.docx	body token overlap 0.482 < 0.6
+2026-12-27	p03-security-grc-analyst	b021	check	1	source	Desktop/顧客説明会_統制概要 v0.2_清水修正.docx	body token overlap 0.569 < 0.6
+2026-12-27	p03-security-grc-analyst	b021	check	1	source	Documents/メール保存/社内/2026-05-18_顧客説明会の費目と領収書.eml	body token overlap 0.729 < 0.8
+2026-12-27	p03-security-grc-analyst	b021	check	2	source	Desktop/顧客説明会_持帰り回答草稿 v0.2_清水修正.docx	body token overlap 0.482 < 0.6
+2026-12-27	p03-security-grc-analyst	b021	check	2	source	Desktop/顧客説明会_統制概要 v0.2_清水修正.docx	body token overlap 0.569 < 0.6
+2026-12-27	p03-security-grc-analyst	b021	check	2	source	Documents/メール保存/社内/2026-05-18_顧客説明会の費目と領収書.eml	body token overlap 0.729 < 0.8
+2026-12-27	p03-security-grc-analyst	b021	draft-review	0	D10	Documents/自分の手続/2026-05-18_顧客説明会_林さんの付替結果.pdf	表題下10〜12行の管理欄に番号・版・発行日・作成者・宛先はあるが、chukyo-response.docxの運用で必要な確認／承認者欄の値がなく、前回passで確認済みとされた欄を現稿から成形できない。
+2026-12-29	p03-security-grc-analyst	b021	check	0	source	Documents/統制/情報管理統制/顧客説明会/2026-05-11_顧客説明会の統制概要.docx	body token overlap 0.407 < 0.5
+2026-12-29	p03-security-grc-analyst	b021	check	1	source	Documents/統制/情報管理統制/顧客説明会/2026-05-11_顧客説明会の統制概要.docx	body token overlap 0.407 < 0.5
+2026-12-29	p03-security-grc-analyst	b021	check	2	source	Documents/統制/情報管理統制/顧客説明会/2026-05-11_顧客説明会の統制概要.docx	body token overlap 0.407 < 0.5
+2026-12-29	p03-security-grc-analyst	b021	draft-review	0	D10	Documents/自分の手続/2026-05-18_顧客説明会_林さんの付替結果.pdf	原稿10〜12行目の管理欄には文書番号・版・発行日・発行者・宛先があるが、前回passの根拠だった「確認者：林直子」の記載が現行原稿からなくなり、chukyo-response.docxのCD Metadataに必要な確認／承認者を埋められない。
+2026-12-29	p03-security-grc-analyst	b021	check	0	source	Desktop/顧客説明会_統制概要 v0.1.docx	missing source values: 900
+2026-12-29	p03-security-grc-analyst	b021	check	1	source	Desktop/顧客説明会_統制概要 v0.1.docx	missing source values: 900
+2026-12-29	p03-security-grc-analyst	b021	check	2	source	Desktop/顧客説明会_統制概要 v0.1.docx	missing source values: 900
+2026-12-29	p03-security-grc-analyst	b021	build-review	0	V1	Desktop/顧客説明会_持帰り回答草稿 v0.2_清水修正.docx	1頁下部の用途欄が、派生元v0.1と前回レビュー画像の「持帰り回答草稿」から、差分原稿に指定のない「審査回答」に置き換わっている。
+2026-12-29	p03-security-grc-analyst	b021	coordinator	0	other	Pictures/顧客説明会/IMG_0614.jpg	統括の抜き取りで不合格
