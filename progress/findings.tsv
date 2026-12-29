@@ -10080,3 +10080,18 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-29	p07-humanities-researcher	b020	draft-review	0	D4	Documents/Administration/Box 14 enquiries.md	14〜17行の保留箇所は台帳と一致するが、15行の「the existing copy」はCR/14/B f.211rの複写が手元にある前提で、10月24日の納品メールと再複写報告では同葉は複写8面に含まれず保留であり、それ以前の複写記録にも同葉がない。
 2026-12-29	p07-humanities-researcher	b020	draft-review	0	D4	Documents/Administration/21 May - Review discussion.pptx	50行の発表者ノート「Who continues to answer Camille's two questions」は照会の向きを逆にしており、台帳とBox 14の照会メモではJudithが閲覧方法2件をCamilleに尋ねて返事を確認する。
 2026-12-29	p07-humanities-researcher	b020	build-review	0	V5	Documents/Administration/21 May - Review discussion.pptx	2枚目下部の時間図の凡例は紫の会議にだけ色見本があり、中断帯を描く茶色と「Interruption」を対応づける色見本が欠けている。
+2026-12-29	p14-finance-controller	b025	draft-review	0	D10	Documents/経費/2024-11/静岡応援_旅費振替明細.xlsx	振替明細の表題下に文書番号・版・基準日・作成者はあるが、cedar-reconciliation.xlsx の管理欄 F3「確認」に入れる確認者または確認状態の記載がなく、「登録先：柳瀬 文」は登録の担当先を示している。
+2026-12-29	p14-finance-controller	b025	draft-review	0	D10	Documents/経費/2024-11/旅費_部門比較.xlsx	部門比較の表題下に文書番号・版・基準日・作成者はあるが、cedar-reconciliation.xlsx の管理欄 F3「確認」に入れる確認者または確認状態の記載がなく、千田・日下部は共有先としてのみ記載されている。
+2026-12-29	p14-finance-controller	b025	draft-review	0	D10	Documents/経費/2024-11/本社回_演習の振返り.xlsx	表題下に作成者と千田への宛先があるが、cedar-reconciliation.xlsx の管理欄F3「確認」に入れる確認者または未確認の明示がない。
+2026-12-29	p14-finance-controller	b025	draft-review	0	D10	OneDrive - Cedar Works/経理財務部 共有/2024-11_勉強会の質問整理.xlsx	表題下の「作成：堀口 颯太　宛先：千田 真理子・柳瀬 文」に、cedar-reconciliation.xlsx の管理欄F3「確認」に入れる確認者または未確認の明示がない。
+2026-12-29	p14-finance-controller	b025	draft-review	0	D10	Documents/経費/2024-11/旅費点検_証憑の保管台帳.xlsx	表題下の「作成：堀口 颯太　宛先：柳瀬 文」に、cedar-reconciliation.xlsx の管理欄F3「確認」に入れる台帳自体の確認者または未確認の明示がない。
+2026-12-29	p14-finance-controller	b025	draft-review	0	D10	Documents/経費/2024-11/静岡方面_申請照合.xlsx	表題下の管理欄には作成者と共有先だけがあり、cedar-reconciliation.xlsxのF3「確認」に入れる確認者または未確認の状態が原稿にない。
+2026-12-29	p14-finance-controller	b025	draft-review	0	D10	Documents/経費/2024-11/静岡応援_旅費明細控え.pdf	EX-2411-0031・0033・0036は同じ「横浜―静岡往復・現地移動」と交通費・宿泊費の費目別合計を並べた確認表のみで、紙綴りから取り込む各申請の区間別運賃や宿泊費の算定明細がなく、計画の旅費原票を成形できない。
+2026-12-29	p14-finance-controller	b025	draft-review	0	D3	Documents/経費/2024-11/静岡応援_支払額照合.xlsx	D6:D13の実支払額の出典が「11月12日社員精算支払履歴」までで、照会番号や支払記録の参照がない。承認済一覧は金額・支払日・状態のみ、旅費明細控えは3件のみで、特に0032・0034・0035・0037・0038の実支払額を支払履歴から追えない。D10として、管理欄F3「確認」の値もなく共有先のみ。
+2026-12-29	p14-finance-controller	b025	draft-review	1	D3	Documents/経費/2024-11/静岡応援_支払額照合.xlsx	管理欄の「確認：未確認」は補われたが、F6:F13に追加された支払日と申請番号で参照する社員精算支払履歴の明細が確認できず、承認済一覧の金額と支払済状態だけではD7・D9・D10・D12・D13（0032・0034・0035・0037・0038）の実支払額を独立に突合できない。
+2026-12-29	p14-finance-controller	b025	build-review	0	V1	Documents/経費/2024-11/静岡応援_旅費明細控え.pdf	1ページ上部のCW-FIN-202411-VCH-01の管理欄で、原稿の「取込日：2024年11月13日」が「記録日：2024年11月13日」と印字され、紙綴りからの取込日として示されていない。
+2026-12-29	p14-finance-controller	b025	build-review	0	V2	Documents/経費/2024-11/静岡応援_支払額照合.xlsx	「支払額照合」「支払履歴控え」ともに1行目B1の型の組織表示「Cedar Works 株式会社 | 経理財務部」がシート表題に置き換わっている。両ページで同じ欠落を確認した。
+2026-12-29	p14-finance-controller	b025	build-review	0	V2	Desktop/2024-11_応援旅費の処理_堀口案.docx	1ページの振替対象表で、金額の右隣「現在の計上部門」列の明細3行（0031・0033・0036）に、共通書式が指定する段落の左インデント3mmがない。
+2026-12-29	p14-finance-controller	b025	build-review	0	V1	Outlook 保存/経費精算/2024-11_支払済みの出張の負担部門.eml	復号した本文の署名「三枝」の後に、原稿末尾の成形用の添付指定「添付：なし」が受取人向けの本文として残っている。
+2026-12-29	p14-finance-controller	b025	check	1	template-footer	Documents/経費/2024-11/静岡応援_支払額照合.xlsx	cedar-reconciliation.xlsx: print footer missing on: 支払履歴控え
+2026-12-29	p14-finance-controller	b025	build-review	2	V2	Documents/経費/2024-11/静岡応援_支払額照合.xlsx	両シートのB1の組織表示は復元されたが、2ページ目「支払履歴控え」の4列表の右側E5:F5に型の空の見出し欄が残り、「支払結果」列を越えて緑の見出し帯が印刷されている。
