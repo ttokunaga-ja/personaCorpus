@@ -2264,3 +2264,40 @@ fn acceptance_commits_only_its_rows_in_shared_ledgers() {
     );
     assert!(stdout(&status).contains(&format!("受入 commit が HEAD にない: {other}/b001")));
 }
+
+#[test]
+fn resume_archives_only_confirmed_pdf_sidecar() {
+    use sha2::{Digest, Sha256};
+    let f = Fixture::new();
+    f.planned();
+    let mut rows = f.rows();
+    rows[0]["パス"] = json!("Documents/Review notes.pdf");
+    f.set_plan(&rows, true);
+    f.run("final-fail", false);
+    let name = "Documents/Review notes-1_1.png";
+    let image = f.artifact(name);
+    let digest = format!("{:x}", Sha256::digest(b"review image"));
+    write(
+        &f.plan().with_file_name("b001.judgment.md"),
+        format!("- PDF検査副生成物の退避：{digest} {name}\n"),
+    );
+    let record = format!("progress/{P}/b001.judgment.md");
+    f.git(&["add", "--", &record]);
+    f.git(&["commit", "-m", "Confirm PDF sidecar", "--", &record]);
+    executable(
+        &f.root.join("bin/check"),
+        &format!("#!/bin/sh\ntest ! -e 'people/{P}/{name}'\n"),
+    );
+    write(&image, "changed");
+    f.run("ok", false);
+    assert_eq!(read(&image), "changed");
+    write(&image, "review image");
+    f.run("ok", true);
+    assert!(!image.exists());
+    assert!(
+        walkdir::WalkDir::new(f.scratch())
+            .into_iter()
+            .flatten()
+            .any(|e| e.file_name() == "Review notes-1_1.png" && read(e.path()) == "review image")
+    );
+}

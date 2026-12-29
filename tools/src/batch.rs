@@ -2360,7 +2360,7 @@ impl Batch {
     }
     fn check(&self, round: usize, rows: &[Value]) -> Result<Value> {
         let plan = plan_rows(&self.plan)?;
-        self.quarantine_reviewer_locks(&plan)?;
+        self.quarantine_review_files(&plan)?;
         let report = self.scratch.join(format!(
             "{}check-r{round}.tsv",
             self.prefix.replace('/', "-")
@@ -2421,7 +2421,37 @@ impl Batch {
         Ok(json!(failures))
     }
 
-    fn quarantine_reviewer_locks(&self, plan: &[Value]) -> Result<()> {
+    fn quarantine_review_files(&self, plan: &[Value]) -> Result<()> {
+        let judgment = self.judgment_path();
+        if judgment.is_file() {
+            let record = rel(&self.root, &judgment);
+            if !git(&self.root, &["ls-tree", "HEAD", "--", &record])?.is_empty() {
+                let confirmed = git(&self.root, &["show", &format!("HEAD:{record}")])?;
+                let pattern = re(
+                    r"^- PDF検査副生成物の退避：([0-9a-f]{64}) ((.+)-[1-9][0-9]*_[1-9][0-9]*\.png)$",
+                );
+                for cap in confirmed.lines().filter_map(|line| pattern.captures(line)) {
+                    let pdf = format!("{}.pdf", &cap[3]);
+                    if !plan.iter().any(|row| row["パス"] == pdf)
+                        || plan.iter().any(|row| row["パス"] == &cap[2])
+                        || !safe_file(&self.folder, &pdf)?.is_file()
+                    {
+                        continue;
+                    }
+                    let image = safe_file(&self.folder, &cap[2])?;
+                    let Ok(metadata) = fs::symlink_metadata(&image) else {
+                        continue;
+                    };
+                    if metadata.is_file()
+                        && metadata.nlink() == 1
+                        && metadata.uid() == unsafe { libc::geteuid() }
+                        && format!("{:x}", Sha256::digest(fs::read(&image)?)) == cap[1]
+                    {
+                        self.archive_review_file(&image, &metadata, &self.scratch, "pdf-image-")?;
+                    }
+                }
+            }
+        }
         for row in plan {
             let relative = text(&row["パス"]);
             let Ok(document) = safe_file(&self.folder, relative) else {
@@ -2475,44 +2505,54 @@ impl Batch {
             let Some(work) = self.completed_office_reviewer(relative, uri) else {
                 continue;
             };
-            let path = rel(&self.root, &lock);
-            if !git(
+            if office_profile_idle(&work.join("tmp/uno-profile"), uri) {
+                self.archive_review_file(&lock, &metadata, &work, "office-lock-")?;
+            }
+        }
+        Ok(())
+    }
+
+    fn archive_review_file(
+        &self,
+        file: &Path,
+        metadata: &fs::Metadata,
+        work: &Path,
+        prefix: &str,
+    ) -> Result<()> {
+        let path = rel(&self.root, file);
+        if !git(
+            &self.root,
+            &["--literal-pathspecs", "ls-files", "-z", "--", &path],
+        )?
+        .is_empty()
+            || !git(
                 &self.root,
-                &["--literal-pathspecs", "ls-files", "-z", "--", &path],
+                &["--literal-pathspecs", "ls-tree", "-rz", "HEAD", "--", &path],
             )?
             .is_empty()
-                || !git(
-                    &self.root,
-                    &["--literal-pathspecs", "ls-tree", "-rz", "HEAD", "--", &path],
-                )?
-                .is_empty()
-                || !office_profile_idle(&work.join("tmp/uno-profile"), uri)
-            {
-                continue;
-            }
-            let quarantine = tempfile::Builder::new()
-                .prefix("office-lock-")
-                .tempdir_in(&work)?;
-            let destination = quarantine.path().join(lock.file_name().unwrap());
-            // A user may have replaced the lock while review ownership was checked.
-            if !no_symlinks(&self.root, &lock)
-                || !fs::symlink_metadata(&lock).is_ok_and(|current| {
-                    current.is_file()
-                        && current.dev() == metadata.dev()
-                        && current.ino() == metadata.ino()
-                        && current.ctime() == metadata.ctime()
-                        && current.ctime_nsec() == metadata.ctime_nsec()
-                })
-            {
-                continue;
-            }
-            fs::rename(&lock, &destination)?;
-            let _ = quarantine.keep();
-            println!(
-                "レビュー後に残った Office ロックを退避: {path} → {}",
-                rel(&self.root, &destination)
-            );
+        {
+            return Ok(());
         }
+        let quarantine = tempfile::Builder::new().prefix(prefix).tempdir_in(work)?;
+        let destination = quarantine.path().join(file.file_name().unwrap());
+        // A user may have replaced the file during verification.
+        if !no_symlinks(&self.root, file)
+            || !fs::symlink_metadata(file).is_ok_and(|current| {
+                current.is_file()
+                    && current.dev() == metadata.dev()
+                    && current.ino() == metadata.ino()
+                    && current.ctime() == metadata.ctime()
+                    && current.ctime_nsec() == metadata.ctime_nsec()
+            })
+        {
+            return Ok(());
+        }
+        fs::rename(file, &destination)?;
+        let _ = quarantine.keep();
+        println!(
+            "レビュー後に残った 一時ファイルを退避: {path} → {}",
+            rel(&self.root, &destination)
+        );
         Ok(())
     }
 
@@ -4091,7 +4131,7 @@ impl Batch {
         mark_plan(&self.plan, failures, "破棄")
     }
     fn final_check(&self) -> Result<()> {
-        self.quarantine_reviewer_locks(&plan_rows(&self.plan)?)?;
+        self.quarantine_review_files(&plan_rows(&self.plan)?)?;
         let (code, out) = bin(
             &self.root,
             "check",

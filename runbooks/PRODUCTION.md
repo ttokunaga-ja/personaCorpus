@@ -249,6 +249,8 @@ bin/pack <出力先のフォルダ>
 
 ## 9. 止まったとき
 
+- PDF の隣にレビュー時の抽出画像が残った場合は、ログと scratch での再抽出で由来とバイト一致を確かめる。統括が判断記録に独立行で `- PDF検査副生成物の退避：<SHA-256小文字> <persona内の相対パス>` を記して取り込むと、再開時の検査前に計画内 PDF と同名の末尾に `-頁_番号.png` が付いた計画外・Git未管理の一致画像だけを batch の scratch に退避する。
+
 - `failed` の通知が来たら、`bin/batch status <persona> <batch>` で止まった段階と理由を見る。Codex の利用上限なら、上限が戻ってから `bin/batch resume` する。それ以外は、`scratch/<persona>/<batch>/logs/` の該当の出力を読んで原因を直してから `resume` する。
 - `resume` は、済んだ段階と、検査に通っているファイルをやり直さない。
 - ファイルの場所を移す commit を push するときは `git -c pack.useSparse=false push origin main` を使う。既定の設定では、移しただけのファイルを全部送り直して上限を超える。
