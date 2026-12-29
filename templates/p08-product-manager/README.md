@@ -212,6 +212,14 @@
 | 共有フォルダの担当範囲表 | `olta-requests.xlsx` | `RQ`。「採否根拠の照合と担当範囲」の手順でシートを組み、原田・石田・福田の作業を追えるようにする |
 | 受渡しのボード写真と初回確認 | JPG・EML | ボードには2テーマと承認の境界を示す。初回確認のメールには引継ぎ事項、照会先、回答を待つ条件を記す |
 
+### 2025年9月の担当交代と代理候補
+
+- 竹内から受領する無記名の役割変更表は、ひかりの `hikari-store-roles.xlsx` のコピーで組む。A2の題とシート名を「秋の担当交代に伴う役割変更表」にし、A6:F6は「店番」「店舗」「異動日」「承認資格の発効日」「役割の変更」「確認事項」。明細のA列は `HK Number`（先頭ゼロのある店番は文字列）、C・D列は実日付に `HK Date` と `yyyy-mm-dd`、他は `HK Text`。明細の日付は上揃えにする。管理番号は `HKM-YYYYMM-RL-連番3桁`、担当は発行者の竹内。交代する担当者の氏名は記載しない。下の役割表の印刷手順を使い、異動日と発効日は同じ行の別セルで確認する。
+- オルタ側の転記案と突合表は `olta-requests.xlsx` の「依存工程」のコピーを使う。A2の題・シート名を用途に合わせ、A6:G6を「店番」「店舗」「異動日」「承認資格の発効日」「登録の扱い」「根拠・照会事項」「確認結果・次の対応」にする。A列は `OF Number`、C・D列は実日付に `OF Date`、その他は `OF Text`。列幅はAから順に8、17、18、20、20、36、33。原田の転記案で未照合の発効日は空欄とし、照会事項に未照合と記す。突合表は受領した日付と登録の扱いを示す。行高は44ptを目安に右端の折返し量に合わせる。どちらのブックも1店舗1行で集計行は不要。Excelの共通手順で管理欄・フィルタ・印刷範囲を設定する。
+- 交代日の食い違いを検討する投影と、原田が聞き取りを練習する事例は `olta-review.pptx` をそれぞれ開いて作る。検討資料は表で異動日と資格発効日を照らし、図で候補の登録日と1件の指名・解除を別の流れで示す。練習資料は2段で窓口への質問と回答から確認する条件を並べ、読み合わせの進め方を発表者ノートに置く。表紙は `BR`、暦年2025年Q3／FY2025 Q2。
+- 店舗窓口の申出例は `olta-extract.cls` の `\OFGuideRecord[店舗窓口向け]` と `EX` の番号を使う。「申出に添える項目」「異動日と資格発効日が異なる例」「空白期間に依頼が届いたとき」を `\OFSection` で組む。発効日が交代日より後の場合の処理と、対象1件の指名・解除条件を示す。管理欄は `\OFGuideRecord[店舗窓口向け]{題}{文書番号}{版}{発行日}{作成者}{配布先}` の順で値だけを入れる。
+- 対面合意票の台紙は同じクラスの `\OFGuideRecord[対面確認]` で組む。「交代と登録の確認」「指名した依頼と終了の確認」「次回の受付条件」「確認者」の欄を置く。手書きに必要な余白を取り、記入済みの紙面を下の手順でスキャンする。共有控えに残す受付条件は `olta-report.docx` の4節を「対象」「日付の照合」「指名と登録の確認」「次回の受付条件」に替えて記す。
+
 ## 組織の識別と管理項目
 
 - 自社ロゴは、下を回って右へ上がる青緑の巡回経路と、右上の黄土の矢印、その右の社名。青緑 `006D77`、黄土 `D69E36`、本文の墨 `283C40` の3色。Officeのテーマにも同じ配色を登録している。淡青緑 `EAF3F3` は主色の背景用濃淡。Word・Excelは図形部分を内部に埋め込み、社名は編集可能な文字。PowerPointのマスターとTeXは図形で持つ。外部画像依存はない。
@@ -251,7 +259,7 @@ for index, row in enumerate(table.rows):
 
 1. B3:D3の結合セルへ正式番号（例 `OFS-202407-RQ-001`）、F3:G3へ版、B4:D4へ基準日、F4:G4へ作成者を入れる。入力先にもフォント・色・折返し・縦中央を設定済み。3行目30pt、4行目25pt。基準日は実日付と `yyyy-mm-dd` を使う。番号の全文と隣接する版・日付・作成者を埋めた見本を印刷確認している。列幅を変えるときも、この結合と折返し・高さを維持して番号を再確認する。
 2. 7行目から原稿の明細だけを追加する。文字は `OF Text`、整数は `OF Number`、比率は `OF Percent`（値は0.32のような実数）、要望表の人週は `OF Effort`、実日付は `OF Date`、注記は `OF Note` の名前付きスタイルを各実セルへ割り当てる。文字左・数値右、上揃え・折返し、10pt（注記9pt）。`OF Text`・`OF Date`・`OF Note` は左インデント1、数値スタイルは右インデント1を持つ。明細の整数・比率・人週には薄い右罫線も付く。要望表のA列の順位→B列の要望番号、E列の工数→F列の依存工程、指標表のF→G列、拠点表のC→D列でも右隣の文字に同じスタイルを割り当て、数値との間隔を保つ。整数は `#,##0;[Red](#,##0);0`、比率は `0.0%`、人週は `0.0`、日付は `yyyy-mm-dd`。明細の見本は36pt高。長文は必要な高さへ増やす。
-3. 合計に意味がある場合だけ最終明細の次に実セルを作り、`OF Total`（太字・淡青緑・二重下罫線）を適用する。ラベルは左寄せにする。原稿で確認した対象・実範囲のSUM等を入れ、採用率は集計後の分子÷分母とする。率の単純平均、未確認のゼロ扱い、異なる期間や重複する対象の合算をしない。合計率のセルには `0.0%` を明示する。要望表の人週を合計するときは同じ案・重複のない範囲を明示し、E列の式セルに `0.0` を指定する。見積り未確定の要望は扱い欄にその旨を記す。拠点表は確認明細と必要な注記を入れる。
+3. 合計に意味がある場合だけ最終明細の次に実セルを作り、`OF Total`（太字・淡青緑・二重下罫線）を適用する。ラベルは左寄せにする。原稿で確認した対象・実範囲のSUM等を入れ、採用率は集計後の分子÷分母とする。率の単純平均、未確認のゼロ扱い、異なる期間や重複する対象の合算をしない。合計率のセルには `0.0%` を明示する。要望表の人週を合計するときは同じ案・重複のない範囲を明示し、E列の式セルに `0.0` を指定する。ラベルはA:Dを結合した欄に置ける。見積り未確定の要望は扱い欄にその旨を記す。拠点表は確認明細と必要な注記を入れる。
 4. 注記は存在するときだけ実内容の末尾へ追加し、必要ならA:Gを結合する。長さに応じて行高を設定する。明細が少なくても空行で紙面を埋めない。
 5. `auto_filter.ref` はA6から最終明細のG列まで。合計・注記を含めない。`print_area` はA1から実内容の最終行G列まで。A4横、幅1ページ・高さ自動、1〜6行目の印刷繰返し、C7固定、左右0.3inch・上下0.4inch。全ページをレンダリングし、読める文字サイズ・番号・列見出し・行の折返しを確認する。数式は `bin/recalc` で計算して確認する。
 
@@ -397,22 +405,22 @@ CSVは原稿の素の列と値だけを出し、ロゴ・管理行を混入さ�
 
 ## 組版見本
 
-見本は `scratch/p08-product-manager/b023/work/templates-0002/examples/`、ページ画像は `scratch/p08-product-manager/b023/work/templates-0002/render/` にある。表の名前はそれぞれのフォルダからの相対パス。番号・版・明細は組版確認用。成形時は計画・台帳・原稿の値を使う。
+見本は `scratch/p08-product-manager/b024/work/templates-0004/examples/`、ページ画像は `scratch/p08-product-manager/b024/work/templates-0004/render/` にある。表の名前はそれぞれのフォルダからの相対パス。番号・版・明細は組版確認用。成形時は計画・台帳・原稿の値を使う。
 
 | 用途 | `examples/` 内の見本 | `render/` 内の画像フォルダ |
 |---|---|---|
-| 自己評価の下書き | `olta-report.docx` | `olta-report/` |
-| 面談の採否根拠照合（照会3明細・全50明細） | `review-basis-3.xlsx`、`review-basis-50.xlsx` | `review-basis-3/`、`review-basis-50/` |
-| 面談の投影（5レイアウト） | `olta-review.pptx` | `olta-review/` |
-| 担当範囲表 | `handoff-scope-2.xlsx` | `handoff-scope-2/` |
-| 原田への相談例 | `olta-extract-guide.tex`、`olta-extract-guide.pdf` | `olta-extract-guide/` |
-| 打合せ記録、引継ぎ案内、若松発の拠点確認書 | `olta-minutes.docx`、`olta-guidance.docx`、`wakamatsu-confirmation.docx` | `olta-minutes/`、`olta-guidance/`、`wakamatsu-confirmation/` |
-| 指標集計（3・36明細）、回収前提、設問別集計 | `metrics-record-3.xlsx`、`metrics-record-36.xlsx`、`metrics-payback-3.xlsx`、`metrics-reading-3.xlsx` | `metrics-record-3/`、`metrics-record-36/`、`metrics-payback-3/`、`metrics-reading-3/` |
-| 要望と工数（3・36明細）、依存工程、初回送信の観察 | `requests-effort-3.xlsx`、`requests-effort-36.xlsx`、`requests-dependencies-3.xlsx`、`requests-stores-3.xlsx` | `requests-effort-3/`、`requests-effort-36/`、`requests-dependencies-3/`、`requests-stores-3/` |
-| 利用状況の出力、経営会議、商談用読み上げ | `olta-extract-record.pdf`、`olta-extract-meeting.pdf`、`olta-extract-sales.pdf` | `olta-extract-record/`、`olta-extract-meeting/`、`olta-extract-sales/` |
+| 秋の役割変更表（3店舗） | `hikari-role-changes.xlsx` | `hikari-role-changes/` |
+| 原田の転記案と日付の突合 | `olta-candidate-draft.xlsx`、`olta-effective-date-check.xlsx` | `olta-candidate-draft/`、`olta-effective-date-check/` |
+| 店舗窓口向けの申出例、合意票の組版確認 | `olta-rotation-request.pdf`、`olta-rotation-agreement.pdf` | `olta-rotation-request/`、`olta-rotation-agreement/` |
+| 担当交代の投影（5レイアウト）と原田の照会練習 | `olta-review.pptx`、`olta-rotation-practice.pptx` | `olta-review/`、`olta-rotation-practice/` |
+| 判断記録（短い表と続頁のある表） | `olta-report.docx`、`olta-report-long.docx` | `olta-report/`、`olta-report-long/` |
+| 打合せ記録、窓口の案内、若松の拠点確認書 | `olta-minutes.docx`、`olta-guidance.docx`、`wakamatsu-confirmation.docx` | `olta-minutes/`、`olta-guidance/`、`wakamatsu-confirmation/` |
+| 指標集計（3・36明細）、回収前提、設問別集計 | `olta-metrics-1-3.xlsx`、`olta-metrics-1-36.xlsx`、`olta-metrics-2-3.xlsx`、`olta-metrics-3-3.xlsx` | `olta-metrics-1-3/`、`olta-metrics-1-36/`、`olta-metrics-2-3/`、`olta-metrics-3-3/` |
+| 要望と工数（3・36明細）、依存工程、拠点確認 | `olta-requests-1-3.xlsx`、`olta-requests-1-36.xlsx`、`olta-requests-2-3.xlsx`、`olta-requests-3-3.xlsx` | `olta-requests-1-3/`、`olta-requests-1-36/`、`olta-requests-2-3/`、`olta-requests-3-3/` |
+| 利用状況の出力、経営会議、担当者向け手引き、商談用読み上げ | `olta-extract-record.pdf`、`olta-extract-meeting.pdf`、`olta-extract-guide.pdf`、`olta-extract-sales.pdf` | `olta-extract-record/`、`olta-extract-meeting/`、`olta-extract-guide/`、`olta-extract-sales/` |
 | 若松の依頼受付手順 | `wakamatsu-intake.pdf` | `wakamatsu-intake/` |
-| ひかりの役割表（3・36明細） | `hikari-store-roles-3.xlsx`、`hikari-store-roles-36.xlsx` | `hikari-store-roles-3/`、`hikari-store-roles-36/` |
-| 小坂の巡回所要時間記録（3・36明細） | `kosaka-round-log-3.xlsx`、`kosaka-round-log-36.xlsx` | `kosaka-round-log-3/`、`kosaka-round-log-36/` |
+| ひかりの既存役割表（3・36明細と店舗数欄） | `hikari-store-roles-1-3.xlsx`、`hikari-store-roles-1-36.xlsx`、`hikari-store-roles-total.xlsx` | `hikari-store-roles-1-3/`、`hikari-store-roles-1-36/`、`hikari-store-roles-total/` |
+| 小坂の巡回所要時間（3・36明細） | `kosaka-round-log-1-3.xlsx`、`kosaka-round-log-1-36.xlsx` | `kosaka-round-log-1-3/`、`kosaka-round-log-1-36/` |
 | 小坂の巡回交代引継ぎ票と短縮受付時間表 | `kosaka-shift-handoff.pdf`、`kosaka-reception-hours.pdf` | `kosaka-shift-handoff/`、`kosaka-reception-hours/` |
 | Daltonの要望書と販売説明 | `dalton-request-brief.pdf`、`dalton-sales.pdf` | `dalton-request-brief/`、`dalton-sales/` |
 | 受領運賃見積 | `fare-quotation.pdf` | `fare-quotation/` |

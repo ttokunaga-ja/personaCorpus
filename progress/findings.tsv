@@ -10095,3 +10095,13 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-29	p14-finance-controller	b025	build-review	0	V1	Outlook 保存/経費精算/2024-11_支払済みの出張の負担部門.eml	復号した本文の署名「三枝」の後に、原稿末尾の成形用の添付指定「添付：なし」が受取人向けの本文として残っている。
 2026-12-29	p14-finance-controller	b025	check	1	template-footer	Documents/経費/2024-11/静岡応援_支払額照合.xlsx	cedar-reconciliation.xlsx: print footer missing on: 支払履歴控え
 2026-12-29	p14-finance-controller	b025	build-review	2	V2	Documents/経費/2024-11/静岡応援_支払額照合.xlsx	両シートのB1の組織表示は復元されたが、2ページ目「支払履歴控え」の4列表の右側E5:F5に型の空の見出し欄が残り、「支払結果」列を越えて緑の見出し帯が印刷されている。
+2026-12-29	p08-product-manager	b024	templates-review	0	other	README.md	組版見本節が案内する scratch/p08-product-manager/b023/work/templates-0002/ の examples と render がともに存在せず、一覧に挙げた既存見本とページ画像を参照できない。
+2026-12-29	p08-product-manager	b024	draft-review	0	D4	Documents/自分の担当運営/担当交代の照会練習_原田さん用.pptx	スライド2は窓口が「来週交代」と話す場面で、ノートの指示どおり相手役が同じ場で「異動：10月6日」「通知受領：10月8日」を確認済みとして返す設定になっており、受領済みの時点では交代日が過ぎている。
+2026-12-29	p08-product-manager	b024	check	0	template-table	Documents/自分の担当運営/2025-09-18_原田さんとの照会練習記録.docx	olta-minutes.docx: table 1 uses TableGrid without header shading; template style: OFTable
+2026-12-29	p08-product-manager	b024	build-review	0	V2	Downloads/ひかり店舗管理_秋の役割変更表.xlsx	役割変更表のA8（12店）は指定のHK NumberではなくHK Textで、見本では店番が右寄せ・右罫線付きのところ、印刷では左寄せで右罫線がない。
+2026-12-29	p08-product-manager	b024	build-review	0	V2	Documents/店舗権限分離/候補欄差し替え_確認控え.xlsx	「作業の確認」の作業日 C7:C9 が文字列の OF Text で、Excel 共通手順で指定された実日付・OF Date になっていない。
+2026-12-29	p08-product-manager	b024	build-review	0	V2	Documents/店舗権限分離/2025-09-16_12店の資格発効確認.docx	「発効と登録」の表で、1行目「項目／竹内さんへの確認結果」が型の太字の見出し用 OF Table Header ではなく OF Table Body で組まれ、見出し行の再掲と各行の分割禁止も直接設定されていない。
+2026-12-29	p08-product-manager	b024	build-review	0	V3	Pictures/Flows/12店_候補登録と個別指名の期限.png	上段の「11日」ラベルで、下段への灰色の対応線が二つ目の「1」の下端に重なっている。
+2026-12-29	p08-product-manager	b024	build-review	0	V2	Documents/自分の担当運営/担当交代の照会練習_原田さん用.pptx	照会練習の本文と発表者ノートは原稿と一致するが、オルタの型の成形手順と練習見本で指定される右下のページ番号がスライド1〜4のすべてにない。
+2026-12-29	p08-product-manager	b024	build-review	0	V2	Desktop/2025-09-18_竹内さんとの振り返り.pptx	比較表の4時刻と当日の3問は原稿と一致するが、オルタの型の成形手順と投影見本で指定される右下のページ番号がスライド1〜3のすべてにない。
+2026-12-29	p08-product-manager	b024	build-review	1	V2	Downloads/ひかり店舗管理_秋の役割変更表.xlsx	A8（12店）はHK Numberの右寄せ・右罫線に直ったが、先頭ゼロのない店番を数値で保存する型・見本に対し、セルが文字列の「12」のまま。A7・A9は先頭ゼロを保つ文字列だが、共通手順で指定されたHK TextではなくHK Number。
