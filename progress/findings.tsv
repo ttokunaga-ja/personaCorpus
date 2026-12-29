@@ -10105,3 +10105,22 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-29	p08-product-manager	b024	build-review	0	V2	Documents/自分の担当運営/担当交代の照会練習_原田さん用.pptx	照会練習の本文と発表者ノートは原稿と一致するが、オルタの型の成形手順と練習見本で指定される右下のページ番号がスライド1〜4のすべてにない。
 2026-12-29	p08-product-manager	b024	build-review	0	V2	Desktop/2025-09-18_竹内さんとの振り返り.pptx	比較表の4時刻と当日の3問は原稿と一致するが、オルタの型の成形手順と投影見本で指定される右下のページ番号がスライド1〜3のすべてにない。
 2026-12-29	p08-product-manager	b024	build-review	1	V2	Downloads/ひかり店舗管理_秋の役割変更表.xlsx	A8（12店）はHK Numberの右寄せ・右罫線に直ったが、先頭ゼロのない店番を数値で保存する型・見本に対し、セルが文字列の「12」のまま。A7・A9は先頭ゼロを保つ文字列だが、共通手順で指定されたHK TextではなくHK Number。
+2026-12-29	p18-manufacturing-quality-engineer	b021	draft-review	0	D3	Documents/不適合/その他/BR-2410_保留品所在の再照合.xlsx	合計行G10の「持出記録なし」は、照合資料に挙げた2月13日の棚照合票と2月20日の引当変更履歴からは2月27日まで確認できず、参照した持出記録の名称や確認範囲が原稿にない。
+2026-12-29	p18-manufacturing-quality-engineer	b021	draft-review	0	D3	Documents/不適合/その他/BR-2410_出荷判定照会.xlsx	「記録の不足」7行目の返却明細と8行目の表面処理票は、空欄とした判断の根拠だが、票番号・版・保管先など照会先を特定する記載がなく、関連の箱別引当照合表からは箱04・05の対応欄や照合者欄の空欄をたどれない。
+2026-12-29	p18-manufacturing-quality-engineer	b021	draft-review	1	other	Documents/不適合/その他/BR-2410_出荷判定照会.xlsx	D4：「記録の不足」E7・E9の「工藤 恵理」は persona 定義の購買担当「工藤 英理」と不一致。D10：表題下に型のD4「確認者」に入れる値や未確認の状態がない。石田は宛先で、G7:G9は返答時の署名欄。
+2026-12-29	p18-manufacturing-quality-engineer	b021	draft-review	1	D10	Documents/不適合/その他/BR-2410_保留品所在の再照合.xlsx	D10：「棚段別照合」の表題下に型のD4「確認者」に入れる値や未確認の状態がない。中山・酒井は宛先で、本文の原は作成者として棚の見回りと持出簿の照合を行っている。
+2026-12-29	p18-manufacturing-quality-engineer	b021	draft-review	0	D5	Desktop/竹田産業機工宛_BR-2410納期回答案_中山赤字.docx	原稿9・14〜16行の差分では第2便だけ300個から600個に置き換わり、第1便は900個のままなので、変更履歴を反映した便別表の明細計1,500個と合計欄1,200個が一致しない。
+2026-12-29	p18-manufacturing-quality-engineer	b021	check	0	source	Documents/不適合/その他/2026-02-19_BR-2410_検査台枠控え.pdf	body token overlap 0.268 < 0.3
+2026-12-29	p18-manufacturing-quality-engineer	b021	check	0	template-table	OneDrive - 金原産業精機/品質会議/2026-02-20_BR-2410_週次納期会議議事録.docx	kanehara-minutes.docx: table 1 uses TableGrid without header shading; template style: RecordTable
+2026-12-29	p18-manufacturing-quality-engineer	b021	build-review	0	V1	Pictures/Charts/BR-2410_代替納入の工程日程.png	第1枠2月27日と第2枠3月5日の橙色の出荷承認照会マーカーがいずれも検査帯の内側にあり、原稿指定の「検査終了後」の順序を図で示せていない。
+2026-12-29	p18-manufacturing-quality-engineer	b021	build-review	0	V2	OneDrive - 金原産業精機/品質会議/2026-02-20_BR-2410_週次納期資料.pptx	2・3枚目の表と4枚目の工程図を実体で追加した後も、各スライドに型の空のオブジェクト用プレースホルダ（idx=1）が残り、編集時の図表領域に重なる。
+2026-12-29	p18-manufacturing-quality-engineer	b021	build-review	0	V5	Pictures/BR-2410 位置決めブラケット/2026-02-24_BR-2410_H-2の保留表示.jpg	柱札H-2と棚口の出荷保留表示、箱数5・4・3は確認できるが、上段・中段の通い箱下部の白い保留シールは「荷」「留」にあたる字形が箱ごとに崩れており、日本語の現場表示として不自然。
+2026-12-29	p18-manufacturing-quality-engineer	b021	build-review	0	V2	Documents/不適合/その他/BR-2410_出荷再照会の確認票.pdf	1ページ目の「確認の順番」表で、確認欄の1〜3行すべてに「未記入」が値として印刷され、原稿指定の未記入欄に記入用の空欄がない。
+2026-12-29	p18-manufacturing-quality-engineer	b021	build-review	1	V2	OneDrive - 金原産業精機/品質会議/2026-02-20_BR-2410_週次納期資料.pptx	2〜4枚目の空のidx=1は除去されているが、型READMEが成形時に追加すると指定する右下の実ページ番号が1〜4枚目すべてにない。
+2026-12-29	p18-manufacturing-quality-engineer	b021	build-review	1	V5	Pictures/BR-2410 位置決めブラケット/2026-02-24_BR-2410_H-2の保留表示.jpg	箱の白いシールの崩れは解消したが、右のH-2柱札の下にある「2026 2月」のカレンダーで日付の数字が崩れ、下3段で23のような字形が複数のマスに反復し、日付順に並んでいない。
+2026-12-29	p18-manufacturing-quality-engineer	b021	build-review	2	V2	OneDrive - 金原産業精機/品質会議/2026-02-20_BR-2410_週次納期資料.pptx	全4枚の右下にページ番号を確認したが、2・3枚目の表の上端が1.55インチ、4枚目の日付軸が1.65インチ・枠名が左0.45インチにあり、型とREADMEが指定する図表領域（左0.70・上2.00インチ）から外れている。
+2026-12-29	p18-manufacturing-quality-engineer	b021	build-review	0	V1	Desktop/竹田産業機工宛_BR-2410納期回答案_中山赤字.docx	コメントの対象範囲が原稿と異なる。宛先直下への指定が宛先行全体に付き、第1便の元の「900個」への指定が削除された「900個」と挿入された「600個」の両方を囲んでいる。
+2026-12-29	p18-manufacturing-quality-engineer	b021	build-review	0	V2	OneDrive - 金原産業精機/品質会議/2026-02-20_BR-2410_週次納期会議議事録.pdf	1頁の処置表の「担当」「処置」「期限・時刻」が、型のRecord Header指定の白太字に対して白の通常字で印刷されている。元Wordでも該当3セルにRecord Headerが適用されていない。
+2026-12-29	p18-manufacturing-quality-engineer	b021	build-review	0	V2	Documents/不適合/その他/竹田産業機工宛_BR-2410納期回答.docx	便別表の見出し4セルにRecord Header、明細にRecord Cellが適用されておらず、見出し行に改ページ時の繰り返し指定（w:tblHeader）もない。
+2026-12-29	p18-manufacturing-quality-engineer	b021	build-review	1	V2	Documents/不適合/その他/竹田産業機工宛_BR-2410納期回答.docx	便別表にRecord Header・Record Cellと見出し行の繰り返し指定は入ったが、第1便・第2便とも、右寄せの数量の直後にある左寄せの出庫候補日（2026年3月2日・6日）に型の手順が指定する1字分の字下げがない。
+2026-12-29	p18-manufacturing-quality-engineer	b021	coordinator	0	other	Pictures/BR-2410 位置決めブラケット/2026-02-13_BR-2410_H-2中段の箱札.jpg	統括の抜き取りで不合格
