@@ -472,3 +472,26 @@
 - 「Reading for the Brookdale make-up」2026-03-04 11:02 EST Heather → Janice、単独。Brookdale make-up reading.pdf を添付し、参加者への回覧を依頼。
 - 「Staff entrance mat on Monday」2026-03-06 12:11 EST Arjun Deshmukh（arjun@elmwood-learning.example）→ Heather、Yusuf Mahmood（yusuf@elmwood-learning.example）、単独、添付なし。
 - 「Brookdale delivery record for 12 March」2026-03-12 13:22 EDT Heather → Linda、単独。2026-03-12_Brookdale delivery log.pdf と brookdale_checkin_2026-03-12.csv を添付。
+
+## 5月の講評返却試行の設計と机上確認
+
+- 5月13日のDavidとの半期面談で確認した86%は、面談で集計した2025年11月〜2026年4月のHeatherの課題返却の実績。95%は次に追う2026年7〜9月のHeatherの講評返却の目標。
+- 5月19日11:00〜11:20 EDTにHeatherとYusufが試行を相談。ELM-BPE-2026-DD-003 v0.1は5月15日の初稿と19日のYusufコメント入り版、v1.0は22日の決定版。初稿保存でなく学習者が読める初回公開を返却とする。
+- 5月26日10:30〜10:55にHeather・Yusuf・Erinが机上演習。出典が足りない記述と当番確認がない確約を読み、共通の基準説明と、本人の一文に向けた次の一手を分ける。5月27日の講師用参照は ELM-BPE-2026-HO-005 v1.0。
+- 「June feedback trial」5月14日10:12 Heather → Yusuf、添付なし → 「Re: June feedback trial」5月19日11:41 Yusuf → Heather、初便を引用しコメント入りDOCXを添付。以降の本件の別件名の連絡は独立したメール。
+- 「Friday feedback receipt times」5月20日13:17 Arjun → Heather、添付なし。「Desk copy for June feedback」5月28日09:45 Yusuf → Heather・Erin、HO-005のPDFを添付。
+- 社内メールは elmwood-learning.example。ローカル部は Heatherがheather、Yusufがyusuf、Erinがerin、Arjunがarjun、Davidがdavid。6月もToronto現地時刻はEDT（UTC−04:00）。
+
+## 6月の返却時刻と引用を選び直した二件
+
+- 対象は一般講座 Building Proposals from Evidence の講評20件、P01〜P20。P01〜05・06〜10・11〜15・16〜20を順に6月5・12・19・26日各16:00締切とし、各件の初回公開を締切と照合する。
+- P08は6月12日締切、6月15日09:24公開。引用 “The noon tally shows 14 arrivals.” が示すのは来訪数で、交代要員の配置まで支えない。旧講評 ELM-BPE-2026-IR-005 v0.1 は未公開でYusufが紙に指摘、v1.0は当番表の確認から条件付き推薦に進む助言。
+- P14は6月19日締切、6月22日10:08公開。引用 “Thursday pickup closes at 16:00.” に時刻の繰返しを求めた旧講評 ELM-BPE-2026-IR-006 v0.1 は未公開でErinが紙に指摘。v1.0は予定便16:25と締切16:00を比べ、15:35便へ変えられる条件を書く助言。
+- 「Queue cover feedback hold」6月12日15:54 Heather → Yusuf、添付なし。P08の公開を止めて15日朝に改稿する連絡。
+- 6月24日10:30〜10:50にHeather・Yusuf・Erinが、難しい例の照合を最終週の木曜25日15:00に前倒しすると決めた。返却の締切と採点基準は従来どおり。
+
+## 6月試行の照合とDavidへの報告
+
+- 6月29日受領のArjunの匿名出力とHeatherの照合 ELM-BPE-2026-REC-003 v1.0 は、6月5・12・19・26日の締切順に5/5・4/5・4/5・5/5、計18/20＝90%。遅延2件はP08とP14の公開前改稿で、半期の86%とは対象が異なる。
+- David用 ELM-BPE-2026-DD-005 v1.0 は同日のWordと同内容のPDF。半期の86%、6月試行の90%、7〜9月の目標95%をそれぞれの期間付きで報告する。夏期講座の成績の処理はこの試行に含めない。
+- 「June feedback review and count sheet」6月29日15:18 Heather → David、DD-005のPDFとREC-003のXLSXを添付 → 「Re: June feedback review and count sheet」6月30日10:11 David → Heather、初便を引用、添付なし。Davidは早めの相互確認を続け、月ごとの期限内件数と全件数を確認する。
