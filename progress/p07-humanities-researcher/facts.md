@@ -420,3 +420,21 @@
 - 現地照会② 2026-03-11 10:18 GMT（11:18 CET）、Camille → Judith、件名「Re: 1871, bordereau 17」。①を引用。添付なし。
 - 再照合前 2026-03-23 09:15 GMT、Judith → Susan Atkinson <susan@langley-history.example>、件名「Issue dates for our check」。新規便に Feuillet - Receipt notes.pdf と Feuillet - Receipt register.csv を実添付。
 - 差替え送付 2026-03-30 10:21 BST、Judith → Roger Hewitt <roger@langley-history.example>、件名「Chapter 4 supply evidence」。新規便に Supply table - Roger reading.docx、Print and supply - Reading limits.pdf、Feuillet - Receipt register.csv を実添付。
+
+## 研究員面談と章の通読予定
+
+- Judith Morris の六章通読用作業稿一式の内部目標日は2026-04-09。2026-05-21 14:00–14:45 BST、York で Judith と Roger Hewitt が、同日までに一式が揃わず42日（6週）遅れていると確認。個々の章の完成判定や刊行日変更はこの面談の議題にしない。
+- Judith は5月7日13:35に第5章の木曜延長案と回付の段落を閉じ、清書終了は15:25。14日は13:40に第6章の引用に続く比較本文を閉じ、清書終了は15:55。どちらも会議は14:00–14:45 BST。中断帯は再開可能になるまでの経過時刻で、失われた正味の執筆量の計測値ではない。
+- 5月11日に第5章で30分枠を試し、典拠の開き直しに11分を要した。面談後に置く執筆枠は5月26日〜7月16日の毎週火・木14:00–16:00 BST（16枠）。最初の火曜は第5章、木曜は第6章。Roger と Judith の利用状況の点検は7月16日11:00 BST。
+- Judith が持ち続ける Camille への史料照会は、箱14の CR/14/A f.161r（綴じ側の行末）と CR/14/B f.211r（重なる余白）の閲覧方法の2件。確認は6月2日午前。従来の翻刻保留4葉の状態は変えない。
+- 自己評価 LHT-20260515-FRV-001 は Judith 作、Roger 宛。5月15日の v0.1 は面談前の下書き、19日の v0.2 が送付・持参する版。古い一式の目標日と中断帯を照合する資料で、章別報告書にはしない。
+- 面談調整① 2026-05-05 09:16 BST、Roger Hewitt → Judith Morris、件名「Research fellow review」。② 同日10:08 BST、Judith → Roger、件名「Re: Research fellow review」。②は①の持参物の段落を引用。両方とも添付なし。
+- 事前送付 2026-05-19 15:44 BST、Judith → Roger、件名「Review papers」。調整とは別便で Fellow review - Review copy.docx（v0.2）だけを実添付。
+
+## 研究班会議の記録当番と継続議題
+
+- 2026-05-07・05-14の会議は14:00–14:45 BST、出席 Roger（進行）、Judith（議事）、Susan Atkinson、Julie Perrin。7日に紙複写の一時置き場（窓側の浅い棚か鍵付き戸棚下段）を保留。14日に長机の終了時刻（14:45か15:00）も保留。
+- 28日14:00–14:45 BST の次回会議は Roger が進行、Susan が記録。Susan に棚・鍵の扱い、Frances Dixon に長机の後続予約の確認を振る。研究班の記録と清書の交代期間は2026-05-22〜07-21（両端を含む）。
+- 21日午後の議事引継ぎ紙 LHT-20260521-MTN-002 v1.0 は Judith 作、Susan 宛。Susan が同日15:40ごろに二つの確認を書き込む。班内へ送るのはそのスキャン1点で、Roger の面談確認紙とは別文書。
+- 持越し連絡 2026-05-18 09:39 BST、Susan → Judith、件名「Two agenda items」。添付なし。
+- 担当通知① 2026-05-21 16:09 BST、Roger → Susan・Julie・Judith、Cc Frances、件名「Minutes for 28 May」。28 May - Agenda handover.pdf を実添付。② 同日16:24 BST、Susan → Roger・Julie・Judith、Cc Frances、件名「Re: Minutes for 28 May」。①の次回担当の段落を引用し、添付なし。

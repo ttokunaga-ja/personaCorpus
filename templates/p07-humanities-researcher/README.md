@@ -6,6 +6,7 @@
 |---|---|---|---|
 | Working outline | Langley Historical Trust。Judith が章順を整理し Roger Hewitt に回覧する草稿 | [langley-outline.docx](langley-outline.docx) | A4縦。題の下に回覧情報、章順に小見出し。レビューコメントは Word の校閲欄 |
 | Evidence note / Translation draft / Citation exercise | Langley Historical Trust。Judith が史料の所在と推論の限界を記し、Julie と訳、Florian と引用、Susan と貸本台帳の記入欄を照合する | [langley-evidence-note.docx](langley-evidence-note.docx) | A4縦。本文、参照表または対訳表。淡い葡萄色の見出しと細い横罫 |
+| Research fellow review | Langley Historical Trust。Judith が Roger に研究員面談の自己評価を出す | [langley-fellow-review.docx](langley-fellow-review.docx) | A4縦。Langley の共通ヘッダ、題と宛先、自己評価の3節 |
 | Chapter manuscript | Langley Historical Trust。Judith が Roger Hewitt と照合する章稿、Edward Fairclough への提出稿、阿部 由紀子に回覧する英語草稿 | [langley-chapter-manuscript.docx](langley-chapter-manuscript.docx) | A4縦。表紙なし。広めの行間と節・小節、典拠注、連続頁番号 |
 | Interim grant report | Langley Historical Trust。Judith が章の進捗・残作業・助成費・刊行見通しを Roger Hewitt に報告する | [langley-interim-grant-report.docx](langley-interim-grant-report.docx) | A4縦。表紙なし。5節、題の下に提出管理欄。典拠注と連続頁番号 |
 | Grant research plan | Langley Historical Trust。Judith が Henderson Humanities Fund に研究方法・閲覧日程・予算根拠を提出する | [langley-grant-research-plan.docx](langley-grant-research-plan.docx) | A4縦、表紙なし。菱形と葡萄色の大題、青銅色の細罫、5節と通し頁。同じ Word から提出用 PDF を出す |
@@ -16,6 +17,7 @@
 | Chapter progress | Langley Historical Trust。Judith と Roger が章単位の進捗、確認残、次の作業を照合する | [langley-chapter-progress.xlsx](langley-chapter-progress.xlsx) | A4横。組織名・管理欄と7列の見出しを各頁に反復。章番号と確認残は右揃え |
 | Grant budget | Langley Historical Trust。Frances Dixon と Judith が見積根拠、申請額、採否と短縮後の対応を照合する | [langley-grant-budget.xlsx](langley-grant-budget.xlsx) | A4横、淡い葡萄色の7列。番号・助成先・列見出しを各頁に反復し、申請額と採択額を右寄せで並べる |
 | Research paper | Langley Historical Trust。Judith が章の論点、仏英・日英対訳、編集者への著者回答、比較研究会の配布稿や引用の相互点検手順を直接PDFに組む | [langley-research-paper.cls](langley-research-paper.cls) | A4縦。セリフ体、番号付きの節、典拠注、自動頁番号。対訳は出典と注を添えた左右2列 |
+| Internal meeting note | Langley Historical Trust。Roger の面談準備と確認事項、Judith の議事引継ぎの印刷原紙 | [langley-meeting-note.cls](langley-meeting-note.cls) | A4縦。Langley の共通罫と頁番号、題の直下に番号・日付・差出人・宛先 |
 | Person index | Langley Historical Trust。Judith と Stefan が付録の人物同定を整理し、Judith と Susan が貸本台帳の利用者の記入を原欄から引く | [langley-person-index.cls](langley-person-index.cls) | A4縦のテキストPDF。淡い葡萄色の帯、索引語・典拠・同定注の3列。列見出しを各頁に繰り返す |
 
 ## 社外の組織と史料の型
@@ -217,3 +219,9 @@
 - **Person index** で内部用の検索可能な PDF を組む。`\IndexHeading{題}{発行番号}{日付}{作成者}{確認者}` に IDX の番号と回覧情報を入れ、冒頭で索引から冊・葉・面・行へ戻る方法を説明する。`PersonIndex` の3列は索引語・典拠と行・同定注。同姓3組はそれぞれ別項で印刷し、職業の原語、本人署名と代記の別、判断保留の理由を各所在に結び付ける。末尾の `\SourceNote` に Isabelle に照会する欄と筆線を記す。CSV と同じ所在を使い、複数頁では2頁目以降の列見出しと頁番号を確認する。
 - **Extrait du registre de circulation** は Isabelle が交付する仏語の閲覧用複写。各頁の `\MontclairHeading` に、複写番号、仏語の日付、担当者、掲載箇所の請求記号と葉を入れる。見開きは両葉を一つの原紙画像として `\MontclairFacsimile` に渡し、綴じ目・左右の葉・原欄の見出しを残す。署名の拡大は頁を分け、管理欄に同じ複写番号と該当する葉・行・余白を示す。右寄せの行番号と隣の欄の字が接していないこと、筆線と関係する記入欄が同じ画像で読めることを確かめてから `bin/scan --gray --quality 78` に通す。手書き原紙は imagegen skill の手順に従う。
 - CSV は UTF-8。54行を1明細1行とし、冊・葉・面・行、原綴り、記載欄、職業の原記載、署名または代記の観察、対応する別項と照会状況を追えるようにする。手書き索引カード JPG は同じ所在と読解時の判断を残す。代記と本人署名を並べる PNG ではそれぞれに所在と欄名を添え、観察した筆線を対応させる。筆者の判断を保留した箇所はその旨を記す。これらの作業資料は Office の型を使わず、読解会の原稿に従って作る。
+
+## 2026年5月の研究員面談と議事引継ぎ
+
+- **Research fellow review** は用途コード `FRV`。「Word の成形」1に従い、題、番号、英国式の日付、Judith Morris、Roger Hewitt 宛、版を入れる。Work since the last review に仕事の自己評価、Writing and interruptions に持参する議事控えと中断の時刻、For discussion に面談で確認したい作業時間の取り方を入れる。下書きと回覧版は同じ発行番号で追う。
+- **Internal meeting note** は用途コード `MTN`。`\MeetingHeading{題}{発行番号と版}{英国式の日付}{差出人}{宛先}` の後に本文を組む。Roger の確認紙は検索可能なPDF。班内用の議事引継ぎ紙は各議題の印刷欄の脇に書込みの余白を取り、印刷した紙面に手書き追記を置いてから `bin/scan` に通す。印刷欄と手書きの両方を全頁で確認する。
+- 既存の **Research discussion** は面談時の机上説明にも使う。議事の中断は会議時間と手控え・清書を含む中断帯が見分けられる時間図にし、通読の目標と面談に持参した作業予定は表に置く。手書きの議事ノートと机上の週暦は型なし。原紙と週暦の手書きは imagegen skill に従い、手書きノートは作業フォルダの `manuscript.pdf` を `bin/scan` に渡す。

@@ -10075,3 +10075,8 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-29	p03-security-grc-analyst	b021	check	2	source	Desktop/顧客説明会_統制概要 v0.1.docx	missing source values: 900
 2026-12-29	p03-security-grc-analyst	b021	build-review	0	V1	Desktop/顧客説明会_持帰り回答草稿 v0.2_清水修正.docx	1頁下部の用途欄が、派生元v0.1と前回レビュー画像の「持帰り回答草稿」から、差分原稿に指定のない「審査回答」に置き換わっている。
 2026-12-29	p03-security-grc-analyst	b021	coordinator	0	other	Pictures/顧客説明会/IMG_0614.jpg	統括の抜き取りで不合格
+2026-12-29	p07-humanities-researcher	b020	draft-review	0	D5	Documents/Book/Other-chapters/May chapter worklist.md	12行目の第2章で「57 people considered in the index」とするが、台帳「付録3表の受領根拠と同名項目」と4月16日の付録照合メモでは57は同定を検討した索引項目数で、同一人か未確定の3組6項目も含む。
+2026-12-29	p07-humanities-researcher	b020	draft-review	0	D4	Desktop/7 May - Desk slip.txt	13行目は f.223r を「decision notice on the return register」とするが、箱14の Réponse sur les billets f223.pdf 原稿と委員会書簡の台帳では、f.223r は返却控えの保存を通知する委員長から貸出係への書簡である。
+2026-12-29	p07-humanities-researcher	b020	draft-review	0	D4	Documents/Administration/Box 14 enquiries.md	14〜17行の保留箇所は台帳と一致するが、15行の「the existing copy」はCR/14/B f.211rの複写が手元にある前提で、10月24日の納品メールと再複写報告では同葉は複写8面に含まれず保留であり、それ以前の複写記録にも同葉がない。
+2026-12-29	p07-humanities-researcher	b020	draft-review	0	D4	Documents/Administration/21 May - Review discussion.pptx	50行の発表者ノート「Who continues to answer Camille's two questions」は照会の向きを逆にしており、台帳とBox 14の照会メモではJudithが閲覧方法2件をCamilleに尋ねて返事を確認する。
+2026-12-29	p07-humanities-researcher	b020	build-review	0	V5	Documents/Administration/21 May - Review discussion.pptx	2枚目下部の時間図の凡例は紫の会議にだけ色見本があり、中断帯を描く茶色と「Interruption」を対応づける色見本が欠けている。
