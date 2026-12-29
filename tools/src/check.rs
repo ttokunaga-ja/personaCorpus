@@ -2008,6 +2008,25 @@ mod source_image_tests {
     use super::*;
 
     #[test]
+    fn word_comment_offset_is_not_a_printed_number() {
+        let body = "記録の確認と例外時の連絡について。引取担当は依頼内容と口数を突き合わせ、引渡担当は相手の受領確認を取る。引取と引渡の記録は対応する欄を一組にして保管する。記載が合わない場合は相違を記録し、運用管理へ連絡する。休日も定めた順に連絡し、応答がなければ次の連絡先へ回す。";
+        let actual = format!("{body} 余白に件数を刷る案。");
+        let source = format!(
+            "{body}\n## 変更履歴\n| コメント | 山田 | 2026-05-07 16:21 +0900 | 記録 | 余白に件数を刷る案。 |"
+        );
+        let reason = |text: &str| source_reason(text, &actual, false, "docx", false, false);
+        assert_eq!(reason(&source), None);
+        assert_eq!(
+            reason(&format!("{source}\n差額 +0900 円")),
+            Some("missing source values: 900".into())
+        );
+        assert_eq!(
+            reason(&source.replace("件数", "4720件")),
+            Some("missing source values: 4720".into())
+        );
+    }
+
+    #[test]
     fn image_destination_is_not_printed_pdf_content() {
         let manuscript = "Monthly duty report\n\nThere were 3240 assignments.\n\n![Distribution across 4720 slots](../../Pictures/0224_distribution.png)\n\nTotal attendance 5160.";
         let actual = "Monthly duty report\nThere were 3240 assignments.\nDistribution across 4720 slots\nTotal attendance 5160.";
@@ -2535,6 +2554,12 @@ fn source_reason(
             !build_notes
         });
         source_body(&lines.collect::<Vec<_>>().join("\n"))
+    } else if ext == "docx" {
+        // Word stores the comment offset as +09:00 in w:date, outside the printed text.
+        let comment_date = re(
+            r"(?m)^(\|[ \t]*コメント[ \t]*\|[^|\r\n]+\|[ \t]*[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2} [+-][0-9]{2})([0-9]{2}[ \t]*\|)",
+        );
+        source_body(&comment_date.replace_all(expected, "$1:$2"))
     } else if ext == "xlsx" {
         source_body(&workbook_source(expected))
     } else {
