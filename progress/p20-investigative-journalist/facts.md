@@ -411,3 +411,23 @@
 - Miguel の材料区分表は ACN-INV-20260312-LOG-001 v1.0。Leslie の3月16日メモと同版PDFは ACN-INV-20260316-MEM-001 v1.0、本文に3行の根拠対照表を置き、12件の色分け表は別添 XLSX とする。
 - 机上回覧の順は①件名 “Eastbrook cost basis for the desk”、03-16 15:03 EDT Leslie → Richard、Cc Miguel・Veronica（机上メモPDFと材料区分XLSXを実添付）、②件名 “Desk decision on Eastbrook renewal costs”、03-17 10:18 EDT Richard → Leslie、Cc Miguel・Veronica（新規便、添付なし）。
 - 3月17日の Richard の判断は、4件の地区支給と確認できた数量を机上稿に残し、順位と掲載は留保。区間別の金額計上を確認する記録の所在を追い、金額の推計は行わない。
+
+## 議事録掲示簿の窓口複写
+
+- Leslie が Dorothy Hensley に出した ACN-INV-20260505-REQ-001 は「議事録はいつ届くか」用。2025年7〜12月の Clerk の議事録掲示簿と差し替え通知の紙写しを対象とし、個別会議の議事録本文や既出 MIN-25-107・110 の再請求とは別。
+- Mapleton Falls Borough Public Records Office の掲示は通常の白黒紙複写 USD 0.25/頁。Leslie は2026-05-07 10:11 EDTに掲示を撮影し、10:19に Dorothy から交付・支払済みの紙領収書 MFB-PRO-20260507-001 を受け取った。
+- 掲示簿120頁（USD 30.00）と差し替え通知48頁（USD 12.00）の計168頁・USD 42.00は一回の支出。請求番号、領収番号、本人立替控え ACN-STAFF-20260513-EXP-001 の2行目が同じ支出を指す。
+
+## 5月の道路取材助成費と立替照合
+
+- Wayne Fletcher が定めた月報の対象は2026-05-01〜20、事前提出は5月15日15:00 EDTまで。5月13日付の本人立替控え ACN-STAFF-20260513-EXP-001 は用途確定前の4件計 USD 370.00を保持する。
+- 道路側の内訳は05-06 大判色校 Plot proof 1186（8枚×USD 12.00、USD 96.00）、05-08 図面取込み Plan scan 2314（11枚×USD 8.00、USD 88.00）、05-12 文字起こし Transcript 2038（96分×USD 1.50、USD 144.00）。
+- 費用説明 ACN-STAFF-20260515-MEM-001 は05-15 14:12 Leslie の v0.1、05-18 10:14 Wayne のコメント入り v0.2。Prepared by は Leslie のまま。v0.2は助成仮計上USD 370.00を直さず、複写の請求参照と両企画の費用欄を確かめるよう指摘した。
+- 05-20 10:00〜10:22 EDT、Leslie と Wayne が立替控え・窓口領収書・議事録企画の請求控えを照合。道路助成欄 USD 328.00、議事録企画の Paper copies 欄 USD 42.00、立替 USD 370.00、差額 USD 0.00。42ドルは費用の付替えで、支出は一回のまま。
+- 05-20の配賦表 ACN-STAFF-20260520-LOG-001 と月報 ACN-STAFF-20260520-RPT-001 は Leslie が Wayne 向けに作成。同日 Wayne が両企画の費用欄と立替総額を照合して締めた。
+
+## 5月助成費の提出と照会メール
+
+- 2026-05-04 09:26 EDT、Wayne → Leslie「May grant expense cutoff」は新規件名、添付なし。事前提出と締めの日を案内。
+- ①05-15 14:31 EDT Leslie → Wayne「May expense explanation」（説明v0.1 DOCX・立替控えPDF・窓口領収書PDFを実添付）、②05-18 10:28 EDT Wayne → Leslie「Re: May expense explanation」（①を引用、返却v0.2 DOCXを実添付）。
+- 05-20 14:43 EDT Leslie → Wayne「May grant report and allocation」は新規件名、確定月報 PDF と別ファイルの配賦 XLSX を実添付。同日16:04 EDT Wayne → Leslie「May grant figures entered」は独立した連絡、添付なし。

@@ -10050,3 +10050,8 @@ date	persona	batch	stage	round	criterion	path	reason
 2026-12-27	p19-educator-instructional-designer	b020	check	0	source	Google Drive/My Drive/Staff-administration/2026-05-22_June feedback design.docx	body token overlap 0.359 < 0.5
 2026-12-27	p19-educator-instructional-designer	b020	check	1	source	Google Drive/My Drive/Staff-administration/2026-05-22_June feedback design.docx	body token overlap 0.359 < 0.5
 2026-12-27	p19-educator-instructional-designer	b020	check	2	source	Google Drive/My Drive/Staff-administration/2026-05-22_June feedback design.docx	body token overlap 0.359 < 0.5
+2026-12-26	p20-investigative-journalist	b020	templates-review	0	other	README.md	既存16型と道具の参照先は実在し事務用TeXで月報を組めたが、「取材旅費」と型一覧にはb020の窓口複写領収書・立替控え、助成費配賦XLSX、Wayneの返却コメント付き説明DOCXに使う型や転用手順がない。
+2026-12-29	p20-investigative-journalist	b020	draft-review	0	D1	Documents/Desk-notes/Road transcript pickup.txt	本文10行目は「Listen again at the timestamps marked as unclear」と指示するだけで、計画で控えることになっている聞き取り保留箇所の時刻を一つも記していない。
+2026-12-29	p20-investigative-journalist	b020	build-review	0	V1	Pictures/Reporting/2026-05-07 - Records counter fees.jpg	掲示の指定文言と単価は読めるが、紙の周囲を窓口ガラスの端と留め具の角に限る原稿指定に対し、左端の帯に室内の照明とカウンター奥が写っている。
+2026-12-29	p20-investigative-journalist	b020	build-review	0	V5	Downloads/2026-05-07 - Copy receipt.pdf	1ページ目の折り目は複写明細の1行目と2行目の間を横切り、原稿で折り目をまたいで読めるよう指定されたCounter recordの請求参照 ACN-INV-20260505-REQ-001 は折り目より上にある。
+2026-12-29	p20-investigative-journalist	b020	build-review	1	V2	Pictures/Reporting/2026-05-07 - Records counter fees.jpg	前回指摘の室内照明とカウンター奥の写り込みは解消し、指定文言と単価も読めるが、掲示の「PUBLIC RECORDS OFFICE」「COPY FEES」および料金行がセリフ体で、型のREADME.mdが指定するサンセリフ体と異なる。

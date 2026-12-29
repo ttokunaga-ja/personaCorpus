@@ -30,6 +30,11 @@ Allegheny Civic News Cooperative の調査報道デスク、Mapleton Falls Borou
 | Reporting mileage and expenses | 同組織、Leslie が Wayne に出す日別の走行・実費の検算 | `acn-staff-mileage.xlsx` | Letter 横。Summary に旅程と金額の9列、上段に番号・作成者・日付・換算率 |
 | Staff travel records | 同組織、Wayne の提出案内と精算明細、Leslie の旅程変更票 | `acn-staff-travel.cls` | Letter 縦。社内マストヘッド、Staff and grants のフッタ、用途ラベル、内訳を組める横罫の表 |
 | Parking kiosk slip | Mapleton Falls Borough Parking が公共駐車場の精算機で発行する支払済み票 | `mapleton-parking-slip.cls` | 薄い紙色の細幅レシート。等幅文字で駐車場、発行時刻、票番、領収額を配置する。並べた紙を一面としてスキャン |
+| Monthly grant expense report | Allegheny Civic News Cooperative、Leslie と Wayne が助成対象額と別企画分を照合した月報 | `acn-staff-travel.cls` を転用 | Letter 縦、表紙なし。えんじのマストヘッドと Staff and grants のフッタ、費用の振り分けを示す横罫表 |
+| Out-of-pocket expense record | 同組織、Leslie が保管する本人立替の紙控え | `acn-staff-travel.cls` を転用 | Letter 縦。社内書式に証憑参照と立替額を記録した紙面をスキャン |
+| Grant expense allocation | 同組織、Leslie と Wayne が支出と配賦を証憑ごとに検算する表 | `acn-staff-mileage.xlsx` の Summary を転用 | Letter 横。えんじと紙色の繰り返し見出し、右揃えの USD 欄と判定根拠、Staff and grants の印刷フッタ |
+| Expense explanation | 同組織、Leslie の費用説明と Wayne のコメント入り返却版 | `acn-staff-claim.docx` を転用 | Letter 縦、表紙なし。えんじの管理欄と三節の見出し。説明に Word コメントを付ける |
+| Records counter copy receipt | Mapleton Falls Borough Public Records Office の窓口が交付する紙の複写領収書 | `mapleton-falls-records.cls` を転用 | Letter 縦。青い庁舎章と件名帯、領収番号・交付先・発行者、複写の数量と金額を並べた紙面をスキャン |
 
 保存した公示 HTML は Mapleton Falls Borough の掲載物として、庁舎章の円と青・濃灰のサンセリフ体を使う。公示の表題、掲載日、発注参照番号、掲示された区画を保存時点の文面で残す。メールは EML のヘッダと本文を使い、差出人・宛先・日付・件名と返信関係を保つ。請求 PDF は Leslie が書く一通の請求につき一つ。手書きの区画メモは原稿に沿って手帳の画像を作り `bin/scan` で組む。掲示写真は現場の掲示物と読める区画表記を画像にする。これらの形式はそれぞれ元資料の外観を使う。
 
@@ -78,6 +83,39 @@ Theresa が提供する協会控えは `parkview-repair-record.cls` で組んで
 - 注記は小計の次の行で A:I を結合し、`Desk Note` と本文に収まる行高（30 ptを目安）を指定する。フィルターは A6:I の最終明細まで、印刷範囲は A1:I の最終使用行まで。Letter 横、幅1ページ・高さ自動、印刷タイトル1〜6行を維持する。`bin/recalc` で検算して `bin/stamp` を適用する。各ページで管理番号と版が1行に収まり、列見出しと金額欄が読めることを確かめる。
 - 事務の TeX は `\StaffTravel{用途ラベル}{題}{番号}{日付}{作成者}{宛先}` の後に本文を組む。内訳は `StaffTravelItems` 環境に3列の見出しを渡し、1列目に日・用務・区間など、2・3列目に左右で比較する数値または単位と金額を置く。走行と駐車を別表にする場合は各表に単位を明示する。案内は本文のみにできる。
 - 駐車票は `\ParkingSlip{駐車場}{発行日}{発行時刻}{票番}{USD額}` を用い、2枚を離して同じ Letter 面に組み、`bin/scan` に通す。手帳は型なしの実物控えとして、判読できる手書きの見開き画像を `bin/scan` に通す。
+
+## 助成費月報と窓口複写費（2026年5月）
+
+事務の番号 `ACN-STAFF-YYYYMMDD-用途-連番3桁` を使う。用途は月報 `RPT`、本人立替控え `EXP`、配賦表 `LOG`、費用説明 `MEM`。訂正版と返却版は元文書の番号を維持する。以下の管理欄には計画・台帳の文書番号の全文、日付、作成者を入れる。TeX の引数には印刷済みの欄名を繰り返さず値だけを渡す。
+
+5月20日の照合では、立替総額 USD 370.00 のうち、別企画の請求控えに対応する窓口複写費 USD 42.00 をその企画の費用欄へ移し、助成対象は USD 328.00 とする。元の立替額は維持する。窓口領収書と本人立替控えが同じ支出を指すときは参照でつなぎ、集計は一度だけ行う。個人口座や決済番号は記載しない。
+
+### 月報 PDF と本人立替控え
+
+- 月報は `acn-staff-travel.cls` を開き、`\StaffTravel{GRANT EXPENSE REPORT}{題}{RPT番号}{日付}{作成者}{宛先}` を使う。`\DeskHeading` で `Reporting period and scope`、`Expense allocation`、`Reconciliation` の節を置く。対象期間と費用の範囲、証憑に基づく区分、確認日と両企画の費用欄への対応をそれぞれ本文に書く。`\begin{StaffTravelItems}{Expense / evidence}{Grant USD}{Other USD}` に実明細を入れ、最後の明細は `\\*` で閉じて直後に区分ごとの合計行を置く。全立替額と両区分の和は Reconciliation で突き合わせる。電子 PDF として保存する。
+- 本人立替控えも同じ型の `\StaffTravel{OUT-OF-POCKET EXPENSE RECORD}{題}{EXP番号}{原票日}{記録者}{宛先}` を使う。`\DeskHeading{Expenses paid}` に支出日と証憑番号、用務の説明を置き、`StaffTravelItems` の見出しを `Expense / evidence`、`Items`、`Paid USD` とする。Items は原票に数量がある行だけ記入する。末尾に実明細の立替合計を入れ、`\DeskHeading{Filed with}` に企画側の請求控えへの参照を書く。原票に記載された立替事実を残し、あとから確定した助成配賦は月報と配賦表に記録する。
+
+### 窓口の紙領収書
+
+`mapleton-falls-records.cls` で `\BoroughHeading{Records copy receipt}{領収番号}{交付日}{交付先}{発行者}{Issued to}{Issued by}` を使う。Public Records Office の既存番号があれば原票どおり、発行番号を割り当てる場合は `MFB-PRO-YYYYMMDD-連番3桁` とする。最初の `\BoroughSection{Counter record}` に対応する公開請求の参照、受領日、交付された紙の範囲を書く。次の `\BoroughSection{Copy charges}` で `BoroughPriceSchedule` の実明細に通番、複写の種類、行金額、数量・単価など原票で読める根拠を書く。最終明細を `\\*` で閉じ、直後に `Total received` と受領総額を置く。
+
+立替控えと領収書は発行主体ごとに組版し、紙面をそれぞれ `bin/scan "$pdf" "$scan"` に通してから `bin/stamp` で記録者または発行者と計画上の保存日時を設定する。ページ数とテキスト層がないことを確認する。月報も組版後にスタンプを設定する。各表は列見出しを繰り返す。短い紙面と複数ページで番号全文・日付・作成者・明細・合計をすべて確認する。
+
+### 配賦 XLSX
+
+1. `acn-staff-mileage.xlsx` を別名保存して Summary を `Allocation` に改名し、A2 を `Grant expenses | Allocation` に替える。C3 に LOG 番号、F3 に作成者、C4 に Excel の日付値を入れる。E4 は `Period`、F4:I4 を結合して F4 に対象期間を `Desk Meta Value` で入れる。C3:D3 の結合・折返しと28 ptの行高を維持する。
+2. A〜I の幅を順に 7、17、27、24、15、15、15、15、37 にする。6行目を `No.`、`Paid date`、`Evidence ref.`、`Expense / purpose`、`Paid USD`、`Grant USD`、`Other USD`、`Check USD`、`Allocation basis` に差し替え、`Desk Header` と行高 30 pt を使う。列の入力用既定と実際のセルは A に `Desk Number`、B に `Desk Date`、C・D・I に `Desk Text`、E〜H に `Desk USD` を設定する。B・C・D・I の左インデント1と折返しを保つ。明細は7行目から、必要な行だけを追加する。行高は 38 pt を目安に根拠欄の折返しに合わせる。
+3. 支出一件を一行にして、C に領収番号や立替控えの明細参照、I に計上先と対応する根拠を記す。E は支出額、F・G は用途別の額。用途が確定した行は該当しない区分に数値の0を入れる。H は `=IF(COUNT(E7:G7)=3,ROUND(E7-SUM(F7:G7),2),"")` を下へ写す。裏付けがない区分は空欄とし、I に保留理由を書く。締めでは H が全行で数値の0となることを確かめる。
+4. 最終明細の直後に A:D を結合して `Total` を `Desk Total` で入れる。E〜G は各列の実明細だけを `SUM` で合計し、H は全明細の H が数値になった場合だけ E の合計から F・G の合計を引く（明細2行、合計9行目なら `=IF(COUNT(H7:H8)=COUNT(A7:A8),ROUND(E9-SUM(F9:G9),2),"")`）。E〜H は `Desk Total USD`。I は `Desk Total` で締めの状態を示す。次行は A:I を結合し `Desk Note` で両企画の費用欄と支出総額の照合結果を記す。合計・注記の行高は折返しに合わせる。
+5. フィルターは A6:I の最終明細まで、印刷範囲は A1:I の注記まで設定する。Letter 横・幅1ページ・縦自動、1〜6行の印刷タイトルを維持する。 `bin/recalc` の後で式の値を確かめ、`bin/stamp` で管理欄とプロパティを揃える。全ページで番号全文、数値と隣の文字の間隔、繰り返し見出し、末尾の合計を読む。
+
+### Wayne の返却コメント付き DOCX
+
+`acn-staff-claim.docx` を別名保存し、最初のラベルを `EXPENSE EXPLANATION` に替え、その直後に `Title` の題を挿入する。既存の Document no.、Version、Date、Prepared by に値を追記する。3つの固定見出しは順に `Expenses submitted`、`Copy charge and request reference`、`Requested allocation` に替え、下に `Normal` の本文を置く。立替総額と証憑、複写費と別企画の請求控えへの対応、費用欄に入れるべき額を順に追えるようにする。表を付ける場合は下記 Word の `Desk Evidence` と繰り返し見出しを用いる。
+
+Wayne の返却は Leslie の説明を残し、確認を求めた該当箇所に Word のコメント（作成者 Wayne Fletcher、実際の返却日時）を付ける。章題や本文にコメント用の仮ラベルを足さない。番号と Prepared by は Leslie の原文書を引き継ぎ、返却版の Version と Date を入れる。内部の作成者と日時も管理欄に合わせ、返却者はコメントの作成者と EML の差出人で記録する。画像で本文の版・管理欄・表を確認し、DOCX のコメント表示で対象箇所とコメントの本文・作成者を確かめる。
+
+明細 CSV は配賦表に対応する証憑参照と USD の数値を持たせる。Wayne の照会 EML は返信関係と実際の添付を保つ。窓口の料金掲示 JPG は区役所の青とサンセリフ体の掲示が写った写真として作り、単価・適用区分を原稿と揃える。掲示は料金の根拠に使い、支払額は領収書で確かめる。
 
 ## 書体・組織・管理番号
 
